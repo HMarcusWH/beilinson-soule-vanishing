@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Projective cycles and products of trees}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\mon}{\operatorname{mon}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={Projective cycles and products of trees}}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\tot}{\operatorname{Tot}}
+\newcommand{\red}{\mathrm{rel}}
+\begin{document}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}Projective cycles and products of trees\par}
+\medskip
+\noindent{\large Rational fillings, holonomy and the contribution of apartments\par}
+
+\begin{abstract}
+A projective cycle of five-point configurations can be described by a finite graph with projective transition maps. We give direct filling procedures with signed choices of paths, and prove a descent criterion for actions on trees. For a curve over an algebraically closed field, we compare the full projective configuration complex with the ordinary quotient of the restricted product of all local trees. Modulo constants the comparison in every positive even degree is the cokernel of an apartment map. In odd degrees we obtain an exact sequence. The proof uses the horizontal chains of points and pairs, and works in arbitrary characteristic. We deduce vanishing modulo constants for pentad cycles with holonomy confined to two places, and to three places under a condition on the translations fixing pairs. We give finite examples without a common finite orbit. Surjectivity of the apartment map in degree four remains a separate problem.
+\end{abstract}
+
+\section{Configurations and the statement}
+
+For a field $F$, let $P=\PP^1(F)$, $G=\PGL_2(F)$ and
+$\cc_n=\bigwedge^{n+1}\QQ[P]$ for $n\ge0$. Use the ordinary alternating deletion $d$, so that $d=0$ on $\cc_0$. An ordered list in a bracket means its exterior product. Repeated entries give zero. This indexing by \emph{dimension} puts a pentad in degree four. All chains and sums are finite. For $H\le G$ write
+\[
+  \hh_n(F,H)=H_n((\cc_*)_H),\qquad \hh_n(F)=\hh_n(F,G).
+\]
+Here and throughout the paper coinvariants are taken over $\QQ$, with the group regarded as discrete. A pentad cycle bounds when it is a sum of boundaries of sextets in this complex. If $k\subset F$, let $\hh_n(F/k)$ denote the cokernel of the map from $\hh_n(k)$ to $\hh_n(F)$.
+
+\begin{thm}\label{main}
+Let $X$ be a smooth connected projective curve over an algebraically closed field $k$, and $F=k(X)$. Write $\mathcal X$ for the restricted cubical product of the local lattice trees, $\mathcal A$ for the product of the standard apartments and $T=F^\times$ for the projective diagonal. Set
+\[
+ Y=\mathcal X/G,\qquad A=\mathcal A/T,\qquad L=F^\times/k^\times.
+\]
+Use ordinary cellular chains for the quotients, subdividing at edge midpoints first. Then for each $r\ge1$ there is an exact sequence
+\begin{equation}\label{mainseq}
+\begin{aligned}
+0\longrightarrow H_{2r+1}(Y)&\longrightarrow \hh_{2r+1}(F/k)
+       \longrightarrow \bigwedge^{2r}(L\otimes\QQ)\\
+  &\xrightarrow{\;\iota_*\;} H_{2r}(Y)
+       \longrightarrow \hh_{2r}(F/k)\longrightarrow0 .
+\end{aligned}
+\end{equation}
+The middle map comes from the inclusion of the standard apartment product, with $H_j(A)=\bigwedge^j(L\otimes\QQ)$.
+\end{thm}
+
+The apartment map can have a kernel. The theorem requires neither a description of that kernel nor a comparison of spectral sequences beyond a two-row calculation. In particular every degree-four obstruction over a curve, modulo its constant part, is an ordinary four-cycle of the quotient modulo apartment cycles. The argument also allows a direct check on holonomy supported at few places, before passing to the whole group.
+
+\head{Relation to weight two.}
+The following use of a preprint is separate from the chain calculations. For an infinite field in characteristic zero, put $M=\ker(\QQ[P]\to\QQ)$ and $Z=\ker(d:\cc_1\to\cc_0)=\bigwedge^2 M$. Choosing a base point gives the last identity. Coning proves exactness of
+\[
+ \cdots\longrightarrow\cc_5\longrightarrow\cc_4
+ \longrightarrow\cc_3\longrightarrow\cc_2\longrightarrow Z\longrightarrow0 .
+\]
+It is a rational projective resolution for every $H$ because stabilizers of unordered sets of three or more distinct points inject into finite permutation groups. Thus $\hh_{j+2}(F,H)=H_j(H,Z)$ for $j>0$. In the description of \cite[\S\S2.4--2.5]{krs}, the double Steinberg module in rank two is $M\otimes M$, with decomposables spanned by the squares of differences of two points. These span the symmetric square by polarization in the basis $[x]-[o]$. Proposition 10.5(v) there therefore gives
+\[
+              \hh_4(F)\simeq K_4^{(2)}(F)_\QQ .
+\]
+We use the comparison as in \cite{comparison}. In particular over $k=\kk$, the constant group in degree four is zero by rational even-degree vanishing for number fields and filtered colimits. Proving surjectivity at $2r=4$ for arbitrary such curves would settle this case. No identification of every $\hh_n$ with an Adams weight is needed or asserted.
+
+\section{A calculation with the loop maps}
+
+Fix a pentad chain $z$ with $[dz]=0$ in projective coinvariants. After clearing denominators we can pair opposite four-face occurrences by projectivities. If a face is killed by an odd stabilizer, double the chain first and pair copies using that stabilizer. On each connected component, choose representatives by transporting along a spanning tree. The remaining edge maps generate a subgroup $H$ of $G$. Thus the component represents a class in $\hh_4(F,H)$. A different choice of gluing can change $H$.
+
+Let $g_s$, $s\in S$, be finitely many projectivities, and express every edge map by a word in them. A positive face $t$ paired with the negative of $gt$ contributes $t-gt$. Write
+\[
+  \Delta r=\sum_s(g_s-1)r_s .
+\]
+Start at $t$. For a forward letter $s$ at a current face $v$ record $v$ at $s$ and move to $g_s v$. For an inverse letter record $-g_s^{-1}v$ and move to $g_s^{-1}v$. The displacement of the record is the final face minus the initial face. Taking the \emph{negative} of the record for each pair therefore gives $dz=\Delta r$. A rational linear combination of words on the same pair having total mass one works as well. This only uses equality on that face.
+
+\begin{prop}\label{word}
+If the records can be chosen with $dr_s=0$ for every $s$, then $[z]$ bounds. For any prescribed finite lists of words per pair this is an exact rational linear test. It succeeds for every gluing whose loop maps generate a free group when the letters are a free basis and the edge words represent the specified group elements.
+\end{prop}
+\begin{proof}
+For $u\in P$ set $p_u c=[u]\wedge c$. In positive degrees $dp_u+p_ud=1$. If $dr_s=0$, put $q_s=p_u r_s$. Then $z-\Delta q$ is literally closed and $p_v(z-\Delta q)$ is a filling after projection. For a finite list impose one mass equation per pair and the vanishing of every coefficient of each $dr_s$, including the terms created by transport.
+
+For a free basis one has $\Delta(dr)=0$. Lift alternating triples to the signed average of the six ordered triples. This is equivariant. On each orbit of ordered triples the group acts freely, since a projectivity fixing three distinct points is the identity. Thus the equation is conservation of a finite flow in a disjoint union of Cayley trees. A nonempty finite set of edges in a forest has an exposed endpoint. Its incident coefficient must be zero, a contradiction after removing all zero coefficients.
+\end{proof}
+
+If an $H$-orbit $O\subset P$ is finite, $|O|^{-1}\sum_{u\in O}p_u$ descends to a contraction in positive degrees. This criterion from \cite{termination} is independent of the word test. A graph may have a free loop group of rank greater than one and no common finite orbit.
+
+\head{Relations and the edge test.}
+We record the relation procedure of \cite[\S2]{loops} to fix conventions. For a relation word use the same record on a variable input. With the multiplication order given by application, the record at a positive letter is the preceding prefix and at a negative letter is minus the following prefix. For a list of words these are the columns of a matrix $D$ of operators. Then $\Delta D=0$ and $Dd=dD$ in the appropriate degrees.
+
+There is always a finite such list and a vector of triples $t$ with $dr=Dt$. Indeed decompose the conserved ordered flow above into directed circuits, reversing negative arcs and subtracting the minimum mass on each circuit. Each step removes an arc. A circuit word fixes the ordered triple, hence represents the identity. Its record with the initial triple and the extracted mass gives exactly that part of the flow. Return to alternating triples.
+
+\begin{lemma}\label{corr}
+Suppose $dq=dt$ and $Dq=0$. Then $[z]$ bounds.
+\end{lemma}
+\begin{proof}
+Replace $r$ by $r-Dp_u(t-q)$. Its displacement is unchanged and its boundary is $Dt-D(t-q)=0$. Apply Proposition~\ref{word}.
+\end{proof}
+
+In particular let $A(w)$ cone a nonzero closed pair chain $w$ from the uniform average of its vertices after cancellation, and set $A(0)=0$. This operation is homogeneous and equivariant. If each row of $D$ has at most two terms after combination, the equation $Ddt=0$ pairs opposite terms or forces a single zero. Hence $q_j=A(dt_j)$ works. It also works in a longer row whose transported inputs split into zero sums with common vertex support within each sum. General additivity of $A$ would not follow. The paper accompanying the separate fixed-presentation experiment treats this issue.
+
+\section{Descent along a tree}
+
+Let $H$ act without inversions on a tree $B$. For $p=0,1$ form
+\[
+  D_{p,q}=(C_p(B;\QQ)\otimes\cc_q)_H .
+\]
+Use commuting boundaries $h,d$ in the two directions and put the usual sign on one of them for the total differential. Let $\pi:D_{0,*}\to(\cc_*)_H$ be the horizontal augmentation.
+\begin{prop}\label{tree}
+Suppose $\hh_3(F,H_e)=0$ for every edge stabilizer. If each vertex stabilizer's degree-four group maps to zero in $\hh_4(F)$, so does $\hh_4(F,H)$. The same holds after mapping to a specified quotient of $\hh_4(F)$.
+\end{prop}
+\begin{proof}
+Lift a cycle to $x_0\in D_{0,4}$. Right exactness at the augmentation gives $dx_0=h x_1$ with $x_1\in D_{1,3}$. Now $h d x_1=0$. Horizontal injectivity at $D_{1,2}$ follows because alternating triples are a summand of the free module on ordered triples. Thus $d x_1=0$. Each vertical column is a direct sum over cell orbits of the complexes for the cell stabilizers. Find $y_1$ with $dy_1=x_1$. Then $x_0-hy_1$ is a vertex cycle and still projects to the prescribed class. The vertex hypothesis concludes.
+\end{proof}
+
+For example, the hypotheses hold for a free product of groups with finite orbits, using the usual coset tree. For the edge group it suffices to have a finite orbit even if the vertex groups have none. This explains why coning from a single globally invariant distribution can be unnecessarily restrictive.
+
+\section{The vertical calculation for a curve}\label{vertical}
+
+We now prove Theorem~\ref{main}. Use the local tree $\mathcal X_v$ of homothety classes of full lattices in $F_v^2$, for every closed point $v$ of $X$. Two vertices are adjacent when representatives fit between a lattice and its uniformizer multiple with quotient of length one. A direction at $[D_v]$ is a line in the residue plane. The restricted product uses the standard vertex away from finitely many places. Each chain is contained in a finite subproduct, and the augmented cellular complex is exact. We subdivide every local edge once to avoid inversions. The action does not permute the factors. Thus stabilizers fix their cells pointwise. For the finite-place description by bundles compare \cite[\S4]{wendt}, and for the construction on all places compare \cite{trees}.
+
+\begin{lemma}\label{stabilizers}
+Except at the orbit of the standard vertex, every cell stabilizer has a finite orbit on $P$. The stabilizer of the standard vertex is $\PGL_2(k)$.
+\end{lemma}
+\begin{proof}
+A vertex of old lattice types specifies a rank-two bundle $D$ with a generic frame, up to tensoring with a line bundle. One construction bounds the lattices between two opposite twists of the trivial bundle, and then specifies their images in the resulting finite torsion quotient. Rescaling locally corresponds to a line twist. The class of a projective stabilizer modulo the image of $\Aut(D)$ belongs to the subgroup of line bundles $L'$ with $D\simeq D\otimes L'$. Indeed the local homotheties supply the twisting divisor and changing a matrix lift adds a principal divisor. Determinants give $(L')^2\simeq\mathcal O_X$. The group of such line bundles is finite, including in characteristic two, by finiteness of multiplication by two on the Jacobian.
+
+For clarity, the following elementary argument classifies what is needed about $\Aut(D)$. Its endomorphism algebra is finite dimensional over $k$ and sits in $\mathrm M_2(F)$. Traces and determinants are global regular functions, hence in $k$. An element with two distinct eigenvalues gives complementary idempotents and splits the bundle. If $D=L_1\oplus L_2$ with nonisomorphic line summands, at least one of the two off-diagonal Hom spaces vanishes. Otherwise composition of nonzero maps gives a nonzero constant on a line bundle, making both maps invertible. Thus the group fixes a generic line. If there are no distinct eigenvalues and a nonscalar exists, subtract its eigenvalue to obtain a nonzero square-zero endomorphism $N$. Any other such endomorphism with a different image line gives, by multiplication with $N$, a rank-one map of nonzero trace, a contradiction. Thus all automorphisms preserve the unique line. Scalars alone cause no problem. A finite extension of a group with a finite orbit again has a finite orbit.
+
+The remaining case is $D=L_1\oplus L_1$, projectively the standard vertex. A twist preserving this bundle is trivial, as is seen by a nonzero matrix entry of an isomorphism and equality of degrees. The automorphism group modulo scalars is $\PGL_2(k)$. A subgroup also fixing an incident edge fixes the corresponding residue line, a point defined over $k$ in this frame. For cells involving a midpoint first pass to the subgroup fixing the original endpoints of every such edge. It has finite index and fixes at least one original edge. This proves the assertion.
+\end{proof}
+
+Set
+\[
+  D_{p,q}=(C_p(\mathcal X;\QQ)\otimes\cc_q)_G,\qquad
+  B_*=\tot D,\qquad d_{\mathrm{tot}}=h+(-1)^p d .
+\]
+The two augmentations give surjective chain maps
+\[
+   v:B_*\to C_*(Y;\QQ),\qquad f:B_*\to(\cc_*)_G .
+\]
+The vertical complex above each cell orbit is the configuration complex for its stabilizer. Its degree-zero homology is $\QQ$ by connectivity, or by right exactness applied to the augmentation of $\cc_*$. Hence the kernel of $v$ has zero vertical homology at degree zero. In positive degrees only the exceptional vertex contributes, by Lemma~\ref{stabilizers}.
+
+\begin{lemma}\label{constants}
+In every positive degree $j$, the map from the constant configurations to $H_j(\ker v)$ is an isomorphism. Its composite to $H_j(B_*)$ and then $\hh_j(F)$ is injective.
+\end{lemma}
+\begin{proof}
+For the exceptional stabilizer apply specialization $P\to\PP^1(k)$ at any $k$-point. This is equivariant for constant projectivities. Any two equivariant maps of sets into a full simplex give chain homotopic maps on alternating chains. In detail, use the signed average of orderings of a distinct tuple, apply the ordered prism
+\[
+ [x_0,\dots,x_q]\longmapsto
+ \sum_{i=0}^q(-1)^i
+ [a x_0,\dots,a x_i,b x_i,\dots,b x_q],
+\]
+then project to alternating chains. The signed section commutes with deletion since each ordering of a face has $q+1$ insertions with the required sign. The ordered prism identity holds before projection, including repeated entries in the output. This proves the exceptional-column comparison. The first-quadrant filtration now identifies the homology of $\ker v$ with this contribution. Finally, if a finite constant cycle bounds in $G$-coinvariants, write a witnessing equality on raw chains using finitely many transports. Specialize at a point where the chosen matrices are invertible. Only finitely many points are excluded. This gives the desired constant filling.
+\end{proof}
+
+The exact sequence of $v$ consequently gives, for $j>0$,
+\begin{equation}\label{vresult}
+     H_j(B_*)/\hh_j(k)\ \xrightarrow{\sim}\ H_j(Y).
+\end{equation}
+In degree one one uses also $H_0(\ker v)=0$. This proof treats ordinary cellular coinvariants throughout. In particular no vanishing of the positive group homology of an additive stabilizer has been assumed.
+
+\section{The horizontal calculation}\label{horizontal}
+
+Write $U=\ker f$, where $f$ is the horizontal augmentation. For fixed $q$ the horizontal homology of $U$ is zero in degree zero by right exactness. In strictly positive degrees it agrees with that of $D$. For $q\ge2$ it is zero by projectivity of $\cc_q$. We calculate the two remaining rows directly.
+
+An oriented line in $\mathcal X_v$ with ends $0,\infty$ is the standard apartment at $v$. Normalize the height towards $\infty$ by putting zero at the standard vertex, with either consistent choice of sign. The diagonal multiplies the affine coordinate by $a$ and translates by $\pm\ord_v(a)$, with the same sign at every $v$. This follows by applying the diagonal to the two lattice generators. Upper unipotents preserve height because they fix a tail in the ray to $\infty$. The simultaneous translations on $\mathcal A$ therefore have image the principal divisors and kernel $k^\times$. For a finite set of places $S$, the subspace of the apartment using only these coordinates modulo translations supported there is a Euclidean space modulo a lattice. In particular its homology is the exterior algebra of that lattice over $\QQ$. Taking the filtered union gives
+\[
+             H_p(A)=\bigwedge^p(L\otimes\QQ).
+\]
+Indeed, if both apartment cells lie in the same finite subproduct, any translation identifying them is supported there. Cubical chains commute with this union.
+
+\begin{lemma}\label{end}
+For the stabilizer $B_\infty$ of $\infty$ the map $\mathcal A/T\to\mathcal X/B_\infty$ induces an isomorphism on ordinary rational homology.
+\end{lemma}
+\begin{proof}
+The height map is a left inverse after passing to quotients. To prove surjectivity take finitely many cells representing a cycle and choose a finite set of places containing every nonstandard coordinate of all these representatives. In each of those factors move every point an integer distance $N$ along its ray towards $\infty$. This commutes with the end stabilizer. The resulting cellular map is equivariantly homotopic to the identity. At the chain level join a vertex to its image by the unique path. On an edge the two endpoint paths have difference equal to the difference of the transported edge and the given edge, by uniqueness of paths in a tree. Apply this one factor at a time. This also proves the assertion for subdivided edges.
+
+Rays in a tree with the same end coalesce. Hence for sufficiently large $N$ all chosen cells land in the standard apartment. They are the images under apartment inclusion of their heights translated by $N$ in the chosen coordinates. The translated height chain is closed, and translation on $\mathcal A/T$ is homotopic to the identity. This proves surjectivity. The argument does not require the assignment of an equivariant closest point on an apartment to a chosen end.
+\end{proof}
+
+For $q=0$ transitivity identifies the row with the chains modulo $B_\infty$, hence its positive horizontal homology with $H_p(A)$. For ordered pairs the stabilizer of $(0,\infty)$ is $T$. Nearest projection onto each standard apartment retracts $\mathcal X$ equivariantly for the normalizer of $T$, using the paths in the trees. One may again work one coordinate at a time. On finite chains the product retraction has the same effect as a sufficiently large finite set of these projections. The latter argument is valid on quotient cycles, since every finite product projection commutes with $T$.
+
+The alternating pair row $q=1$ takes the negative summand under exchange. This follows by the signed section for pairs and exactness of rational averaging. Under the ordered identification exchange acts by the Weyl element $x\mapsto1/x$, reflecting all the lines and acting on $H_p(A)$ by $(-1)^p$. The two maps forgetting one endpoint identify on homology with the identity and this reflection, by Lemma~\ref{end}. Thus the pair row is zero for $p$ even, and in odd positive $p$ its differential to the point row is an isomorphism. Up to the choice of section this is the difference $1-(-1)^p$ on the negative summand.
+
+\begin{prop}\label{kernel}
+The homology of $U$ vanishes in odd degrees and degree zero. In degree $2r>0$ it is $H_{2r}(A)$. Its map to $H_{2r}(Y)$ through $B_*$ is induced by apartment inclusion.
+\end{prop}
+\begin{proof}
+Take horizontal homology first. The preceding calculation leaves just the point row in positive even columns after the vertical differential. There can be no further differential. A positive-dimensional apartment cycle tensored with $[\infty]$ gives a cycle in $U$ by using diagonal coinvariants, since the diagonal fixes the point. This realizes every surviving class and maps to the stated apartment cycle under $v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the exact sequence of $0\to U\to B_*\to(\cc_*)_G\to0$. In each positive degree the copy of constant homology in $H_*(B_*)$ maps isomorphically to its image in $\hh_*(F)$ by Lemma~\ref{constants}. Quotient the exact sequence by these matching copies. Apply \eqref{vresult} and Proposition~\ref{kernel}. This gives exactly \eqref{mainseq}.
+\end{proof}
+
+The description uses the whole ordinary quotient. In particular it avoids deciding whether a face of a flagged bundle is simple. The relative complex of \cite{trees} gives a different account in degree four using only simple flagged bundles.
+
+\section{Holonomy at finitely many places}\label{finite}
+
+Here $H$ is an arbitrary subgroup of $G$. Suppose that outside a finite set $S$ of size $s$ it fixes specified original vertices, standard almost everywhere. The product $\mathcal X_S$ using all trees in $S$ with those outside vertices held fixed is $H$-stable. For distinct $x,y\in P$ write
+\[
+  \Lambda_{xy}\subset\Z^S
+\]
+for the lattice of translations of the pointwise pair stabilizer in $H$ on the oriented product of the lines from $x$ to $y$. Its rank is at most $s-1$ for $s\ge1$. In fact the ratio of eigenvalues is a rational function with valuation zero off $S$, because a fixed local vertex forces zero translation length on the line. Apply the product formula.
+
+\begin{thm}\label{few}
+The image of $\hh_4(F,H)$ in $\hh_4(F/k)$ vanishes in either of the following situations.
+\begin{enumerate}
+\item $s\le2$.
+\item $s=3$ and every pair with $\rank\Lambda_{xy}=2$ admits an element of $H$ exchanging its endpoints.
+\end{enumerate}
+In particular the second case includes $S$ with $\rank(\mathcal O(X-S)^\times/k^\times)\le1$. For a curve of positive genus, three points with at least one nontorsion difference in the Jacobian satisfy this last condition.
+\end{thm}
+\begin{proof}
+Use $D_{p,q}$ for $H$ and $\mathcal X_S$. All positive horizontal homology groups with $q\ge2$ vanish just as before. Using the ordered pairs, the horizontal row with $q=1$ is a sum of chains modulo the corresponding pointwise stabilizers, then taking the negative summand under exchange. Projecting each factor to the indicated line gives exterior homology on $\Lambda_{xy}$ as in \S\ref{horizontal}. The only possible positive obstruction in degree two vanishes. Indeed in rank at most one the exterior square is zero. In rank two a swap acts on the apartment product by reflection in each factor followed by translation, hence by $+1$ on degree two. Coinvariants with the pair sign vanish.
+
+We also need the assertion that $H_3$ of the point row vanishes for $s\le3$. For each point orbit the stabilizer preserves the relevant end in each factor. Its action on the height product is by translations of rank at most $s-1$ if $s>0$. To see this in the absence of a common opposite point, use the eigenvalue ratio on the fixed line and its quotient. A projective matrix with fixed vertex can be locally rescaled to an integral automorphism, and the two eigenvalues are units. Thus the product formula again applies. The proof of Lemma~\ref{end} using the diagonal subgroup for the inverse map need not apply to a subgroup with no common opposite. Instead we use a top-dimensional argument.
+
+Only $s=3$ needs attention. The sum of the three heights is invariant. In a nonzero finite cellular three-cycle choose a cube with lowest height sum at its lowest corner, taking every height increasing towards the fixed end. Consider its face perpendicular to the first factor at the lower end of that interval. There is only one possible upward edge from that lower endpoint. Any other coface has strictly smaller minimum height sum. This is true after projection as well, since any other representative can first be moved to that face by a stabilizer element, which preserves the total height. No element reverses the chosen height orientation. Thus the face coefficient is nonzero, a contradiction.
+
+Lift a given cycle to $x_0\in D_{0,4}$. Right exactness and then horizontal exactness in the triple and pair rows successively give
+\[
+    dx_0=h x_1,\qquad dx_1=h x_2,\qquad dx_2=h x_3 .
+\]
+Here $x_i\in D_{i,4-i}$ and missing columns are zero. Since $h d x_3=0$ and there is no fourth column, the point-row argument yields $dx_3=0$. Each positive column is a direct sum over subgroups of edge stabilizers at all places, with a finite orbit by Lemma~\ref{stabilizers}. Fill $x_3=d y_3$ there. Replace $x_2$ by $x_2-h y_3$, now vertically closed, preserving its horizontal boundary. Repeat down to $x_0$. The resulting vertex cycle maps into constants by Lemma~\ref{stabilizers} and the specialization prism of Lemma~\ref{constants}, which is equivariant for every subgroup of the constant group.
+
+Finally $\mathcal O(X-S)^\times/k^\times$ is the kernel of the map from the degree-zero divisors supported on $S$ to the Jacobian. A nontorsion difference gives an image of positive rank. This proves the last assertion.
+\end{proof}
+
+The theorem starts from a configuration cycle for $H$. There is no assumption that this cycle was the image of a degree-four group homology class for $H$. In the global comparison of Theorem~\ref{main} the full Weyl symmetry is available, but a fourth column can occur. Its augmentation is precisely where a quotient four-cycle can survive.
+
+\section{A consequence of the dimension criterion}
+For comparison with the geometric argument, the following observation extends the use of \cite[\S4]{loops} to a group acting on a tree. The bound on homological dimension is for \emph{all} rational coefficient modules.
+
+\begin{cor}
+Suppose $\operatorname{char}F=0$. Let $H$ act without inversions on a tree with vertex stabilizers of rational homological dimension at most two and edge stabilizers of rational homological dimension at most one. A pentad cycle with holonomy in $H$ has a projective filling.
+\end{cor}
+\begin{proof}
+We include the coefficient argument from \cite{loops}. For $K$ of homological dimension at most $m$, $m=1,2$, remove from the edge module $\cc_1$ all unordered pairs whose pointwise stabilizer has rational rank at least $m$. Such stabilizers are subgroups of a multiplicative group. The removed pairs form a matching. Indeed if two share $\infty$ in a suitable chart, take $A\simeq\Z^m$ of dilations about zero in the first stabilizer. Commuting a nonidentity member with a nonidentity dilation about the other center produces a nonzero translation. Let $N$ be the additive subgroup generated by its $A$-translates. If its rational rank exceeds $m$, a subgroup $\Z^{m+1}$ contradicts the dimension bound, which passes to subgroups by induction and Shapiro. Otherwise its rank $l$ satisfies $1\le l\le m$. In the homology sequence of $N\rtimes A$ take coefficients in the dual of the top exterior power of $N\otimes\QQ$, inflated from $A$. The term in bidegree $(m,l)$ is $\QQ$ and survives, since higher columns and higher rows vanish. Here $H_*(N;\QQ)$ is the exterior algebra by filtered union. The contradiction proves the assertion.
+
+Projection to the remaining edges is injective on the edge cycles $Z$, since a matching supports no nonzero cycle. The remaining edge module has zero $m$th homology by Shapiro and finite averaging over possible swaps. The cokernel of the injection has zero $(m+1)$st homology by the dimension hypothesis. Thus $H_m(K,Z)=0$. Use $m=2$ at vertices and $m=1$ at edges, then apply Proposition~\ref{tree}.
+\end{proof}
+This conclusion also follows by bounding the homological dimension of the entire group using its tree resolution. The individual column test of Proposition~\ref{tree} allows more general stabilizers.
+
+\section{Two explicit word experiments}
+
+We describe the data precisely to distinguish the test of a particular filling algorithm from a test for nonzero homology. These examples have short fillings by construction. Set
+\[
+  X=(x_0,\dots,x_5)=(\infty,0,1,17,59,137),\quad u=401,
+  \qquad g(z)=z+1009,\quad h(z)=\frac{z}{bz+1}.
+\]
+Use either $b=1013$ or $b=1/1009$. Let $q=[x_0,\dots,x_4]$,
+$r=[x_0,x_1,x_2,x_3,x_5]$, and put $a=(g-1)q-(h-1)r$.
+Define
+\begin{align*}
+ S_g&=[u,x_0,x_1,x_4,gx_2,gx_3],\\
+ S_h&=[u,hx_0,x_1,x_2,x_5,hx_3],\\
+ z&=p_u d a+d S_g+d S_h .
+\end{align*}
+Then $dz=da$ and $z=a+d(S_g+S_h-p_u a)$. The latter gives six filling terms modulo projectivities. We test the word algorithm without supplying it these terms.
+
+Both examples have 30 distinct projective pentad orbits. The paired graph in \texttt{proofs/ordered.json} has 75 edges. The 66 identity edges already connect all vertices. Eight edges use a single letter and one uses $w=(-1,2)$, meaning first $g^{-1}$ and then $h$. Both generators occur among the single letters. Since $g$ fixes only $\infty$ in any finite orbit in characteristic zero and $h$ moves $\infty$, these gluing choices admit no finite orbit even after field extension. In the first example nonzero powers of $g$ carry $\{|x|\le1\}$ into $\{|x|>1\}$, and nonzero powers of $h$ carry $\{|x|\ge1\}$ in the projective real line into $\{|x|<1\}$. The usual alternating word argument gives a free group. For example for a cyclically reduced word starting with $g$ on the left and ending with $h$, apply it to a point of absolute value one. It ends outside the closed unit interval. The other order is similar, and single powers are nontrivial.
+
+In the second example $(hg^{-1})^3=1$ projectively, by taking trace and determinant. Replace the exceptional word $w$ by any of
+\[
+       a'=(-2,1,-2,1),\qquad b'=w^4,\qquad c'=w^7.
+\]
+Let $D_a,D_b,D_c$ be the resulting vectors of raw ordered triple defects over all generators, including the other eight edges. The computations give
+\[
+   \#\supp D_a=24,\quad D_a=-D_b,\quad D_c=2D_b.
+\]
+Thus one mixture has weights $1/2,1/2$ and the other requires $2,-1$. Each individual replacement fails the word test. On the given two-word lists these coefficients are unique since the defect is nonzero.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Word list & Equations & Unknowns & Outcome\\
+\midrule
+Original, either example&29&9&solvable\\
+One replacement&45&9&inconsistent\\
+First two replacements&45&10&solvable\\
+Last two replacements&45&10&solvable\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed systems use ordered triples, a stronger test than reduction to alternating triples. In the single-word cases the verifier additionally records the raw defect. The counts in the table are for these equations. With the original words, the two cones at $10007$ and $30011$ produce 48 sextets in each example. Their projected boundaries and those of the six-term alternative were checked separately.
+
+\head{A parallel calculation on five letters.}
+The certificate set also checks the permutation ranks used in the boundary construction of \cite{termination}. For a permutation $\sigma$ of five positions, first take the signed indicators of its restrictions to sets of size at most two. Next for each omitted position $i$ with $\sigma(i)\ne i$, use the unsigned indicator of the complementary bijection modulo the Klein four group, recording the omitted image as part of the output. Finally add those rows for fixed positions. The three successive ranks over all 120 columns are $78,119,120$ on $226,346,376$ rows. The kernel at the second step is generated by
+\[
+           \beta(\sigma)=4\,\#\operatorname{Fix}(\sigma)-3 .
+\]
+Its value on each newly appended row is 20. The computation on the seven conjugacy classes has rank six at the second step. This uniqueness test concerns the specified permutation equations.
+
+\section{Verification and scope}
+The packet contains the exact signed data and 26 rational linear certificates computed with Riemann Encabulator 2. Each certificate has an independent Python replay and a rejected perturbation. Source hashes and the checks on the two examples are separate from the group-theoretic proof.
+
+The Lean package has 90 named theorems. \texttt{LoopWords} and \texttt{LoopCones} prove the displacement formulas and the two successive lifting operations. \texttt{LoopTree} and \texttt{LoopDouble} formalize the forest argument and the commutative-square arguments on the way down and back up. \texttt{LoopRelators} proves the correction implication given the raw exactness and commutation hypotheses. The six \texttt{Raw} files check identities used in the earlier boundary calculation, including transpositions, inversion, the trace and the ordered correction. They accompany the independent computation in \cite{raw}. The Lean statements do not construct the buildings, prove the horizontal homology calculation, identify Quillen groups or establish Beilinson--Soul\'e.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra,
+\emph{The Goncharov Lie coalgebra of a field}, preprint (2026),
+\href{https://arxiv.org/pdf/2606.23863\#page=102}{arXiv:2606.23863}, Proposition 10.5.
+\bibitem{wendt} M. Wendt,
+\emph{Homology of $\mathrm{SL}_2$ over function fields I. Parabolic subcomplexes},
+\href{https://arxiv.org/pdf/1404.5825\#page=13}{arXiv:1404.5825}, \S4.
+\bibitem{comparison} Beilinson--Soul\'e research project,
+\emph{What would a universal correction prove?}, 20 December 2026,
+\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/campaign6/Comparison.md}{Campaign 6, comparison note}.
+\bibitem{trees} Same project,
+\emph{A rank-two cubical presentation over a curve}, 26 December 2026,
+\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/TREES.md}{roadmap, Trees}.
+\bibitem{termination} Supplied research note, \emph{Finite cancellation for the two-permutation boundary}, 30 December 2026, \S\S4--7.
+\bibitem{loops} Supplied research note, \emph{Filling projective loops and controlling the fifteen positions}, 30 December 2026, \S\S2--4.
+\bibitem{raw} Companion packet, \emph{Boundary certificate}, 30 December 2026. Generator, checker, finite data and negative controls.
+\end{thebibliography}
+\end{document}

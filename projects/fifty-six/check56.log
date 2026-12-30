@@ -1,0 +1,4 @@
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 412 1024 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9438 triangles
+PASS 56 new words. No new generators.

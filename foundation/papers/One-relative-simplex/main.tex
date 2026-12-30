@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{One simplex and transfer in group homology}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\WW}{W}
+\newcommand{\cc}{C}
+\newcommand{\mf}{\mathrm{fin}}
+\newcommand{\Sign}{\operatorname{sgn}}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\ee}{\mathbb F_2}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\slab}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\hypersetup{pdftitle={One relative simplex for an arbitrary rational group cycle}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries GROUP HOMOLOGY \hfill 29 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries One relative simplex for an arbitrary\\[2pt]
+ rational group cycle\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With a Lean formalization}
+\end{center}
+\begin{abstract}
+Let $G$ be any group. We realize a positive integral multiple of every rational homology class of positive degree, up to a specified sign, by transfer of a single simplex in a finite permutation wreath product of $G$. Its proper faces lie in finite subgroups up to translation. We give an absolute cycle and a chain comparison with the input. All vertices except one can be taken to be permutations. After a further normalization these vertices form an affine frame for an elementary abelian group acting freely on the sheets. For a degree $n$ cycle with integral coefficients the sheet count is at most $2^{n-1}$ times its $\ell^1$ norm. We describe the consequence for stable primitives of general linear groups and the extent of the formal verification.
+\end{abstract}
+
+\section{Realization by transfer}
+
+A realization problem in group homology asks for a small collection of sources whose fundamental classes give all the classes in a target. One geometric answer uses finite covers of a fixed manifold in each dimension and maps of those covers to the target \cite{Gaifullin}. Here the ambient group may grow with the cycle. This permits an algebraic construction in which only one term survives on passing to a relative complex. The comparison retains the terms needed to recover an absolute class.
+
+Write $\cc_n(G)$ for rational ordered homogeneous chains in degree $n$ modulo simultaneous left translation. A word of length $N=n+1$ has boundary the alternating sum of its deletions, starting with positive sign. We allow repeated entries. The normalized complex also kills words with consecutive equal entries. Use $\cc_*^{\mf}(G)$ for the subcomplex spanned by words $[g_0,\dots,g_n]$ with
+\[
+             \big|\langle g_i^{-1}g_j:0\le i,j\le n\rangle\big|<\infty .
+\]
+We call these words \emph{finite}. Equivalently, the vertices lie in a common left translate of a finite subgroup. This use of finiteness concerns the ratios of vertices, even when a group element occurring as a vertex has infinite order.
+
+For a finite set $J$ take $\WW=G\wr\Sn_J$ with the following convention for its permutation $\pi_x$ and labels $m_x$,
+\begin{equation}\label{eq:wr}
+ \pi_{xy}(v)=\pi_y(\pi_x(v)),\qquad m_{xy}(v)=m_x(v)m_y(\pi_x(v)).
+\end{equation}
+The transfer with coordinate evaluation is the chain map
+\begin{equation}\label{eq:transfer}
+ \Tr[x_0,\dots,x_n]=\sum_{v\in J}[m_{x_0}(v),\dots,m_{x_n}(v)] .
+\end{equation}
+Indeed, simultaneous left translation on the source permutes the terms and gives a common left translation inside each. The map commutes with deletion and respects degeneracies.
+
+\begin{lemma}\label{lem:finite}
+The projection from $\cc_*(G)$ to $\cc_*(G)/\cc_*^{\mf}(G)$ induces an isomorphism on rational homology in every positive degree.
+\end{lemma}
+\begin{proof}
+Base a nonempty word at its first entry. The indicated subcomplex is then the union of the bar complexes of finite subgroups. The intersection for two subgroups is the complex for their intersection. Each finite subgroup has zero reduced rational homology by averaging the prefix contraction over it. Every finite union has the same property by induction, since intersection with one more complex distributes over unions of subsets of the bar basis. More explicitly, for two such unions $A,B$ the kernel of the sum map $A\oplus B\to A+B$ is the anti-diagonal copy of $A\cap B$. Apply the reduced homology sequence, using the common vertex. Every chain has finite support. Thus the reduced homology of $\cc_*^{\mf}(G)$ vanishes. The assertion follows from the sequence of the quotient.
+\end{proof}
+
+If $Y$ is a simplex of positive degree whose proper faces are finite, write $\eta(Y)$ for the unique absolute class corresponding to its relative class by Lemma~\ref{lem:finite}. The operator $\Tr$ will be applied to an absolute representative.
+
+\begin{thm}\label{th:main}
+Let $z$ be a normalized rational $n$-cycle in a discrete group $G$, $n>0$. Put $N=n+1$. There are a positive integer $c$, a finite set of sheets $J$, a word $Y=[Y_0,\ldots,Y_n]$ in $W$ and an ordinary rational cycle $C$ in $W$ with the following properties.
+\begin{enumerate}
+\item All proper faces of $Y$ are finite, and $Y-C$ is a sum of finite words.
+\item The vertices $Y_i$ for $i>0$ have all their group labels equal to one.
+\item The chain $\Tr C-(-1)^N c z$ is a boundary in normalized coinvariants. In particular
+\begin{equation}\label{eq:result}
+                   \Tr_*\eta(Y)=(-1)^N c[z].
+\end{equation}
+\end{enumerate}
+One can take any positive denominator $c$ of $z$ and $|J|\le 2^{n-1}\|cz\|_1$. With $Y_1=1$ the remaining $Y_i$ for $2\le i\le n$ can be taken to be translations by basis vectors on disjoint copies of $\ee^{n-1}$.
+\end{thm}
+
+The empty input allows zero sheets. The first three assertions, with existential $c$ and $|J|$, are formalized in Lean. The frame assertion and the numerical estimate use a particular choice of the matchings in the proof.
+
+\section{Matching every deletion}
+
+\subsection{A representative with separate cancellations}
+Before taking coinvariants, juxtaposition means concatenation of words, extended bilinearly. A vertex is denoted by $[x]$. Set $D([])=[]$ on the empty word, and define
+\begin{equation}\label{eq:normal}
+ D[x_0,\ldots,x_n]=[x_0]\prod_{i=1}^{n}([x_i]-[x_{i-1}])
+\end{equation}
+with factors in increasing order. Any summand using a negative choice contains two consecutive equal vertices at the first such choice. Thus $D$ gives the identity after normalization. It kills degenerate inputs because one of the factors is then zero. Simultaneous left translation commutes with $D$.
+
+\begin{lemma}\label{lem:Moore}
+Each deletion of $D$ after the first is zero. Its first deletion is $D\dd$. In particular the image under $D$ of a normalized cycle has each separate deletion zero in ordinary coinvariants.
+\end{lemma}
+\begin{proof}
+Deleting a factor $[x_i]-[x_{i-1}]$ sums its coefficients and gives zero. Deletion of the first factor leaves the product of differences. To compute $D\dd$, in each term dropping $x_i$ with $0<i<n$ split
+\[
+ [x_{i+1}]-[x_{i-1}]=([x_{i+1}]-[x_i])+([x_i]-[x_{i-1}]).
+\]
+Terms skipping the same difference cancel with opposite signs at adjacent deletions, including the last deletion. For the first difference we obtain $[x_1]-[x_0]$ from the first two deletions. The case $n=1$ is immediate. The last assertion follows since $D$ passes from normalized coinvariants to ordinary coinvariants.
+\end{proof}
+
+For the ordered list $I=(0,\dots,n)$ we can now arrange
+\begin{equation}\label{eq:balanced}
+ c D z=P(I)-Q(I),\qquad
+ P(t)=\sum_{v\in J}[(P_j(v))_{j\in t}],\qquad
+ Q(t)=\sum_{v\in J}[(Q_j(v))_{j\in t}]
+\end{equation}
+in ordinary coinvariants, where $t$ is any ordered sublist. Take positive and negative copies in the expansion of $D(cz)$ before collecting. Each copy of an integral input word contributes $2^{n-1}$ terms of either sign. Base the original word so that $x_0=1$, hence $P_0=Q_0=1$ at every sheet. Lemma~\ref{lem:Moore} allows a bijection of negative to positive copies on omitting each fixed index $i$. Equal orbits of nonempty words admit a common translating element on all surviving entries. In the notation of \eqref{eq:wr} we obtain $Y_i\in W$ with
+\begin{equation}\label{eq:pair}
+              m_{Y_i}(v)P_j(\pi_{Y_i}(v))=Q_j(v)
+               \qquad (j\ne i,\ v\in J).
+\end{equation}
+In particular $m_{Y_i}=1$ for $i>0$ by looking at $j=0$.
+
+\subsection{The elementary abelian frame}
+Index the terms of each copy in \eqref{eq:normal} by $n$ bits, recording the negative choices. The two sides of \eqref{eq:balanced} for that copy have opposite parities, interchanged if the original coefficient has negative sign. For each omission $i>0$, a matching is given by flipping bit $i$. Identify the two sides by flipping bit $1$ and identify each parity slice with $\ee^{n-1}$ by dropping its first bit. Then $Y_1=1$ and $\pi_{Y_i}$ adds the $(i-1)$st basis vector for $i>1$. No compatibility with the chosen pairing at zero is required. The rest of the proof uses only \eqref{eq:pair}.
+
+\section{The correction on finite faces}
+
+For a nonempty proper sublist $s$ of $I$, let $U_s$ be the set of $x\in W$ satisfying
+\[
+                   m_x(v)P_j(\pi_x(v))=Q_j(v)
+                     \qquad(j\notin s,\ v\in J).
+\]
+Every $Y_i$ with $i\in s$ belongs to $U_s$. These sets increase with $s$ and are finite. One omitted index determines all labels from the permutation. Denote by $B_s$ the subgroup fixing the columns $(Q_j)_{j\notin s}$ for the action $x\cdot f(v)=m_x(v)f(\pi_x(v))$. It too injects into the permutation group. By \eqref{eq:wr}, $U_s$ is a left torsor for $B_s$. Indeed $y x^{-1}\in B_s$ for all $x,y\in U_s$ and $B_s U_s=U_s$.
+
+Any word in $U_s$ is finite, since $x^{-1}B_s x$ contains its based ratios for any $x\in U_s$. Moreover two nonempty words in $U_s$ agreeing in $W$-coinvariants already agree in $B_s$-coinvariants. The translation comparing their first letters belongs to $B_s$. This also gives injectivity on coinvariants of chains in the torsor, since the orbit words form a basis. For empty words the same injectivity holds directly.
+
+Write $Y(s)=[(Y_i)_{i\in s}]$. Functions of sublists extend linearly to signed sums, including $\dd s$. With $h(\emptyset)=h(i)=0$ and $h(I)=0$, use the recursion
+\begin{align}
+ C(s)&=Y(s)-h(\dd s) \quad (s\ne\emptyset), \label{eq:C}\\
+ h(s)&=|U_s|^{-1}\sum_{x\in U_s}[x]\, C(s)
+                     \quad (2\le |s|<N). \label{eq:h}
+\end{align}
+All words in $h(s)$ have length $|s|+1$ and lie in $U_s$, by nesting.
+
+\begin{lemma}\label{lem:correct}
+In ordinary coinvariants, $\dd C(s)=0$ for $|s|\ge2$ and $\dd h(s)=C(s)$ for $2\le |s|<N$. In particular $C(I)$ represents $\eta(Y)$.
+\end{lemma}
+\begin{proof}
+For two indices the boundary is a difference of vertices. For a larger set the asserted cycle identity follows from the preceding filling identities on its facets and $\dd^2=0$. To pass from a cycle to the corresponding filling, use
+$\dd([x]\,u)=u-[x]\,\dd u$.
+The average prefix in \eqref{eq:h} respects $B_s$-coinvariants by permutation of $U_s$. It therefore takes the zero class of $\dd C(s)$ to zero, by the injectivity just proved. This proves both assertions inductively. Only finite words are used in $h(\dd I)$.
+\end{proof}
+
+For $l=|J|$, put $a_1=0$ and $a_k=l!(1+k a_{k-1})$. The number of terms in $h(s)$ before collecting is bounded by $a_{|s|}$. In particular $1+N a_{N-1}$ terms suffice in $C(I)$. Smaller torsors are possible, as in Section~\ref{sec:tests}.
+
+\section{An explicit comparison in degree one higher}
+
+We now prove the transfer identity. Work with augmented chains. In particular deleting the only entry of a vertex produces the empty word. For an expression $F(s,t)$ of two ordered sublists, linear in the corresponding chains, write
+\begin{align}
+ \sh F &=\sum_{s\sqcup t=I}(-1)^{|t|}\epsilon(s,t) F(s,t),
+    &\nabla F(s,t)&=F(\dd s,t)+(-1)^{|s|}F(s,\dd t).
+ \label{eq:split}
+\end{align}
+Each part keeps its original order, and $\epsilon(s,t)$ is the sign of placing $s$ before $t$. We use $\nabla$ for the operator on arguments, reserving $\dd F$ for the boundary of the value. We have
+\begin{equation}\label{eq:splitzero}
+                               \sh\nabla F=0.
+\end{equation}
+Indeed, fix the missing letter and the two sublists after deletion. Moving the missing letter between the parts changes the shuffle sign by exactly the change in the boundary sign in the concatenation. Their product stays fixed, and the factor $(-1)^{|t|}$ changes sign.
+
+For a word $a$ of elements of $W$, put
+\[
+ L_t(a)=\sum_{v\in J}
+          [\, (m_x(v))_{x\in a},\ (Q_j(v))_{j\in t}\,]
+\]
+with concatenated blocks, allowing either to be empty. Extend linearly. For $s,t$ disjoint and $a$ in $U_s$, this gives a map on $B_s$-coinvariants with values in $G$-coinvariants. Replacing $x$ by $p x$ for $p\in B_s$ permutes the terms by $\pi_p$ and translates by $m_p(v)$ on both blocks, using the defining equation of $B_s$ for the second block.
+
+\begin{lemma}\label{lem:mix}
+For a word $a$ of length $k$, and for $i$ outside $t$, one has
+\begin{align}
+ \dd L_t(a)&= L_t(\dd a)+(-1)^k L_{\dd t}(a),\label{eq:der}\\
+ L_t([Y_i])&=[1]\,P(t) \qquad\text{in coinvariants}. \label{eq:first}
+\end{align}
+The prefix in the second identity uses the chosen representatives of $P(t)$.
+\end{lemma}
+\begin{proof}
+The first identity is the deletion rule for concatenation. For the second, translate the summand by $m_{Y_i}(v)^{-1}$ and apply \eqref{eq:pair}. The index in $P(t)$ is now $\pi_{Y_i}(v)$, which runs through all the sheets.
+\end{proof}
+
+Define $M(s,t)=L_t(Y(s))$, with the evident meaning at $s=\emptyset$. Since $\dd M=\nabla M$ even before coinvariants, \eqref{eq:splitzero} implies $\dd\sh M=0$ in free chains. Consequently $\dd([1]\,\sh M)=\sh M$. For the comparison term set
+\[
+ H(s,t)=
+ \begin{cases}
+     [1]\,P(t) & s=\emptyset,\\
+     L_t(h(s)) & s\ne\emptyset .
+ \end{cases}
+\]
+Recall that $h(I)=0$. These are chains of length $|s|+|t|+1$.
+
+\begin{prop}\label{prop:chain}
+In ordinary coinvariants one has
+\begin{equation}\label{eq:answer}
+ \dd\big([1]\,\sh M-\sh H\big)
+           =\Tr C(I)-(-1)^N\big(P(I)-Q(I)\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Consider $R=M-\dd H-\nabla H$. When $s,t$ are nonempty and $|s|\ge2$, the terms involving $\dd t$ cancel by \eqref{eq:der}, since $h(s)$ has length $|s|+1$. The remaining expression is
+\[
+              L_t\big(Y(s)-\dd h(s)-h(\dd s)\big)=0.
+\]
+Here Lemma~\ref{lem:correct} is used in the coinvariants of the torsor, so applying $L_t$ is legitimate. When $s$ is a singleton, $H(s,t)=0$ and $H(\dd s,t)=[1]\,P(t)$. Now \eqref{eq:first} gives the cancellation.
+
+At $s=\emptyset$ we have $R=Q(I)-P(I)$ by the prefix identity. At $t=\emptyset$ we have $R=\Tr C(I)$ since $N\ge2$ and $L_\emptyset=\Tr$. These are the only surviving terms. Sum with the signs of \eqref{eq:split}, use \eqref{eq:splitzero}, and use the free contraction of $\sh M$ to obtain \eqref{eq:answer}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:main}]
+Take $C=C(I)$. Lemma~\ref{lem:correct} proves the assertion about the correction. Pass \eqref{eq:answer} to normalized coinvariants, where $D$ gives the identity, and use \eqref{eq:balanced}. The size and permutation assertions were obtained in Section~2.
+\end{proof}
+
+The correction terms with $s,t$ both nonempty are essential in the comparison. They can contain vertices outside $Y$. The descent of $L_t$ on the torsor accounts for all of them at once.
+
+\section{Consequences}
+
+\subsection{Uniformity on a given number of words}
+\begin{cor}\label{cor:size}
+Let $m>0$. The cycle space supported on a prescribed set of $m$ normalized $n$-words in $G$ has a spanning family of at most $m$ integral cycles. For each of these the construction needs at most
+\[
+                         2^{n-1}m(n+1)^{m-1}
+\]
+sheets.
+\end{cor}
+\begin{proof}
+Take the boundary matrix on the given words, whose columns have $\ell^1$ norm at most $n+1$. If its rank $r$ is $m$, the kernel vanishes. Otherwise choose a nonsingular $r$-minor, including the empty minor for rank zero. Express each nonpivot column in the pivot columns and multiply by the pivot determinant. Cramer's rule gives an integral dependence, each entry bounded by $(n+1)^r$ by the column norm bound and Hadamard's inequality. They span since the coordinates in the nonpivot columns are independent and arbitrary over $\QQ$. Apply Theorem~\ref{th:main} to each dependence, using its support of size at most $r+1$.
+\end{proof}
+
+\subsection{Stable general linear groups}
+Fix a field $F$, and write $p_r$ for stabilization of positive degree rational homology of $\GL_r(F)$ followed by projection to the primitive summand for block sum. Under rational Hurewicz this summand is $K_n(F)_{\QQ}$ \cite[Ch.~IV, \S1]{Weibel}. We use the projection along decomposable elements. Indeed the connected rational Hopf algebra of stable homology is graded commutative and cocommutative, hence freely graded commutative on its primitives \cite{MM}.
+
+For $G=\GL_r(F)$ let $\rho$ act on $\bigoplus_{v\in J}F^r$ by
+\[
+                     (\rho(x)u)_v=m_x(v)u_{\pi_x(v)} .
+\]
+This is a representation by \eqref{eq:wr}.
+
+\begin{prop}\label{prop:K}
+For $n>0$ the two composites on $H_n(W;\QQ)$ agree,
+\begin{equation}\label{eq:K}
+                  p_{r|J|}\rho_*=p_r\Tr_* .
+\end{equation}
+\end{prop}
+\begin{proof}
+It suffices to check this on the finite-index subgroup $G^J$, since inclusion after homological transfer is multiplication by the index. On that subgroup \eqref{eq:transfer} is the sum of the coordinate projections. The representation is a block sum. In its Künneth expansion, all terms carrying positive degree in two or more coordinates map to decomposables. The remaining terms give exactly the sum of the stabilized projections.
+\end{proof}
+
+Thus for any linear map out of $K_n(F)_{\QQ}$, vanishing on the images of the classes $\eta(Y)$ of Theorem~\ref{th:main}, in all ranks, is equivalent to vanishing on all of $K_n(F)_{\QQ}$. Indeed each stable class comes from a finite rank, and the scalar in \eqref{eq:result} is invertible. This applies in particular to projection to the Adams weight $q$. The strong rational Beilinson--Soulé question asks for vanishing when $q>0$ and $n\ge 2q$. The transfer supplies a choice of test classes for those degrees. The vanishing of their projected images remains to be proved.
+
+\section{Sign detection and formal verification}\label{sec:tests}
+
+\subsection{A family of nonzero tests}
+Take $G=\Z^n$ with letters $e_0,\dots,e_n$ given by a basis followed by minus its sum. For each permutation $p$ of these letters take the $N$ vertices
+\[
+                  v_j(p)=\sum_{k<j} e_{p(k)}
+                         \qquad(0\le j<N)
+\]
+with coefficient $\Sign p$. Deletion of index $i$ is paired by interchanging letters $i-1$ and $i$ cyclically. The remaining vertices agree, up to translation when $i=0$. The determinant of the successive edge vectors is a translation-invariant cocycle. Its coboundary vanishes by expansion of the determinant with two equal constant columns. Each permutation contributes $1$ to the signed evaluation, since a permutation acts on the lattice with determinant its sign. The class therefore has evaluation $N!$.
+
+For these balanced cycles we used the smaller torsors of odd words in the matchings, with inverse matchings on the return steps. Precisely, for $i_0\in s$ one takes
+\[
+ U'_s=\langle Y_i Y_{i_0}^{-1}:i\in s\rangle Y_{i_0}.
+\]
+This is independent of the chosen base letter, is nested and lies in $U_s$. Its acting subgroup fixes every required column. These properties suffice in Sections~3 and~4. Each prefix average can be replaced in the volume computation by its mean, by separate affine linearity in the vertices. Permuting letters then gives the volume on every sheet. The results are as follows.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Degree & Sheets & Largest $|U'_s|$ & Transferred volume\\
+\midrule
+1 & 1 & 1 & $2$\\
+2 & 3 & 3 & $-6$\\
+3 & 12 & 12 & $24$\\
+4 & 60 & 60 & $-120$\\
+5 & 360 & 360 & $720$\\
+6 & 2\,520 & 2\,520 & $-5\,040$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In degrees two and three the verification expands \eqref{eq:answer} in all ordered orbit coordinates. The corrected transfers have $10$ and $379$ terms after collection. Using the exact rank routine of the Riemann Encabulator, version alpha.11, we obtain ranks $8$ and $18$ on the $12$ and $27$ comparison columns, respectively. Reversing the input sign raises both augmented ranks by one. The script is \texttt{roadmap/one\_simplex.py} in the accompanying archive.
+
+\subsection{Scope of the machine proof}
+The Lean 4 endpoint is
+\begin{center}
+\small\texttt{BeilinsonSoule.Bar.one\_relative\_simplex}.
+\end{center}
+It starts from a normalized rational cycle in any group. It supplies $c>0$, the sheet count, a list, the correction and a boundary as in Theorem~\ref{th:main}. The cycle in the wreath product is checked before normalization. The last comparison is checked after normalization. In the formal definition a finite word uses ratios $a b^{-1}$, whose subgroup is conjugate to the one generated by $a^{-1}b$ after fixing a vertex. The proof uses the recursion $D[x,w]=[x]\,D(\dd[x,w])$, equivalent to \eqref{eq:normal} by Lemma~\ref{lem:Moore}. The following modules are in the \texttt{BeilinsonSoule} directory.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Construction & Modules\\
+\midrule
+Separate cancellations & \texttt{BarMoore}, \texttt{BarCopies}, \texttt{BarPairFaces}\\
+Labelled permutations & \texttt{BarWreath}, \texttt{BarMatching}\\
+Finite corrections & \texttt{BarTorsor}, \texttt{BarCorrect}\\
+Comparison & \texttt{BarSides}, \texttt{BarMix}, \texttt{BarBridge}, \texttt{BarOne}\\
+Normalized conclusion & \texttt{BarTransfer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof can be rebuilt with \texttt{lake build BeilinsonSoule.BarTransfer} in the Lean project. It is independent of the numerical tests. The acyclicity interpretation in Lemma~\ref{lem:finite}, the sharpened choice of permutations, both quantitative estimates and the application to $K$-theory are paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Gaifullin}
+A.~A. Gaifullin, \emph{Universal realisators for homology classes},
+\href{https://arxiv.org/abs/1201.4823}{arXiv:1201.4823}, 2012.
+\bibitem{MM}
+J.~W. Milnor and J.~C. Moore, \emph{On the structure of Hopf algebras},
+Ann. of Math. (2) \textbf{81} (1965), 211--264.
+\bibitem{Weibel}
+C.~A. Weibel, \emph{The $K$-book. An introduction to algebraic $K$-theory},
+Graduate Studies in Mathematics \textbf{145}, American Mathematical Society, 2013.
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf}{Chapter IV}.
+\end{thebibliography}
+\end{document}

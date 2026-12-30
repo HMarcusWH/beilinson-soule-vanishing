@@ -1,0 +1,96 @@
+
+\section{Sixteen quartics and their relative equations}\label{sec:cube}
+Write $I=\{0,1,2,3,4\}$, $Si=S\xor\{i\}$ and $Sij=(Si)j$. A mask is a subset of $I$. Fix a pentad as in \eqref{eq:pentad}, write $P_i$ for the pencil carrying $H_i$, and take a general point $t\in E$. Set
+\[
+  D=M-t,\qquad Y_i=C_{P_i}(t),\qquad y_i=s(Y_i)=D-p_i .
+\]
+For a mask $S$ put
+\[
+ Z_i(S)=
+ \begin{cases}Y_i&i\in S,\\ X_i&i\notin S,\end{cases}
+ \qquad
+ a_S=M+\left\lfloor |S|/2\right\rfloor D-\sum_{i\in S}p_i .
+\]
+Here and below \emph{general} means in some nonempty Zariski open of the indicated parameter space.
+
+\begin{thm}\label{thm:atlas}
+Each odd $T$ carries five distinct fibres
+$G_i(T)=Z_i(T)+[a_T-s(Z_i(T))]$ on one pencil. For each even $S$ the five pairs $Z_i(S)$ with total $a_S$ form a pentad. Write $q_S$ for its quartic. Then
+\begin{equation}\label{eq:sum}
+                 \sum_{|S|\ {\rm even}} q_S=0 .
+\end{equation}
+In particular the projected boundary $-q_\varnothing$ has a filling by the other fifteen pentads.
+\end{thm}
+\begin{proof}
+Exclude the old fibres, collisions among the ten sums $p_i,y_i$, and intersections of $Y_i$ with old pairs. The first two exclusions are finite by the formula for $y_i$, and a fixed point belongs to $F_{P_i}(t)$ for only finitely many $t$. For even $S$,
+\begin{equation}\label{eq:flip}
+    \sum_i s(Z_i(S))=2a_S,\qquad
+    a_{Si}=a_S-s(Z_i(S)).
+\end{equation}
+These follow by counting the toggled indices. For $T=\{i\}$ the asserted list is $H_i$ together with the fibre through $t$.
+
+Take $i\ne j$. In the list at $\{i\}$ omit $j$ and mark by the added points. Its prospective total is $a_{\{i,j\}}$ and the missing pair sum is $y_j$, distinct from the other four. By Lemma~\ref{lem:four} the pentad exists. The three unchanged old pairs switch to the sum $M-p_j$. The new fibre there is through $t$, so the fifth pair is exactly $Y_j$. This also proves disjointness of any two different $Y_i$.
+
+If $|T|=3$, omitting any one of its three changed indices gives a face of a pentad just constructed. All three lists contain the same two old pairs completed at $a_T$, so have the same pencil. Every two of the five rows occur together in such a list. Finally, any three of the $Y_i$, indexed by $U$, already occur at $a_U$. Their complementary parameter is $\sum_{i\in U}y_i-a_U=M-2t=a_I$. The triples are connected by exchanges of one index, and two common rows determine a pencil. This gives the last list. Equation~\eqref{eq:flip} now supplies all faces of the pentads of size four.
+
+Regroup the sum in \eqref{eq:sum} by odd masks. At $T$ it is the double alternating deletion of its five fibres, hence is zero. This argument makes no independence assumption on the resulting symbols.
+\end{proof}
+
+\subsection{Absolute and relative exactness}
+At an odd $T$ label a triple by the omitted indices $i<j$. Use the actual increasing order of the three retained rows. A pair of fibres is similarly indexed by three omissions. The switch keeping the three $Z$-pairs goes to $Tij$ with the same omissions, by \eqref{eq:flip} and \eqref{eq:switch}. There are $160$ triple positions. Call a configuration \emph{separated} if the following tests hold in the signed spaces.
+\begin{enumerate}
+\item All triple positions are distinct and nonzero before switches. All pair positions are distinct and nonzero.
+\item In the switch quotient the positions form exactly the indicated pairs, with equal orientations and no negative stabilizer.
+\end{enumerate}
+These are finite conditions. For the switch test one may work with the forty formal triples of \cite[Cubic circuits, \S3]{repo}. For clarity, start with three rows $(e_{2i},e_{2i+1},-e_{2i}-e_{2i+1})$ in a free group of rank six. Apply each of the $27$ transversals, normalize by translating an entry to zero, and retain all new lists up to inversion, row permutation and within-row permutation. The closure has $40$ lists with consistent signs and $27$ distinct neighbours at each list. The code in Appendix~\ref{sec:replay} checks closure. For any actual triple translate its sum to zero using divisibility. All switch formulas are integral in the six entries, and translation and inversion commute with switching. Every actual path is obtained by evaluating a path of this finite calculation, allowing additional identifications on evaluation. Equivalence of two fixed finite lists up to translation is a finite collection of point equalities obtained by matching one entry first. Thus all unintended identifications are closed conditions.
+
+\begin{thm}\label{thm:fill}
+On a separated configuration the fifteen $q_S$ for $S\ne\varnothing$ are a basis of the simultaneous kernel on the $160$ positions. The only linear relation among all sixteen columns is \eqref{eq:sum}, up to scaling.
+\end{thm}
+\begin{proof}
+Write the coefficient in position $(T;i,j)$ as $(-1)^{i+j-1} c_T(i,j)$ for $i<j$. Extend $c_T$ by skew symmetry and set its diagonal to zero. Alternating deletion and the switch equation become
+\begin{equation}\label{eq:c}
+  c_T(i,j)+c_T(j,k)=c_T(i,k),\qquad
+  c_{Tij}(i,j)=-c_T(i,j).
+\end{equation}
+For example, for $i<j<k$ the three deletions have common prefactor $(-1)^{i+j+k-3}$ with signs $+,-,+$ in the order $ij,ik,jk$. A linear combination with coefficients $w_S$ gives
+\begin{equation}\label{eq:grad}
+                        c_T(i,j)=w_{Ti}-w_{Tj}.
+\end{equation}
+To see that these exhaust the solutions, take an index $o$ and put $h_T(i)=c_T(i,o)$. Then $c_T(i,j)=h_T(i)-h_T(j)$. Give the edge $T\to Ti$ the value $h_T(i)$ and give the reverse edge its negative. The second equation of \eqref{eq:c} is exactly zero circulation around every square. The path sum from $\varnothing$ therefore depends only on the endpoint. Indeed neighbouring flips commute up to one square, and consecutive equal flips cancel. Denote the path sum by $w$. On the even masks it satisfies \eqref{eq:grad} with $w_\varnothing=0$. The graph on even masks joining masks that differ in two indices is connected. Its only potentials with zero differences are constants.
+\end{proof}
+
+\paragraph{Retaining an earlier support.}
+Suppose an earlier finite support $D_0$ contains the twenty positions of $q_\varnothing$. Call direction $i$ at $T$ \emph{live} if $Ti\ne\varnothing$. The $140$ new positions have two live omissions. In a separated configuration suppose no such new triple shares a switch class with $D_0$, and no pair obtained by three live omissions occurs in $\dd$ of a basis element of $D_0$. Write $D_1$ for the union. No restriction is imposed on the old equations among themselves.
+
+\begin{thm}\label{thm:relative}
+Under these assumptions
+\[
+ \K(D_1)=\K(D_0)+\Span_{\QQ}\{q_S:\ |S|\ {\rm even},\ S\ne\varnothing\},
+ \qquad
+ \dim\K(D_1)-\dim\K(D_0)=14 .
+\]
+The intersection of the two summands is the line of $q_\varnothing$. The same procedure reduces any finite chain of these attachments to its initial support.
+\end{thm}
+\begin{proof}
+Read \eqref{eq:c} only for live indices. Locally choose a live reference index to obtain $h_T$ on the live directions. The missing entries are $h_{\{i\}}(i)$. Put
+\[
+                 d(i,j)=h_{\{i\}}(j)-h_{\{j\}}(i),\quad d(i,i)=0.
+\]
+For distinct $i,j,k$, the three opposite squares through $U=\{i,j,k\}$ give, for example,
+$h_{\{i\}}(j)-h_{\{i\}}(k)=-h_U(j)+h_U(k)$.
+Adding cyclically proves $d(i,j)+d(j,k)=d(i,k)$. Consequently $h_{\{i\}}(i)=d(i,o)$ satisfies the missing square equations, since the difference of the two new values at $i,j$ is $d(i,j)$. Integrate as before. Subtracting the resulting combination cancels all new rows and leaves a cycle on $D_0$. In particular no condition on the old coordinates was lost.
+
+The graph of nonempty even masks under two-index moves is connected. Every four-set contains a two-set, and two-sets are connected by replacing one entry. Thus vanishing on all new rows forces the fifteen weights to be constant. Their sum gives $-q_\varnothing$. This proves both formulas. Removing the last attachment decreases the number remaining by exactly one, independent of ties between individual coefficients or pencils.
+\end{proof}
+
+\begin{lemma}\label{lem:repeat}
+If a pentad admits a separated configuration for one $t$, then it admits such an attachment to any finite earlier support containing its twenty rows. Each of the resulting pentads has the same property.
+\end{lemma}
+\begin{proof}
+Separation holds on a nonempty open by the finite tests above. Each new triple contains a $Y_i$, as does each pair with three live omissions except possibly when $|T|=3$ and both retained pairs are old. The unordered difference of the points of $Y_i$ varies with $t$. Otherwise infinitely many fibres of $P_i$ contain a pair of fixed difference $d$. For $d=0$ this contradicts finiteness of ramification. For $d\ne0$ it forces invariance under translation by $d$, since $P_i(x)=P_i(x+d)$ holds for infinitely many $x$. A stabilizing translation has finite order dividing three by its free action on a general fibre. An order-three translation would give a degree-one map from the elliptic quotient to $\PP^1$, impossible. A fixed equivalence class imposes only finitely many possible within-row differences. The exceptional old pair case has an added point varying with $a_T$, whose coefficient of $t$ is $-1$. Its difference with a fixed old point also varies. Thus the finite exclusions from the earlier support and all its switch classes can be met simultaneously.
+
+To restart at any even mask $S$, interchange $X_i,Y_i$ for $i\in S$ and use $t'=a_S-D$. At the adjacent pencil $Si$, the newly toggled pair has sum $D-s(Z_i(S))$, so its added point is $t'$. The same configuration is obtained after translating the masks by symmetric difference with $S$. This proves the assertion.
+\end{proof}
+
+In particular the size of the supports covered by the relative argument is unbounded once one separated example is known. The conclusion preserves earlier obstructions modulo the displayed new columns. It does not show that an arbitrary support can be built by such attachments.

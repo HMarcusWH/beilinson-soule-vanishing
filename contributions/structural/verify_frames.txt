@@ -1,0 +1,4 @@
+PASS  recovered every pentad from the ordered sextuple, checked 108000 frame evaluations
+PASS  13500 distinct columns, every listed pivot globally private
+PASS  1440 columns with two private rows, 12060 with three
+PASS  all 150 required class totals nonzero, at least 300 residual rows

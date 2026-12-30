@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Angular corrections on an elliptic curve}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\hypersetup{pdftitle={Angular corrections for projective configurations on an elliptic curve}}
+\numberwithin{equation}{section}
+\newcommand{\ang}{\operatorname{arg}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calL}{\mathcal L}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY \hfill 29 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Angular corrections for projective\\[3pt]
+configurations on an elliptic curve\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With selected lemmas in Lean}
+\end{center}
+
+
+\begin{abstract}
+Let $X$ be an elliptic curve over an algebraically closed field of characteristic zero. We study alternating cochains on five points of the projective line over its function field. We give an angular correction that kills degree-two rows and cubic rows meeting a distinguished fibre. It is determined through length six up to a single additive character. The proof uses a difference equation on an arbitrary abelian group. We prove that equation, its passage from finite systems to all arguments and the independence of halving choices in Lean. In degree four we compare the two centres supplied by a common splitting of two fibres. We also give a formula on closed sums of marked switches. The last obstruction on cubic rows is explicitly retained.
+\end{abstract}
+
+\section{The configuration problem}
+
+Write $T=X(k)$ for the group of an elliptic curve over an algebraically closed field $k$ of characteristic zero and $F=k(X)$. Ordered lists have entries in $\PP^1(F)$. We work over $\QQ$, with the alternating sign, zero on repetitions, and modulo $\mathrm{PGL}_2(F)$. The differential $d$ deletes one entry at a time, starting with positive sign. For the degree of a quadruple take the degree of its cross-ratio as a function on $X$. For longer lists take the largest such degree. Constants have degree zero.
+
+For $p\in T$ write $\sigma_p(x)=p-x$. Consider a rational functional $L$ on five-lists with the following properties.
+\begin{enumerate}
+\item It kills the boundaries of six-lists.
+\item It is invariant under translation of $X$ and negated by inversion.
+\item It kills lists of degree at most two.
+\end{enumerate}
+We shall sometimes impose a fourth condition, specified in Definition~\ref{d:switch}. A quadruple $Q$ is normalized to $(0,\infty,1,f)$, and the same letter $Q$ will stand for the ordered row of zero, pole and one fibres of a nonconstant $f$. Three ordered fibres on a pencil recover the normalized $f$. In particular two disjoint effective divisors of the same degree and group sum on $X$ determine their pencil, by the identification of $\operatorname{Pic}^0(X)$ with $X$.
+
+Set
+\[
+ A_p=F^\times/(F^{\sigma_p})^\times,\qquad
+ \ang_p:F^\times\longrightarrow A_p.
+\]
+We write the group of directions $A_p$ additively. Given an odd function $\psi:A_p\to\QQ$, define
+\begin{align}
+ M_{p,\psi}(Q)&=\psi(\ang_p f)-\psi(\ang_p(1-f))
+                         +\psi(\ang_p((1-f)/f)),\label{eq:m}\\
+ R_p(Q)&=\tfrac12 L[0,\infty,1,f,f\circ\sigma_p],\qquad
+ V_p(Q)=R_p(Q)-M_{p,\psi}(Q).\label{eq:R}
+\end{align}
+At first we use $p=0$, omitting that subscript. If $f$ has zeros $A$ and poles $B$, the \emph{length} of its direction is the number of entries left in $A+\sigma B$ on cancelling opposite pairs, including two copies of a fixed point. We verify well-definedness in Section~\ref{s:length}. The length is zero on constants.
+
+\begin{definition}\label{d:switch}
+Let $U_i$ be effective pairs with sums $p_i$ for $1\le i\le3$. A switch has ends at distinct $m,n$ with
+\[
+                   m+n=p_1+p_2+p_3.
+\]
+For $b=m,n$, the three divisors $G_i^b=U_i+[b-p_i]$ must be distinct fibres of a base-point-free cubic pencil $P_b$. We call the $U_i$ the residual pairs. The marked points are the three added points. The \emph{edge condition} on $L$ asks that it vanish on every five-list with two cubic faces and all other faces of degree at most two that realizes such a switch. It suffices in what follows to use the particular list $E_s$ in Lemma~\ref{l:edge}.
+\end{definition}
+
+For a cubic pencil $P$ of sum $m$ let $G(P)$ be its unique fibre through $m$. For four fibres of $P$ write $B(G_0,G_1,G_2,G_3)$ for the list of their constant values on the target, in this order, followed by the pencil function. This is independent of the target coordinates.
+
+\begin{thm}\label{th:main}
+There is an odd angular function $\psi$ for which $V$ is zero on every quadruple of degree at most two. If the edge condition holds, we can also achieve
+\begin{equation}\label{eq:opening}
+              V(G_1,G_2,G_3)=L B(G(P),G_1,G_2,G_3)
+\end{equation}
+on every cubic row of $P$. Thus $V$ is zero whenever one of its three fibres contains $m$. The normalization is unique through length six up to the restriction of an additive character of $A$.
+
+More generally, normalize at any centre $p$ by translation to the origin. If two fibres of a quartic row $Q$ can each be split into a pair of sum $p$ and a pair of sum $q$, then $V_p(Q)=V_q(Q)$.
+\end{thm}
+
+For the last assertion only directions of length at most six occur, although the row has degree four. A common splitting with sums $p,q$ is part of the hypothesis. We do not identify the values from two different splittings.
+
+\head{Relation to the vanishing question.}
+For $k=\kk$ the background comparison in \cite{rows,circuits}, using \cite[Lemma~6.1 and Proposition~10.5]{krs}, proposes a surjection from a space of cubic cycles to $K_4^{(2)}(k(X))_{\QQ}$. Its proof of vanishing on low cycles uses variation on the parameter curve. An edge circuit is killed there by a separate argument. Consequently a functional on that target, pulled back to cycles, can be extended to an $L$ with the four properties. Indeed it vanishes on the intersection of cycles with the span of low lists and edges. Extend by zero on the latter and then linearly in the odd translation quotient. Theorem~\ref{th:main} uses only the listed properties. The $K$-theoretic application is subject to those comparisons.
+
+Every four-fibre list $B$ can be translated into the form on the right of \eqref{eq:opening}. For $a$ in its first fibre take $2t=a-m$. Translating the points by $t$ gives $a+t=m+3t$. Thus \eqref{eq:opening} identifies where the problem remains. In particular vanishing on rows meeting $G(P)$ does not give vanishing on the other rows.
+
+\section{The circle identity}\label{s:circle}
+
+A circle at $p$ is a projective image of $\PP^1(F^{\sigma_p})$. A quadruple lies on a circle precisely when its normalized last coordinate is fixed by $\sigma_p$. The formulas in \eqref{eq:m} and \eqref{eq:R} are alternating on actual quadruples. The even Klein four group preserves their normalized value. The other permutations of that value are realized by permuting the first three slots and normalizing again. These normalizations commute with reflection, and \eqref{eq:m} is the cyclic sum of the three angular values of the fibre ratios. This proves the sign assertion. A quadruple alone cannot be projected by translations before assigning a centre.
+
+\begin{lemma}\label{l:circle}
+Suppose four entries of a five-list $Y$ lie on a circle at $p$. Then
+\[
+               L(Y)=R_p(dY)=V_p(dY)
+\]
+for every odd $\psi$. The same identity with $L$ omitted from both sides of the first equality holds in the quotient of five-lists by six-boundaries, translations and even inversion, interpreting $R_p$ there as the half-list.
+\end{lemma}
+\begin{proof}
+Put the four entries first and move them into the fixed field. Append the reflection of the last entry. In the boundary of the six-list the first four terms are twice the half-list expression on $dY$, since the all-fixed quadruple contributes zero. The remaining terms sum to $-2Y$ in the indicated quotient. Applying $L$ gives the numerical identity.
+
+For the angular terms, let the last point be $u$ outside the fixed field. Give each finite fixed point $a$ the label $\ang_p(u-a)$ and infinity the label zero. On a triple of fixed points followed by $u$, \eqref{eq:m} is the oriented sum of $\psi$ on successive differences of the three labels. Indeed the cross-ratio involves a quotient of two differences from $u$ times a fixed scalar. Its complement gives the other quotient. The pair contributions cancel by alternating deletion. The assertion is immediate if all points are fixed.
+\end{proof}
+
+\section{Simultaneous integration on an abelian group}\label{s:integrate}
+
+In this section $T$ is an arbitrary abelian group. Functions have values in $\QQ$. Write
+\[
+  \Delta_x f(t)= f(t+x)-f(t-x),\qquad
+  (\dd g)_{xy}=\Delta_y g_x-\Delta_x g_y.
+\]
+We use the following elementary principle. A family of linear equations in arbitrarily many scalar unknowns, with each equation finitely supported, has a solution if every finite subsystem does. In fact assign to each row vector its proposed right hand side. Finite solvability shows that this assignment respects all finite linear relations. Extend the resulting functional on the span to a functional on the whole free vector space and evaluate on basis vectors.
+
+\begin{lemma}\label{l:diff}
+Let $J_{xy}(t)$ be odd in $t$. Suppose
+\begin{equation}\label{eq:curl}
+              \Delta_u J_{xy}=\Delta_y J_{xu}-\Delta_x J_{yu}
+              \qquad(x,y,u\in T).
+\end{equation}
+Then $\dd g=J$ for a family of functions $g_x$ on $T$.
+\end{lemma}
+\begin{proof}
+A period of a family is an element whose translation fixes every function of the argument $t$. By commutation of differences, subtracting $\dd b$ preserves \eqref{eq:curl}. We first make any finitely many $2u$ into periods by such subtractions. The intermediate functions need not be odd.
+
+Let $P$ denote the current period subgroup. If $a=2u$ has infinite order in $T/P$, solve
+\[
+           b_x(t+a)-b_x(t)=J_{xu}(t+u)
+\]
+on this quotient. On each $a$-orbit take any initial value and use the equation in both directions. Equivalently $[t]\mapsto [t+a]-[t]$ is injective on the finitely supported vectors of the quotient, so its algebraic dual is surjective. Thus $\Delta_u b_x=J_{xu}$. Equation~\eqref{eq:curl} implies $\Delta_u(J-\dd b)_{xy}=0$, giving the new period.
+
+If $na\in P$ for a positive integer $n$, put
+\[
+            b^{(i)}_x(t)=-\sum_{j=0}^{i-1}J_{xu}(t+ja+u).
+\]
+Equation~\eqref{eq:curl} telescopes to
+\[
+           (\dd b^{(i)})_{xy}(t)=J_{xy}(t)-J_{xy}(t+ia).
+\]
+Subtract the gradient of $n^{-1}\sum_{i=0}^{n-1}b^{(i)}$. The result is the orbit average, with period $a$. Both constructions retain all previous periods.
+
+Given finitely many desired equations, make $2t$ a period for each argument $t$ occurring in them. Now $J-\dd g$ agrees at $t$ and $-t$. Taking the odd part in $t$ amounts to taking the even part of $g_x$. This solves the finite system. Apply the linear extension principle.
+\end{proof}
+
+\begin{lemma}\label{l:first}
+Let $g_x(t)$ be even in $t$, and suppose $\Delta_y g_x=\Delta_x g_y$ for all $x,y$. There is an odd $h$ on $T$ with
+\[
+                      \Delta_y g_x(t)=\Delta_x\Delta_y h(t).
+\]
+\end{lemma}
+\begin{proof}
+One can make any finite family of $2u$ into periods of $g$ by subtracting families $x\mapsto\Delta_x b$. For infinite order modulo the current periods solve $\Delta_u b=g_u$ there as above. For finite order $n$ use the average of $-\sum_{j<i}g_u(t+2ju+u)$ over $0\le i<n$. The same telescoping works with one fewer index. In the desired finite subsystem include $2y$ among the periods for every difference $\Delta_y$ being taken. The remaining functions then have zero such differences. Apply linear extension and take the odd part in $t$, since a second difference preserves parity.
+\end{proof}
+
+\section{Symmetrizing the three splittings}\label{s:split}
+
+For a function $H$ odd in each of three variables and symmetric in the last two put
+\[
+       F_H(x,y,z,w)=H(x,y,w-z)-H(x,z,w-y)+H(x,w,z-y).
+\]
+Consider the relation
+\begin{equation}\label{eq:faces}
+       F_H(x,y,z,w)-F_H(y,x,z,w)+F_H(z,x,y,w)-F_H(w,x,y,z)=0.
+\end{equation}
+
+\begin{prop}\label{p:splitting}
+If \eqref{eq:faces} holds for all arguments, there is a totally symmetric function $S$, odd in each variable, such that
+\begin{equation}\label{eq:gauge}
+       H(x,y,z)=S(x,y,z)+g_x(y+z)-g_x(y-z)
+\end{equation}
+with $g_x(t)$ odd in $x$ and even in $t$. Suppose also that $T$ admits division by two and that
+\begin{equation}\label{eq:half}
+ H(x,y+a,z+a)=H(x,y,z)\quad\text{for all }a\text{ with }2a=0.
+\end{equation}
+Then $S$ defines an odd function of the unordered four entries
+\begin{equation}\label{eq:four}
+            (x+y+z,\ x-y-z,\ -x+y-z,\ -x-y+z)
+\end{equation}
+of sum zero. It vanishes on an opposite pair.
+\end{prop}
+\begin{proof}
+Set $J_{xy}(t)=H(x,y,t)-H(y,x,t)$. Adding \eqref{eq:faces} at $w$ and $-w$ gives \eqref{eq:curl} with $u=z$ and $t=w$. Apply Lemma~\ref{l:diff}. Make $g$ even in the function argument by taking the odd part of the equation in $t$. Then make $g$ odd in the label by projecting the equation onto its part odd in both labels. The difference on the right of \eqref{eq:gauge} is symmetric in $y,z$ and has skew part in $x,y$ equal to $J$. The remaining term $S$ has the required symmetries.
+
+Condition~\eqref{eq:half} passes to $S$ directly by \eqref{eq:gauge}. By symmetry it holds in any two places. Every $(a,b,c,d)$ of sum zero is given by \eqref{eq:four}. Choose halves $x$ of $a+b$ and $y$ of $a+c$ and put $z=a-x-y$. Changing either half does not change $S$. The three adjacent transpositions are represented by
+\[
+               (x,-z,-y),\qquad(y,x,z),\qquad(x,z,y).
+\]
+All three preserve $S$. An opposite pair gives zero, since one argument then has order dividing two and $S$ is odd in that argument.
+\end{proof}
+
+For $r=y+z$ and $s=y-z$ the last two terms of \eqref{eq:gauge} are $g_x(r)-g_x(s)$. They therefore disappear in a cyclic sum over three pair coordinates.
+
+\begin{cor}\label{c:unique}
+The possible $S$ in \eqref{eq:gauge} differ precisely by sums of the values of an odd function $h$ at the four entries in \eqref{eq:four}.
+\end{cor}
+\begin{proof}
+Their difference has the form $\Delta_y g_x(z)$ with $g$ even in the argument. Its symmetry gives the hypothesis of Lemma~\ref{l:first}. Expanding $\Delta_x\Delta_y h(z)$ and using oddness gives the sum in the assertion. Conversely such a second difference is a correction with $g_x=\Delta_x h$.
+\end{proof}
+
+\section{Directions and the calculation on low lines}\label{s:length}
+
+Return to $T=X(k)$ and use centre zero.
+
+\begin{lemma}\label{l:length}
+Reduced effective divisors of even size and group sum zero classify the elements of $A$. Here reduced means having no pair $[u]+[-u]$. Inverses correspond to simultaneous negation of the entries.
+\end{lemma}
+\begin{proof}
+For zeros $A_0$ and poles $B_0$ of $f$, the divisor $D=A_0+\sigma B_0$ has even size and sum zero. Its difference from $\dv f$ is the pullback of a divisor on the quotient line. Divisors pulled back from the line are exactly those with equal coefficients on each free orbit and even coefficients at each fixed point. Two effective divisors differ by such a pullback exactly when they have the same remainder after cancellation. A difference of function divisors that is pulled back comes from degree zero on the line. It is the pullback of a principal divisor, so the ratio of the two functions belongs to the fixed field, up to a constant that is itself fixed. This proves both implications. At the four branch points the parity is essential.
+
+Conversely, split any reduced divisor of size $2d$ and sum zero as $A_0+\sigma B_0$ with both parts of size $d$. Then $A_0,B_0$ are disjoint effective divisors of the same degree and sum. Their ratio realizes the direction. Exchanging them negates the point labels of the remainder.
+\end{proof}
+
+There is no reduced divisor of size two and sum zero. A fibre of a degree-two system of sum $2x$ has the form
+\[
+                        A_x(r)=[x+r]+[x-r].
+\]
+Write $v(A,B,C)$ for $R$ on an ordered row of three such fibres, extended by alternation. Evaluate Lemma~\ref{l:circle} on four constants followed by the degree-two map. This list has $L$-value zero by hypothesis, so $v$ is a cocycle on fibres for alternating deletion. For example let $D$ average the doubled points $2[u]$ for $2u=2x$ and put
+\[
+    \ell_{2x}(A,B)=v(D,A,B),\qquad
+    v(A,B,C)=\ell_{2x}(B,C)-\ell_{2x}(A,C)+\ell_{2x}(A,B).
+\]
+Here the notation means the average of values. Define
+\begin{equation}\label{eq:ell}
+              H(x,y,z)=\ell_{2x}\big(A_x(y+z),A_x(y-z)\big).
+\end{equation}
+This satisfies \eqref{eq:half} by inspection and is symmetric in $y,z$. Changing one of $y,z$ to its negative interchanges the fibres. Changing all signs acts by $-1$ on $R$ by inversion. This gives all the parities of Proposition~\ref{p:splitting}.
+
+\begin{lemma}\label{l:low}
+The function in \eqref{eq:ell} satisfies \eqref{eq:faces} on all quadruples in $T$.
+\end{lemma}
+\begin{proof}
+Use a nonsplit extension of $\mathcal O_X(0)$ by $\mathcal O_X$, with the origin viewed as a divisor of degree one. Such extensions exist by Riemann--Roch. Its middle term $E$ is stable, since any positive-degree subline would map isomorphically to the quotient. For each degree-zero line bundle $L_a$ with class $-a$ there is exactly one subline of this class. Indeed $H^1(E\otimes L_a^{-1})=0$ by duality and stability. Its unique section up to scalar is saturated by stability. We call these the low lines.
+
+The determinant of a pair of distinct low lines $a,b$ has a single zero at $a+b$. Thus three distinct low lines never meet at a point of the curve. After choosing a generic trivialization, the four low lines $a,b,c,d$ give a quadruple with the following fibres, by the three determinant products pairing $d$ successively with $a,b,c$:
+\[
+    [a+d]+[b+c],\qquad[b+d]+[a+c],\qquad[c+d]+[a+b].
+\]
+This particular order follows from normalizing the first three points to $0,\infty,1$. Each fibre has sum $a+b+c+d$. Coincident lines give a repeated fibre, interpreted by alternation.
+
+Choose any $x_1,\ldots,x_4\in T$, take $2e=\sum x_i$, and consider the five lines
+\[
+              e-2x_1,\quad e-2x_2,\quad e-2x_3,\quad e-2x_4,\quad e.
+\]
+The first four have sum zero, so their degree-two map is invariant under $\sigma$. They are on a circle. Lemma~\ref{l:circle} gives zero for $R$ on the boundary, and the face omitting $e$ gives zero by repetition in $R$ itself. After omitting $i$, let $j,k,l$ be the surviving indices in order. The other four lines have sum $2x_i$. Their fibre coordinates $r$ at $x_i$ are
+\[
+            -x_j+x_k+x_l,\qquad x_j-x_k+x_l,\qquad x_j+x_k-x_l.
+\]
+The three terms of $v$ give $F_H(x_i,x_j,x_k,x_l)$. The resulting alternating sum is \eqref{eq:faces}. If lines coincide, equal deletions cancel with their signs and the remaining repeated lists are zero. No compatibility among choices of halves was assumed.
+\end{proof}
+
+\begin{prop}\label{p:low}
+There is an odd angular function $\psi_4$ supported at length four for which $R=M_{\psi_4}$ on all rows of degree at most two. The freedom on length four is exactly addition of the restriction of a character $A\to\QQ$.
+\end{prop}
+\begin{proof}
+Take $S$ from Proposition~\ref{p:splitting}. Its value on the four entries in \eqref{eq:four} is well defined. Use it at length four and set the other values to zero. With $r=y+z,s=y-z$, the four entries are just
+\[
+                            A_x(r)+\sigma A_x(s).
+\]
+If there is cancellation, the four entries have an opposite pair and the value is zero as required. Now \eqref{eq:gauge} and cyclic cancellation give the first assertion.
+
+For uniqueness, any difference of two normalizations has zero cyclic sum on each degree-two pencil. It therefore takes the form $g_x(r)-g_x(s)$ on the displayed directions, by coning at a fixed fibre of that pencil. One may average the doubled fibres as above to take $g_x$ even in $r$ and odd in $x$. This gives the setting of Corollary~\ref{c:unique}. For any odd $h$ on $T$ the sum of its values on the remainder is a character. Indeed summing on the signed function divisor gives the same answer and kills pullbacks. Conversely any character has zero cyclic sum on every row.
+\end{proof}
+
+\section{Six entries and the distinguished fibre}\label{s:cubic}
+
+\begin{lemma}\label{l:edge}
+For a switch $s$ use the functions $f_m,f_n$ with the three ordered fibres at the two ends. Then
+\[
+             E_s=[0,\infty,1,f_m,f_n],\qquad
+             dE_s=T_m-T_n+\sum_{i=1}^3 L_i ,
+\]
+where $T_b$ is the ordered cubic triple and the three low faces, in cyclic order $(i,j,k)$, have ordered fibres
+\begin{equation}\label{eq:lowface}
+   L_i=\big(U_i,\ D_i(n-p_j),\ D_i(m-p_j)\big),
+            \qquad D_i(v)=[v]+[p_i-v].
+\end{equation}
+In particular the list is on a circle in four entries for each of the three centres $p_i$.
+\end{lemma}
+\begin{proof}
+The last two deletions give the asserted cubic terms. For $i=3$, the third deletion gives the function $f_n/f_m$ with zero and pole fibres
+\[
+ [n-p_1]+[m-p_2],\qquad [m-p_1]+[n-p_2].
+\]
+Both have sum $p_3$. The points $p_i$ are distinct since the marked points within an end are distinct. Hence the two fibres are disjoint, including when a point within one of them is doubled. The one fibre includes $U_3$ with its multiplicities and therefore equals it. A cyclic change in the fibre order preserves the sign. Permuting the first three constants cyclically and normalizing again gives the two other faces with their deletion signs. The ratio associated with $L_i$ is a function of the full degree-two pencil of sum $p_i$, hence is fixed by $\sigma_{p_i}$.
+\end{proof}
+
+We use the elementary switch construction for completeness. If $G_i=U_i+[r_i]$ are three fibres at $m$ and $\lambda=m-\sum_i r_i\ne0$, then $U_i+[r_i+\lambda]$ are fibres at $n=m+\lambda$. The following proof works without a general position condition.
+
+\begin{lemma}\label{l:switch}
+The preceding construction gives three distinct fibres of a base-point-free pencil at the second end, including for repeated points within a fibre.
+\end{lemma}
+\begin{proof}
+Write $A_0,B_0,C$ for the original fibres. Take $f$ with these as zero, pole and one fibres. Write $a,b,c$ for their marks and $p=m-a,\ q=m-b,\ r=m-c$. The candidate zero and pole fibres at the other end are
+\[
+       A'=U_1+[r-b],\qquad B'=U_2+[r-a].
+\]
+They are disjoint. For instance $r-b$ in $U_2$ would give an opposite pair of sum $r$ in $B_0$, forcing $c$ to belong to $B_0$. The other cases are the same or follow from the original disjointness. Let $g$ have divisor $A'-B'$. Then $g/f$ is a degree-two function with zero and pole divisors $[r-b]+[b]$ and $[r-a]+[a]$, respectively. These are disjoint, since $a=b$ is impossible and $a+b=r$ would give $\lambda=0$. The function is constant on $U_3$, a fibre of sum $r$, and its value is finite and nonzero there since $U_3$ is disjoint from both of the displayed fibres. Scale $g$ so this value is one. Now $g$ is one along $U_3$ with its multiplicities. Its third zero after subtracting one is determined by the sum of its fibre. This gives the asserted end.
+\end{proof}
+
+\begin{proof}[Proof of the cubic assertions of Theorem~\ref{th:main}]
+Let $v'=R-M_{\psi_4}$, which retains Lemma~\ref{l:circle}. Given a reduced divisor $D$ of length six make any split $D=A_0+\sigma B_0$ into two parts of size three. With $m$ the common sum of $A_0,B_0$, these are two disjoint fibres determining a cubic pencil $P$. Neither contains $m$, since its other two points would sum to zero. Set $C=G(P)=U+[m]$ with $U$ a pair of sum zero. Define
+\begin{equation}\label{eq:six}
+                    \psi_6(D)=v'(A_0,B_0,C).
+\end{equation}
+Exchange an entry $a$ of $A_0$ with an entry $-b$ of $\sigma B_0$. If they are equal the split is unchanged. Otherwise this is the switch in the slots $a,b,m$ with shift $-a-b$, by Lemma~\ref{l:switch}. The third fibre becomes $U+[m-a-b]$, which is distinguished on the new pencil. The edge has four entries on a circle for $\sigma$, since one of its low rows has fibre sum zero. Apply Lemma~\ref{l:circle} to the edge. The three low rows vanish for $v'$ by Proposition~\ref{p:low}, and $L(E_s)=0$. This gives equality of the two values in \eqref{eq:six}. Single exchanges connect all partitions using labelled slots, including in the presence of multiplicities. Exchanging the two fibres replaces $D$ by $\sigma D$ and reverses the sign.
+
+Extend $\psi_4$ by \eqref{eq:six}, using zero at greater lengths. If one cubic fibre contains $m$, call it $C$. The direction with divisor $A_0-B_0$ has length six. Each of the other directions has length at most four since $C$ contains an opposite pair. Thus $V=0$ on this triple. For any other cubic triple apply the circle identity to $B(G(P),G_1,G_2,G_3)$. Every face but the first gives zero, proving \eqref{eq:opening}.
+
+For two such normalizations, subtract the character of Proposition~\ref{p:low} from their difference. What remains is zero through length four. Apply the vanishing on triples through $m$ to each split in \eqref{eq:six}. Only one term can remain, so that term is zero too. This proves uniqueness through length six.
+\end{proof}
+
+\section{Two centres in degree four}\label{s:quartic}
+
+To use a centre $p$, recenter the curve at any $o$ with $2o=p$ and apply the construction at zero. In the original coordinates the distinguished fibre of a cubic pencil of sum $m$ now passes through $m-p$. The choice of $o$ makes no difference to $V_p$ on rows whose directions have length at most six. Indeed the formulas imposing zero on the low and distinguished rows are independent of this choice, and the uniqueness in Theorem~\ref{th:main} applies after recentering.
+
+\begin{prop}\label{p:quartic}
+Let $Q$ have degree four and suppose two fibres have a common splitting with sums $p,q$. For either centre there are no directions of length greater than six. One has $V_p(Q)=V_q(Q)$.
+\end{prop}
+\begin{proof}
+Put the two fibres first, using alternation, and write them as
+\[
+           U_p+U_q,\qquad W_p+W_q,
+\]
+with subscripts denoting sums. Write $C$ for the third fibre and choose $z\in C$. Take degree-two functions $A,B$ with divisors $U_p-W_p,U_q-W_q$ respectively and values one at $z$. The quartic function $f$ for $Q$ is $AB$. Each of its three directions from the fibre ratios has an opposite pair at either centre, so each has length at most six.
+
+Consider $Y=[0,\infty,1,f,A]$. The deletion of $A$ gives $Q$. The deletions of $f$ and $1$ give rows with functions $A$ and $1/B$. The two remaining face functions are
+\[
+             g=\frac{1-f}{1-A},\qquad \frac{g}{B}.
+\]
+The second is $g'/(g'-1)$ for $g'=(1-f)/(1-B)$, so it suffices to study $g,g'$. The following three divisors give the fibres of $g$ before cancellation:
+\[
+         C-[z],\qquad W_q+[p-z],\qquad U_p+[q-z].
+\]
+Indeed divide $1-f$ by $1-A$ and use $g-1=A(1-B)/(1-A)$, cancelling the indicated copy of $z$. Any common points that remain lower the degree to at most two. If there are none, the cubic row has a pair of sum $q$ and another of sum $p$. Each makes its own fibre distinguished at that centre. Thus both $V_p$ and $V_q$ vanish on the row in all cases. Interchanging $A,B$ proves the same for $g'$. All the functions under consideration are nonconstant when the calculation requires their degree, since $f$ has degree four and $A,B$ have degree two.
+
+The two low faces of $Y$ put four entries on a circle for each centre. Applying Lemma~\ref{l:circle} twice gives
+\[
+                         V_p(Q)=L(Y)=V_q(Q).
+\]
+\end{proof}
+
+There is a useful interpretation on a whole family of five-lists. Take distinct centres $p,q$ and degree-two maps $A,B$ of those sums. For any three distinct target values $a,b,c$, the list $[a,b,c,A,B]$ has two low faces, one at each centre. The other three faces can be evaluated as follows. For an ordered pair of target values, move them to zero and infinity by a common projectivity. The corresponding cross-ratio is the quotient of the two transformed maps or its inverse, with the sign taken from the list. Before cancellation, the two fibres of this quotient are sums of a pair of sum $p$ and a pair of sum $q$. Each common point of the two maps over one of the selected values cancels one entry from both fibres. Two such cancellations leave degree at most two. A single cancellation leaves a cubic row still having a whole pair of each sum, on opposite fibres. In either case both corrected functions vanish. If no cancellation occurs, Proposition~\ref{p:quartic} applies. Thus $L[a,b,c,A,B]$ is the signed sum of the common values on exactly the quartic faces. The proposition supplies no equality across two \emph{different} common splittings of the same quartic.
+
+\section{Evaluation of a closed marked sum}\label{s:sum}
+
+We give a second formula which works in a chain quotient and uses a different centre for each omitted pair. No normalization on the four-entry directions is required. Write $C_j$ for alternating projective lists of length $j+1$, modulo constant lists, translations and even inversion. Work in $C_4/d C_5$. In this section $R_p$ denotes the half-list in Lemma~\ref{l:circle}, without applying a functional.
+
+Orient a switch by ordering the three $U_i$ and giving the ends in the order $m,n$. It changes sign on permuting the pairs by an odd permutation or on exchanging the ends. Apply translation coinvariants and the odd projection to these data. A finite sum $h$ is \emph{marked closed} if the alternating deletion of one residual pair at the first end minus the same operation at the second end gives zero. The surviving row keeps the pencil and its two marked fibres. Let $r$ forget the shapes of the three pairs, keeping $p_1,p_2,p_3;m,n$ with all these signs, translation acting by $2t$ on the $p_i$ and $3t$ on the ends.
+
+On each pencil involved take a common extra fibre disjoint from all the fibres used there. Make these choices equivariantly on the finite support, by finite averages if necessary. Indeed a translation fixing a cubic pencil is killed by three, and inclusion of inversion at most doubles the size of the stabilizer. In an orbit representative avoid all the transported fibres and average over the stabilizer. Write $B_b$ for the extra constant, the three old constants in order, and the function at the end $b$. For cyclic $(i,j,k)$ let $f^b_{jk}$ have the ordered fibres $G_j^b,G_k^b,G_*^b$. Set
+\[
+       J(s)=\sum_{\rm cyc}\big(R_{p_i}(f^m_{jk})-R_{p_i}(f^n_{jk})\big).
+\]
+
+\begin{prop}\label{p:closed}
+If $h$ is marked closed and $rh=0$, then
+\begin{equation}\label{eq:J}
+                \sum_h (B_m-B_n-E_s)=-\tfrac13 J(h).
+\end{equation}
+Both sides are cycles. Here $\sum_h$ means weighted summation over the input switches.
+\end{prop}
+\begin{proof}
+The left side is a cycle by Lemma~\ref{l:edge}, since each low row is fixed by its own reflection and the other uncancelled faces are the marked boundary with the extra fibre appended. Apply Lemma~\ref{l:circle} to all three terms with the same $p_i$, and then sum over the three choices of $i$. The cubic terms $T_m,T_n$ cancel before projecting. For a deletion row retaining $U_j,U_k$, the two terms with centres $p_j,p_k$ are determined on that retained row. Their sum has its orientation sign and hence cancels on $h$. The remaining terms from the $B_b$ give $-J(h)$.
+
+To keep track of the low rows, choose $D_j^*$ by averaging doubled points of sum $p_j$. Write
+\[
+        H_{ij}(Y,Z)=R_{p_i}(D_j^*,Y,Z)
+\]
+on fibres of the degree-two pencil of sum $p_j$. A list of four constants and this degree-two function is fixed by its own reflection, hence zero in $C_4$. Applying Lemma~\ref{l:circle} at $p_i$ to the actual list gives
+\[
+  R_{p_i}(Y,Z,W)=H_{ij}(Z,W)-H_{ij}(Y,W)+H_{ij}(Y,Z).
+\]
+If $i=j$, $R_{p_i}(L_j)$ is already zero. Otherwise write \eqref{eq:lowface} for $L_j$ using $i$ as the subtracted label, multiplying by $\epsilon_{ji}=1$ if $i$ follows $j$ cyclically and $-1$ otherwise. The last two terms involve $U_j$ and one of the two fibres $D_j(b-p_i)$. Their signed difference cancels by marked closure. The surviving correction to be subtracted from $-J(h)$ is the evaluation on $rh$ of
+\[
+      \sum_{j\ne i}\epsilon_{ji}\,
+             H_{ij}\big(D_j(n-p_i),D_j(m-p_i)\big).
+\]
+This respects the signed translation convention by the doubled-point averages. It is zero by hypothesis. This proves \eqref{eq:J}, including the factor three.
+\end{proof}
+
+\section{Verifications and the remaining equation}
+
+\head{Formal scope.}
+The Lean project uses Lean 4.35.0 and the pinned Mathlib revision in its manifest. The following entries are relative to the namespace \texttt{BeilinsonSoule.Angle}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assertion & Checked declarations\\
+\midrule
+The two orbit cases & \texttt{wholeOrbit}, \texttt{longStep}, \texttt{shortStep}\\
+Accumulation of periods & \texttt{finitePeriods}\\
+Passage to all equations & \texttt{interpolate}, \texttt{integrate}\\
+Symmetrization & \texttt{closedSkew}, \texttt{symmetrize}\\
+Halving and permutations & \texttt{evaluate}, \texttt{splitting}\\
+Equality of the cyclic sums & \texttt{primitive4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \texttt{primitive4} assumes \eqref{eq:faces}, the parities, the last transposition, \eqref{eq:half} and an arbitrary section of doubling. It constructs a function on four entries, proves the adjacent transpositions, negation and cancellation on the sum-zero locus, and proves the equality of cyclic sums. The file \texttt{Reflection.lean} checks the summation in Proposition~\ref{p:closed} from the individual list identities. Lemma~\ref{l:first}, the geometric realization, the classification of directions, the cubic and quartic arguments and the comparison with motivic groups are paper arguments.
+
+\head{Independent arithmetic.}
+The program \texttt{roadmap/angle\_normal.py} also checks \eqref{eq:faces} directly on finite groups, using just the parity and last transposition in choosing variables. It keeps both sets of columns in \eqref{eq:gauge} before computing their joint rank. Table~\ref{tab:s} gives the exact rational ranks from the Riemann Encabulator \cite{re2}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cyclic factors & Variables & Symmetric & Differences & Joint & Relations\\
+\midrule
+$7$ & 18 & 10 & 9 & 16 & 2\\
+$11$ & 75 & 35 & 25 & 55 & 20\\
+$12$ & 75 & 35 & 25 & 55 & 20\\
+$3,3$ & 40 & 20 & 16 & 32 & 8\\
+$4,4$ & 126 & 56 & 36 & 86 & 40\\
+$2,6$ & 40 & 20 & 16 & 32 & 8\\
+$15$ & 196 & 84 & 49 & 126 & 70\\
+\bottomrule
+\end{tabular}
+\caption{The relation rank plus the joint column rank equals the number of variables. The intersection of the symmetric and difference spaces is retained.}\label{tab:s}
+\end{table}
+
+A reversed sign is detected in each system. The check of \eqref{eq:four} on groups with cyclic factors $(9),(6),(8,4),(6,6)$ covers $729,54,2048,2916$ image tuples with $1,4,16,16$ lifts each. These are counts of the images, since finite groups of even order need not admit division by two.
+
+A separate all-cutoffs sweep operates on the product of integer streams with $(db)_0=b_0$ and $(db)_n=b_n-b_{\lfloor n/2\rfloor}$ for $n>0$. Along $0,1,2,4,8,\ldots$ its inverse gives successive partial sums in the positive direction of Lemma~\ref{l:diff}. A second copy with negative increments supplies the negative direction. This check addresses the scalar recursion. The formal producer and independent checker certify the filtered inverse and give a separator modulo two when the diagonal is replaced by two. They reject changed lag coefficients when replaying the proofs.
+
+For the elliptic identities, \texttt{roadmap/reflection.py} checks two collections of 80 switches over a residue field. The collections have identical numerical labels but different residual pairs. The marked rows have rank 130, the numerical labels rank 80 and the stacked matrix rank 145. Thus the numerical condition in \eqref{eq:J} leaves 15 independent directions in that example. The evaluation check of functions over the residue field is separate from the proof of the identities over $k$.
+
+\head{The remaining equation.}
+Two extensions of the same functional on cycles differ by a functional on the boundary, extended linearly to a cochain $C$ on quadruples. The edge condition requires $C(T_m)=C(T_n)$ since degree-two rows vanish in the odd translation quotient. To obtain zero on all four-fibre lists, one would have to exhibit one such $C$ with
+\[
+             L B(G_0,G_1,G_2,G_3)
+              =\sum_{i=0}^3(-1)^i C(G_0,\ldots,\widehat G_i,\ldots,G_3)
+\]
+for all pencils and all distinct fibres, in the signed translation quotient. Conversely this identity kills every cycle made up of those lists, edges and low lists. The normalizations proved here leave this simultaneous equation open. In particular we make no assertion of vanishing of $K_4^{(2)}(k(X))_{\QQ}$.
+
+\begin{thebibliography}{9}
+\bibitem{rows}
+\shortref{CUBIC-ROWS.md}{\emph{Cubic rows}},
+projective and family comparisons, repository revision \texttt{82de364c}, 2026.
+\bibitem{circuits}
+\shortref{CUBIC-CIRCUITS.md}{\emph{Cubic circuits}},
+Sections 3--5, repository revision \texttt{82de364c}, 2026.
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra,
+\href{https://arxiv.org/abs/2606.23863}{The Goncharov Lie coalgebra of a field},
+arXiv:2606.23863, 2026.
+\bibitem{re2} \emph{Riemann-Encabulator-2},
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/33286cb36dc2f90e27dacb76e0f907ab80747d94}{version 2.0.0-alpha.11, revision 33286cb3}, 2026.
+\end{thebibliography}
+\end{document}

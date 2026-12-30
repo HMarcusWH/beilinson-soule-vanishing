@@ -1,0 +1,15 @@
+group (7,) variables 18 symmetric 10 gauge 9 joint 16 faces 2 overlap 3 sign mutation rejected
+group (11,) variables 75 symmetric 35 gauge 25 joint 55 faces 20 overlap 5 sign mutation rejected
+group (12,) variables 75 symmetric 35 gauge 25 joint 55 faces 20 overlap 5 sign mutation rejected
+group (3, 3) variables 40 symmetric 20 gauge 16 joint 32 faces 8 overlap 4 sign mutation rejected
+group (4, 4) variables 126 symmetric 56 gauge 36 joint 86 faces 40 overlap 6 sign mutation rejected
+group (2, 6) variables 40 symmetric 20 gauge 16 joint 32 faces 8 overlap 4 sign mutation rejected
+group (15,) variables 196 symmetric 84 gauge 49 joint 126 faces 70 overlap 7 sign mutation rejected
+halving (9,) quadruples 729 lifts each 1
+halving (6,) quadruples 54 lifts each 4
+halving (8, 4) quadruples 2048 lifts each 16
+halving (6, 6) quadruples 2916 lifts each 16
+primitive {'basis': ['inverse_unit'], 'decision': {'denominator': '1', 'numerators': ['1'], 'status': 'certified'}, 'predicate': 'filtered_elimination', 'ring': 'Z', 'source_sha256': 'fbb923fed4c235eab7630ee1d4433f90263a050fc88ce082d475ac5208a516a7', 'system_sha256': '5e4e4c4062447f93bd798176dfbfee7a6c7621b42b58b6aeffbb9defcada38f3'}
+nonunit {'basis': ['inverse_unit'], 'decision': {'separator': {'modulus': '2', 'obstruction': ['1']}, 'status': 'obstructed'}, 'predicate': 'filtered_elimination', 'ring': 'Z', 'source_sha256': '3892fb40b446978c7e9fd72baa8b49e5ba1f7aba16aa77006c6c15c4b1aa3537', 'system_sha256': '98d925903e38ec5651e62bf3cda8a2139a7ed0176f19df373cb75be4ec6dd6bc'}
+changed lags rejected
+ok angle normalization

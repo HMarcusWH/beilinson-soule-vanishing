@@ -1,0 +1,1 @@
+{"data":{"algebra":[[["1","0"],["0","0"]],[["0","0"],["1","0"]],[["0","0"],["0","1"]]]},"evidence":{"format":"encabulator/shtuka-v1","input_sha256":"2dbd07f28555faac957550b5c5ff2d9c975849342f1303318f53668fd7d81659","operation":"trace_form","result":{"gram":[["1","0","0"],["0","0","0"],["0","0","1"]],"radical":[["0","1","0"]]}},"operation":"trace_form"}

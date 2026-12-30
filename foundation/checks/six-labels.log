@@ -1,0 +1,13 @@
+permutations 120+chord -> 720, stabilizers {8}
+3 charts 12 all 2 signed 1 diameter 0 relations 0 / 0 ranks 0 1
+moment index 10 unit pivots 0 remaining units 0
+7 charts 1092 all 14 signed 7 diameter 3 relations 15 / 18 ranks 4 3
+moment index 100 unit pivots 4
+11 charts 9020 all 52 signed 26 diameter 13 relations 150 / 250 ranks 21 5
+moment index 366 unit pivots 21
+19 charts 99180 all 312 signed 156 diameter 68 relations 1836 / 4860 ranks 147 9
+moment index 1810 unit pivots 147
+23 charts - all 610 signed 305 diameter 122 relations 4235 / 13310 ranks 294 11
+moment index 3180 unit pivots 293 remaining units 1
+31 charts - all 1788 signed 894 diameter 301 relations 15225 / 63000 ranks 879 15
+moment index 7696 unit pivots 868 remaining units 11

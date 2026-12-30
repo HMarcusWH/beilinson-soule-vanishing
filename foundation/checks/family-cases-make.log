@@ -1,0 +1,29 @@
+small0 12 8 10 5 5 5
+base 5 reconstructed
+small1 115 245 48 31 32 30
+large1 287 903 116 77 84 74
+old1 32 remaining 2
+both1 32 reconstructed
+partial0 32 remaining 1
+partial1 32 remaining 1
+small2 416 1520 108 79 81 77
+large2 1312 7448 288 215 229 209
+old2 81 remaining 4
+both2 81 reconstructed
+small3 108 1458 0 0 0 0
+large3 500 9750 0 0 0 0
+small4 0 648 0 0 0 0
+large4 0 5000 0 0 0 0
+next0 84 reconstructed
+next0 313 307 0
+next1 84 remaining 3
+next1 235 227 3
+next2 84 remaining 3
+next2 220 207 3
+next3 84 remaining 1
+next3 251 243 1
+next4 84 remaining 1
+next4 278 273 1
+next5 84 remaining 1
+next5 278 273 1
+complete solve 151

@@ -1,0 +1,8 @@
+16 OAI modules verified against the bundled manifest
+40 Lean source files in the root closure, 444 named theorems
+Exporting WeightProof with 444 theorems
+219477408 4049cfb532ccadf194b6aa47d6bb20b2e042d475d2fa33c187aaf04c9814580d
+Checked 31788 declarations with no errors
+Nanoda checked 444 named endpoints
+lake env leanchecker-paranoid
+paranoid replay succeeded

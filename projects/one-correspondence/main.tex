@@ -1,0 +1,952 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{One symplectic correspondence}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\hypersetup{pdftitle={One symplectic correspondence for the curve obstruction}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+{\LARGE\bfseries\color{ink}One symplectic correspondence\\[2pt]
+for the curve obstruction\par}
+\begin{abstract}
+Let $C$ be a pointed smooth projective curve over an algebraically
+closed field. We give a source for the weight-two part of
+$K_4(k(C))$ modulo constants, using two maps from one marked
+building quotient to the same unmarked quotient in symplectic
+size six. The maps differ by a single rational transvection.
+Every finite-dimensional subspace of the target can be covered
+by one choice of the transvection. The new input is a generation
+theorem in the ordinary homology of a congruence quotient of
+a tree. We prove it by extending characters on a product of local
+trees, then making all the required moves at the same set of places.
+The map on balanced three-cycles remains to be determined.
+\end{abstract}
+
+\section{The correspondence}
+
+Fix an algebraically closed field $k$, a smooth connected projective
+curve $C/k$ and $O\in C(k)$. Put
+\[
+  A=k[C-O],\quad F=k(C),\quad
+  M_C=K_4^{(2)}(F)_{\QQ}/\im K_4^{(2)}(k)_{\QQ}.
+\]
+The superscript refers to Adams weight. All homology is rational
+unless indicated otherwise. All groups acting on buildings are
+discrete. Fix a separating nonconstant function $t\in A$ and put
+$R=k[t]$. A regular value will mean a finite value of $t$
+outside the branch locus. A level is a nonconstant monic
+squarefree polynomial in $R$ all of whose roots are regular
+values. Identify a level with its finite set of roots when using
+unions and inclusions.
+
+Write $X$ for the building of self-dual norms in size six over
+the completion $F_O$. Use the standard alternating form $\omega$,
+a fixed basis vector $e$ and the group $G=\Sp_6(A)$. For a
+level $Q$ put
+\[
+  T_Q(x)=x+\frac{\omega(e,x)}{Q}\,e,\qquad
+  L_Q=G\cap T_Q^{-1}G T_Q,\qquad
+  Y=G\qu X,\qquad Y_Q=L_Q\qu X .
+\]
+There are two projections
+\[
+   d_0,d_1:Y_Q\longrightarrow Y,\qquad
+   [x]\longmapsto [x],\ [T_Q x]
+\]
+respectively. We use $T_Q x$ for the induced action on a norm.
+Define
+\[
+   B_Q=\ker\big((d_1)_*-(d_0)_*: H_3(Y_Q)\longrightarrow H_3(Y)\big).
+\]
+Both spaces are three-dimensional. An element of $B_Q$ is a
+finite chain with zero boundary whose two unmarked chamber sums
+agree, with signs. There are no four-dimensional boundaries to
+test in this definition.
+
+\begin{thm}\label{sh:main}
+There are linear maps
+\[
+                         \Phi_Q:B_Q\longrightarrow M_C .
+\]
+For every finite-dimensional subspace $N\subset M_C$, every
+finite set of excluded values and every finite set of prescribed
+regular values disjoint from the exclusions, there exist disjoint
+finite sets $S,D$ such that
+\begin{enumerate}
+\item $S$ consists of regular values and includes the prescribed
+values, and $D$ includes the exclusions and the branch values,
+\item $N\subseteq\im\Phi_Q$ whenever $Q$ contains $S$ and avoids $D$.
+\end{enumerate}
+\end{thm}
+
+The theorem is a reduction. It does not assert the existence of
+a nonzero class of $M_C$. In particular, vanishing on all the
+$B_Q$ suffices for $M_C=0$. A weaker sufficient test is to
+find, for \emph{every} disjoint finite prescription and exclusion
+as above, one allowed $Q$ for which $\Phi_Q=0$. Indeed a nonzero
+class would give a one-dimensional $N$ and the theorem would
+produce two incompatible conclusions at a common $Q$.
+
+The proof uses the product reduction of \cite{products}. We
+recall its exact input in \S\ref{sh:products}. The rank-two
+generation theorem in \S\S\ref{sh:trees}--\ref{sh:common}
+is independent of that reduction. In particular it uses no
+assumption about the genus or the homology of the full unmarked
+tree quotient.
+
+\section{The character argument}\label{sh:trees}
+
+Fix a nonempty finite set $D_0\subset C-O$. In this section
+$D_0$ need not be a union of fibres. Put
+\[
+  \Gamma=\ker\left(\SL_2(A)\longrightarrow
+                   \prod_{x\in D_0}\SL_2(k)\right),\qquad
+  Z=\Gamma\qu\mathcal X ,
+\]
+where $\mathcal X$ is the rank-one tree over $F_O$.
+For any $u\in\SL_2(F)$ let $\Gamma_u=\Gamma\cap u^{-1}\Gamma u$.
+The two tree maps, the identity and $u$, give a difference
+\begin{equation}\label{sh:delta}
+ \delta_u:H_1(\Gamma_u\qu\mathcal X)\longrightarrow H_1(Z),
+       \qquad [b]\longmapsto[ubu^{-1}]-[b].
+\end{equation}
+Here $b\in\Gamma_u$ represents a loop by projecting the path
+from any vertex to its $b$-translate. This description is
+independent in homology of the initial vertex. The path map
+from the group is additive and onto first homology. Indeed
+an edge path in the quotient lifts successively, choosing a
+translate at each joint, and the endpoints of a lifted loop
+are group translates. The action preserves types, so it has no
+edge inversions. In particular every group element fixing some
+vertex has zero image. This applies to every unipotent matrix,
+by choosing a basis for its invariant line and an appropriate
+scale of its mate.
+
+\begin{lemma}\label{sh:abstract}
+Consider the restricted product of pointed trees of even and odd
+types with base vertices even. Use the vertices $V$ that have
+even type in every coordinate and differ from the base vertex
+$o$ at only finitely many places. Join two vertices when they
+differ in one coordinate and their distance there is two.
+Suppose a group $\cG$ acts coordinatewise preserving types
+and transitively on $V$. Assume that each of the following
+reflections is realized by a group element.
+\begin{enumerate}
+\item Every edge can be reversed.
+\item In a triangle of neighbours of a common odd vertex
+one can swap the first two vertices and fix the third.
+\item On a square given by two separate coordinate changes
+one can reverse one change and preserve the other.
+\end{enumerate}
+Each requirement is on the listed vertices of the whole
+product. Let $\Gamma=\cG_o$ and $\chi:\Gamma\to\QQ$ be a
+homomorphism. Transport it by conjugation to the stabilizer
+of each vertex. If two transported characters agree on each
+common edge stabilizer fixing both ends, $\chi$ extends to
+$\cG$.
+\end{lemma}
+
+\begin{proof}
+Choose $r_x x=o$ and put
+\[
+  a(g,x)=\chi(r_{gx}g r_x^{-1}),\qquad
+  a(gh,x)=a(g,hx)+a(h,x).
+\]
+On a stabilizer this is exactly the transported character,
+independent of the choice since characters are invariant under
+inner automorphisms. For an oriented edge define
+\[
+           b(x,y)=\tfrac12\big(a(h,x)-a(h,y)\big),
+                     \qquad hx=y,\quad hy=x .
+\]
+Two choices differ on the right by a common stabilizer.
+The hypothesis gives independence. Antisymmetry follows using
+the same $h$ in both orientations. Applying $ghg^{-1}$ gives
+\[
+           b(gx,gy)=b(x,y)+a(g,y)-a(g,x).
+\]
+Consequently the sum of $b$ around a polygon is invariant under
+the group. On the indicated triangles and squares it is zero
+because a reflection reverses the sum.
+
+For clarity, these tests imply $b(x,y)=P(y)-P(x)$. Give a
+vertex height one half the sum of its distances to the base
+vertices and set $P(o)=0$. Integrate upwards in order of height.
+At a vertex, two different descending edges must use different
+coordinates, since a tree has a unique first step towards the
+base vertex. They complete a square with the fourth vertex two
+levels lower. The square identity gives independence. A horizontal
+edge has its two endpoints adjacent in their varying tree
+to a common odd vertex. The next neighbour of that odd vertex
+towards the base gives a common lower vertex. The triangle
+identity supplies the edge formula. This proof includes restricted
+products with infinitely many factors.
+
+It follows that $a(g,x)-P(gx)+P(x)$ is constant along every
+edge and hence independent of $x$. The cocycle formula makes
+this constant a homomorphism in $g$. Evaluating at $o$ on
+$\Gamma$ proves the assertion.
+\end{proof}
+
+\subsection{The product at the auxiliary places}
+
+Fix any finite set $D_1$ of additional points, disjoint from
+$D_0$ in $C-O$. Let
+\[
+    B=A_{D_0\cup D_1},\qquad
+    J=\ker\big(B\to\prod_{x\in D_0}k\big),\qquad
+    \cG=\SL_2(B,J).
+\]
+The subscript on $A$ denotes functions regular at the specified
+finite set, so poles away from it are allowed. The last group
+is the principal congruence kernel. Use the trees at all affine
+places outside $D_0\cup D_1$ with base lattices $\cO_p^2$.
+The vertices are homothety classes. Two neighbours have
+representatives with one lattice strictly between the other
+and its uniformizer multiple, as in \cite[Chapter II]{trees}.
+The stabilizer of the even base tuple in $\cG$ is exactly
+$\Gamma$. Indeed a determinant-one matrix preserving a homothety
+class preserves the lattice.
+
+\begin{lemma}\label{sh:action}
+The action has all the properties of Lemma~\ref{sh:abstract}.
+Moreover the oriented edges in any fixed coordinate form one
+orbit.
+\end{lemma}
+\begin{proof}
+At an even vertex choose the unique lattice in its class with
+standard determinant ideal. Complete the tuple by the standard
+lattice at the omitted places. These local lattices define
+a projective $A$-module of rank two with trivial determinant.
+For example one can bound the lattices above and below by two
+fractional multiples of $A^2$ and prescribe the submodule of the
+finite-length quotient separately at each prime. The resulting
+module is torsion-free and has exactly the required localizations.
+It is free by the Steinitz classification over a Dedekind domain.
+In rank two this follows also by writing the module as a sum
+of two fractional ideals, replacing them by coprime integral
+representatives and using the split addition sequence with
+kernel their product. Choose an oriented basis with determinant
+one. Its matrix can be corrected on the right by an element
+of $\SL_2(A)$ to be the identity at $D_0$. This uses elementary
+generation over the residue fields and simultaneous lifting by
+the Chinese remainder theorem. This proves transitivity.
+
+We give the local flexibility explicitly. At the base tuple,
+its stabilizer $\Gamma$ surjects onto the product of the
+$\SL_2(\cO_p/\mathfrak m_p^n)$ for any finite list of the
+auxiliary places and positive exponents. Each ring is local.
+A unit pivot clears a column and the remaining diagonal is a
+product of elementary matrices. Lift each parameter independently
+with zero values at $D_0$. This also works at any even tuple
+by conjugation. In a single tree $\SL_2(\cO_p)$ is transitive
+on vertices at distance two from its base, by elementary divisors.
+A unit rescaling of one basis vector corrects any determinant.
+The action on a finite ball depends on a finite jet, since
+a vertex at distance at most $n$ has a representative between
+$\mathfrak m_p^n\cO_p^2$ and $\cO_p^2$.
+This proves transitivity on the stated edges.
+
+For the reflection assertions use the local group at an odd
+midpoint. On the neighbours it induces $\mathrm{PSL}_2(k)$, equal
+to $\PGL_2(k)$ over the algebraically closed field. Thus it
+can exchange two neighbours and, when needed, fix a third.
+In a second coordinate use the identity. To lift the prescribed
+finite motion, first take a global element sending one specified
+even vertex to its prescribed image. The discrepancy at that
+vertex is a product of local stabilizer elements. Correct
+the finitely many required actions on finite balls using the
+preceding jet surjectivity. Coordinates common to all the
+vertices remain fixed where required.
+\end{proof}
+
+\section{Generation at one place}
+
+\begin{lemma}\label{sh:semi}
+Any character $\cG\to\QQ$ vanishing on the unipotents of
+$\Gamma$ is zero.
+\end{lemma}
+\begin{proof}
+Put
+\[
+ U(z)=\begin{pmatrix}1&z\\0&1\end{pmatrix},\quad
+ L(z)=\begin{pmatrix}1&0\\z&1\end{pmatrix},\quad
+ V(z)=L(-1)U(z)L(1),\quad D(a)=\operatorname{diag}(a,a^{-1}).
+\]
+Choose $t_0\in B^\times$ with $t_0=1$ at $D_0$, with $t_0-1$
+of order one there, and with $t_0^2-1$ a unit at every point
+of $D_1$. These finitely many conditions are available by
+interpolation, even in characteristic two. For $z\in J$
+the matrix $U(t_0^2 z)$ is conjugate to $U(z)$ by $D(t_0)$.
+The conjugator for $L$ is $D(t_0)^{-1}$ and that for $V$ is
+$L(-1)D(t_0)L(1)$. All three conjugators are in $\cG$.
+A character therefore kills the three families on $(t_0^2-1)J$.
+
+Every $x\in J$ is the sum of an element of $J\cap A$ and an
+element of $(t_0^2-1)J$. Indeed it suffices to approximate $x$
+at $D_0$ modulo the square of each maximal ideal, or its cube
+in characteristic two. The character vanishes on the first
+summand in all three families by hypothesis. This proves it
+kills $U(J),L(J),V(J)$.
+
+For $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\cG$ make $a$ a unit by adding $z$ times the second row to
+the first with $z\in J$. At $D_0$ the entry is already a unit
+and at each other point at most one residue is excluded.
+Rename the entries after this move. Now
+\[
+   g=L(c/a)D(a)U(b/a),\qquad
+   D(a)=L(1-a^{-1})\,V(a-1)\,U(-(a-1)/a).
+\]
+Every displayed parameter of $U,L,V$ lies in $J$.
+This proves the lemma.
+\end{proof}
+
+For each auxiliary $p$ take any $u_p\in\cG$ for which $u_p^{-1}o$
+is adjacent to $o$ in coordinate $p$ in the graph of
+Lemma~\ref{sh:abstract}. Such elements exist by transitivity.
+They may also be taken to be upper shears with a simple pole
+at $p$ and no other affine poles, vanishing in the upper entry
+at $D_0$. This follows by prescribing the principal part at $p$
+and values at $D_0$ with an unrestricted pole at $O$.
+The elementary divisors of such a shear have exponents
+$-1,1$ at $p$.
+
+\begin{prop}\label{sh:single}
+For every finite choice of $D_1$,
+\[
+                 H_1(Z)=\sum_{p\notin D_0\cup D_1\cup\{O\}}
+                                    \im\delta_{u_p}.
+\]
+\end{prop}
+\begin{proof}
+Let a functional annihilate the sum and pull it back to a
+character $\chi$ on $\Gamma$ by the path map. At the two ends
+$o,u_p^{-1}o$ the agreement of transported characters is exactly
+$\chi(b)=\chi(u_p b u_p^{-1})$ for $b\in\Gamma_{u_p}$.
+It holds on every edge by Lemma~\ref{sh:action} and conjugation.
+The extension from Lemma~\ref{sh:abstract} vanishes on the
+unipotents of $\Gamma$, so it is zero by Lemma~\ref{sh:semi}.
+The path map is onto. Linear functionals separate points of
+the quotient by the displayed sum, including in infinite
+dimension. This proves the proposition.
+\end{proof}
+
+\section{Making every change at the same set of places}
+\label{sh:common}
+
+Let $P$ be a nonempty finite set of auxiliary places. Call a
+pair of vertices a simultaneous step on $P$ if in each of
+the listed trees its distance is two, with no change elsewhere.
+Let $u_P\in\cG$ take $u_P^{-1}o$ to $o$ by such a step.
+All oriented simultaneous steps on $P$ are equivalent to this
+one. Indeed the proof of Lemma~\ref{sh:action} permits independent
+changes on the finite list.
+
+\begin{thm}\label{sh:three}
+For every $p\in P$ we have
+\[
+                      \im\delta_{u_p}\subseteq\im\delta_{u_P}.
+\]
+In particular every finite-dimensional subspace of $H_1(Z)$
+is contained in $\im\delta_{u_P}$ for all $P$ containing a
+suitable finite set of auxiliary places.
+\end{thm}
+\begin{proof}
+Keep $x=o$ and $y=u_p^{-1}o$, and put $H=\Gamma_{u_p}$.
+The map
+\[
+             H\longrightarrow
+       \prod_{q\in P-\{p\}}\SL_2(\cO_q/\mathfrak m_q^2)
+\]
+is onto. Use elementary lifting with the identity imposed
+modulo $\mathfrak m_p^2$, which fixes $y$, and at $D_0$.
+Every factor on the right is perfect. Indeed for any constant
+$d\ne0$ with $d^2\ne1$, the commutator of $D(d)$ with
+$U(z)$ is $U((d^2-1)z)$, and the same argument applies
+to the opposite root. These two root groups generate.
+Consequently the kernel surjects onto the abelianization
+of $H$, by lifting the commutators expressing any image.
+We may compute \eqref{sh:delta} using elements $b$ of this
+kernel. Replacing a representative here is essential.
+
+Consider the following path $x=x_0,x_1,x_2,x_3=y$.
+\[
+\begin{array}{c|cccc}
+ &x_0&x_1&x_2&x_3\\\hline
+ p & x_p&y_p&x_p&y_p\\
+ q\in P-\{p\}&x_q&a_q&b_q&x_q
+\end{array}
+\]
+Here $x_q,a_q,b_q$ are distinct neighbours of one odd vertex.
+Leave every other coordinate unchanged. Each row makes a
+distance-two move at each step. The element $b$ fixes the
+four vertices, by the congruence at the additional coordinates.
+Choose $r_v v=o$ for each vertex on the path.
+The class
+\[
+                        [r_v b r_v^{-1}]\in H_1(Z)
+\]
+is independent of the choice of $r_v$. The difference of
+these classes at the ends of each step belongs to
+$\im\delta_{u_P}$. Indeed take $r_{x_i}=s$ and
+$r_{x_{i+1}}=u_Ps$ after identifying this oriented step
+with the standard pair. The three differences telescope.
+For a path with repeated vertices one uses the independence
+just proved. This gives the first assertion. Apply
+Proposition~\ref{sh:single} to a finite basis and take the
+union of the finitely many places used for the last assertion.
+\end{proof}
+
+\begin{cor}\label{sh:fibre}
+Take $D_0$ to be the zeros of a level $f$. After prescribing
+any finite list of further forbidden fibres, every finite list
+of classes in $H_1(Z)$ belongs to the image of
+\eqref{sh:delta} for
+\[
+                      u=U(-f/Q)
+\]
+with a single level $Q$ coprime to $f$ avoiding the forbidden
+fibres. One can prescribe extra regular roots of $Q$ away
+from the exclusions and $f$.
+\end{cor}
+\begin{proof}
+For $D_1$ exclude the indicated fibres and the branch fibres,
+removing $D_0$ from the list. Enlarge the finite set from
+Theorem~\ref{sh:three} to a union of whole fibres, adding any
+prescribed fibres. Use at least one fibre. For their level $Q$,
+the matrix $u$ has the required simultaneous position since
+$f$ is a unit at all the simple zeros of $Q$. It is congruent
+to the identity at $D_0$ and is integral at the remaining
+affine places.
+\end{proof}
+
+\section{Passing from products to a single correspondence}
+\label{sh:products}
+
+\subsection{The map on balanced chains}
+
+Write $\Sigma Z$ for the rational suspension spectrum of a space
+with a disjoint base point. We use
+\[
+           D_F=K(F)_{\QQ}\otimes_{K(k)_{\QQ}}^{\mathbf L}H\QQ
+\]
+with rank on the last factor. Two inputs from the companion
+papers are useful here.
+\begin{itemize}
+\item The additive orbit map of \cite[\S3]{flags} sends an
+ordinary orbit space to $D_F$ after applying $\Sigma$. It uses
+a representation over $F$ with finite-dimensional $k$-span on
+each simplex stabilizer. It is natural for equivariant maps with
+specified isomorphisms of representations and additive for a
+direct sum. In particular a conjugating matrix gives a specified
+homotopy after passage to ordinary orbits.
+\item In degree four, projection to the generalized eigenvalue
+$4$ of $\psi^2$ on $\pi_4D_F$ gives precisely $M_C$ by
+\cite[\S4]{products}. In the reduced bar comparison the first
+slot is the cofiber of restriction from $k$. Thus in positive
+bar length a term of weight two has two positive weight-one
+slots, both of internal degree one. It can contribute neither
+in total degree four nor in degree five.
+\end{itemize}
+For the groups used here the stabilizer bound follows from
+bounded poles at $O$ and integrality at the other places, up
+to a fixed change of frame. On a polynomial group use infinity
+on the polynomial line. All changes of frame and direct sums
+below are isomorphisms and decompositions over $F$.
+
+Form the cofiber
+\begin{equation}\label{sh:cone}
+       \Sigma Y_Q\xrightarrow{\ d_1-d_0\ }\Sigma Y
+                         \longrightarrow \mathcal H_Q .
+\end{equation}
+Its fourth homotopy group identifies with $B_Q$ by the
+connecting map since $H_4(Y)=0$. Under the two embeddings
+of $L_Q$ the representations differ by the isomorphism $T_Q$.
+Use its homotopy to map $\mathcal H_Q$ to $D_F$. Projection
+in degree four gives $\Phi_Q$. For all cofibers we use the
+same connecting sign. Reversing this convention globally
+negates the maps without affecting their images.
+
+\subsection{The product input}
+
+We record the part of \cite[\S\S1--4]{products} used here.
+Use any set of levels $f$ obtained by excluding finitely many
+values. Let $H(a)$ denote a plane paired by
+$\left(\begin{smallmatrix}0&a\\-a&0\end{smallmatrix}\right)$.
+On the polynomial side put
+\[
+   N=H(1)\perp H(f),\qquad
+   J_4(f)=\ker\big(\Aut_R(N,\omega)\to\Aut(N^\sharp/N)\big)
+\]
+where $N^\sharp$ is the dual lattice. Denote by $Y_f^0$ the
+quotient by $J_4(f)$ of the size-four building at infinity
+over $k(t)$. On the curve side put
+\[
+   \Gamma_f=\SL_2(A,fA),\qquad Z_f=\Gamma_f\qu\mathcal X
+\]
+with the tree on $H(-f)$. After scalar extension, glue
+$H(-f)$ to $H(f)$ by the identity of their opposite
+discriminant forms. This gives a perfect alternating lattice
+in size six and a map
+\[
+             \Gamma_f\times J_4(f)\to G .
+\]
+Indeed both factors are trivial on the discriminants. We can
+choose a symplectic basis over $R$ before extension to $A$.
+The resulting norm map by orthogonal sum gives
+\[
+                       m_f:Z_f\times Y_f^0\to Y.
+\]
+Extend the second norm to $F_O$ with weights multiplied by the
+ramification index. These maps can be computed on equivariant
+subdivisions by intersecting product cells with the inverse
+images of ambient cells in splitting apartments
+\cite[\S4]{flags}.
+
+Use a separate copy of the two lower dimensional factors for
+every $f$ and form the cofiber of
+\begin{equation}\label{sh:prodcone}
+ \bigoplus_f\Sigma(Z_f\times Y_f^0)
+ \xrightarrow{\ (m_f,-\pr_1,-\pr_2)_f\ }
+ \Sigma Y\oplus\bigoplus_f(\Sigma Z_f\oplus\Sigma Y_f^0).
+\end{equation}
+The projections are the two summands of the ambient
+representation over $F$. Additivity supplies the map of the
+cofiber to $D_F$. On degree four, identified with
+\begin{equation}\label{sh:relation}
+  \ker\left(\bigoplus_f H_1(Z_f)\otimes H_2(Y_f^0)
+                \xrightarrow{\ \sum(m_f)_*\ } H_3(Y)\right),
+\end{equation}
+this map followed by weight projection surjects onto $M_C$.
+
+Here we have used the product result before the additional
+simultaneous orbit quotient in \cite[\S4]{products}. To see
+the equivalence for surjectivity, each top product in that
+paper's image space has a lift to the displayed tensor product
+by definition. A relation stays a relation after these choices
+since $m_f$ factors through the simultaneous quotient. Send
+the two projection vertices to their coarser quotients. The
+resulting map of cofibers preserves the direct-sum homotopy.
+The identification in \eqref{sh:relation} uses the dimensions
+$1,2,3$ and the rational Künneth formula. This is the only
+surjectivity input from the frame calculation.
+
+\subsection{A common transvection}
+
+For finitely many product representatives in
+\eqref{sh:relation}, choose a single $Q$ by
+Corollary~\ref{sh:fibre}. More precisely, forbid the zeros
+of \emph{all} the finitely many $f$ when finding the moves
+for each $f$, and then take the union of the required fibres.
+Each first factor is now a difference for
+\[
+               u_f=U(-f/Q),\qquad
+               Z_{f,Q}=(\Gamma_f\cap u_f^{-1}\Gamma_f u_f)
+                                        \qu\mathcal X .
+\]
+Let $p_0,p_1:Z_{f,Q}\to Z_f$ be the two maps by the identity
+and $u_f$. Put $E_f=Z_{f,Q}\times Y_f^0$.
+
+Let $e_-$ be the first vector of $H(-f)$. In the glued lattice
+this vector is primitive. It pairs to $-1$ with the sum of the
+two mates divided by $f$, which belongs to the overlattice.
+Choose the symplectic identification carrying $e_-$ to $e$.
+This choice is possible over $R$ by splitting a perfect
+plane. Changing this identification by an integral isometry
+does not change $m_f$. Now $T_Q$ acts by $u_f$ on the first
+plane and by the identity on the second summand of rank four.
+In particular the group on $E_f$ maps into $L_Q$.
+There are maps $j_f:E_f\to Y_Q$ satisfying
+\[
+               d_i j_f=m_f(p_i\times1),\qquad i=0,1 .
+\]
+They are given by the very same orthogonal sum of norms.
+These identities also hold as compatible diagrams on the
+subdivisions just described.
+
+\begin{lemma}\label{sh:compare}
+Suppose classes $a_f\in H_3(E_f)$ have images
+$((p_1\times1)_*-(p_0\times1)_*)a_f$ forming a relation
+in \eqref{sh:relation}. Then
+\[
+                   z=\sum_f(j_f)_*a_f\in B_Q
+\]
+and $\Phi_Q(z)$ is the value of the product map on this
+relation.
+\end{lemma}
+\begin{proof}
+Membership follows by subtracting the two identities for
+$d_i j_f$. We check the homotopies as well. Precompose the
+arrows in \eqref{sh:prodcone} by the differences
+$(p_1\times1)-(p_0\times1)$ on $\Sigma E_f$. The resulting
+central component is $(d_1-d_0)j_f$. The two side components
+are $-(p_1-p_0)\pr_1$ and zero. The zero here has the identical
+representation on both copies of the four-space.
+
+The direct-sum isomorphism intertwines $T_Q$ with
+$u_f\oplus1$. Thus, in this precomposed cofiber, the difference
+of the two direct-sum homotopies is the conjugation homotopy at
+the central vertex minus the conjugation homotopy on the
+two-plane. This is the commutative square of isomorphisms
+of the representations with the direct sums on the horizontal
+sides and $T_Q,u_f\oplus1$ on the vertical sides. Applying the
+additive orbit construction preserves the square with its
+commutativity homotopy. The two-plane term factors through
+the cofiber of
+\[
+                  \Sigma Z_{f,Q}\xrightarrow{p_1-p_0}\Sigma Z_f,
+\]
+which has zero homotopy in degree four since both are graphs.
+The four-space contributes the constant homotopy. Only the
+central term remains. The connecting maps identify the images
+of the edge classes with the stated classes on both sides,
+proving the formula. This verification avoids any choice of
+a lift of an ordinary three-cycle to group homology.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sh:main}]
+Begin with a basis of $N$. Choose a relation
+\eqref{sh:relation} above each basis vector, excluding both
+the prescribed and the forbidden values when choosing the $f$.
+Only finitely many product factors occur. Enlarge the exclusions
+by all roots of these $f$ and all branch values to obtain $D$.
+Corollary~\ref{sh:fibre} and Theorem~\ref{sh:three} give a common
+finite set of required roots, to which we add the prescribed
+ones to obtain $S$. We can include one extra regular root to
+make the level nonconstant. For each allowed $Q$ lift each
+loop to $Z_{f,Q}$ under the difference, cross with the same
+two-cycle, and take the indicated sums. Lemma~\ref{sh:compare}
+now gives every basis vector in the image of $\Phi_Q$.
+\end{proof}
+
+\section{Reversal and the mark on a chamber}\label{sh:marks}
+
+There is a useful simplification of $B_Q$. Choose $i\in k$
+with $i^2=-1$ and let $a\in G$ multiply $e$ by $i$, its mate
+by $i^{-1}$ and fix the other basis vectors. Set $w=aT_Q$.
+Then
+\[
+           a T_Q a^{-1}=T_Q^{-1},\qquad T_Q w=a,
+                       \qquad w^2=a^2\in L_Q .
+\]
+In characteristic two one can take $i=1$. The matrix $w$
+normalizes $L_Q$ and exchanges the two endpoints, since it
+takes their defining lattices to each other. More explicitly
+for $b\in L_Q$ one has
+\[
+       w b w^{-1}=a(T_Q b T_Q^{-1})a^{-1},\qquad
+       T_Q w b w^{-1} T_Q^{-1}=a b a^{-1}.
+\]
+It induces an involution $\tau$ on $Y_Q$ with
+$d_0\tau=d_1$ and $d_1\tau=d_0$.
+
+\begin{prop}\label{sh:odd}
+In Theorem~\ref{sh:main} one may replace $B_Q$ by
+\[
+       B_Q^-=\{z\in H_3(Y_Q):\ \tau_*z=-z,\ (d_0)_*z=0\}.
+\]
+\end{prop}
+\begin{proof}
+Reverse the edge of \eqref{sh:cone}, applying $w$ on the
+edge space and $a$ on the vertex space. The latter induces
+the identity on $Y$. The identities $w=aT_Q$ and $T_Qw=a$
+give the isomorphism of the two representation diagrams,
+including the gluing map. Hence the map to $D_F$ is unchanged.
+On the edge identification of fourth homotopy the endomorphism
+is $-\tau_*$, since the edge has been reversed. Equivalently
+$(d_1-d_0)(-\tau_*)=d_1-d_0$ and the homotopy is reversed.
+It follows that $\Phi_Q$ has the same value on $z\in B_Q$ and
+on $(z-\tau_*z)/2$. For the latter class the two projections
+are negatives of one another as well as being equal.
+\end{proof}
+
+\subsection{The cosets}
+At each $p$ over a root of $Q$, use $Q$ as the local parameter.
+It has order one by the assumption on the level. Let
+\[
+    \mathcal F(k)=\big((k^6-\{0\})\times k\big)/{\sim},
+       \quad (v,d)\sim(\lambda v,\lambda^2 d),
+       \quad\lambda\in k^\times .
+\]
+For $g\in G$ expand $g^{-1}e=v_p+Q v'_p$ modulo $Q^2$
+at each such point. This means reduction to the dual numbers
+in the indicated parameter. Put
+\begin{equation}\label{sh:mark}
+                  d_p=\omega(v_p,v'_p)-1 .
+\end{equation}
+
+\begin{prop}
+The classes of $(v_p,d_p)$ give a bijection
+\[
+                 L_Q\qu G\simeq\prod_{Q(p)=0}\mathcal F(k).
+\]
+Above an open chamber $\sigma$ of $Y$, choose a representative
+in $X$. Its lifts in $Y_Q$ are the right orbits of the
+representative's $G$-stabilizer on this set. The test
+$(d_0)_*z=0$ sums the marked coefficients over each chamber.
+\end{prop}
+\begin{proof}
+Let $N x=\omega(e,x)e$ and write $b$ for an integral
+symplectic matrix. Direct multiplication gives
+\[
+      T_Q b T_Q^{-1}
+       =b+\frac{N b-b N}{Q}-\frac{\omega(e,b e)}{Q^2}N .
+\]
+Integrality first requires $\omega(e,b e)$ to be divisible
+by $Q$. Reducing the remaining numerator shows that
+$b e$ lies in the span of $e$ modulo $Q$, by evaluating on
+a mate of $e$ and projecting modulo the line $k e$.
+If $b e\equiv\lambda e$, the operator $N b$ reduces to
+$\lambda^{-1} N$. Thus the exact two tests at $p$ are
+\begin{equation}\label{sh:member}
+     b e\equiv\lambda e,\qquad
+     \omega(e,b e)/Q\equiv \lambda^{-1}-\lambda\pmod Q
+\end{equation}
+with $\lambda\ne0$. At other places there is no condition.
+
+For jets $u=(v,v')$ and $\widehat u=(z,z')$, write
+$\omega_1(u,\widehat u)=\omega(v,z')+\omega(v',z)$.
+If $z=\lambda v$, then
+\[
+ \omega(z,z')-1-\lambda^2(\omega(v,v')-1)
+     =\lambda\big(\omega_1(u,\widehat u)
+                             -(\lambda^{-1}-\lambda)\big).
+\]
+The right hand condition is invariant under applying the same
+symplectic first jet to both inputs, since $\omega_1$ is the
+first coefficient of their pairing. Apply $g$ to the jets of
+$g^{-1}e,h^{-1}e$. Their marks agree precisely when the jet
+of $g h^{-1}e$ satisfies \eqref{sh:member}. This is
+$g h^{-1}\in L_Q$. In particular the shift by one is forced.
+
+For surjectivity one may prescribe any primitive column over
+each dual number ring by prescribing its nonzero value and
+a derivative with the desired pairing. Elementary symplectic
+matrices take such a column to the first basis vector. Move
+a unit coordinate into the first position, clear the two
+other planes using the paired short-root additions and then
+clear the mate by the long root. A diagonal rescaling on
+the first plane is a product of the two elementary shears.
+Each root parameter lifts to $A$ independently with zero
+parameters at the other places. This produces the required
+$g^{-1}$. The final assertions follow from the double cosets
+$L_Q\qu G/G_\sigma$. Orientations can be transported by the
+vertex types, since the symplectic group preserves them.
+\end{proof}
+
+For the second projection one simply applies $T_Q$ to a
+representative. The condition in Proposition~\ref{sh:odd}
+uses both this reversal and the first projection. Vanishing
+of the first projection alone does not give a cycle of the
+cofiber.
+
+\section{Checks and scope}
+
+The replay uses two independent finite tests.
+For the first take sets of neighbours of sizes $s_1,\ldots,s_d$
+at fixed odd vertices. On their product form the graph of
+one-coordinate steps and the graph of simultaneous steps.
+The following table gives the vertex count, the two incidence
+ranks, the rank of the triangle boundaries, and the rank after
+adjoining the commuting squares. The last column counts paths
+of the form in Theorem~\ref{sh:three}, with one orientation of
+each input edge.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Sizes&Vertices&One&All&Triangles&Both&Paths\\
+\midrule
+$2,2$&4&3&2&0&1&0\\
+$2,2,2$&8&7&4&0&5&0\\
+$2,3$&6&5&5&2&4&6\\
+$3,3$&9&8&8&6&10&36\\
+$3,4$&12&11&11&13&19&108\\
+$3,3,3$&27&26&26&27&55&324\\
+$3,3,4$&36&35&35&51&91&1080\\
+$4,4,4$&64&63&63&144&225&10368\\
+$3,3,3,3$&81&80&80&108&244&2592\\
+$5,5$&25&24&24&60&76&1200\\
+$6,6$&36&35&35&120&145&3600\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the product of four triples has $324$ axis edges
+and the dimension of its cycle space is $324-80=244$.
+Omitting squares leaves $136$ unaccounted for. With only two
+choices in each coordinate the simultaneous graph is a matching.
+This negative control isolates the role of the third neighbour.
+
+The second test enumerates $\SL_2(\mathbb F_p[\epsilon]/\epsilon^2)$
+and classifies the marks \eqref{sh:mark} in size two.
+Every group element is uniquely $(1+\epsilon A)g_0$ with
+$\Tr A=0$ and $g_0\in\SL_2(\mathbb F_p)$. We compare direct
+cancellation of the two pole coefficients with equality of
+the mark to the identity mark. The last column counts subgroup
+elements lost by imposing the unshifted scalar condition
+$\omega(v,v')=0$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$&Elements&Subgroup&Marks&Lost\\
+\midrule
+2&48&8&6&0\\
+3&648&54&12&0\\
+5&15000&500&30&250\\
+7&115248&2058&56&1372\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two smallest fields alone would not have detected this
+error. The incidence and scalar orbit calculations use
+49 rational rank certificates from \cite{re2}. The replay
+reconstructs the matrices with both producers disabled and
+checks rejection after changing a matrix sign. The finite
+tests concern the combinatorics and the first jets. In
+particular they do not assume three-transitivity of
+$\mathrm{PSL}_2$ over every finite field.
+
+\head{Formal scope}
+The Lean files cover integration on graphs with the indicated
+height conditions, extension of characters, linear generation
+and the three-step comparison from their action hypotheses.
+They also cover the relative two by two elimination and
+scaling identities under explicit approximation hypotheses,
+the first-jet identities, and the common-image argument.
+The geometric action, the choices of global lattices, the
+homotopies of the orbit map and the comparison with Quillen
+$K$-theory are mathematical arguments in the manuscripts.
+
+\head{Remaining question}
+One needs to show that the weight-two image of a balanced
+chain vanishes. By Proposition~\ref{sh:odd} one may use only
+cycles which change sign under reversal and whose marked
+coefficients sum to zero over each chamber. The first-jet
+calculation describes the fibres of the latter test. It gives
+no vanishing theorem for their joint kernel. The present
+argument concerns degree four and weight two. It assumes
+no answer for the other degrees and weights.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{products}
+\emph{Polynomial flags and congruence loops on curves},
+companion research manuscript, 30 December 2026,
+especially \S4, included with the source.
+\bibitem{flags}
+\emph{Symplectic flags and the weight-two obstruction for function
+fields of curves}, companion research manuscript, 30 December
+2026, especially \S3, included with the source.
+\bibitem{trees}
+J.-P. Serre, \href{https://doi.org/10.1007/978-3-642-61856-7}
+{\emph{Trees}}, Springer, Chapter II.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}
+\end{document}

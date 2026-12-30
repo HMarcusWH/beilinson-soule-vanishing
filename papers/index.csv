@@ -1,0 +1,28 @@
+topic,description,paper,tex,archive_pdf,guide
+Current question,A minimum of 56 new relations for a fixed 192-pentad input,papers/Fifty-six.pdf,projects/fifty-six/main.tex,projects/fifty-six/main.pdf,projects/fifty-six/README.md
+Current question,"Holonomy, product of local trees and the apartment map",papers/Loop-gluing.pdf,projects/loop-gluing/main.tex,projects/loop-gluing/main.pdf,projects/loop-gluing/README.md
+Current question,Two cancellations and signed lifts in rational weight two,papers/Signed-lifts.pdf,projects/structural-replay-iii/main.tex,projects/structural-replay-iii/main.pdf,projects/structural-replay-iii/README.md
+Rational configurations,Relations between sums of fifteen symbols,papers/Six-tuples.pdf,projects/six-tuples/main.tex,projects/six-tuples/main.pdf,projects/six-tuples/README.md
+Rational configurations,Paired configurations and two permutations,papers/Paired-configurations.pdf,projects/paired-configurations/main.tex,projects/paired-configurations/main.pdf,projects/paired-configurations/README.md
+Rational configurations,Height and independent marked configurations,papers/Height-obstruction.pdf,projects/height-obstruction/main.tex,projects/height-obstruction/main.pdf,projects/height-obstruction/README.md
+Rational configurations,Bounding representatives of norm one,papers/Cubic-bound.pdf,projects/cubic-bound/main.tex,projects/cubic-bound/main.pdf,projects/cubic-bound/README.md
+Rational configurations,Norm-one symbols in weight two,papers/Norm-one-symbols.pdf,projects/norm-one-symbols/main.tex,projects/norm-one-symbols/main.pdf,projects/norm-one-symbols/README.md
+Rational configurations,Projective lifts on enlarged supports,papers/Simultaneous-lifts.pdf,foundation/papers/Simultaneous-lifts/main.tex,foundation/Simultaneous-lifts.pdf,foundation/README.md
+Rational configurations,Two moving letters in a projective complex,papers/Projective-stars.pdf,foundation/papers/Projective-stars/main.tex,foundation/Projective-stars.pdf,foundation/README.md
+Rational configurations,Two rational resolutions and moving symbols,papers/Rational-descent.pdf,foundation/papers/Rational-descent/main.tex,foundation/Rational-descent.pdf,foundation/README.md
+Flags and correspondences,Changing the completion of a symplectic flag,papers/Two-completions.pdf,projects/two-completions/main.tex,projects/two-completions/main.pdf,projects/two-completions/README.md
+Flags and correspondences,A single symplectic correspondence for the curve obstruction,papers/One-correspondence.pdf,projects/one-correspondence/main.tex,projects/one-correspondence/main.pdf,projects/one-correspondence/README.md
+Flags and correspondences,Symplectic flags and the weight-two obstruction,papers/Symplectic-flags.pdf,projects/symplectic-flags/main.tex,projects/symplectic-flags/main.pdf,projects/symplectic-flags/README.md
+Flags and correspondences,Polynomial flags and congruence loops,papers/Polynomial-flags.pdf,projects/polynomial-flags/main.tex,projects/polynomial-flags/main.pdf,projects/polynomial-flags/README.md
+Elliptic geometry,Mixed marked lifts and quartic fillings,papers/Quartic-fillings.pdf,foundation/source/roadmap/mixed-paper/main.tex,foundation/Quartic-fillings.pdf,foundation/README.md
+Elliptic geometry,Finite lifts for marked cubic fibres,papers/Finite-marked-lifts.pdf,foundation/papers/Finite-marked-lifts/main.tex,foundation/Finite-marked-lifts.pdf,foundation/README.md
+Elliptic geometry,Angular corrections on an elliptic curve,papers/Angles-and-reflections.pdf,foundation/papers/Angles-and-reflections/main.tex,foundation/Angles-and-reflections.pdf,foundation/README.md
+Elliptic geometry,Marked pencils and resolutions by rulings,papers/Plane-models.pdf,foundation/papers/Plane-models/main.tex,foundation/Plane-models.pdf,foundation/README.md
+Elliptic geometry,Normal derivatives and cubic inertia,papers/Rational-inertia.pdf,foundation/papers/Rational-inertia/main.tex,foundation/Rational-inertia.pdf,foundation/README.md
+Elliptic geometry,Moving the centre in a marked configuration,papers/Moving-the-centre.pdf,projects/structural-replay-ii/papers/Moving-the-centre.tex,projects/structural-replay-ii/papers/Moving-the-centre.pdf,projects/structural-replay-ii/README.md
+Elliptic geometry,Exterior relations on curve fields,papers/Exterior-relations.pdf,projects/exterior-relations/main.tex,projects/exterior-relations/main.pdf,projects/exterior-relations/README.md
+Elliptic geometry,Exterior relations and the homology of projective patches,papers/Exterior-webs.pdf,foundation/papers/Exterior-webs/main.tex,foundation/Exterior-webs.pdf,foundation/README.md
+Stable algebra and higher weights,Adams weights on stable primitive homology,papers/Stable-weights.pdf,projects/lean-k-theory/paper/main.tex,projects/lean-k-theory/paper/Stable-weights.pdf,projects/lean-k-theory/README.md
+Stable algebra and higher weights,Semisimple detection and a rational function test,papers/Semisimple-detection.pdf,foundation/papers/Semisimple-detection/main.tex,foundation/Semisimple-detection.pdf,foundation/README.md
+Stable algebra and higher weights,Signed words and the rank of a filling,papers/Signed-words-and-finite-rank.pdf,foundation/papers/Signed-words-and-finite-rank/main.tex,foundation/Signed-words-and-finite-rank.pdf,foundation/README.md
+Stable algebra and higher weights,A relative simplex for a rational group cycle,papers/One-relative-simplex.pdf,foundation/papers/One-relative-simplex/main.tex,foundation/One-relative-simplex.pdf,foundation/README.md

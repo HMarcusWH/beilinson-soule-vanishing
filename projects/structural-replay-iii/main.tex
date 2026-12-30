@@ -1,0 +1,1003 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Signed lifts in rational weight two}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\mon}{\operatorname{mon}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={Signed lifts in rational weight two}}
+\begin{document}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}Signed lifts in rational weight two\\[2pt]
+and a complex with two cancellations\par}
+\begin{abstract}
+A configuration of six entries with a trace and a product condition
+has fifteen pair labels. Nine of them, in a suitable order, form a
+three by three array with all line products equal to one. We prove
+a relative lifting theorem for the \emph{individual} distributions
+of those nine labels. Only mass and the first logarithmic moments
+matter when rational coefficients of either sign are allowed.
+An independent argument using four cuts gives a complex computing
+$K_{4+j}^{(2)}$ in which the nine labels and the complementary six
+cancel separately. We give an explicit application to the two
+permutation types in degree four and identify the remaining
+simultaneous lifting condition. Vanishing is not proved.
+\end{abstract}
+
+\section{Setup and results}\label{gr:setup}
+
+Let $E$ be an infinite field. We use rational coefficients.
+For $n\ge0$ put
+\[
+ R_n=E[t_0,\ldots,t_n]_{(t_0,\ldots,t_n)},\quad
+ S_n=R_n[T]/(T^2-T-\textstyle\sum_i t_i),\quad
+ L_n=\{s\in S_n^\times:s\bar s=1\}
+\]
+with $\bar T=1-T$ and the bar fixing $R_n$.
+In degree $-1$ use $R_{-1}=E$, $S_{-1}=E\times E$ with the
+exchange involution and $L_{-1}=E^\times$ via the second component.
+Faces set one $t_i$ to zero and degeneracies replace $t_i$ by
+$t_i+t_{i+1}$. Evaluation at $T=1$ over the closed point will
+be called the endpoint. For $n\ge0$ it gives a surjection
+$\rho:L_n\to E^\times$. Indeed a lift of $s\in E^\times$ is
+\[
+              \frac{1-T+sT}{T+s(1-T)}.
+\]
+At the endpoint level use the identity for $\rho$. A label $w\in L_n$
+is allowed if $\rho(w)\ne1$, equivalently if $1-w$ is a unit.
+
+Write $L=L_n$, and use $A=A_n$ for the free rational space on
+allowed labels with the relations $[w^{-1}]=-[w]$. A configuration
+consists of $x_1,\ldots,x_6,K\in L$, up to rescaling by
+$(x,K)\mapsto(hx,h^2K)$, subject to
+\begin{equation}\label{gr:cfg}
+  \prod x_i=K^3,\qquad
+  \sum x_i=K\sum x_i^{-1},\qquad
+  p_{ij}=x_ix_j/K\text{ allowed for }i<j .
+\end{equation}
+Let $B=B_n$ be the free rational space on ordered configurations,
+and put
+\[
+  \Gamma:B\longrightarrow A,\quad
+  \Gamma(x,K)=\sum_{i<j}[p_{ij}],\qquad Z=\ker\Gamma .
+\]
+Subscript $E$ denotes degree $-1$. The comparison we use from
+\cite[Theorem 1.1]{six} is
+\begin{equation}\label{gr:input}
+ K_{4+j}^{(2)}(E)\cong H_{j-1}(Z_\bullet\longrightarrow Z_E),
+ \qquad j\ge0 .
+\end{equation}
+The right hand side uses the augmented complex, with $Z_E$ in
+degree $-1$. The comparison relies on \cite{norm}. The algebraic
+results below through the proof of the homology equivalence
+do not need the identification with $K$-theory.
+
+Fix an unordered partition of the six positions into two triples,
+called a cut. Let $X$ sum the nine symbols joining the two parts
+and $Y$ the six within the parts. Thus $\Gamma=X+Y$.
+Write $\ell[w]=\log w$ for the canonical map to $L\otimes\QQ$.
+We prove the following results.
+\begin{enumerate}
+\item Above a given endpoint configuration, one can prescribe all
+nine signed distributions across the cut, with mass one in each
+position, exactly when six line sums of logarithmic moments vanish.
+The line order is specified in \S\ref{gr:coordinates}.
+\item In every degree $X(Z)=\ker\ell$. In fact differences between
+permutations suffice. Put $N=\ker X\cap\ker Y$. The inclusion of
+the augmented complexes $N\to Z$ induces an isomorphism on homology.
+\item In the degree-four permutation presentation of \cite{paired}
+all mixed occurrences can be cancelled by taking three lifts of each
+configuration of one type. We specify the remaining terms.
+\end{enumerate}
+The first result controls the nine projections individually. The
+second addresses the homology of their sum, with inversion signs.
+These are different statements.
+
+\section{The nine coordinates of a cut}\label{gr:coordinates}
+
+Write the two triples as $x_1,x_2,x_3$ and $y_1,y_2,y_3$.
+For $\{i,k,l\}=\{1,2,3\}$ put
+\[
+  r_i=x_kx_l/K,\qquad z_i=K/(y_ky_l).
+\]
+Their products agree. With $e=\prod r_i=\prod z_i$, the
+representative obtained by scaling by $x_1x_2x_3/K^2$ is
+\begin{equation}\label{gr:normal}
+        x_i=e/r_i,\qquad y_j=z_j,\qquad K=e .
+\end{equation}
+Substitution gives the equivalent equations
+\begin{equation}\label{gr:two}
+      \prod r_i=\prod z_i,\qquad
+      \prod(1-r_i)=\prod(1-z_i).
+\end{equation}
+Indeed, if $e_d$ denotes the elementary symmetric polynomial of
+degree $d$, the trace says $e_2(r)+e_1(z)=e_1(r)+e_2(z)$.
+In this notation
+\begin{equation}\label{gr:XY}
+  m_{ij}=z_j/r_i,\qquad
+  X=\sum_{i,j}[m_{ij}],\qquad
+  Y=\sum_i[r_i]-\sum_j[z_j].
+\end{equation}
+Every $m_{ij}$ is allowed. Conversely, if all $m_{ij}$ are allowed
+and \eqref{gr:two} holds, no $r_i$ or $z_j$ can have endpoint $1$.
+Otherwise both triples would contain $1$ at the endpoint.
+
+Each perfect matching in the bipartite graph has label product
+one. Order the nine entries by the intersection of an even
+matching with an odd one. For clarity write the ordinary matrix
+and the reordered array side by side,
+\begin{equation}\label{gr:latin}
+ \begin{pmatrix}a&b&c\\d&e'&f\\g&h&i\end{pmatrix}
+ \quad\longmapsto\quad
+ \begin{pmatrix} e' & a & i\\ g & f & b\\ c & h & d\end{pmatrix}.
+\end{equation}
+Thus all rows and columns on the right have product one. The letter
+$e'$ in this display stands for $m_{22}$.
+
+\begin{lemma}\label{gr:match}
+Over a commutative group the arrays with these six line products
+equal to one are exactly the arrays $m_{ij}=Z_j/R_i$ with
+$\prod R_i=\prod Z_j$. The two triples are unique up to a common
+factor.
+\end{lemma}
+\begin{proof}
+Two perfect matchings with one entry in common give a vanishing
+multiplicative minor on the other four entries. All such minors
+occur. Take
+\[
+ R_1=1,\quad R_i=m_{11}/m_{i1},\quad Z_j=m_{1j}.
+\]
+The minor identities give all nine ratios, and any matching gives
+the product identity. Choosing $R_1$ determines the six entries.
+\end{proof}
+
+\begin{prop}\label{gr:grid}
+Fix an endpoint configuration. In any degree $n\ge0$, lifting the
+configuration is equivalent, by a bijection, to lifting the nine
+entries of the right array of \eqref{gr:latin} in $L_n$ subject
+only to the six line products.
+\end{prop}
+\begin{proof}
+Take $R,Z$ from the lemma and write $d=e_1(R)-e_1(Z)$,
+$d'=e_2(R)-e_2(Z)$ and $p=\prod R_i=\prod Z_i$. For
+$r=qR$, $z=qZ$ the complementary product equation is equivalent
+to $d=qd'$ for $q$ a unit. At the endpoint we already have a
+solution. If either difference vanishes there, both do. The two
+monic cubics with these triples as roots would coincide, contradicting
+the allowedness of all nine ratios. Thus $d$ and $d'$ are nonzero at
+the endpoint. Since $\bar d=d'/p$ and $\overline{d'}=d/p$ they are
+also nonzero at the other closed point. They are units of $S_n$,
+and $q=d/d'$ is the unique solution. It satisfies $\bar q=q^{-1}$
+and has the required endpoint. Equation~\eqref{gr:normal} recovers
+the configuration. The construction is compatible with faces.
+\end{proof}
+
+\begin{cor}\label{gr:twoRows}
+Choose any two disjoint perfect matchings of the complete graph
+on the six entries. Prescribe lifts of both triples of labels,
+requiring the product in each triple to be one. There is a unique
+lift of the configuration with these labels.
+\end{cor}
+\begin{proof}
+The union of the matchings is a six-cycle and has a unique unordered
+bipartition. The two matchings differ by a three-cycle. Hence they
+occur on two parallel lines of \eqref{gr:latin}. Each entry of the
+remaining line is forced by a perpendicular line product. The
+remaining line has product one, so Proposition~\ref{gr:grid} applies.
+\end{proof}
+
+\section{Prescribing nine signed distributions}\label{gr:marginal}
+
+For an endpoint $a$ let a distribution on its lifts mean a
+finitely supported rational linear combination of the \emph{actual}
+lifts, before identifying inverses. Its mass is the sum of its
+coefficients. The moment of $M=\sum c_w\{w\}$ is
+$\ell M=\sum c_w\log w$. We allow negative coefficients.
+
+\begin{thm}\label{gr:marginalthm}
+Fix a configuration over $E$, a cut and a degree $n\ge0$. At each
+of the nine positions choose a distribution of mass one on
+the lifts of its label. There is a distribution of mass one on
+configuration lifts inducing these nine distributions individually
+if and only if the moments add to zero on every row and column of
+the reordered array \eqref{gr:latin}.
+\end{thm}
+\begin{proof}
+Necessity follows from the line products. Choose a base lift.
+For instance lift the upper left two by two block and use the
+line products to complete the array. Proposition~\ref{gr:grid}
+applies. Divide each entry by the corresponding base value.
+Now write $G=\ker\rho$ additively. Lifts correspond to arrays
+in $G$ with all row and column sums zero. The moment conditions
+after translation hold in $G\otimes\QQ$ by exactness of rationalization.
+
+Start with the point mass on the zero array. A rectangle has
+entries $g,-g,-g,g$ in its four corners, in reading order, and
+zero elsewhere. Add rational multiples of the difference of the
+point masses on a rectangle and on the zero array. By using
+row three and column three as the second indices, we can set
+the moments at the upper left two by two block arbitrarily.
+The line equations then force agreement at every other cell.
+
+The remaining errors in a single cell have both mass and moment
+zero. These errors are spanned by
+\begin{equation}\label{gr:quad}
+       \{x+y\}-\{x\}-\{y\}+\{0\},\qquad x,y\in G .
+\end{equation}
+Indeed, modulo these relations the assignment $x\mapsto\{x\}-\{0\}$
+is additive. Its rational extension inverts the moment map on the
+mass-zero quotient. This proof includes groups with torsion.
+
+Choose two rectangles $U,V$ meeting only at the given cell, with
+entries $x,y$ there. Use the two other rows and two other columns,
+one of each for each rectangle. The signed measure
+\[
+           \{U+V\}-\{U\}-\{V\}+\{0\}
+\]
+has marginal \eqref{gr:quad} at that cell and vanishes at all
+others. Correct all nine errors this way and translate back.
+\end{proof}
+
+\begin{cor}\label{gr:average}
+For any $z\in Z_E$ there is $b\in B_0$ above $z$ with a choice
+of cut on each summand such that the sum of all the cross symbols
+is zero in $A_0$. Its remaining within-part symbols have sum zero
+at the endpoint.
+\end{cor}
+\begin{proof}
+Choose a linear section $\sigma:E^\times\otimes\QQ\to L_0\otimes\QQ$
+of evaluation. For each endpoint $a$ choose a distribution $M_a$
+of mass one and moment $\sigma(\log a)$. To do this start with
+any lift $w$ and add a combination of $\{gw\}-\{w\}$ with
+$g\in\ker\rho$. Symmetrizing with the inverse distribution for
+$a^{-1}$ gives $M_{a^{-1}}=(\text{inversion})_* M_a$, including
+when $a=a^{-1}$.
+
+Lift each term for each of the ten cuts using Theorem~\ref{gr:marginalthm}
+and these distributions. The moment conditions follow by linearity
+of $\sigma$. Keep the original order of positions and average.
+A given edge occurs across exactly six cuts, since one chooses
+two of the four other vertices to join a specified endpoint of
+that edge. The cross contribution is therefore the linear
+substitution $[a]\mapsto [M_a]$ applied to $\tfrac35\Gamma z=0$.
+The assertion about the remaining symbols follows by evaluation.
+\end{proof}
+
+This construction uses cuts that can vary from one summand to the
+next. In \S\ref{gr:separate} we will fix the cut on the entire
+complex. In either version, the remaining symbols can depend on
+the joint distribution, even when every prescribed marginal is
+held fixed.
+
+\section{Controlling the six other moments}\label{gr:seven}
+
+Here is a further correction in which two of the nine distributions
+may change. Let $\fmk=(t_0,\dots,t_n)$, $I=\fmk S_n$ and
+$L[j]=L_n\cap(1+I^j)$, for $n\ge0$. Fix a cut and the ordinary
+order of \eqref{gr:XY}. An elementary change multiplies $R_1,Z_1$
+by the same $t\in L[1]$ in the coordinates of Lemma~\ref{gr:match}.
+Write $C(t)$ for the resulting configuration obtained by the unique
+rescaling, so $C(1)=C$. The four changed cross positions are
+$12,13,21,31$, where $ij$ now denotes the entry $m_{ij}$.
+
+\begin{thm}\label{gr:sevenThm}
+Fix any endpoint configuration. For every $g\in L[2]$ there is
+a signed combination of lifts of mass zero such that
+\begin{enumerate}
+\item the marginal distributions vanish in all cross positions
+except possibly $13$ and $21$,
+\item all nine cross moments vanish,
+\item the three $r_i$ and the three $z_j$ each have moment
+$\log g$ in the combination.
+\end{enumerate}
+In the third assertion $z_j$ is the reciprocal of the actual
+within-part label. Permuting indices permits any two exceptional
+cross positions in different ordinary rows and columns. In
+particular one may keep the full joint distribution of the
+three diagonal entries as well as seven individual distributions.
+\end{thm}
+
+\begin{proof}
+\emph{The parameter of a change.}
+Use $R_1=1$, $Z_1=s$ and the other notation of
+Proposition~\ref{gr:grid}. Let $c=(1-s)/d$ and
+$\eps(w)=w/\bar w$ for $w\in S_n^\times$. Under the elementary
+change $p$ goes to $tp$ and $d$ to $d(1+c(t-1))$. Since
+$q=d/(p\bar d)$, the ratio of the two scales is
+\begin{equation}\label{gr:mobius}
+          q(t)/q(1)=t^{-1}\eps(1+c(t-1)).
+\end{equation}
+All denominators are units by the endpoint test.
+
+\emph{Moving $c$ while fixing $m_{12},m_{31}$.}
+Write
+\[
+ R=(1,au,buv),\qquad Z=(uv,a,bu).
+\]
+These coordinates are general. Indeed $a=Z_2$, $u=R_2/Z_2$,
+$v=R_3/Z_3$ and $b=Z_3/u$. Thus $m_{12}=a$,
+$m_{31}=b^{-1}$. The allowed ratios give that $1-u$, $1-v$,
+$1-uv$ and $a-b$ are units. Put $k=(u-1)/(uv-1)$. Directly,
+\begin{equation}\label{gr:param}
+ \bar k=vk,\quad 1-\bar k=(1-k)/u,\quad
+ d=(1-uv)(1-ak-b(1-k)),\quad
+ c^{-1}=1-ak-b(1-k).
+\end{equation}
+Given any $c'\equiv c\bmod I$ define
+\[
+ k'=\frac{1-b-(c')^{-1}}{a-b},\qquad
+ u'=\frac{1-k'}{1-\bar k'},\qquad v'=\frac{\bar k'}{k'} .
+\]
+These are defined because $k$ and $1-k$ are units.
+They agree with $k,u,v$ modulo $I$, and $u',v'\in L_n$.
+The relation $u'-1=k'(u'v'-1)$ proves the inverse identity.
+By \eqref{gr:param} the new pair of triples gives the desired
+$c'$ while fixing $a,b$. All tests on ratios persist. Denote the
+new configuration by $C'$.
+
+\emph{A difference of four lifts.}
+Form
+\begin{equation}\label{gr:fourdiff}
+      \{C'(t)\}-\{C'\}-\{C(t)\}+\{C\}.
+\end{equation}
+Five cross positions are fixed in the two individual changes.
+At positions $12,31$ the changes are identical and cancel.
+At positions $13,21$ multiplication by $t^{-1},t$ respectively
+also cancels in the first moments. The diagonal is fixed pointwise
+in each change. The relative factors $t$ at $R_1,Z_1$ cancel in the
+moments. Thus all six remaining moments are
+\[
+          \log\eps\left(\frac{1+c'(t-1)}{1+c(t-1)}\right).
+\]
+For $w\in I$ take $c'=c+w(1+c(t-1))$. This gives the common
+moment $\log\eps(1+w(t-1))$.
+
+\emph{Exhaustion.}
+For each index $i$ we may take
+$t=\eps(1+t_iT)$, since $t-1=t_i(T-\bar T)/(1+t_i\bar T)$.
+The factor multiplying $t_i$ is a unit, including in characteristic
+two. Every element of $1+I^2$ is a product of elements
+$1+w_i t_i$ with $w_i\in I$. To see this, expand its difference
+from $1$ as $\sum w_i t_i$ and take successive ratios of one
+plus the partial sums. Finally $L[2]=\eps(1+I^2)$. For the reverse
+inclusion in this equality take $g\in L[2]$ and observe that
+$T+g(1-T)=1+(g-1)(1-T)$ has ratio to its conjugate equal to $g$.
+Adding the resulting differences \eqref{gr:fourdiff} proves the
+claim.
+\end{proof}
+
+\begin{cor}\label{gr:joint}
+Fix an endpoint and prescribe the joint distribution of the
+three entries on one matching, with mass one and with matching
+product one on every term. Suppose that all three marginal moments
+agree with a rational linear section $\sigma$ of evaluation applied
+to the endpoint logarithms. Suppose moreover that all entries
+of the distribution are constant modulo $I^2$ on the two branches
+and that $\sigma$ has image in the rational span of such lifts.
+Then all fifteen moments may be prescribed by $\sigma$ while
+retaining this joint distribution.
+\end{cor}
+\begin{proof}
+Here being constant modulo $I^2$ means having constant value on each
+of the two factors over $R_n/\fmk^2$. The splitting follows by
+lifting the two simple roots of $T^2-T$ across a square-zero ideal,
+or by using $T=-\sum t_i$ and $T=1+\sum t_i$ there.
+The subgroup $L^{\mathrm{flat}}$ of these lifts surjects to
+$E^\times$. Choose the two constant values $1,a$ on the two
+factors, lift to a unit, and take its ratio to its conjugate.
+Hence the required sections exist.
+
+Arrange the prescribed matching on the diagonal of the ordinary
+matrix. Choose another disjoint matching. Lift its first two
+entries by distributions on $L^{\mathrm{flat}}$ with the required
+moments, independently, and take the reciprocal product on the
+third. Such distributions are obtained as in
+Corollary~\ref{gr:average}, now inside $L^{\mathrm{flat}}$.
+Combine independently with the prescribed matching and use
+Corollary~\ref{gr:twoRows}. All nine cross moments then agree
+with $\sigma$. The resulting lifts are constant modulo $I^2$ by
+the rational formulas of Proposition~\ref{gr:grid}.
+
+By the ratio identities the discrepancies for the six entries
+$r_i,z_j$ coincide. They lie in the kernel of evaluation on
+$L^{\mathrm{flat}}\otimes\QQ$, which is $L[2]\otimes\QQ$.
+Apply rational multiples of Theorem~\ref{gr:sevenThm} to correct
+them, keeping the diagonal joint distribution. The resulting
+distribution need no longer be supported on flat lifts.
+\end{proof}
+
+\section{Separating the two cancellations}\label{gr:separate}
+
+We now fix one cut for the entire complex. For a configuration
+$C$ the permutations of its six vertices leave $\Gamma C$
+unchanged, but change which nine edges supply $X$. Write $P$
+for the space spanned by $C-\pi C$ with $\pi\in\sn_6$.
+All the following statements include degree $-1$.
+
+\begin{lemma}\label{gr:rectangle}
+In the quotient $A/X(P)$ write $F(w)$ for the class of $[w]$.
+For any four allowed elements $a,b,c,d\in L$ with $ad=bc$
+and $bc$ allowed,
+\[
+                  F(a)+F(d)=F(b)+F(c).
+\]
+\end{lemma}
+\begin{proof}
+First realize the given rectangle in the ordinary matrix of a cut.
+Take
+\[
+             R=(1,a/c,t),\qquad Z=(a,b,t/(bc)).
+\]
+Their products agree. The upper left block is
+$\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$.
+The bottom right entry is $1/(bc)$, hence allowed. Avoid finitely
+many values of $\rho(t)$ to make all remaining ratios allowed.
+The two differences of elementary symmetric functions are
+\[
+  1+a/c-a-b+t(1-1/(bc)),\qquad
+  a/c-ab+t(1+a/c-1/b-1/c).
+\]
+The coefficient of $t$ in the first and the constant term of
+the second are nonzero at the endpoint. Thus we can avoid the
+zeros of both. The scaling formula of Proposition~\ref{gr:grid}
+then works, since the two differences are conjugate up to a unit.
+This also gives a configuration directly in degree $-1$.
+
+Denote the two left vertices of the rectangle by $i,j$, the two
+right ones by $k,l$, and one remaining vertex by $r$. Write $X_{ijk}$
+for the sum across the cut with $\{i,j,k\}$ on one side. Counting
+edges gives the identity in $A$
+\begin{equation}\label{gr:cuts}
+  X_{ril}+X_{rjk}-X_{rik}-X_{rjl}
+   =2([p_{ik}]+[p_{jl}]-[p_{il}]-[p_{jk}]).
+\end{equation}
+The left side belongs to $X(P)$, since each cut can be obtained
+by reordering the same configuration. Divide by two.
+\end{proof}
+
+\begin{thm}\label{gr:kernel}
+One has $X(P)=X(Z)=X(B)=\ker\ell$.
+\end{thm}
+\begin{proof}
+The inclusions from the left follow from $P\subset Z\subset B$
+and the line products. For $s\in L$ and any $a$ with $a,sa$
+allowed, set $\psi(s)=F(sa)-F(a)$. If $b,sb$ are allowed, we can
+compare $a,b$ by Lemma~\ref{gr:rectangle} when $sab$ is allowed.
+Otherwise take a third choice $h$ such that $h,sh,sah,sbh$ are
+allowed and compare both to $h$. All these choices omit only finitely
+many residues. Thus $\psi$ is well-defined. Choosing $h,th,sth$
+allowed and telescoping gives $\psi(st)=\psi(s)+\psi(t)$.
+For allowed $a,b$ one has
+\[
+       \psi(b)-\psi(a)=\psi(b/a)=F(b)-F(a).
+\]
+Taking $b=a^{-1}$ and using both inversion signs gives
+$\psi(a)=F(a)$. Hence the linear extension of $\psi$ inverts the
+map $A/X(P)\to L\otimes\QQ$ induced by $\ell$. Surjectivity follows
+also by writing every unit as a ratio of two allowed units.
+\end{proof}
+
+\begin{thm}\label{gr:homology}
+Let $M=\ker X$ and $N=\ker X\cap\ker Y$. The augmented complex
+of $M$ is exact, and the inclusion $N\to Z$ is a homology
+equivalence of augmented complexes. Consequently, subject to
+\eqref{gr:input}, for all $j\ge0$ one has
+\[
+       K_{4+j}^{(2)}(E)\cong H_{j-1}(N_\bullet\longrightarrow N_E).
+\]
+In particular $K_4^{(2)}(E)\cong N_E/\rho N_0$.
+\end{thm}
+\begin{proof}
+The augmented complexes of $A$, $B$ and $L\otimes\QQ$ are exact.
+Here is a reminder of the input from \cite[\S4]{six}. Simplicial
+units of the two rings fill compatible boundaries over any given
+augmentation. For $R_n$ lift the faces successively, correcting by
+a multiple of the product of the preceding coordinates. Indeed
+the residual error on the new face belongs to each earlier
+coordinate ideal, whose intersection is their product in the
+localized polynomial ring. Use the basis $1,T$ for $S_n$. Any
+such lift of units is a unit by the closed-point test. Pass to
+$L$ by the degreewise exact sequence
+\[
+       1\longrightarrow R_n^\times\longrightarrow S_n^\times
+         \xrightarrow{\eps}L_n\longrightarrow1 ,
+\]
+where the ratio preimage of $w$ can be taken to be $T+w(1-T)$.
+For the underlying sets of $L$, compatible faces over a point
+may also be filled by first taking those explicit preimages.
+They are compatible and fill in $S^\times$. For allowed entries
+the test depends only on the common endpoint. Free rational
+chains on a set with these boundary fillers are augmented exact
+by inductively coning each generator. For $A$ take the minus
+summand for inversion. For $B$ use Proposition~\ref{gr:grid}
+and fill the upper left two by two block in the reordered array.
+
+Since $\ell$ is surjective, its augmented kernel is exact.
+Theorem~\ref{gr:kernel} yields two short exact sequences of
+augmented complexes,
+\[
+ 0\longrightarrow M\longrightarrow B\xrightarrow{X}\ker\ell\longrightarrow0,
+ \qquad
+ 0\longrightarrow N\longrightarrow Z\xrightarrow{X}\ker\ell\longrightarrow0 .
+\]
+Apply the two long exact sequences in homology.
+\end{proof}
+
+\begin{cor}\label{gr:resid}
+For every $z\in N_E$ choose $m\in M_0$ with $\rho m=z$.
+The remaining obstruction is the class
+\[
+            Ym\quad\bmod\quad Y(\ker(M_0\to M_E)).
+\]
+It vanishes exactly when $z$ lifts to $N_0$.
+\end{cor}
+\begin{proof}
+Existence follows from augmented exactness of $M$. Two choices
+differ by an element of the indicated kernel. A correction inside
+this kernel kills $Ym$ exactly when the corrected element is in
+$N_0$.
+\end{proof}
+There is no uniform bound on the number of auxiliary configurations
+in this criterion. Requiring a lift on the original support alone
+would strengthen it.
+
+\section{Two permutation types in degree four}\label{gr:perms}
+
+Here we use the degree-four presentation of \cite{paired}.
+We give the finite bookkeeping in detail to make the distinction
+between occurrences and labels explicit.
+
+Take normalized pentads $P=(\infty,0,1,u,v)$. Let $\sum n_P P$
+be the normalized fully alternating average of a projective
+pentad cycle. It satisfies
+\[
+ n_{Pg}=\sgn(g)n_P,\qquad
+ \sum_P n_P H(P\text{ with position }j\text{ deleted})=0
+\]
+for each $j$ and every function $H$ of the ordered projective
+quadruple. Here $Pg$ is reordered by the word $g$ and renormalized.
+The second identity follows by projecting the boundary of the
+alternating chain to ordered quadruples. The five signed deletion
+images are equal, and the alternating projection splits oriented
+coinvariants over $\QQ$. By the open support result of \cite{paired}
+we impose all the allowedness tests below including all reorderings.
+
+Use $\pi_4=13240$ and $\pi_{23}=13402$ in word notation on
+$\{0,\ldots,4\}$. These are conjugates of permutations of cycle
+types $(4,1)$ and $(2,3)$. For clarity we specify the formulas
+from \cite{height} that produce the ordered configuration $C_t(Pg)$
+with $t=4,23$. Use formal signed monomials in $U,V,C,D,W$
+specializing to $u,v,1-u,1-v,u-v$. Set
+\[
+ D_{0i}=1\ (i>0),\quad
+ (D_{21},D_{31},D_{41},D_{32},D_{42},D_{43})=(1,U,V,-C,-D,-W),
+ \quad D_{ji}=-D_{ij}.
+\]
+For $g=\alpha\beta\gamma ij$ put
+\[
+ F_g=(f(i),f(j),h(i),h(j),w),\quad
+ f(i)=\frac{D_{i\beta}D_{\gamma\alpha}}{D_{i\alpha}D_{\gamma\beta}},
+ \quad h(i)=\frac{D_{i\gamma}D_{\beta\alpha}}{D_{i\alpha}D_{\beta\gamma}},
+ \quad w=\frac{D_{ij}D_{\gamma\alpha}D_{\beta\alpha}}
+ {D_{i\alpha}D_{j\alpha}D_{\gamma\beta}} .
+\]
+Define $(a,d,b,c,e)=F_{g\pi_t}/F_g$ coordinatewise and take
+\begin{equation}\label{gr:five}
+ x=(a,c,acb/e,acd/e,bd/e,bd),\qquad K=acbd/e .
+\end{equation}
+The ratios are the coordinates of the normalized pentads.
+At specialization these are the configurations of \cite[\S2]{six}.
+One may check the trace by substituting the specialized ratios in
+$(e-bd)(a+c)+(ac-e)(b+d)+(bd-ac)(1+e)=0$.
+
+For a concrete configuration $C$ over $E$ let $[C]_{\cH}$ denote
+the class of $\Gamma$ of any lift in the symbol space
+$\cH=H_0D_\bullet$ of \cite{norm}, where $D_n$ is the kernel of
+$[w]\mapsto\log\norm(1-w)\otimes\log w$ and $\norm w=w\bar w$.
+Independence follows by lifting two faces of a simplex, as in
+the proof of Theorem~\ref{gr:homology}. A mass-one distribution of
+lifts is equally valid. The formula from \cite{paired} states that
+\begin{equation}\label{gr:J}
+      4J=\sum_P n_P\big([C_4(P)]_{\cH}-2[C_{23}(P)]_{\cH}\big)
+\end{equation}
+runs through four times a surjection to $K_4^{(2)}(E)$
+as the cycle varies. Conjugate choices give the same formula
+because reordering the two pentads simultaneously acts by the
+orientation sign.
+
+\subsection{The incidence calculation}
+
+The following fifteen single-face labels are grouped into triples
+with $0\le i\le4$,
+\begin{align*}
+ (m_{i1},m_{i2},m_{i3}) &=(X_i,1/Y_i,-Y_i/X_i),\\
+ (X_i,Y_i)_{i=0}^4 &=
+ \left(\left(\frac{UD}{VC},\frac{-W}{VC}\right),
+       \left(\frac DC,\frac{-W}C\right),
+       \left(\frac VU,\frac WU\right),(V,D),(U,C)\right).
+\end{align*}
+Form the following list, with signs and multiplicities,
+\[
+   \frac18\sum_{g\in\sn_5}\sgn(g)\big(C_4(Pg)-2 C_{23}(Pg)\big).
+\]
+Here and below we may replace a term by any vertex reordering,
+or by minus the simultaneous inversion of a reordering. Both
+operations can be undone on lifts and preserve the signed symbol
+sum. In particular any difference from such a replacement is a
+liftable endpoint relation. Group the terms using these conventions,
+retaining the first word in lexicographic order for each orbit.
+
+\begin{lemma}\label{gr:finite}
+The grouped list has the following incidence data.
+\begin{enumerate}
+\item There are fifteen configurations of type $4$ with coefficient
+$\sgn(g)$ and ten of type $23$ with coefficient $-3\sgn(g)$.
+The latter are indexed by the unordered pairs
+$\{g(2),g(4)\}$ of deletion indices.
+\item In each type $4$ there is a matching of three labels
+$-m^r,-m^r,m^{-2r}$ with $r=\pm1$ and $m=m_{g(2),a}$.
+The twelve others are called mixed. There are sixty mixed
+monomials up to inversion, each occurring three times in type $4$.
+\item In each type $23$ the six mixed positions are two disjoint
+matchings. Each such matching can be found as a matching in
+each of three configurations of type $4$, up to reordering and
+simultaneous inversion. Their three indices $g_4(2)$ exhaust the
+complement of the indexing pair. Split the coefficient into
+three copies of coefficient $-\sgn(g)$, indexed by this complement.
+For each copy and each mixed matching use the type $4$ partner
+with the same index. This pairs all $180$ mixed positions on
+each side exactly once, with cancelling signs.
+\item Use the unique cut of the two matchings. The third parallel
+line of the array has three single-face labels, called bridges.
+The six within-part labels are also single-face labels, in both
+cases allowing reciprocals. Put $s_i=(-1)^i$. For each $m=m_{ia}$
+the signed totals, after inversion in the symbol space, are
+\[
+ \begin{array}{lrrr}
+  \toprule
+   & [m]&[-m]&[m^2]\\\midrule
+  \text{type }4\text{ matching}&0&-2s_i&s_i\\
+  \text{bridges}&6s_i&0&0\\
+  \text{within parts}&12s_i&0&0\\\bottomrule
+ \end{array}
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are finite identities of signed exponent vectors. Here
+is a reproducible enumeration. For each of the $240$ words with
+type, form all fifteen labels in \eqref{gr:five}. Index a list by
+the smaller of its sorted list and its sorted reciprocal list,
+including multiplicities. For every repeated key match its six
+stars of five incident labels with those of the first word,
+inverting as necessary. The stars are distinct in each list.
+Check the induced vertex permutation on all edges and compare
+its inversion sign with the ratio of the two word signs.
+The respective counts per key are $8$ and $12$.
+
+In the type $4$ lists look up the signed first and second powers,
+including negative exponents, of each $m_{ia}$. Retain the other
+entries in a dictionary keyed by a label up to inversion, with
+each occurrence, power sign and position stored separately.
+For each type $23$ list scan the fifteen matchings and retain
+those whose three entries occur in the dictionary. For each of
+the two retained matchings take the three dictionary lists
+and group each by the index $g_4(2)$. At a fixed index the
+three occurrences have a common partner, the same inversion sign
+and form a perfect matching. The partner sign times the inversion
+sign is $\sgn(g)$. The resulting $30$ pairs of triples have
+$180$ distinct partner positions. For the residual counts add
+the word coefficient times the sign of the exponent for each
+key $(i,a,\text{sign},|\text{exponent}|)$.
+
+The functions \mcode{reorder}, \mcode{split\_labels} and
+\mcode{assignment} in \mcode{grids.py} perform these steps.
+For example for $g=01234$ the two mixed matchings on vertices
+numbered from zero are $(02,15,34)$ and $(03,14,25)$.
+The third is $(01,24,35)$. For the copy at index $0$ their
+partners have zero-based list indices $13,14$, both with
+inversion. The calculation uses formal monomials throughout,
+so specializations with coinciding labels require no split into
+further cases.
+\end{proof}
+
+\subsection{Cancelling mixed positions and bridges}
+
+\begin{thm}\label{gr:mainapp}
+For each ordered $P$ in the alternating support there is a mass-one
+distribution $W_P$ on lifts of $C_{23}(P)$. Let $\mu_j(P)$ be
+its distribution on the edge at position $j$, using lexicographic
+order on the fifteen edges numbered from zero. The six within-part
+positions are $D=\{3,4,5,6,9,14\}$. The distributions can be chosen
+so that
+\begin{equation}\label{gr:one}
+    J=-3\left[\sum_P n_P[\mu_j(P)]\right]_{\cH}
+           \qquad\text{for every }j\in D .
+\end{equation}
+Here $[\mu]$ denotes the image in $A_0$. The inner sum belongs to
+$D_0$ and has zero evaluation. The construction permits arbitrary
+choices of the joint extensions in Theorem~\ref{gr:marginalthm}
+followed by a specified symmetry average.
+\end{thm}
+
+\begin{proof}
+Choose $\sigma$ as in Corollary~\ref{gr:joint}. For each value
+$m$ of a single-face label choose a distribution of mass one
+on flat lifts with log moment $\sigma(\log m)$, depending just
+on that value. At the matching of each type $4$ use the joint
+distribution of $-w^r,-w^r,w^{-2r}$ from the chosen lift
+distribution of $m$. It has product one termwise. Its moments
+are correct since $-1$ is torsion. Apply Corollary~\ref{gr:joint}
+to the configuration of type $4$, obtaining all fifteen moments
+from $\sigma$.
+
+On each of the thirty copies of type $23$ prescribe the six
+individual mixed distributions from their partners, using
+reciprocals as dictated by the incidence calculation. For each
+bridge prescribe the chosen flat distribution of its single-face
+label, inverted for a reciprocal. All nine moments agree with
+$\sigma$, so Theorem~\ref{gr:marginalthm} gives a joint extension.
+The same type $4$ can supply several different matchings to
+different copies. This requires only marginal agreement, even
+if the joint extensions are mutually incompatible as marked lifts.
+
+Now sum over $P$ with coefficients $n_P$. Mixed terms cancel
+position by position. The three exceptional terms of type $4$
+and the bridges cancel separately in $A_0$, since the table of
+Lemma~\ref{gr:finite} gives functions of single ordered
+deletions for each of the two totals. We have used the sum
+of $120$ reorderings divided by eight. Its class by
+\eqref{gr:J} is $60J$. For each of the ten representatives $g$
+of type $23$ change variables from $P$ to $Q=Pg$. Since
+$n_P\sgn(g)=n_Q$, the coefficient per copy becomes $-n_Q$.
+All the remaining terms have the same set $D$ of positions
+in the ordered formula \eqref{gr:five}. Average the thirty
+distributions now lying over $C_{23}(Q)$ to get $W_Q^0$.
+If $Y_D$ sums the six actual edge symbols in $D$, the result is
+\begin{equation}\label{gr:six}
+      60J=\left[-30\sum_Q n_Q Y_D(W_Q^0)\right]_{\cH}.
+\end{equation}
+The chain inside the brackets lies in $D_0$ because before
+cancellation it is the image of full configurations. Its evaluation
+is zero by the last row of the table.
+
+Finally let $H\subset\sn_5$ preserve $\{2,4\}$ as a set.
+For $h\in H$ the incidence calculation identifies $C_{23}(Qh)$
+with $C_{23}(Q)$ by a vertex permutation and, for odd $h$,
+simultaneous inversion. Apply the same transformation to carry
+lifts back to $C_{23}(Q)$. Average the images of $W^0_{Qh}$ over
+$h\in H$ to define $W_Q$. For any fixed $j\in D$, each of the
+six positions appears twice as its preimage among these twelve
+permutations. This last finite check uses the stars in the proof
+of Lemma~\ref{gr:finite} and is implemented by \mcode{symmetry}.
+For each $h$, change variables in the sum over $Q$. Inversion
+in the symbol cancels the sign of the coefficient. Thus already
+in $A_0$ one has
+\[
+           \sum_Q n_Q[\mu_j(Q)]
+             =\frac16\sum_Q n_Q Y_D(W_Q^0).
+\]
+Equation~\eqref{gr:six} gives \eqref{gr:one}.
+\end{proof}
+
+\head{Scope of the reduction}
+It would suffice to arrange that the distinguished signed marginal
+in \eqref{gr:one} sums to zero, or more generally is a boundary
+in $D_\bullet$. It is a marginal \emph{after} averaging. Prescribing
+one position on the unaveraged distributions does not prescribe
+this sum. The within-part entries depend on the common scale
+$q=d/d'$, so the nine prescribed distributions by themselves do
+not determine it. No step requires that a triangle have product
+$-1$ on a lift. Such a restriction would conflict with the generic
+obstruction in \cite{height}.
+
+\section{An explicit change of all six moments}
+
+Over $\QQ$ in degree zero put $s=T^2-T$ and
+$\lambda(a)=(1-T+aT)/(T+a(1-T))$. Start at
+\[
+ R=(1,2,3),\qquad Z=(4,5,3/10).
+\]
+Here $d=-33/10$, $d'=-117/10$, so the endpoint scale is $11/39$.
+Lift the first five entries in the displayed order by $\lambda$ and
+put $Z_3=R_2R_3/(Z_1Z_2)$. This last rule is essential, since
+$\lambda$ need not be multiplicative. Set
+\[
+ t=\eps(1+sT),\qquad w=\frac{sT(1+s\bar T)}{T-\bar T},\qquad
+ g=\eps(1+s^2T).
+\]
+The goal is to change each of the six moments by the nonzero
+$\log g$. Indeed $g$ is nonconstant and hence has infinite order.
+Obtain $c=(1-Z_1)/d$ from the lifted data. With $a=Z_2$,
+$u=R_2/Z_2$, $b=Z_3/u$, put
+\[
+ c'=c+w(1+c(t-1)),\quad k'=(1-b-1/c')/(a-b),\quad
+ u'=\eps(1-k'),\quad v'=1/\eps(k').
+\]
+All operations are on rational functions. The second starting
+configuration is recovered from $(1,au',bu'v')$ and
+$(u'v',a,bu')$ by rescaling. Apply the elementary change to
+each starting configuration. Since $w(t-1)=s^2T$, the four
+terms of \eqref{gr:fourdiff} give precisely the stated shift.
+Only positions $13$ and $21$ can have a nonzero change of marginal
+distribution across the cut.
+
+\section{Verification and scope}
+
+The accompanying project formalizes the additive matching and
+reconstruction identities, the scale and trace computations, the
+signed marginal theorem including finitely supported rational
+measures, and the coordinate identities for the scale correction.
+The theorem \mcode{joint\_iff} quantifies over all additive maps
+to rational vector spaces to express a vanishing logarithmic
+moment. The quotient by second differences is itself an allowed
+test space. The formalization also checks the four-cut identity,
+removal of the exceptional product in the partial addition law,
+and the linear steps for moving cycles and their witnesses.
+Instantiation in the two-point rings, the finite permutation
+enumeration, the homology comparisons and \eqref{gr:one} are
+arguments on paper or in the separate replay.
+
+The exact linear calculations use \cite{re2}. The cross incidence
+matrix has rank ten, the differences of cuts have rank nine,
+and the six line equations on a cut have rank five. Over
+$[-k,k]\subset\Z$, remove the zero coordinate in each mass-zero
+marginal. The rectangle and second-difference construction has
+rank $18k-5$ for $k=1,2,3,5,8,13$ in the replay. The marginal
+theorem is proved without an interval bound. The replay also
+checks the matching allocation and the three orbits of the
+stabilizer. Separate split-algebra tests evaluate the scale changes
+over fields of orders $13,16,19,23$. They test formulas at admissible
+pairs of values. They give no interpolation result for rational
+functions.
+
+The outstanding statement in degree four is exactly
+$N_E=\rho N_0$ by Theorem~\ref{gr:homology} and the earlier
+comparison. Positive homology of the augmented complex remains
+to be controlled as well. These reductions are confined to weight
+two.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{norm}
+\emph{Norm-one symbols in weight two and a reduction to degree four},
+companion manuscript, 30 December 2026.
+\bibitem{paired}
+\emph{Paired configurations and two permutations in weight two},
+companion manuscript, 30 December 2026.
+\bibitem{six}
+\emph{Six entries and fifteen symbols in rational weight two},
+companion manuscript, 30 December 2026.
+\bibitem{height}
+\emph{Rational lifts of marked configurations in weight two},
+companion manuscript, 30 December 2026.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}
+\endgroup
+\end{document}

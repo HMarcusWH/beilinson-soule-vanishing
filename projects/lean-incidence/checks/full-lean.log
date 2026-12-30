@@ -1,0 +1,125 @@
+⚠ [317/324] Replayed BeilinsonSoule.MixedTerms
+warning: BeilinsonSoule\MixedTerms.lean: imports `Mathlib.Algebra.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: BeilinsonSoule/MixedTerms.lean:147:0: 'BeilinsonSoule.mixed_terms_of_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [787/794] Replayed BeilinsonSoule.Cube
+info: BeilinsonSoule/Cube.lean:352:0: 'BeilinsonSoule.Cube.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Cube.lean:353:0: 'BeilinsonSoule.Cube.fill_punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Cube.lean:356:0: 'BeilinsonSoule.Cube.reduce_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [803/815] Replayed BeilinsonSoule.Panels
+info: BeilinsonSoule/Panels.lean:38:0: 'BeilinsonSoule.Panels.Held.decision' does not depend on any axioms
+info: BeilinsonSoule/Panels.lean:68:0: 'BeilinsonSoule.Panels.Omitted.decision' depends on axioms: [propext, Quot.sound]
+ℹ [804/815] Replayed BeilinsonSoule.Interchange
+info: BeilinsonSoule/Interchange.lean:92:0: 'BeilinsonSoule.Interchange.rectangle' depends on axioms: [propext, Quot.sound]
+info: BeilinsonSoule/Interchange.lean:93:0: 'BeilinsonSoule.Interchange.skew_mul' depends on axioms: [propext]
+ℹ [805/815] Replayed BeilinsonSoule.Restricted
+info: BeilinsonSoule/Restricted.lean:36:0: 'BeilinsonSoule.Restricted.Times4.decision' depends on axioms: [propext, Quot.sound]
+info: BeilinsonSoule/Restricted.lean:61:0: 'BeilinsonSoule.Restricted.Times8.decision' does not depend on any axioms
+ℹ [806/827] Replayed BeilinsonSoule.FullRows
+info: BeilinsonSoule/FullRows.lean:1752:0: 'BeilinsonSoule.FullRows.twice' depends on axioms: [propext]
+info: BeilinsonSoule/FullRows.lean:1753:0: 'BeilinsonSoule.FullRows.even' depends on axioms: [propext]
+info: BeilinsonSoule/FullRows.lean:1754:0: 'BeilinsonSoule.FullRows.no_unit' depends on axioms: [propext]
+ℹ [810/827] Replayed BeilinsonSoule.Gluing
+info: BeilinsonSoule/Gluing.lean:93:0: 'BeilinsonSoule.Gluing.Diagram.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Gluing.lean:94:0: 'BeilinsonSoule.Gluing.Diagram.same_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Gluing.lean:95:0: 'BeilinsonSoule.Gluing.Diagram.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [811/827] Replayed BeilinsonSoule.Completion
+info: BeilinsonSoule/Completion.lean:206:0: 'BeilinsonSoule.Completion.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Completion.lean:207:0: 'BeilinsonSoule.Completion.exists_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [812/827] Replayed BeilinsonSoule.Signed
+info: BeilinsonSoule/Signed.lean:190:0: 'BeilinsonSoule.Signed.signed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [813/827] Replayed BeilinsonSoule.Rectangle
+info: BeilinsonSoule/Rectangle.lean:162:0: 'BeilinsonSoule.Rectangle.Test.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Rectangle.lean:163:0: 'BeilinsonSoule.Rectangle.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [814/827] Replayed BeilinsonSoule.Projective
+info: BeilinsonSoule/Projective.lean:183:0: 'BeilinsonSoule.Projective.Edges.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Projective.lean:184:0: 'BeilinsonSoule.Projective.Operators.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [817/828] Replayed BeilinsonSoule.Pentad
+info: BeilinsonSoule/Pentad.lean:90:0: 'BeilinsonSoule.Pentad.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [825/830] Replayed BeilinsonSoule.Star
+info: BeilinsonSoule/Star.lean:109:0: 'BeilinsonSoule.Star.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Star.lean:110:0: 'BeilinsonSoule.Star.closed_of_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [828/833] Replayed BeilinsonSoule.Marked
+info: BeilinsonSoule/Marked.lean:178:0: 'BeilinsonSoule.Marked.sharp_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Marked.lean:179:0: 'BeilinsonSoule.Marked.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Marked.lean:180:0: 'BeilinsonSoule.Marked.no_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Marked.lean:182:0: 'BeilinsonSoule.Marked.no_top_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [830/838] Replayed BeilinsonSoule.Cuts
+info: BeilinsonSoule/Cuts.lean:203:0: 'BeilinsonSoule.Cuts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Cuts.lean:204:0: 'BeilinsonSoule.Cuts.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [854/866] Replayed BeilinsonSoule.Ruling
+info: BeilinsonSoule/Ruling.lean:104:0: 'BeilinsonSoule.Ruling.Grid.two_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Ruling.lean:105:0: 'BeilinsonSoule.Ruling.Grid.choose_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Ruling.lean:106:0: 'BeilinsonSoule.Ruling.Grid.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Ruling.lean:107:0: 'BeilinsonSoule.Ruling.Grid.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [857/866] Replayed BeilinsonSoule.RulingLinks
+info: BeilinsonSoule/RulingLinks.lean:122:0: 'BeilinsonSoule.RulingLinks.exactOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/RulingLinks.lean:123:0: 'BeilinsonSoule.RulingLinks.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [859/867] Replayed BeilinsonSoule.Schlaefli
+info: BeilinsonSoule/Schlaefli.lean:223:0: 'BeilinsonSoule.RulingLinks.Schlaefli.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Schlaefli.lean:224:0: 'BeilinsonSoule.RulingLinks.Schlaefli.fillEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [871/878] Replayed BeilinsonSoule.Affine
+info: BeilinsonSoule/Affine.lean:174:0: 'BeilinsonSoule.Affine.Scalar.trades' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Affine.lean:175:0: 'BeilinsonSoule.Affine.Position.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BeilinsonSoule/Affine.lean:176:0: 'BeilinsonSoule.Affine.Position.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1127/1151] Replayed BeilinsonSoule.CornerPanels
+info: BeilinsonSoule/CornerPanels.lean:34:0: 'BeilinsonSoule.CornerPanels.Full.decision' depends on axioms: [propext, Quot.sound]
+info: BeilinsonSoule/CornerPanels.lean:44:0: 'BeilinsonSoule.CornerPanels.Dimension.decision' does not depend on any axioms
+info: BeilinsonSoule/CornerPanels.lean:63:0: 'BeilinsonSoule.CornerPanels.Drop0.decision' does not depend on any axioms
+info: BeilinsonSoule/CornerPanels.lean:82:0: 'BeilinsonSoule.CornerPanels.Drop1.decision' does not depend on any axioms
+info: BeilinsonSoule/CornerPanels.lean:101:0: 'BeilinsonSoule.CornerPanels.Drop2.decision' does not depend on any axioms
+ℹ [2092/2161] Replayed BSSkeleton
+info: BSSkeleton.lean:127:0: 'BS.theoremH' depends on axioms: [propext, Quot.sound]
+info: BSSkeleton.lean:128:0: 'BS.theoremH_weight2' depends on axioms: [propext, Quot.sound]
+info: BSSkeleton.lean:129:0: 'BS.theoremA' depends on axioms: [propext, Quot.sound]
+info: BSSkeleton.lean:130:0: 'BS.weight3_step_requirement' does not depend on any axioms
+ℹ [2102/2162] Replayed BSLinear
+info: BSLinear.lean:120:0: 'BSLinear.no_detection' does not depend on any axioms
+info: BSLinear.lean:121:0: 'BSLinear.sa_star' does not depend on any axioms
+info: BSLinear.lean:122:0: 'BSLinear.dual_witness' does not depend on any axioms
+info: BSLinear.lean:123:0: 'BSLinear.contraction_kills' does not depend on any axioms
+info: BSLinear.lean:124:0: 'BSLinear.projected_contraction_kills' does not depend on any axioms
+info: BSLinear.lean:125:0: 'BSLinear.swap_transferred' does not depend on any axioms
+ℹ [2103/2162] Replayed Cone
+info: ../campaign4/Cone.lean:71:0: 'Cone.square_zero' depends on axioms: [propext, Quot.sound]
+info: ../campaign4/Cone.lean:72:0: 'Cone.cone' depends on axioms: [propext, Quot.sound]
+info: ../campaign4/Cone.lean:73:0: 'Cone.fill' depends on axioms: [propext, Quot.sound]
+info: ../campaign4/Cone.lean:74:0: 'Cone.integral_face' depends on axioms: [propext, Quot.sound]
+info: ../campaign4/Cone.lean:75:0: 'Cone.signed_face' depends on axioms: [propext, Quot.sound]
+ℹ [2110/2164] Replayed Lift
+info: ../campaign5/Lift.lean:86:0: 'Lift.correction_iff' depends on axioms: [propext, Quot.sound]
+ℹ [2117/2166] Replayed Triangle
+info: ../campaign6/Triangle.lean:59:0: 'Triangle.finite_extend' depends on axioms: [propext, Quot.sound]
+info: ../campaign6/Triangle.lean:60:0: 'Triangle.closed' depends on axioms: [propext, Quot.sound]
+info: ../campaign6/Triangle.lean:61:0: 'Triangle.projected' depends on axioms: [propext, Quot.sound]
+info: ../campaign6/Triangle.lean:62:0: 'Triangle.double_cone' depends on axioms: [propext, Quot.sound]
+ℹ [2118/2166] Replayed campaign13.Descent
+info: ../campaign13/Descent.lean:39:0: 'Descent.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../campaign13/Descent.lean:40:0: 'Descent.residual' depends on axioms: [propext, Quot.sound]
+info: ../campaign13/Descent.lean:41:0: 'Descent.endpoint' depends on axioms: [propext, Quot.sound]
+ℹ [2122/2169] Replayed campaign14.Incidence
+info: ../campaign14/Incidence.lean:39:0: 'Incidence.propagate' depends on axioms: [propext, Quot.sound]
+info: ../campaign14/Incidence.lean:40:0: 'Incidence.fewSmall' depends on axioms: [propext, Quot.sound]
+info: ../campaign14/Incidence.lean:41:0: 'Incidence.noTriple' depends on axioms: [propext, Quot.sound]
+info: ../campaign14/Incidence.lean:42:0: 'Incidence.third' depends on axioms: [propext, Quot.sound]
+info: ../campaign14/Incidence.lean:43:0: 'Incidence.evenTwist' depends on axioms: [propext, Quot.sound]
+info: ../campaign14/Incidence.lean:44:0: 'Incidence.twoFaces' depends on axioms: [propext, Quot.sound]
+info: ../campaign14/Incidence.lean:45:0: 'Incidence.motion' depends on axioms: [propext, Quot.sound]
+ℹ [2125/2171] Replayed campaign15.Descent
+info: ../campaign15/Descent.lean:32:0: 'ShortCut.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../campaign15/Descent.lean:33:0: 'ShortCut.signedSplit' depends on axioms: [propext, Quot.sound]
+info: ../campaign15/Descent.lean:34:0: 'ShortCut.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2127/2171] Replayed campaign19.Bridge
+info: ../campaign19/Bridge.lean:93:0: 'Reduced.coneLift' depends on axioms: [propext, Quot.sound]
+info: ../campaign19/Bridge.lean:94:0: 'Reduced.quotient' depends on axioms: [propext, Quot.sound]
+info: ../campaign19/Bridge.lean:95:0: 'Reduced.compare' does not depend on any axioms
+info: ../campaign19/Bridge.lean:96:0: 'Reduced.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../campaign19/Bridge.lean:97:0: 'Reduced.correction' depends on axioms: [propext, Quot.sound]
+ℹ [2129/2171] Replayed BSCountermodel
+info: BSCountermodel.lean:78:0: 'BS.hyp_needed' depends on axioms: [propext, Quot.sound]
+info: BSCountermodel.lean:79:0: 'BS.trivialModel' depends on axioms: [propext, Quot.sound]
+info: BSCountermodel.lean:80:0: 'BS.fakeModel' depends on axioms: [propext, Quot.sound]
+✔ [2167/2171] Built BeilinsonSoule.MovingOdd (16s)
+✔ [2168/2171] Built BeilinsonSoule.MovingCommon (17s)
+✔ [2169/2171] Built BeilinsonSoule.MovingProjective (16s)
+✔ [2170/2171] Built BeilinsonSoule (26s)
+Build completed successfully (2171 jobs).

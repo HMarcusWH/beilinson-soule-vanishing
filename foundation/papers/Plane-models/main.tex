@@ -1,0 +1,936 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Plane models and a resolution by rulings}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Plane models and a resolution by rulings for marked elliptic pencils}}
+\numberwithin{equation}{section}
+\usepackage{tikz}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC GEOMETRY AND GROUP HOMOLOGY \hfill 30 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Plane models and a resolution by rulings\\[4pt]
+for marked elliptic pencils\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With Lean and exact arithmetic supplements}
+\end{center}
+\begin{abstract}
+A switch between two marked cubic pencils retains three degree-two divisors on an elliptic curve. We ask when a rational chain of switches, closed on marked pairs, has the same unmarked output as a sum of ten-term relations. We prove this for pairings with virtually free birational holonomy. In general we construct a map from the signed third group homology of a pointed group of plane transformations, modulo images of ruling stabilizers, whose image contains all these outputs modulo the relations. A reflection realized by five proper quadratic changes removes the degree-two stabilizer term. The proof uses a height on a common blowup and a resolution in which the graph edges are pairs of rational fibrations. We calculate two finite marked obstructions and show how they disappear on forgetting marks. After forgetting the centre we isolate a relative problem involving automorphisms of finite blowups. We compute the image of the normal displacement and prove a common-reflection identity for tensor cubes. The relative map remains to be evaluated.
+\end{abstract}
+
+\section{The marked problem}
+
+Let $E$ be a smooth elliptic curve over $k=\kk$, with an origin fixed for taking sums. For an effective divisor $D$ write $s(D)$ for the sum of its points with multiplicity. For divisors of the same degree, equality of these sums is equivalent to linear equivalence. Throughout we use rational chains with finite support.
+
+A base-point-free cubic pencil is the projective line of fibres of a degree-three map to a line, up to changing coordinates on the target. It is projection from a point off the cubic in the plane defined by its complete line bundle. We write $m$ for the common sum of its fibres. A marked fibre consists of a fibre with a point selected in its support. Removing one copy of the mark leaves an effective divisor $U$ of degree two. Specifying $U$ in the given pencil determines the mark $m-s(U)$.
+
+A \emph{switch} has two distinct parameters $m,n$ and three ordered residual divisors $U_i$ with sums $p_i$ satisfying
+\[
+        m+n=p_1+p_2+p_3.
+\]
+We require that $G_i^b=U_i+[b-p_i]$ for $i=1,2,3$ be three distinct fibres of a common pencil at each $b=m,n$. There is a specific pencil at each end, determined already by any two of its fibres. The mark at that end is $b-p_i$. Take the sign on reordering the three positions, and negate on end reversal. Let $S$ be the resulting space. Let $C$ denote the space on ordered pairs of marked fibres in one pencil, and $A_j$ the space on ordered lists of $j$ unmarked fibres of one pencil. In both cases use the sign of permutations and put repetitions equal to zero.
+
+Use either actual data or their quotient by simultaneous translations, with inversion acting by $-1$ in the latter case. We will say explicitly when the signed quotient is needed. There are two maps
+\[
+        S\xrightarrow{\rho}C,\qquad S\xrightarrow{\delta}A_3 .
+\]
+In each case take the first end minus the second. For $\rho$ take the three alternating deletions, starting with positive sign, keeping the marks. For $\delta$ keep the triple and forget the marks. Forgetting the marks in $\rho$ therefore gives $\partial\delta$ with $\partial$ ordinary deletion.
+
+\head{The relations.}
+For five ordered residual pairs with sums $p_i$ choose $M$ with $2M=\sum p_i$. At position $i$ use the four other pairs completed at $M-p_i$. Require that these be distinct fibres at one pencil, and the five parameter values be distinct. For each $i<j$ keep the other three pairs in order and use the switch from the plane at $i$ to the plane at $j$, with sign $(-1)^{i+j-1}$, numbering from zero. Denote the resulting map on oriented pentads by $\theta$. Double deletion gives $\rho\theta=0$. We call $\delta\theta$ a quartic relation because of the four-fibre lists in this description. We study
+\[
+  \frac{\ker\rho}{\operatorname{im}\theta+N}
+     \ \simeq\ \frac{\delta(\ker\rho)}{\operatorname{im}(\delta\theta)},
+ \qquad N=\ker\rho\cap\ker\delta.
+\]
+There is no assertion that a particular marked lift must itself be a sum of pentads.
+
+\head{Relation to motivic vanishing.}
+The complete-fibre program for $k(E)$ studies
+$K=\ker(\partial:A_3\to A_2)\cap\operatorname{im}\delta$.
+The first marked test asks for $K=\delta(\ker\rho)$, while the second asks for the displayed quotient to vanish. The incidence argument here is independent of the proposed first test \cite{first}. The use of these two tests to study the weight-two summand of $K_4(k(E))_{\QQ}$ also requires the separate projective comparison, descent and variation arguments \cite{cubic,krs}. We do not deduce that vanishing, or the general Beilinson--Soulé conjecture, in this paper.
+
+\head{Results.}
+Section~2 constructs fillings on a common rational surface. Section~3 proves the virtually free case and reduces the general problem to a signed group homology map. Section~4 calculates the ranks and gives an example in which keeping all the marks makes an essential difference. Section~5 treats the kernel of forgetting the projection centre and gives a common-reflection theorem. Section~6 describes the verification. For background on inertia and decomposition groups of smooth cubics see \cite{blanc,bpv}. Our use of elementary transformations includes a factorization for the particular reflection we need.
+
+
+\section{A finite system of planes}
+\subsection{Pairings of the marked rows}
+Let $h$ be a closed marked lift, so $\rho h=0$.
+
+A plane for $E$ means the complete plane embedding by a degree-three line bundle. Its degree-three projection pencil is specified by a centre $z$ outside the cubic. A choice of a mark $x$ on a fibre retains the other two points as an effective divisor, the \emph{residual pair}. In a switch the three residual pairs and their orders are retained in a second plane with a second centre. Between its two planes use the quadratic transformation based at the three marks, as detailed below.
+
+Form a finite graph as follows.
+
+\par\smallskip\noindent\textcolor{teal}{\textbf{1.}}\enspace Clear denominators in $h$. Use one vertex for each occurrence of a switch end, with its own plane, centre and ordered triple of marks. Join opposite ends of each switch by its quadratic transformation. Use the inverse on reversal.
+\par\smallskip\noindent\textcolor{teal}{\textbf{2.}}\enspace Take the three signed two-mark deletions at each end, including the end sign and the coefficient sign. Pair cancelling occurrences. Join their vertices by the plane projectivity matching the two-mark rows. In the signed quotient include the chosen translation or translated inversion on $E$, and reorder the two marks with the permutation sign. The combined signs must cancel.
+
+The second step is possible by closedness. Two marked fibres determine the pencil. A translation or translated inversion matching the complete rows identifies the line bundles, induces a projectivity and takes centres to centres. A row killed by its own stabilizer can be paired after doubling the whole chain. Ordinary repeated coefficient copies may be used. Multiple edges are allowed.
+
+In each component take the group of birational maps of a base plane obtained by composing transitions around loops. Changing base vertex conjugates this group. Call it the holonomy of the chosen pairings.
+
+\head{Theorem A1.} If the pairings can be made with finite holonomy, then
+\[
+                      h\in\operatorname{im}\theta+N.                  \tag{A1}
+\]
+In particular $\delta h$ has a finite quartic filling. For trivial holonomy there is no need to take a covering graph. It suffices that the loop group have bounded degree, as proved in Section~2.6 below.
+
+The hypothesis concerns maps of planes. Agreement on the centre and on the embedded curve by itself would be weaker. We do not know that every closed lift has such pairings, even allowing changes in $N$. The theorem alone does not assert vanishing of the elliptic motivic group.
+
+\subsection{Plane changes}
+
+Use $H$ for the class of a line in a plane, $m$ for its sum on $E$, and $e_x$ for the total exceptional class over the point $x$ blown up once. A triple in a nontrivial switch consists of marks $x,y,z'$ on different fibres. Here $z'$ denotes a point of $E$, distinct from the projection centre $z$. Its other plane has sum
+\[
+                     n=2m-x-y-z'.
+\]
+The three marks are noncollinear since $m\ne n$. The quadratic change has new line class
+\[
+                   H'=2H-e_x-e_y-e_{z'} .                            \tag{A2}
+\]
+It is given by $[X:Y:Z]\mapsto[YZ:XZ:XY]$ in the frame of the three marks. Blowing them up exchanges the exceptional curves with the opposite sides. The restriction of the conics through the three points is the complete degree-three system on $E$. Indeed there is no kernel since the cubic is irreducible, and both dimensions are three.
+
+The exceptional class opposite $x$ is $e'_{x'}=H-e_y-e_{z'}$, with mark $x'=m-y-z'$ on the same abstract $E$. Thus $H'-e'_{x'}=H-e_x$ as ruling classes, and similarly for the other two. Projection from the mark is the pencil of that ruling. Its member through the distinguished point cuts the same residual divisor at both ends. The plane centre lies on none of the sides because the three fibres are distinct. Its transformed point is outside the new cubic, and its pencil contains exactly the required three marked fibres. These observations identify the transition geometrically, including tangent fibres using their scheme multiplicities.
+
+For four distinct marks with no collinear triple, the four changes of triples together with the original model give five plane models. The five common ruling labels are
+\[
+                    H-e_i\quad(1\le i\le4),\qquad 2H-\sum e_i .
+\]
+Each model displays all but one of the labels. Two models are related by (A2) on the three common labels. These statements follow either by substitution in (A2), or by contracting the five sets of four disjoint exceptional curves on the blowup. In a plane displaying four labels, the four corresponding points are distinct with no collinear triple. For example after changing at the first three, the fourth point is off the contracted sides and the three new coordinate lines avoid it. When all five centres stay off $E$ and the four fibres are distinct this is exactly the ordered pentad. All centre-free arguments below take place on models, retaining the line classes on the same surface.
+
+\subsection{A finite resolution}
+
+Assume first that holonomy is trivial. Transport each plane back birationally to the base plane. The result is independent of the path. On the curve these identifications allow the indicated translations and translated inversions. Multiply a transported occurrence by the sign of its curve identification. This sign is identical at the two ends of a switch. It makes the two matched marked rows cancel literally at the same plane. It also recovers the original coefficient on projecting back to the signed quotient. In the ordinary problem all these curve identifications and signs are the identity.
+
+All the resulting plane maps have a common resolution $B$, a sequence of blowups at points of the successive strict transforms of $E$. From every one of the planes $B$ has this description. To see it, follow a finite spanning tree. Whenever the next transition is quadratic, arrange that the three proper marks in the current plane have been blown up. If any is missing, blow up its point on the strict transform of $E$ in $B$. In the description over the current plane we can do these three blowups first, since centres elsewhere commute with them. Use (A2) on the intermediate plane blowup. It is also a blowup of the next plane at three points on the cubic, followed by the same remaining blowups. This proves the assertion inductively, including successive centres above the same point. Non-tree identifications agree as rational maps, hence as morphisms to a plane. If necessary include each remaining edge in this procedure as well. There is one distinguished point $o\in B$ over the base centre. Every original centre is its image, since (A2) is an isomorphism near each centre in the graph.
+
+For finite holonomy, replace the graph component by the finite graph recording the composite map from the base vertex. Over each vertex the maps form a torsor under the loop group, and each incident edge lifts exactly once at every copy. In this graph the holonomy is trivial. Divide by the common fibre size after projecting the result. This operation uses finite rational chains.
+
+Fix $B$ and now ignore $o$ temporarily. Use \textbf{all} plane morphisms of the indicated kind from $B$, identifying target projectivities. Each plane is determined by the numerical class $H$, since in a point blowup of the plane the line and total exceptional classes are a basis of the Picard group with diagonal form $(1,-1,\ldots,-1)$. These classes distinguish numerical classes. The complete system of $H$ gives the morphism since a blowup has direct image of the structure sheaf equal to the structure sheaf. There are finitely many proper blowup points at each plane, and the total exceptional class for each such point is unique.
+
+A formal switch edge uses any three distinct noncollinear proper blowup points. It goes to the plane given by (A2). The ordered labels of the three rulings are shared by both ends. A formal row consists of a plane and two ordered such labels, alternating in them. A formal pentad uses any four such points with no three on a line. The incidence on edges is the signed sum of the three two-label deletions at the first end minus the same sum at the other. The incidence of a pentad on the ten edges is the usual two omissions with sign $(-1)^{i+j-1}$ for $i<j$ numbered from zero, ordered first from the plane missing $i$ to the one missing $j$. Reordering the residual three labels multiplies by its sign. The square is zero by double deletion at each plane.
+
+The transported input is a closed chain on this formal system. Paired rows are literally at one plane with identical proper points. Even if different copies of a marked row at one actual pencil now belong to different models, every chosen pair has remained together.
+
+\subsection{A descending plane argument}
+
+\head{Theorem A2.} On this centre-free system all finite closed formal switch chains are sums of formal pentad columns. Integral inputs can use integral coefficients.
+
+Choose an ample integral class $D$ on $B$. For line classes order the integer $D\cdot H$ first, breaking ties lexicographically by all lattice coordinates of $H$ in a fixed basis. Call this ordered vector $L(H)$, extending $L$ additively to all classes. Each initial segment in this order on line classes is finite. Indeed $H^2=1$, and in the diagonal real space the orthogonal complement of $D$ is negative definite since $D^2>0$. Bounding $0<D\cdot H\le c$ bounds the component in the direction of $D$, hence bounds the whole vector by its norm equation. The lattice is discrete. No finiteness of the set of all models is assumed.
+
+Take a highest plane of a nonzero closed finite input. Orient all its incident switches outward and put
+\[
+                      d=L(H),\qquad u_x=L(e_x).
+\]
+The triple of each such switch satisfies
+\[
+                             u_x+u_y+u_{z'}>d .                        \tag{A3}
+\]
+This follows immediately from (A2) and distinctness of the plane classes. In turn (A3) implies noncollinearity for any three distinct proper blowup points. A line through all three would give an effective class $H-e_x-e_y-e_{z'}$ by pulling back its strict transform from their blowup. Its intersection with $D$ would be positive, contrary to (A3).
+
+At this plane the signed incident triangles form an ordinary two-cycle on the proper marks, since the row at the plane is exactly deletion on the three marks. Choose a mark $a$ maximizing $u_a$ among the marks used. Cone the cycle at $a$ in the alternating simplex. A triangle containing $a$ gives zero tetrahedron. For each of the others, all four triples of the resulting tetrahedron satisfy (A3), by replacing any one summand with $u_a$. They give the four lower neighbours of the original plane in a formal pentad. Thus every coning tetrahedron is permitted. The boundary of the cone is the incident two-cycle, including the triangles originally containing $a$. Subtract the corresponding signed pentads, oriented to give these tetrahedron boundaries at the plane. All their edges away from this plane have both ends strictly lower. This removes the plane and preserves closedness. Finite descent proves the theorem.
+
+\head{Dual proof.} Assign an alternating edge value $f(v,w;x,y,z')$ with values in any abelian group, negating on end reversal. Suppose its signed sum on each pentad is zero. Then there are skew pair functions $g_v$ on the planes such that
+\[
+           f(v,w;x,y,z')=d g_v(x,y,z')-d g_w(x,y,z')                 \tag{A4}
+\]
+for that edge, using the common ruling labels. Here $d g_v(x,y,z')=g_v(y,z')-g_v(x,z')+g_v(x,y)$. Construct in increasing order. For a descending triple put $F_v=f(v,w)+d g_w$, with $w$ the lower neighbour. Put it zero on other triples. Define $g_v(x,y)=F_v(a,x,y)$ using a heaviest proper mark at $v$ whenever any switch descends. For descending triples containing $a$, (A4) follows by alternation. For others, the six edges among the four lower neighbours already satisfy (A4). In the ten-term relation use those six expressions. What remains is the ordinary four-term identity on $F_v$, giving (A4). This constructs one potential on all rows, with all earlier choices retained.
+
+\subsection{Restoring the projection point}
+
+Call a model good if the image of $o$ is outside its cubic. A formal edge whose ends are both good gives an actual switch. Indeed starting at a good end, the other end fails to be good precisely when the centre lies on a line through two of the three proper marks. Those are exactly the contracted sides in (A2), and the quadratic map is an isomorphism elsewhere off the cubic. Equivalently two of the three marks give the same projection fibre. Delete every edge having a bad end. Keep the others as actual switches, respecting signs. Write $p$ for this linear operation.
+
+For a formal pentad $T$ there are two cases.
+
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace All five ends are good. At any one plane the four marks have distinct fibres, since a side through its centre would cause a bad neighbour. Hence $p(T)$ is an actual pentad column.
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace There is a bad end. Then
+\[
+                                 \delta p(T)=0.                       \tag{A5}
+\]
+To prove it, group the contributions at each of the \textbf{good} planes separately. Its four marks include two with the same fibre since it has a bad neighbour. The signed sum of the four triples of fibres is the deletion of a list with repetition. It is zero. The terms omitted in $p$ already give zero in this sum, since each omitted triple has a repeated fibre. This proves (A5) with no condition on how many other ends are bad.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,inner sep=0pt]
+\foreach \s in {0,1}{
+ \begin{scope}[xshift=\s*6.7cm]
+ \foreach \i/\label in {0/P,1/P_A,2/P_C,3/P_D,4/P_B}{
+   \coordinate (q\i) at ({90-72*\i}:1.54cm);
+   \node at ({90-72*\i}:1.99cm) {$\label$};
+ }
+ \foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,3/4}{
+   \ifnum\s=0
+     \draw[ink!72,line width=.62pt] (q\i) -- (q\j);
+   \else
+     \draw[ink!28,dashed,line width=.55pt] (q\i) -- (q\j);
+   \fi
+ }
+ \ifnum\s=1
+   \draw[teal,line width=1.3pt] (q0)--(q1)--(q4)--cycle;
+ \fi
+ \foreach \i in {0,1,2,3,4}{\fill[ink] (q\i) circle (2.35pt);}
+ \ifnum\s=1
+   \foreach \i in {0,1,4}{\fill[teal] (q\i) circle (2.65pt);}
+   \foreach \i in {2,3}{\filldraw[fill=white,draw=ink!60] (q\i) circle (2.55pt);}
+ \fi
+ \end{scope}
+}
+\node[ink] at (0,-2.36) {\footnotesize All ten switches};
+\node[teal] at (6.7,-2.36) {\footnotesize Three surviving switches};
+\end{tikzpicture}
+\caption{A single repeated fibre at $P$. The points $A,B$ are on that fibre. A change at the three marks omitting $C$ or $D$ contracts the line $AB$, so the two hollow vertices are lost. At each surviving plane the two unmarked triples agree with opposite signs.}
+\end{figure}
+
+In general a truncated pentad of the second kind need not have zero marked boundary. Apply $p$ to the \emph{sum} provided by Theorem A2. The original switches survive, since the original projection points were all off the cubic. Subtract the actual pentad columns. The remainder is closed because both the input and these actual columns are closed. Its unmarked image vanishes by (A5), so the remainder belongs to $N$. This proves (A1).
+
+In dual terms evaluate a functional on unmarked triples at every good plane and set its value to zero on bad planes. On a triple in a good plane use zero for a repeated fibre. The difference between the two plane evaluations is then zero on any edge incident to a bad plane. A functional killing $\delta\theta$ satisfies the ten-term relation at every pentad by (A5). Equation (A4) is the corresponding primitive on the formal rows.
+
+\subsection{The bounded-degree criterion}
+
+\head{Lemma.} In Theorem A1 the loop group is finite if and only if its degrees are uniformly bounded. Every element inducing a nontorsion translation on the cubic has degrees of its positive powers growing at least linearly.
+
+Here is a direct proof. A finite list of fundamental loops and their inverses generates the group. Every map considered admits a resolution by successive blowups on the strict cubic at both ends, by the construction of Section~2.3 applied to a path. In the source lattice write the target line class as $dH-\sum b_i e_i$. Then $d$ is the degree, $b_i\ge0$ since the target line class is nef and $e_i$ effective, and
+\[
+              \sum b_i=3(d-1),\qquad \sum b_i^2=d^2-1 .             \tag{A6}
+\]
+Use intersection with the strict cubic and the square of the line class, respectively. Denote by $q_i$ the point on the abstract source curve under the blowup centre, with infinitely near centres recorded at that same point.
+
+For a composite, all required centres on the source curve lie among the inverse images of the successive finite lists of centres under the preceding curve maps. Indeed over the intermediate plane two sequences blowing up only the strict cubic have a common refinement given by the maximum of the two chain lengths over each point. To continue from one sequence to that refinement add only the missing blowups on the strict cubic. This also extends the resolution already obtained over the original source. Extra blowups give coefficient zero on an already resolved system.
+
+Suppose $g$ induces $x\mapsto x+t$. In a resolution of $g^r$, the points $q_i$ are $q_i^0-j_i t$ for $0\le j_i<r$, with $q_i^0$ in a fixed finite set. Restrict its target line class to the source cubic. The sum of that line bundle is $m-3rt$. Consequently
+\[
+        \left(3r+\sum b_i j_i\right)t
+                     =(1-d)m+\sum b_i q_i^0 .                        \tag{A7}
+\]
+If $t$ is nontorsion choose a linear functional on the rational span of the points sending $t$ to $1$. The left side is at least $3r$. By (A6) the absolute value of the right side is at most $(d-1)(|m|+3\max |q_i^0|)$ in this functional. This proves the claimed growth.
+
+With a uniform degree bound the subgroup of translations in the curve action is torsion. It is finitely generated since it has index at most two in the finitely generated image, hence finite. Thus every word can be resolved over a fixed finite set on $E$ by the composite observation. For degree at most $D_0$ it suffices to retain at most $3(D_0-1)$ successive blowups over each point of this finite set. Indeed positive multiplicities in a chain precede the zeros. For consecutive centres the strict exceptional curve has class $e_i-e_{i+1}$, or this class is effective after further pullback, so nefness gives $b_i\ge b_{i+1}$. These assertions use that all subsequent centres follow the smooth strict cubic. After omitting trailing zeros the line systems therefore have only finitely many possible classes on one finite blowup. They are complete nets by Section~2.3. Maps giving the same class differ by a target projectivity preserving the cubic. There are finitely many possibilities since their curve actions belong to the finite image and a projectivity fixing the cubic pointwise is the identity. This proves the lemma.
+
+It is important that the bound concern \emph{all words}. The number of initial switches, or the largest degree of a chosen generating list of loops, would give no such bound by this proof.
+
+\subsection{A topological source of trivial holonomy}
+
+Let $X$ be the pair complex \cite{pair} with actual pairs as vertices, before taking any quotient. A tetrahedron labels four residual divisors admitting a simultaneous completion to distinct fibres of a single pencil. We use the uniqueness and two-completion rules of that construction for nondegenerate faces. A simplicial map is called nondegenerate here when every tetrahedron has four different image vertices. Suppose $L$ is a finite triangulation of a connected closed oriented three-manifold with finite fundamental group. Give a nondegenerate map $L\to X$. The image of its fundamental cycle gives a closed lift in the pair complex construction. Then (A1) holds for this lift. In particular this applies to a nondegenerately labelled triangulated three-sphere.
+
+In fact every tetrahedron has a unique plane with its four marked fibres. Across a common face either the two pencil descriptions coincide or the transition is the quadratic change of that triple. Give the first situation the identity transition. In the dual cellulation go around a primal edge labelled by residual pairs $U,V$. Every plane along this loop has two distinguished ruling pencils, projection from the mark at $U$ and from the mark at $V$. Their abstract bases are the two complete degree-two systems of sums $s(U),s(V)$ on the fixed curve. A line through the first mark is labelled by its remaining intersection divisor with $E$, a point of the first system. This identification is a projectivity, and similarly for the second.
+
+Together the two projections give a birational map to the product of those two projective lines. Two general lines through distinct points intersect in one point. Every transition preserves both projections with these identifications, by the common ruling identities of Section~2.2. Hence every such loop gives the identity birational map. The two-cells in the dual cellulation are exactly these loops, and its three-cells introduce no further fundamental group relations. Thus holonomy is an image of $\pi_1(L)$ and is finite.
+
+For clarity, take the boundary of each oriented tetrahedron on its own plane. On a shared face the contributions are either opposite there or the two ends of a switch. Their sum gives a formal switch chain after development to a finite covering as in Section~2.3. It is closed at every plane by double deletion on each tetrahedron. This also handles the identity transitions without forming zero-length switches. Theorems A1 and A2 give the assertion.
+
+This gives a geometric source of closed lifts with arbitrary overlaps. A map that folds an edge to a vertex need not retain the two distinct rulings used in this argument. Ordinary simplicial approximation by itself does not give the required nondegeneracy.
+
+\section{A resolution by plane rulings}
+
+The next result allows infinite groups of loops. Label the position of each mark in a plane by the rational fibration obtained by projecting from that mark.
+
+\head{Theorem B1.} If the holonomy of a pairing of the closed marked lift $h$ is virtually free in each component, then
+\[
+                         h\in\operatorname{im}\theta+N.               \tag{B1}
+\]
+This includes cyclic holonomy acting by a nontorsion translation on the curve. There is also a relative group homology criterion in Section~3.4. In all cases the output is a finite rational combination of actual quartics after forgetting marks.
+
+\subsection{An infinite collection of planes}
+
+Fix one plane $P_0$ with its cubic and a centre $o$ off the curve. A model $P$ consists of a birational map out of this base plane, obtained by composing the quadratic plane changes of Section~2.2 based at triples of distinct noncollinear points of the current smooth cubic. Take the model up to postcomposition with a projectivity, transporting the cubic along with it. There is no condition on intermediate projection centres. Each map identifies the abstract curve with the new cubic, whether or not its restriction as a map of planes is defined at every point of the original cubic.
+
+The common resolution construction applies to \textbf{any finite collection of paths}, by using a tree with one path from the base to each occurrence. Any further finite collection of marks can also be blown up there. We say a model is present on such a resolution $B$ if its morphism $B\to P$ exhibits $B$ as a sequence of blowups at points of the successive strict cubics. This condition is preserved on enlarging $B$ by further such blowups. An elementary change at three proper blowup points yields another model present on $B$.
+
+A ruling is the rational map from the base plane to a projective line given by projection from a mark in one of the models. Identify maps up to projectivity of the target line. Use the graph $R$ with these rulings for vertices and a single edge between two distinct rulings if they occur in a common plane. All marks at a plane give distinct rulings, and a common plane for an edge is not part of its label. Each plane contributes a complete graph on its marks. The graph $R$ is connected because the two plane graphs in an elementary transition share three vertices.
+
+Let $F$ be the space of formal pentad columns, $S'$ the space on formal switch edges (with both signs), $Z$ the direct sum over planes of the finite one-cycles in their individual complete graphs. Use $C_1(R)$ for oriented edges with reversal negating them, and $C_0(R)$ for vertices. All of these are rational spaces of finite sums. Consider the sequence
+\[
+  F\xrightarrow{\theta'} S'\xrightarrow{\rho'} Z
+   \xrightarrow{\lambda} C_1(R)\xrightarrow{d} C_0(R)
+         \xrightarrow{\epsilon}\mathbb Q\longrightarrow0.             \tag{B2}
+\]
+Here $\rho'$ places the boundary of the triangle of three common rulings at one plane and its negative at the other. The map $\lambda$ forgets the plane. The subspace $Z$ is a direct summand of the whole row space as vector spaces, but we will also need an equivariant splitting below.
+
+\head{Theorem B2.} Sequence (B2) is exact from $S'$ onwards.
+
+The composition rules are immediate from the labels. Exactness at $S'$ follows from the descending plane theorem, since an input closed in the formal rows uses finitely many models and all its marks can be put on one resolution. For the next two terms we prove two height facts.
+
+\subsection{Two height facts}
+
+Work on a single $B$ as in the plane argument. At a plane $P$ write $H$ for its line class, $e_x$ for the total exceptional class over a proper mark, and also use total exceptional classes for infinitely near points. Write $L$ for intersection with a fixed ample divisor followed by the full vector of lattice coordinates as a lexicographic tiebreaker. Put $D=L(H)$ and $u_i=L(e_i)$. A class exceptional at an infinitely near point on the strict cubic has smaller weight than the class over its predecessor, because the difference is effective. Weights of effective nonzero classes are strictly positive. Use only marks that are proper blowup points at the current plane. A ruling is then represented by $H-e_x$. Equality of two ruling maps implies equality of their classes on $B$ by pulling back the fibre of a point. The converse holds for these complete pencils, since pulling the system of lines through one point to a higher blowup preserves its two-dimensional space of sections.
+
+At another plane of line class $H'$ on $B$ write
+\[
+                      H'=aH-\sum b_i e_i
+\]
+using all the blowups over $P$. The multiplicities are nonnegative integers. We have $\sum b_i=3(a-1)$ and $\sum b_i^2=a^2-1$ by the cubic and the square. For distinct planes $a\ge2$ by the square and determination of the plane by its line class.
+
+\head{One common ruling.} If $H-e_x$ occurs at the other plane then $a-b_x=1$. Subtraction gives
+\[
+          \sum_{i\ne x} b_i=\sum_{i\ne x} b_i^2=2(a-1).
+\]
+Hence outside $x$ all multiplicities are zero or one.
+
+\head{Two common rulings.} If $H-e_y$ also occurs, then $b_y=a-1\le1$. It follows that
+\[
+                         H'=2H-e_x-e_y-e_j                            \tag{B3}
+\]
+for one further exceptional class $e_j$. It may represent an infinitely near point. In particular, if $P'$ is lower in height, then $u_x+u_y+u_j>D$. Let $c$ maximize the weight among all proper marks of $P$, including $x,y$ in the comparison. If $c$ is distinct from both $x,y$, then $u_c\ge u_j$ even for infinitely near $j$, so $u_x+u_y+u_c>D$. The three proper marks are thus noncollinear, and the change at $x,y,c$ descends. It is not necessary to change at $x,y,j$.
+
+\head{Connectivity of the intersection.} Among all proper marks at $P$ let $c$ be a heaviest, assuming there is at least one. If the ruling from $x\ne c$ occurs at a lower plane using a proper mark there, then the two rulings from $x,c$ occur together at some lower plane.
+
+Indeed use the one-ruling calculation and let $I$ be the set of indices outside $x$ with $b_i=1$. The strict height inequality is
+\[
+                     \sum_{i\in I}u_i>(a-1)(D-u_x).
+\]
+Partition the $2(a-1)$ indices into pairs. At least one pair has sum greater than $D-u_x$. Replace one member by $c$, retaining an index $j\ne c$. If $c$ already occurs in the pair replace itself. In all cases
+\[
+                             u_x+u_c+u_j>D.                           \tag{B4}
+\]
+If the point for $e_j$ lies above a proper point different from $x,c$, replace it by that proper point. If it lies above $x$ or $c$, replace it by the first infinitely near point over that mark. This preserves the strict inequality by the predecessor comparison. With a proper third point use the usual plane change. We give details in the other case, since treating an infinitely near point as a third proper mark would not suffice.
+
+Project from $x,c$ to $Q=\mathbb P^1\times\mathbb P^1$. The blowup of the two marks contracts the line $xc$ and is also the blowup of $Q$ at one point $r$. This follows in coordinates by intersecting the two lines to invert the projections. The strict cubic maps isomorphically to a smooth curve of bidegree $(2,2)$. It meets the contracted line with intersection one on the blowup. The strict transform of that line cannot pass through the chosen first infinitely near point, since otherwise $H-e_x-e_c-e_j$ would be effective, contrary to (B4). Thus the latter point maps to a different proper point $r'$ of the curve on $Q$. The morphism $B\to Q$ already blows it up. Blow up $r'$ first in this description and contract the two fibres through it to a plane. Its line system is $(1,1)$ through $r'$, and its line class on $B$ is $2H-e_x-e_c-e_j$. It is a plane of the required kind. In particular the two contracted fibres meet the strict $(2,2)$ curve once each after blowup, and both ruling pencils come from proper blowup points of this plane. It is lower by (B4).
+
+To see this plane in the original orbit of proper changes, use an intermediate point $r''$ of the $(2,2)$ curve avoiding both coordinate fibres through $r$ and through $r'$. For two points of $Q$ sharing neither coordinate, the change between the associated planes is an ordinary quadratic transformation. In the first plane its third point is the image of the second point of $Q$, away from the first two marks and their line. Thus one may pass through $r''$ and use two proper changes. This intermediate chart is used only to establish membership in the orbit. It need not occur on $B$.
+
+\subsection{Exactness at the global rows}
+
+Let $z\in Z$ have $\lambda z=0$. Choose a common $B$ resolving all the input planes and marks. At a highest plane with nonzero component, every edge of that component occurs at some lower plane. Cone its one-cycle at a heaviest proper blowup point $c$. For any edge avoiding $c$ the two-ruling calculation produces a descending switch with exactly this triangle. Edges containing $c$ make no coning term. Subtract the corresponding switches through $\rho'$. The highest component disappears, and the new components are strictly lower. Repetition terminates by finite initial segments, giving $z\in\operatorname{im}\rho'$.
+
+Now take a finite one-cycle on $R$ and choose a witnessing plane for every edge. Resolve the finite collection and the witnessing marks. Express the cycle as the sum of individual plane chains, not necessarily closed on each plane. At a highest plane, every vertex with nonzero coefficient in its boundary occurs at a lower plane. If there are any, connect them to $c$ using edges available in lower planes by Section~3.2. The sum of the boundary coefficients is zero, so a signed sum of these edges has the required boundary, including the coefficient at $c$ if it occurred. Move this edge sum from the highest plane into the chosen lower planes. Record the remaining closed component in $Z$. When its boundary was zero, simply record it. The entire calculation still uses proper blowup points on $B$. Finite descent gives the required preimage under $\lambda$. Connectivity of $R$ finishes the proof of Theorem B2.
+
+\subsection{Passage to loop groups}
+
+Let $\Gamma$ be the holonomy of a component, or any larger group of the allowed birational changes of the base plane, preserving the cubic with the permitted actions on its abstract curve, acting by local isomorphisms fixing $o$. In the ordinary problem use only the identity on the curve. In the signed problem take the character $\chi$ given by the sign of the linear part on $E$. Use the trivial character in the ordinary problem. Write $M_{\Gamma,\chi}$ for coinvariants after twisting a module $M$ by this character. All homology here is rational group homology.
+
+The action on (B2) is by precomposition with inverse maps. The stabilizer of a model embeds in the projective automorphism group of a smooth plane cubic with the indicated restriction, hence is finite. Indeed its translations preserve the degree-three line bundle, so are of order dividing three, and restriction to the cubic determines a projectivity. The stabilizer of an edge of $R$ is finite as well. After a possible exchange of two rulings, its elements preserve each. The induced action on the cubic preserves each degree-two line bundle, so has finite image by the same argument with two in place of three. An element acting trivially on the curve preserves both projections pointwise on their bases by restriction, hence is the identity by their birational product. This last assertion does not require the element to preserve the witnessing plane. The stabilizer of a formal switch is finite since it permutes its two models.
+
+Thus $C_1(R),Z,S'$ are projective as rational group modules, with or without the twist. For $Z$ sum over model orbits, inducing the cycle space at a representative from its finite stabilizer. The other cases are the same, using the orientation signs. The inclusion of $Z$ into the full row module also splits equivariantly. Choose a projection at a representative, average over the finite stabilizer and extend along the orbit.
+
+Let $A=\ker(\epsilon:C_0(R)\to\mathbb Q)$. Exactness gives
+\[
+ \frac{\ker\big(\rho':S'_{\Gamma,\chi}\to Z_{\Gamma,\chi}\big)}
+      {\operatorname{im}\big(\theta':F_{\Gamma,\chi}\to S'_{\Gamma,\chi}\big)}
+              \simeq H_2(\Gamma; A\otimes\chi).                       \tag{B5}
+\]
+Indeed $C_1(R),Z,S'$ are the first three terms of a projective resolution of $A$ in degrees $0,1,2$. The next differential can use any projective module surjecting onto $F$, by right exactness of coinvariants. Equivalently $F$ itself is projective using its finite model set at a generator.
+
+To obtain the class for $h$, choose a path from the base to each occurrence of a switch. Use the same path extended by the switch for the opposite end. Keep the sign of the induced identification of the curve. Changing a path acts by a loop with precisely its character, so gives the same signed coinvariant. Thus the marked pair cancellations hold in coinvariants of the whole row module, and hence in $Z_{\Gamma,\chi}$ by the splitting. This gives a class in (B5).
+
+The operation of discarding bad models and retaining actual switches at good endpoints is well-defined on these coinvariants with values in the actual signed switch space. For any model, evaluation at $o$ is defined by a resolution over the base blowing up only the strict cubic. Precomposing with a permitted loop preserves the image of $o$ and gives exactly the prescribed curve sign. Consequently the original $h$ is recovered. If the class in (B5) is zero, the argument using the truncated pentads now gives (B1).
+
+In particular any group $\Gamma$ of rational homological dimension at most one suffices. For a free group the free resolution from the vertices and edges of its Cayley tree has length one. For a finite-index free subgroup one can take the inverse image of the corresponding subgroup of the holonomy in the graph fundamental group, and pass to that finite covering of the graph. Every row pairing lifts. The resulting loop group is free, so its switch sum satisfies (B1). Divide by the covering degree. This proves Theorem B1.
+
+There is also a direct proof in the free case. Let $s$ range over free generators and write the signed action with the twist already taken. Choose a finite representative $b$ in $S'$ of the lifted class. Since its boundary vanishes in coinvariants,
+\[
+                     \rho' b=\sum_s(s-1) z_s,\qquad z_s\in Z
+\]
+with finite support, by telescoping words. Apply $\lambda$. The action on unoriented ruling edges has trivial stabilizers since the group is free and the stabilizers finite. Orient the edges by choosing an orientation on each orbit and transporting, absorbing the character in the basis. In a direct sum of regular modules the only relation $\sum_s(s-1) c_s=0$ is the zero relation, by the finite forest argument on a Cayley tree. Hence $\lambda z_s=0$. By Section~3.3 choose $b_s$ with $\rho'b_s=z_s$. The chain $b-\sum_s(s-1)b_s$ is closed before passing to coinvariants. Apply the plane theorem and project back. This gives a finite construction without a group homology computation.
+
+\subsection{Scope and a smaller group test}
+
+The exact sequence of $A\to C_0(R)\to\mathbb Q$ and induction from ruling stabilizers give the test
+\[
+ \begin{aligned}
+ &\bigoplus_{[u]}H_3(\Gamma_u;\chi)
+ \longrightarrow H_3(\Gamma;\chi)
+ \longrightarrow H_2(\Gamma; A\otimes\chi)
+ \\
+ &\hspace{35mm}\longrightarrow \bigoplus_{[u]}H_2(\Gamma_u;\chi)
+ \longrightarrow H_2(\Gamma;\chi).                                  \end{aligned}\tag{B6}
+\]
+Here $[u]$ runs over the ruling orbits. Surjectivity of the first map and injectivity of the last suffice. For instance, for homological dimension at most two it is enough that each ruling stabilizer be virtually cyclic. This last case uses vanishing in degree two after restriction to a cyclic subgroup and rational transfer. For arbitrary $\Gamma$, no such restriction on the stabilizers has been proved here. Nor does a nonzero class in (B5) by itself test the elliptic motivic group, since the maps to actual switches and the quotient by $N$ can lose classes.
+
+
+\subsection{The fundamental class of a labelled three-manifold}
+
+Use a nondegenerately labelled triangulated connected closed oriented three-manifold $L$ as in Section~2.7. Work initially with actual pairs and the identity action on the cubic, so the character is trivial. The two-ruling argument gives a homomorphism
+\[
+                       \pi_1(L)\longrightarrow\Gamma.
+\]
+Here products and path comparisons are ordered to act by precomposition with inverse maps. We may choose $\Gamma$ to be the image. Let $\alpha\in H_3(\Gamma;\mathbb Q)$ be the image of the fundamental class under the classifying map.
+
+\head{Proposition.} The obstruction (B5) for this lift is, up to a common orientation sign, the image of $\alpha$ by (B6). In particular (B1) holds whenever $\alpha$ is a sum of images of ruling stabilizer classes, or whenever the homomorphism factors through a group of rational homological dimension at most two. This includes a free fundamental group even if the image has relations.
+
+\head{Proof.} Give $L$ the principal discrete $\Gamma$-cover corresponding to the homomorphism, allowing a disconnected total space. Write $D_i$ for the rational simplicial chains of this cover. They are free $\mathbb Q[\Gamma]$-modules, and projecting to coinvariants gives the simplicial chains of $L$. A tetrahedron lifts with a plane model by composing transitions along a path. Incident tetrahedra agree on all ruling labels of the common face. The star of each vertex is connected through such faces containing it. Thus each lifted vertex has a well-defined ruling, equivariantly. Each edge has a well-defined oriented ruling edge.
+
+Construct maps from $D_i$ to (B2) in degrees $0,1,2,3$ as follows.
+
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace Send vertices and edges to the labels just given.
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace On every triangle choose one of the two incident planes equivariantly and use the boundary of its ordered triangle on that plane as an element of $Z$.
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace On a tetrahedron, compare its own plane with the chosen plane at each of its faces. Use the edge from the chosen plane to the tetrahedron plane with the ordered common labels and the boundary sign, taking zero on equality. Sum these contributions in $S'$.
+
+These commute with differentials. At the top, the extra face boundaries on the tetrahedron's own plane sum to zero. On the oriented fundamental cycle the top map gives the proposed switch lift, since the two occurrences of a shared triangle have opposite signs.
+
+For a chain explanation of (B6), take a free resolution $U_*$ of the trivial module for $\Gamma$. Lift the augmentation of $D_*$ to a chain map into $U_*$, which is possible by freeness of $D_i$ and exactness of $U_*$. On coinvariants it represents the classifying map, for instance by comparison with chains on a contractible free $\Gamma$-space. Lift the augmentation of $U_*$ further into (B2), beginning with a lift $U_0\to C_0(R)$. The map in degree one lands in $C_1(R)$, lifting the composite $U_1\to U_0\to C_0(R)$ with image in $A$. This is precisely the connecting homomorphism construction for $0\to A\to C_0(R)\to\mathbb Q\to0$, using the shifted projective resolution of $A$ in (B2). The composite and the displayed geometric chain map are homotopic through degree three. Starting with their difference on vertices, lift each successive cycle into the next term by projectivity of $D_i$ and exactness of (B2), ending with $F$. Thus they agree modulo pentads on the fundamental class. This proves the proposition.
+
+A presentation of the loop group by generators alone does not provide a factorization of the homomorphism through a free group. Likewise ordinary simplicial approximation may collapse edges. This calculation makes neither assumption for a general marked lift.
+
+\subsection{A reflection in the full pointed group}
+
+For the rest of the paper use the quotient by translations and signed inversion. Let $G$ be the group of all compositions of the permitted elementary changes and projectivities returning to the base plane, preserving $E$ by a translation or translated inversion, and acting by a local isomorphism fixing $o$. Let $\chi$ be the sign on $E$. The intermediate planes in such a composition need not have good centres. A ruling is \emph{good} if it occurs at a model whose image of $o$ is off its cubic.
+
+\head{Lemma.} For every good ruling $u$,
+\[
+                             H_2(G_u;\chi)=0.                        \tag{B7}
+\]
+
+Choose a good model for $u$, write $z$ for its centre, $x$ for its mark, $m$ for the sum of its cubic and $p=m-x$ for the sum of the ruling divisor. We work in that plane and transport back by conjugation. The kernel $B$ of the action of $G_u$ on $E$ has finite index, since the degree-two line bundle is preserved. Its elements induce the identity on the base of the ruling. On the generic fibre they fix the two conjugate points of the degree-two cover individually. Over the splitting field, send these points to zero and infinity. Then $B$ embeds in the multiplication group on this coordinate, so it is abelian. A transformation over the base interchanging the two points acts on $B$ by inversion.
+
+We construct such a transformation in the allowed group, fixing $z$. Blow up $x$ and take a smooth conic through $x,z$. Its strict transform is a section of the ruling. Choose it so that it meets the strict cubic in five distinct points $q_1,\ldots,q_5$ off $x$, away from ramification and away from the fibre at $z$. These are open conditions. Conics through $x,z$ have no other base point, can be transverse at $x$, and meet the smooth cubic simply elsewhere for a general member in characteristic zero. The section meets the fibre at $z$ at $z$ itself. The five points have distinct ruling parameters, and
+\[
+                         \sum_i q_i=2m-x=m+p.
+\]
+On the generic fibre take an affine coordinate $t$ with this section at infinity. If the two conjugate points have sum $\beta$, take $t\mapsto\beta-t$. This does not depend on the chosen affine coordinate. It induces the involution $a\mapsto p-a$ on the cubic. It is an isomorphism over every fibre where the section misses the cubic, including the fibre at $z$, and fixes the section there. Indeed locally away from the section the finite degree-two divisor has a monic quadratic equation with regular trace, even at a double point.
+
+Here are details showing that this map uses only the allowed changes. At each of the five exceptional parameters choose a base coordinate $s$ vanishing simply there. In a local trivialization $w=1/t$ we have $\beta=c/s$ with $c$ a unit by transversality and distinctness of the two points. The fibre map in these coordinates is
+\[
+                        w'=\frac{s w}{c w-s}.
+\]
+Make an elementary transformation at $w=0$ on $s=0$, that is, blow up that point and contract the old fibre. Use $w_1=w/s$ on the new ruled surface. The next centre is $w_1=1/c$ on $s=0$. It is on the strict cubic since the branch through $w=0$ has $w=s/c+O(s^2)$. After the second elementary transformation take $w_2=(c w_1-1)/s$. Then
+\[
+                   w'=\frac{1+s w_2}{c w_2},
+\]
+a projectivity with unit determinant up to a unit scale. This resolves the map by two elementary transformations along the curve at each of the five parameters. These are local changes on disjoint fibres. The final ruled surface is isomorphic over the base to the original one by the displayed maps, which agree on the generic fibre.
+
+Two successive elementary transformations on distinct fibres at points off the plane's exceptional section amount to (A2) at the current mark and those two points. On the blowup of the three proper points the two contracted ruling fibres are the lines from the mark to the other two points. The line between those two points gives the new exceptional section on contracting them. If the current mark on the curve is $r$ and the two positions are $a,b$, the new mark is $r+p-a-b$ and the ruling sum stays $p$. Use the following order, where a repeated index denotes the second centre on that fibre.
+\[
+                        (1,2),(1,3),(4,5),(2,4),(3,5).
+\]
+Just before these five changes the marks in order are
+\[
+ x,\quad q_3+q_4+q_5-p,\quad q_4+q_5-q_1,\quad
+ p-q_1,\quad 2p-q_1-q_2-q_4 .
+\]
+For the second mark the equivalent expression is $m-q_1-q_2$. It cannot equal $q_1$ or $q_3$ if the first three conic points are noncollinear and $q_1$ is not the third intersection on its tangent line with $q_2$. We discuss the tangent exclusion below. The third mark differs from $q_4,q_5$ by distinctness. The fourth differs from $q_2,q_4$ since the ruling parameters differ. Equality of the fifth with $q_3$ or $q_5$ would force respectively $q_5=x$ or $q_3=x$ by the sum. All three points used in each plane change are therefore proper and noncollinear.
+
+For the additional tangent exclusion, fix $q_1$ generally first. There are conics through $x,z,q_1$ transverse there with remaining intersections off the tangent residual point $m-2q_1$. Alternatively for any admissible set of five points one may label $q_1$ first and choose $q_2$ among the other four avoiding this single point. Three distinct points of the smooth conic cannot be collinear. This justifies the ordering without an independence assumption on the five points. At the end the plane is identified with the original plane by the ruled isomorphism, which preserves the unique exceptional section of self-intersection $-1$ on a once blown up plane. Its descent to the plane is a projectivity. This completes the construction within $G_u$.
+
+Finally $H_2(B;\mathbb Q)=\bigwedge^2(B\otimes\mathbb Q)$, so inversion on $B$ acts by $+1$. The constructed element acts by $-1$ after twisting by $\chi$. Finite-index descent to coinvariants under $G_u/B$ proves (B7).
+
+\subsection{Reduction to third homology}
+
+Write $K=\ker\partial\cap\operatorname{im}\delta$ on complete triples as in the pair complex, and $R_5=\operatorname{im}(\delta\theta)$.
+
+\head{Theorem B3.} For the full pointed group of Section~3.7 there is a linear map
+\[
+      \frac{H_3(G;\chi)}
+       {\sum_{[u]}\operatorname{im}\big(H_3(G_u;\chi)\to H_3(G;\chi)\big)}
+                       \ \longrightarrow\ K/R_5                       \tag{B8}
+\]
+whose image contains $\delta(\ker\rho)/R_5$. In particular, assuming the first marked test, this is a surjection. This conclusion concerns actual marked lifts and needs no assumption on the ranks of the labels or a bound on the number of loops.
+
+\head{Proof.} First, all the actual planes with centres can be realized from the chosen base model with $o$. A quadratic change at a triple of prescribed sum changes the embedding sum from $m$ to any different specified $n$. Choose two marks generally and the third by their required sum $2m-n$. They are noncollinear, and can be taken on distinct fibres. For instance with the first fixed the two remaining marks vary with fixed sum. If they always lay in the same fibre, that fibre would have fixed third point, whereas the fibres vary. The other coincidences exclude finitely many choices. Identify embeddings with equal sum using their complete linear systems.
+
+For two centres on this same plane, it suffices to move between them by a composition fixing $E$ pointwise. One may insert a general third centre so that each joining line cuts the cubic simply in three points. Use any one such intersection as mark. On the specified ruling fibre the other two points are the ends, and the centres avoid both. Use a projective coordinate on this fibre with the ends zero and infinity. For any prescribed nonzero finite point $a$ on the fibre, the construction of Section~3.7 with $a$ as distinguished point gives the map $t\mapsto a^2/t$ on the fibre. It is a local isomorphism along that fibre on the blowup. Products of two such maps move one centre to the other, since the base field is algebraically closed, and act trivially on the cubic. This establishes the assertion about models. These changes between different centres are allowed paths of models, without imposing the requirement that a loop fix $o$.
+
+There is a map from (B5) for $G$ to $K/R_5$. Send a formal switch to the unmarked difference of its two actual triples when both planes are good, and to zero otherwise. To check the closed condition, give a formal row on a good plane the ordered pair of unmarked fibres, zero on repetitions. Give rows at bad planes value zero. This commutes with the boundary. Indeed for an edge from a good plane to a bad one the three fibres have a repetition, so their two-fibre deletion is zero. Membership in $\operatorname{im}\delta$ is built into the construction. Whole formal pentads map into $R_5$ by the truncation in the plane theorem, including zero on the affected ones. These operations are equivariant with the specified signs. Composing with (B6) gives (B8).
+
+For a closed actual $h$ use the assertion of the first two paragraphs to lift each switch at a good plane. The opposite plane is also good. Matched rows agree in signed coinvariants. In fact two maps from the base realizing the same marked row up to one of the permitted identifications are related by a loop in $G$. On a common resolution obtained by blowups on the strict curve each map is a local isomorphism at $o$ when its image off the cubic is prescribed. Compose the first map, the matching projectivity and the inverse of the second. Its character accounts for the required orientation sign. This proves that $h$ gives a class in (B5).
+
+It remains to show that this class maps to zero in $H_2(G;C_0(R)\otimes\chi)$ under (B6). Keep only the good planes in $Z$, giving $Z^+$. In $C_1(R)$ keep edges witnessed on at least one good plane, giving $C_1^+$. In $C_0(R)$ keep good rulings, giving $C_0^+$. These are orbit summands with the same twist. The first two modules are projective. Write $\partial_b$ for a group bar differential with module coefficients. A lift $b$ as a finite chain on the good switches satisfies
+\[
+        \rho'b=\partial_b z,\qquad z\in C_1(G;Z^+\otimes\chi)
+\]
+by closedness in coinvariants and the splitting of the inclusion of the good plane summands. Since $\lambda\rho'=0$, one has
+\[
+    \lambda z=\partial_b c,\qquad c\in C_2(G;C_1^+\otimes\chi)
+\]
+by projectivity of $C_1^+$. Thus $d c$ is a bar cycle with values in $A\otimes\chi$ and with vertex support in $C_0^+$. Its class is the class corresponding to $b$ in (B5), up to a common sign. Indeed the two connecting maps, first for $C_1(R)\to A$, then for $Z\to\ker d$, send it successively to the class of $\lambda z$ and that of $\rho'b$ with values in $\ker\lambda$. Lifting the latter by $S'$ recovers the class of $b$.
+
+By (B7) and induction from stabilizers, $H_2(G;C_0^+\otimes\chi)=0$. Thus $d c$ maps to zero in the full vertex module homology. Exactness of (B6) proves that the original class is in the image of $H_3(G;\chi)$. This proves Theorem B3.
+
+\head{Remaining question.} It would suffice to prove that (B8) is zero. One stronger sufficient condition would be generation of the signed third group homology by ruling stabilizers. We have no such generation proof. In particular we have not deduced anything about this degree from generation of a birational group by individual transformations.
+
+\section{Finite calculations}
+\subsection{The concurrent cases}
+
+The calculation uses the complete lattice of line classes generated from a plane by (A2) with $n=4,5,6,7$ simple blowups in general position. The number of models is $5,16,72,576$, respectively. Start a model with $H$ and $e_i$. For every triple replace $H$ and the three corresponding exceptional curves as in Section~2.2. Retain the sorted exceptional set, checking that a previously seen $H$ gives precisely its old set. The edge labels are the shared rulings. Orient by the increasing order of the planes and order the three rulings lexicographically. Each four-mark choice gives a pentad with the fifth label of Section~2.2, counted once at the smallest of its five planes.
+
+Suppress a plane if it contracts one of the specified exceptional curves through the distinguished point. For $r\le\lfloor n/2\rfloor$ use the first $r$ classes
+\[
+      H-e_1-e_2,\qquad H-e_3-e_4,\qquad H-e_5-e_6 .
+\]
+For $n=7,r=4$ add $3H-e_1-\cdots-e_6-2e_7$. This is a lattice calculation with the indicated incidence conditions. The enumeration does not assume these lists describe all possible special loci of the point or construct a plane cubic with each prescribed incidence. The strict geometry in Sections~2.2--2.5 is valid whenever the listed data describe the relevant curves.
+
+For a geometric example with $n=6,r=3$, project a smooth plane cubic from a general point and choose two simple marks from each of three general fibres. Three on a line are excluded by choosing the last fibre after the first two. To see the conic exclusion, take the nine intersections with the three concurrent lines. The six selected points are on a conic exactly if the three omitted points are collinear, by subtraction from the divisor of the three lines and the complete quadratic system. This is again avoided by the last choice. Through the projection centre there is no further line of a pair of marks. A conic through five of the six marks already meets a line of a whole pair at its two marks, so cannot pass through the centre. This accounts for all the contracted classes in this case, since the 27 exceptional classes are the six exceptional curves, the fifteen lines and the six conics.
+
+Here $J$ is the signed two-mark boundary and $T$ is the matrix of whole surviving pentads. Rows refer to marks at a particular plane, before possible further identifications in the elliptic problem.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$n$ & $r$ & Planes & Switches & Rows & Pentads & $\dim\ker J$ & Rank of $T$ & Gap \\
+\midrule
+4 & 0 & 5 & 10 & 30 & 1 & 1 & 1 & 0 \\
+4 & 1 & 3 & 3 & 15 & 0 & 0 & 0 & 0 \\
+4 & 2 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\addlinespace[3pt]
+5 & 0 & 16 & 80 & 160 & 16 & 15 & 15 & 0 \\
+5 & 1 & 11 & 40 & 100 & 5 & 5 & 5 & 0 \\
+5 & 2 & 6 & 12 & 48 & 0 & 0 & 0 & 0 \\
+\addlinespace[3pt]
+6 & 0 & 72 & 720 & 1080 & 216 & 190 & 190 & 0 \\
+6 & 1 & 56 & 480 & 800 & 120 & 110 & 110 & 0 \\
+6 & 2 & 40 & 272 & 536 & 48 & 47 & 47 & 0 \\
+6 & 3 & 24 & 96 & 288 & 0 & 1 & 0 & 1 \\
+\addlinespace[3pt]
+7 & 0 & 576 & 10080 & 12096 & 4032 & 3331 & 3331 & 0 \\
+7 & 1 & 504 & 8280 & 10368 & 3096 & 2611 & 2611 & 0 \\
+7 & 2 & 432 & 6560 & 8672 & 2240 & 1940 & 1940 & 0 \\
+7 & 3 & 360 & 4920 & 7008 & 1464 & 1318 & 1318 & 0 \\
+7 & 4 & 288 & 3360 & 5376 & 768 & 745 & 744 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All signed compositions $JT$ are checked over the integers. Binary minor lower bounds therefore give exact rational ranks whenever they add to the number of switches. This suffices for the first four seven-point rows. For $n\le6$ the nonempty cases have separate exact gap certificates. There are also individual checks of (A5) for every affected column at those sizes. Change a signed matrix entry in each certificate test and require rejection.
+
+\head{The 96-switch cycle.} In the row $(6,3)$ the unique direction is represented with 48 coefficients of each sign and has zero unmarked image. Include by zero on the other switches in the row $(6,0)$. Both the descent of Section~2.4 and an independent rational solve fill it by 40 pentads. Of the 216 possible columns, restriction gives 120 zero columns and 96 columns with three entries each. In both fillings exactly 32 columns remain visible. This number is smallest possible, since 96 entries have to be hit with at most three per column. There is no claim of minimality for the number of invisible columns.
+
+\head{The larger gap.} The last row has 768 pentads. Unit pivots and an exact rank certificate give rank 744. The 24 independent dependencies are substituted in the original columns. Choose 744 coordinate positions on which the image is independent modulo two, hence over the rationals. A closed vector can be reduced uniquely to zero at these positions by the pentad image. On the remaining 2,616 switch coordinates the system admits 2,520 successive integral unit eliminations. Record each removed variable as a linear combination of retained variables. The final matrix is literally the $288\times96$ matrix in the row $(6,3)$. Reverse substitution gives the very same signed vector, included by keeping the seventh blowup exceptional. The script checks the inclusion of planes, edges and ordered rulings, and verifies all 5,376 original equations. The remaining direction has zero unmarked output by the same pairing of the six marks. Thus collision in these two calculations loses exactness on the chosen set of whole marked columns, but both losses disappear on passage to the test with $N$.
+
+\subsection{Exactness at the two middle terms}
+
+Here are direct checks of both middle maps in (B2) on the complete sets of models of Section~4.1. For every plane use the triangle boundaries through its first mark as a basis of its one-cycle space. Reading edges avoiding that mark gives the inverse on cycles. Reconstruct the full signed matrix of $\rho'$ and check $\lambda\rho'=0$, $d\lambda=0$ on every coordinate. The ranks are from the right, in order $d,\lambda,\rho',\theta'$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+Blowups & Vertices & Edges & Plane cycles & Switches & Pentads & Ranks \\
+\midrule
+4 & 5 & 10 & 15 & 10 & 1 & 4, 6, 9, 1 \\
+5 & 10 & 40 & 96 & 80 & 16 & 9, 31, 65, 15 \\
+6 & 27 & 216 & 720 & 720 & 216 & 26, 190, 530, 190 \\
+7 & 126 & 2016 & 8640 & 10080 & 4032 & 125, 1891, 6749, 3331 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Binary minor lower bounds add to the ambient dimensions. The first three rows also have six rational RE2 certificates with independent replay and sign-change rejection.
+
+\section{Forgetting the projection centre}
+Continue with the signed problem and the original plane cubic. Let $G$ be the group fixing the off-curve centre $o$ as in Section~3.7. Write $H$ for the same group of allowed plane changes without any condition at $o$. These groups act by translations and translated inversions on $E$. Use their sign character $\chi$. Let $I$ be the subgroup of $H$ fixing $E$ pointwise and $I_o$ the subgroup of $G$ fixing it pointwise. In particular $I_o=I\cap G$.
+
+Write
+\[
+     \Psi:H_3(G;\chi)\longrightarrow K/R_5
+\]
+for map (B8), including its quotient projection in the domain. The signed switch output is measured in $K=\operatorname{im}\delta\cap\ker\partial$ modulo $R_5=\operatorname{im}(\delta\theta)$. Write $r$ for the projection retaining only the three residual sums and the two completion sums.
+
+\head{Theorem C1.} There is an inclusion
+\[
+ \frac{\delta(\ker\rho\cap\ker r)+R_5}{R_5}
+   \ \subseteq\
+ \Psi\left(\ker\big(H_3(G;\chi)\longrightarrow H_3(H;\chi)\big)\right).
+                                                                      \tag{C1}
+\]
+In fact the input can have $rh$ in the image of the numerical pentads. Assuming the companion argument \cite{comp}, the left side in (C1) is $\delta(\ker\rho)/R_5$. Thus it is enough for the second marked test to study the relative homology map
+\[
+           H_4(H,G;\chi)\xrightarrow{\partial} H_3(G;\chi)
+                              \xrightarrow{\Psi} K/R_5.               \tag{C2}
+\]
+The equality $K=\delta(\ker\rho)$ would use the separate first test \cite{first}.
+
+\head{Theorem C2.} For any subgroup $\Gamma\subset I$ generated by finitely many elements there is $h\in I$ such that $h^{-1}\Gamma h\subset I_o$. Given any finite collection of plane models one can in addition arrange that their composites with $h$ send $o$ onto their cubics. Every class in the image of $H_3(I;\mathbb Q)$ in $H_3(H;\chi)$ therefore has a lift to $H_3(G;\chi)$ with zero value under $\Psi$.
+
+The choice of $h$ is made on finite input. The second assertion about homology is not an assertion that the inclusion of point stabilizers is injective. For example, a class and the lift with zero value just described can differ by an element of the kernel in (C1).
+
+\subsection{Fixed points above the boundary}
+
+Choose a general point $p$ on $E$ at which all the generators, their inverses, and all prescribed plane models are local isomorphisms. Each excluded set is finite since the models are built from proper quadratic changes on smooth cubics. The generators preserve $E$ pointwise.
+
+Blow up $p$, then the point of the strict cubic on its exceptional curve. Write $z$ for the intersection of the two exceptional curves on this second surface. This lies off the strict cubic. The entire group acts by local isomorphisms fixing $z$. In fact it fixes the first centre, then the second centre and preserves both exceptional curves. This uses no simultaneous diagonalization of the derivatives. To see the distinction in coordinates, take $(t,w)$ at $p$ with $w=0$ on $E$. Each map has
+\[
+                  t'=a t+bw,\qquad w'=cw
+\]
+for regular coefficients with $a,c$ units. The chart at the intersection is $t=uv,\ w=u^2v$. In it
+\[
+                  u'=\frac{uc}{a+bu},\qquad
+                  v'=\frac{v(a+bu)^2}{c}.                            \tag{C3}
+\]
+Both divisors are preserved and the origin is fixed. Here the coefficients on the right are pulled back to the chart.
+
+We need an allowed plane identifying a neighbourhood of $z$ with a neighbourhood off the new cubic. Use the ordinary quadratic change at $p$ and two other general points of $E$. On the first blowup it is an isomorphism near the second centre, since the joining lines at $p$ can avoid its tangent direction, and the opposite line misses $p$. In the target plane the first exceptional curve becomes a line, transverse there to the cubic. Make another ordinary change at the image of the second centre and two general points. Choose the joining lines there to avoid the direction of that transverse line. The point $z$ is therefore on none of the contracted sides after blowup. Its image is off the new cubic. The two auxiliary pairs of points can be blown up away from the neighbourhoods used here.
+
+We require the final map to induce the identity on the abstract curve. If the plane sum after the two changes is not the original sum, make one further proper change to give exactly the original sum. At a plane of sum $m$ and the specified off-curve point the three new centres can be chosen with any prescribed sum different from $m$, noncollinear and with distinct fibres through that point. This is the general-pair choice in Section~3.8. Identify the final plane with the original one by the complete linear system of that sum, using the identity of the abstract curve. Thus we obtain a plane map to the original plane fixing $E$ pointwise. Postcompose by a product of the fibre reflections of that same section to send the off-curve image of $z$ to $o$ by a local isomorphism, still fixing $E$ pointwise.
+
+Let $h$ be the inverse of this last composite from the original plane to itself. It maps a neighbourhood of $o$ isomorphically to a neighbourhood of $z$ on the twofold blowup before blowing down to $p$. As a rational map between the original planes $h$ is defined at $o$ with $h(o)=p$. This proves both simultaneous assertions in Theorem C2.
+
+For the last assertion of Theorem C2, represent the input by a finite group cycle in the subgroup generated by its entries. Lift that cycle through the ruling sequence to a finite formal switch representative. This uses exactness before coinvariants, by lifting the four successive bar boundaries as in Section~3.6. Prescribe all the planes at its ends in the preceding construction. Conjugate the cycle by $h^{-1}$ and precompose all its models by $h$. The lifting equations are preserved by this operation. It changes no class in $H_3(H;\chi)$ as this is inner conjugation with $\chi(h)=1$. All the prescribed planes now have bad centres, so the pointed map $\Psi$ gives zero.
+
+\subsection{Passing from the pointed to the unpointed sequence}
+
+Write $R$ for the graph of rulings, $S'$ for formal switches and $F'$ for formal pentads. Write $Z$ for the sum of plane cycle spaces as in sequence (B2). For $J=G,H$ put
+\[
+      D(J)=\ker(S'_{J,\chi}\to Z_{J,\chi})/
+                                \operatorname{im}(F'_{J,\chi}).
+\]
+All the exactness and projectivity assertions giving (B5) there hold with $J=H$. No centre was used in those assertions. In detail the stabilizers of planes and of pairs of rulings occurring on a common plane are finite. A plane is taken up to target projectivity, and the two rulings together are birational coordinates. These facts give projectivity of the relevant modules by induction from the finite stabilizers. The same equivariant splitting at the plane rows applies. We have a commuting diagram of maps
+\[
+\begin{array}{ccc}
+ H_3(G;\chi)&\longrightarrow&D(G)\\
+ \downarrow&&\downarrow\\
+ H_3(H;\chi)&\longrightarrow&D(H).
+\end{array}                                                         \tag{C4}
+\]
+Naturality here follows by applying the inclusion to each bar chain with the same coefficients and using the very same successive lifts. For either horizontal arrow, its kernel is the sum of the images of $H_3(J_u;\chi)$ for ruling stabilizers. This follows from the sequence for the augmentation kernel on the vertices of $R$ and induction from stabilizers. In particular all vertices, including ones never present at good models for $o$, are used for the top kernel.
+
+In the bottom row the formal plane orbits are the embeddings with degree-three parameter $m$ up to the allowed curve actions. Extra labels are the marks, or equivalently their ruling sums $p_i=m-x_i$. Indeed, if the data agree up to the allowed action, the complete linear systems identify the planes by a projectivity. Composing with the two model maps gives an element of $H$. This also proves the orbit assertion with all labels ordered.
+
+Consequently $S'_{H,\chi}$ is exactly the signed space of numerical switches of the point-sum test \cite{comp}. A formal switch requires distinct $p_i$ and $m\ne n$, with $\sum p_i=m+n$. These inequalities just remove zero generators of the alternating space. The second plane is determined by the ordinary quadratic change. All line bundle sums occur by a change at three points and there is no restriction from an off-curve centre. The pentad images are exactly the alternating numerical pentads there. In one direction read the five ruling sums on the five planes. In the other direction, given distinct $p_i$ and $2M=\sum p_i$, use a plane of sum $M-p_5$ and the four marks $M-p_5-p_i$, $i\le4$. No three are collinear since the remaining sum differs from $p_5$.
+
+\head{Lifting stabilizer images.} There is an equality
+\[
+ \operatorname{im}\left(\sum_u H_3(G_u;\chi)\longrightarrow H_3(H;\chi)\right)
+ =
+ \operatorname{im}\left(\sum_u H_3(H_u;\chi)\longrightarrow H_3(H;\chi)\right).
+                                                                      \tag{C5}
+\]
+Here a sum in a source means a direct sum over all rulings. Only right to left needs proof. The subgroup $H_u\cap I$ has finite index in $H_u$, since the action on the cubic preserves a given degree-two line bundle. Rational transfer shows it is enough to lift the image of a class from this subgroup. Use a finite bar cycle and the subgroup $\Gamma$ generated by its entries. The fixed point construction gives $h^{-1}\Gamma h\subset G$. This group stabilizes the transported ruling, so its class contributes on the left. Inclusion into $H$ recovers the given image by inner conjugation. This proves (C5) without having to prescribe values of several rational functions on the same smooth ruling fibre.
+
+\head{Proof of Theorem C1.} Take a closed actual $h_0$ with $r h_0$ a numerical pentad sum. By Section~3.8 it lifts to a class $b$ in $D(G)$ coming from some $\alpha\in H_3(G;\chi)$ and giving $\delta h_0$ modulo $R_5$. Its image in $D(H)$ is represented by $r h_0$, hence zero. By (C4), the image of $\alpha$ in $H_3(H;\chi)$ is a sum of unpointed stabilizer images. Subtract lifts from (C5). This does not change $b$ and it kills the entire image in $H_3(H;\chi)$. This proves (C1). The long exact sequence of the pair gives (C2). In the convention of a mapping cone, representatives in (C2) are a signed three-cycle on $G$ together with a specified four-chain on $H$ bounding its image, up to the common cone sign.
+
+Equivalently set $O=H/G$ and $I_O=\ker(\mathbb Q[O]\to\mathbb Q)$. Then
+\[
+             H_4(H,G;\chi)= H_3(H;I_O\otimes\chi).
+\]
+Indeed the augmentation of the permutation module models the inclusion by the induced-module formula, and its kernel shifted once models the cone. This is a relative test. The construction alone gives no vanishing of the image in (C1).
+
+\subsection{Normal displacement and simultaneous regularization}
+
+Write $T=E(k)$, $R_T=\mathbb Q[T]$, $J=\ker(R_T\to\mathbb Q)$, and $[p]$ for a basis element. All powers below are powers of the augmentation ideal. Let $\sigma_c$ act on the labels by $p\mapsto c-p$. We write $-$ for oddness under $\sigma_0$ when no other reflection is indicated.
+
+For $g\in I$, the map of normal lines to $E$ at the generic point is multiplication by a rational function $a_g\in k(E)^\times$. Use the homomorphism
+\[
+                        D(g)=\operatorname{div}a_g.
+\]
+Conjugation by an element of $H$ acts on these divisors by permuting the labels by its action on $E$. Use a resolution of $g$ by blowups on the successive strict cubics as above. Take the lists of points $x_i$ on the source cubic and $y_i$ on the target cubic, using repetitions for infinitely near points and the fixed identification on $E$. Both lists have the same size, by the Picard rank. Then
+\[
+                          D(g)=\sum_i([y_i]-[x_i]).                   \tag{C6}
+\]
+In a blowdown $(t,w)\mapsto(t,tw)$ preserving the curve given by $w=0$, the normal map has a simple zero at its centre. Take the quotient of the two normal maps on the common resolution to obtain (C6).
+
+\head{Proposition.} The subgroup $\ker(D:I\to R_T)$ is a directed union of groups acting by automorphisms of single finite blowups on the strict cubic and fixing that curve pointwise. The same holds for $I_o$, with the additional condition of fixing the point over $o$.
+
+Indeed if $D(g)=0$ the two lists have equal multiplicities at every point. Blowups on the successive strict transforms of a smooth fixed curve are specified uniquely by those multiplicities. At one underlying point one has a single ordered chain and the chains at different points commute. Thus the two surfaces are canonically the same blowup of the base plane and the given map lifts to an automorphism. For finitely many such maps use the maximum of the multiplicities at each point. Further blowups lift all previous automorphisms since they fix the strict curve pointwise. This proves the proposition, including the converse for automorphisms of these blowups giving elements of $I$. It is a regularization assertion, with no bound on the degrees of the resulting plane maps.
+
+\head{Theorem C3.} The rational spans of $D(I)$ and $D(I_o)$ both equal $J^3$. For any ruling $u$ whose restriction on $E$ is the degree-two system of sum $p$ one has
+\[
+       \langle D(H_u\cap I)\rangle_{\mathbb Q}
+                    = (1-\sigma_p)J^2
+                    = (J^3)^{\sigma_p=-1}.                            \tag{C7}
+\]
+
+To see the upper bound, compute the degree, first moment and second moment of (C6), the latter two in $V=T\otimes\mathbb Q$ and $\operatorname{Sym}^2 V$. The degree and first moment are zero since the divisor is principal. On a common resolution the restriction of divisor classes to the cubic followed by the sum map is linear. Applying its symmetric square to the inverse intersection pairing gives
+\[
+                   m^2-\sum_i x_i^2=m^2-\sum_i y_i^2,
+\]
+where $m$ is the fixed plane sum. This is the same tensor computed using the two bases of the line and total exceptional classes, of Gram matrix $\operatorname{diag}(1,-1,\ldots,-1)$. Hence the second moment also vanishes. The common kernel of the three moments on $R_T$ is exactly $J^3$. For instance in $R_T/J^3$ use
+\[
+       L_p=([p]-1)-\tfrac12([p]-1)^2.
+\]
+This is additive, hence linear on $V$ after extension. The identity $[p]=1+L_p+L_p^2/2$ proves one inclusion. Third differences kill each of the three moments, proving the other. The same calculation through degree one identifies $J^2$ with the common kernel of the degree and first moment.
+
+An element fixing $E$ pointwise and preserving $u$ acts trivially on its base. On the split generic fibre it fixes both conjugate points, so acts by multiplication in a coordinate with the two at zero and infinity. At the two points its normal multipliers are reciprocal. Indeed the vertical direction is transverse to $E$ at the generic point and identifies with the normal line. Thus its displacement is odd under $\sigma_p$. The involution $\sigma_p$ acts by $+1$ on $J^2/J^3$, by the second moment with the first two moments zero. This proves the second equality in (C7) and the upper bound for the first.
+
+To obtain the reverse inclusion, display $u$ in a plane with mark $x$ and plane sum $m=x+p$. We can choose $x$ arbitrarily. In a plane displaying $u$ with a different mark $x_0$ make a quadratic change at $x_0,a,b$ with $a+b=x_0+p-x$. Choose the other two points generally. They are distinct from each other and the pivot and the triple is noncollinear. The new mark is $x$ by the ruling transformation formula.
+
+The space $J^2$ is spanned by
+\[
+                    [a]+[b]-[c]-[d],\qquad a+b=c+d.
+\]
+This follows by expanding the products of two augmentation differences. Before applying $1-\sigma_p$ we may arrange that all four entries avoid the four fixed points of $\sigma_p$, with distinct points in each pair. Here are details. Replace each occurrence $[a]$ at a fixed point by $([a+t]+[a-t])/2$ with $t$ general. This preserves the degree and sum, and both expressions are killed by $1-\sigma_p$. After doubling we have two lists $a_i$ and $b_i$ of the same length and the same sum and with no fixed entries. Introduce a general auxiliary point $z_1$ and put $z_{i+1}=z_i+a_i-b_i$. The differences
+\[
+                   [a_i]+[z_i]-[b_i]-[z_{i+1}]
+\]
+telescope to the required doubled difference. Since each $z_i$ is a translate of $z_1$, we can avoid fixed points, equal entries in either pair and pair sum $p$. This justifies all the genericity requirements on the original pairs following the odd projection.
+
+For a remaining difference choose $x$ generally. Prescribe three additional points $u_1,u_2,u_3$ of sum $m+p-a-b$ with the first two general. The lists
+\[
+                    x,a,b,u_1,u_2,u_3,\qquad
+                    x,c,d,u_1,u_2,u_3
+\]
+are sections cut out by conics since their sums are $2m$ and the restriction of plane conics to $E$ is the complete system. Both conics can be taken smooth, transverse and with all five residual points on distinct unramified ruling fibres away from the exceptional section. For clarity, $x,a,b$ and $x,c,d$ are noncollinear by the sum exclusion. The three extra points cannot be forced collinear, since their sum is not $m$. Every mixed triple sum varies as the two free points vary. Thus we can avoid all collinear triples, which excludes reducible conics. The conditions on residual ruling fibres follow from the preceding avoidance on the two prescribed points and the choice of the extras.
+
+Use the reflection construction with each conic section. There is no prescribed off-curve fixed point in $H$. If one is desired when applying the construction, take any general point of the section. Each transformation acts by $\sigma_p$ on $E$. On the ruled surface obtained by blowing up $x$, the normal map of the involution as a rational section from the normal line to its pullback by $\sigma_p$ has divisor
+\[
+                  2(\sigma_p-1)\sum_{j=1}^5 [q_j].
+\]
+Indeed at the five parameters of the section intersections the generic fibre map $w'=sw/(c w-s)$ has derivative $-s^2/(c w-s)^2$ in $w$, of order $-2$ at the branch meeting the section and $2$ at its conjugate. At the first branch $c w-s$ has order exactly two in a trivialization with the other branch at finite nonzero $w$, by the trace formula. At ramification away from these parameters the map is an isomorphism.
+
+In the product of the two involutions the second divisor is pulled back by $\sigma_p$. Hence the resulting displacement is, up to sign, twice
+\[
+             (1-\sigma_p)([a]+[b]-[c]-[d]).
+\]
+The normal bundle on the blown-up plane can be used in place of that on the plane itself for this product since it induces the identity on the curve. This completes the construction for unramified prescribed points.
+
+Finally $J^3$ is spanned by the images of $(1-\sigma_p)J^2$ for all $p$. For a translation $\tau_t=\sigma_t\sigma_0$ and $v\in J^2$ use
+\[
+      (\tau_t-1)v=(\sigma_t-1)\sigma_0v+(\sigma_0-1)v.
+\]
+The differences on the left generate $J^3$. This proves the assertion for $I$. Each element can be conjugated into $I_o$ by an element of $I$, by Theorem C2. Such conjugation preserves $D$, completing the proof of Theorem C3.
+
+\subsection{A common reflection for three factors}
+
+The following fact uses only that $T$ is an abelian group with surjective doubling. Number the three factors independently and let $T$ act by simultaneous translation. Inversion is taken after translation coinvariants. For $s\ge1$ put $B_s=(J^s)^{\sigma_0=(-1)^s}$.
+
+\head{Theorem C4.} For any $s_1,s_2,s_3\ge1$, the map
+\[
+ B_{s_1}\otimes B_{s_2}\otimes B_{s_3}\longrightarrow
+     (J^{s_1}\otimes J^{s_2}\otimes J^{s_3})_T^{\,(-1)^{s_1+s_2+s_3}}
+                                                                      \tag{C8}
+\]
+is onto. In particular
+\[
+                  \bigwedge^3 B_3\longrightarrow
+                 \left(\bigwedge^3 J^3\right)_T^-                     \tag{C9}
+\]
+is onto. Each term in the source uses one common reflection in all three factors. All sums are finite.
+
+\head{Proof.} Write $C_a=[a]+[-a]$ and $D_a=[a]-[-a]$ in the group algebra. These symbols use a subscript and are independent of the normal displacement map $D(g)$. Superscripts $1,2,3$ on operators denote the factor of action. The ideal $J$ is generated by the $D_a$, since $[2a]-1=[a]D_a$. Hence $J^s$ is spanned by products of $s$ such differences times an arbitrary element of the group algebra. Split that last element under inversion. Its even part is a combination of $C$ operators, its odd part a combination of $D$ operators.
+
+Work in the full tensor coinvariants, before the final inversion projection. Let $W$ be the image of the left side in (C8). It is stable under every $C_a^i$. We already have the tensors with the required parity in each factor. The remaining pure terms of the indicated total parity have two factors of opposite parity to that required individually. Relabel these as the first and second. They have $s_1+1$ and $s_2+1$ differences. Separate two differences in the first factor and one in the second. It remains to prove
+\[
+                    D_b^1 D_k^1 D_a^2\,v\ \in W,                     \tag{C10}
+\]
+where $v$ is a seed having respectively $s_1-1$, $s_2$, $s_3$ differences, and possibly even multipliers.
+
+There is a minor domain issue with this notation. The seed itself need not belong to the tensor product of the three ideals. For rigor, use formal commuting group algebra operators on the original tensor before passage to coinvariants. Read every expression containing at least one $D^1$ on this seed in the target. In particular $D_k^1v$ lies in $W$. Apply the diagonal translation identity only to elements already lying in the original tensor of ideals.
+
+For any $a,k$ we have
+\[
+      D_a^1 D_a^2 D_k^1 v
+                =(2C_a^3-C_a^1 C_a^2)D_k^1v\ \in W.                 \tag{C11}
+\]
+Indeed translating the first two factors by $a$ translates the last by $-a$ in coinvariants. Polarize at $a+b$ using $2D_{a+b}=D_a C_b+C_a D_b$. Discard the two diagonal terms by (C11). The result is
+\[
+ C_b^1 C_a^2 D_a^1 D_b^2 D_k^1v+
+ C_a^1 C_b^2 D_b^1 D_a^2 D_k^1v\in W.
+\]
+Write
+\[
+               F(a;b,k)=C_a^1 C_b^2 C_k^2 D_b^1 D_k^1 D_a^2v .
+\]
+Multiplying the last containment by $C_k^2$ gives
+$F(a;b,k)+F(b;a,k)\in W$. The last two arguments of $F$ are symmetric. Thus all three pair sums of its three cyclic values belong to $W$, so each value does.
+
+Now clear each of the three extra $C$ factors, one at a time. If $C_a^iD_a^j z\in W$ for all $a$, with the other factors fixed, write $a=2t$. Then
+\[
+   2 D_a^j z =
+          C_t^i C_t^j (C_t^i D_t^j z) - C_a^i D_a^j z.              \tag{C12}
+\]
+This follows from $C_{2t}=C_t^2-2$ and $D_{2t}=C_t D_t$ in each factor. The right side belongs to $W$, so dividing by two proves the assertion without $C_a^i$. Use (C12) in the three variables to obtain (C10). This proves (C8). Exterior projection gives (C9).
+
+In the formal check of the operator calculation the subgroup is taken inside the operator ring. In the notation just used it is the set of operators $f$ for which $fv$ belongs to the tensor product of ideals and represents an element of $W$. This is an additive subgroup saturated at two, stable under $C^1,C^2$. The two terms on the right in (C11) have the required membership separately, where $C^3$ can be written as $[a]^1[a]^2+[-a]^1[-a]^2$ on the tested vectors.
+
+\subsection{Effect on the group homology test}
+
+Every translation or translated inversion on $E$ occurs in $G$. Choose the target plane sum so that the specified action to the original plane preserves the complete systems, use a general quadratic change if necessary, and move the resulting centre back by the pointwise changes in Section~5.1. The action by conjugation on the normal displacement is the corresponding translation or translated inversion on labels.
+
+\head{Corollary.} For every $\alpha\in H_3(I_o;\mathbb Q)$ there is $\beta\in H_3(I_o;\mathbb Q)$ with the same image under the composite to $H_3(G;\chi)$ and then $\Psi$, and such that
+\[
+          D_*\beta=0\qquad\text{in}\qquad
+                   \left(\bigwedge^3 J^3\right)_T^- .               \tag{C13}
+\]
+In fact the displacement of $\alpha$ in this target is supplied by classes of pointed ruling stabilizers inside $I_o$.
+
+Indeed an abelian group has rational third homology the third exterior power of its rationalization, by passage from finitely generated subgroups. Use (C9). For any pure wedge in the source of (C9), fix a ruling of sum zero. Its stabilizer in $I$ is abelian by the split-fibre argument. By (C7) the three entries can be lifted to rational combinations of elements of this single abelian group. Take their exterior product there. For these finitely many elements use one conjugation by Theorem C2 to put them in $I_o$ and in the stabilizer of the transported ruling. The displacement is unchanged by the conjugation. This supplies the pure wedge by a class whose image under $\Psi$ is zero by (C4). Subtraction proves the corollary.
+
+The corollary eliminates the entire third exterior test on the normal displacement in this sector. It does not show injectivity of that test on $H_3(I_o;\mathbb Q)$. For instance the kernel of the displacement is only regularized by Section~5.3. Also $G$ can act on $E$ by a group of nontorsion translations, so these results on inertia classes do not handle all the classes in (C2).
+
+\subsection{A common quotient for the two groups}
+
+There is a second use of the normal displacement. It reduces (C2) to three terms on which the coefficient groups only involve automorphisms of actual blowups.
+
+Put $\mathcal A=\ker(D:I\to R_T)$ and $\mathcal A_o=\mathcal A\cap G$. Thus $\mathcal A$ is normal in $H$ and $\mathcal A_o$ is its point stabilizer. Then
+\[
+                 H=\mathcal A G,\qquad
+          C:= H/\mathcal A= G/\mathcal A_o .                         \tag{C14}
+\]
+Indeed, given $h\in H$ first match its action on $E$ by an element of $G$. For the remaining element of $I$ we need equality of displacements, including integral coefficients. The conjugation in Theorem C2 gives precisely such an element in $I_o$, without clearing any denominators. Their quotient is in $\mathcal A$.
+
+For an explicit model of $C$, choose $p_0\in T$ with $3p_0=m$, where $m$ is the sum of the base plane. For $g\in H$ write $\sigma$ for its action on $E$. Use lists as in (C6) and put
+\[
+     d(g)=\sum_i([y_i]-[\sigma x_i])-9([p_0]-[\sigma p_0]).
+                                                                      \tag{C15}
+\]
+Then $d(g)\in J^3$, with $d(gh)=d(g)+\sigma d(h)$. In fact the uncorrected sum is the divisor of the normal map written in target coordinates. As a map of lines it compares the normal line at $\sigma^{-1}y$ with the one at $y$. This proves independence and the composition formula, and the term subtracted is a coboundary. To verify the first two moments, work on the target curve and put $m'=3\sigma p_0$. This is the sum of the source plane embedding in those coordinates, by applying the affine map to its three points. Equality of the inverse intersection pairing in the two bases, using degree and sum, gives
+\[
+    \sum y_i-\sum\sigma x_i=3(m-m'),\qquad
+    \sum y_i^2-\sum(\sigma x_i)^2=m^2-(m')^2.
+\]
+These are exactly the moments of the subtracted term. Thus $g\mapsto(d(g),\sigma)$ identifies $C$ with a subgroup of the semidirect product of $J^3$ by the affine sign group on $T$. The signed character on $H$ descends to $C$.
+
+Define
+\[
+      L_b=\ker\big(H_b(\mathcal A_o;\mathbb Q)
+                       \longrightarrow H_b(\mathcal A;\mathbb Q)\big).
+\]
+The action of $C$ on $L_b$ is by conjugation using $G$. The maps defining the kernels are surjective in every degree. Indeed in Theorem C2 for a finite collection of elements of $\mathcal A$ one can choose the conjugating element itself in $\mathcal A$. If the construction gives $h\in I$, replace $h$ by $h g^{-1}$ for $g\in I_o$ of the same displacement. Its new image at $o$ is still $p$, its lift still maps $o$ to the same intersection point, and the conjugated subgroup still fixes $o$. As the replacement belongs to $\mathcal A$, its inner action now preserves the original class already in that subgroup. Apply this to a finite representative of any homology class.
+
+Here is a precise description of $L_b$. It is spanned by differences of the two images of classes on simultaneous point stabilizers
+\[
+ H_b(\mathcal A_o\cap h\mathcal A_o h^{-1};\mathbb Q)
+     \ \substack{\longrightarrow\\[-4pt]\longrightarrow}\
+                   H_b(\mathcal A_o;\mathbb Q),\qquad h\in\mathcal A, \tag{C16}
+\]
+where the arrows are inclusion and conjugation by $h^{-1}$. Each difference belongs to the kernel by inner conjugation. Conversely take a cycle representing a class in $L_b$ and a chain in $\mathcal A$ bounding it. Apply the last construction to the entries of both finite chains. The original cycle has entries in the intersection in (C16), and its conjugate bounds already in $\mathcal A_o$. Thus a single such difference suffices. All entries in this description, including the conjugating element, act regularly on a common finite blowup by Section~5.3. They need not all fix the original point.
+
+\head{Theorem C5.} The domain in (C2) has a filtration with successive quotients subquotients of
+\[
+        (L_3\otimes\chi)_C,\qquad
+        H_1(C;L_2\otimes\chi),\qquad H_2(C;L_1\otimes\chi).           \tag{C17}
+\]
+
+Indeed $O=H/G=\mathcal A/\mathcal A_o$ by (C14). Apply $\mathcal A$-homology to the augmentation sequence of $\mathbb Q[O]$. By the induced-module formula and the surjectivity just proved, $H_b(\mathcal A;I_O)=L_b$ in every degree, including $L_0=0$. These identifications are natural for $G$ acting on $\mathcal A$ by conjugation and fixing the base coset of $O$. In particular the quotient action in the group homology spectral sequence is the one above. Apply that spectral sequence to $\mathcal A\to H\to C$ with coefficient $I_O\otimes\chi$. Its second page at $(a,b)$ is $H_a(C;L_b\otimes\chi)$. Total degree three gives (C17) by Section~5.2. This argument asserts neither degeneration nor a splitting of the filtration.
+
+The absolute criterion asks for a map on signed third homology. The relative criterion (C2) uses the numerical reduction and (C17) describes where a residual class can come from. To conclude the second marked test by this method one still has to show vanishing of the image under (C2). Regularization on each finite input is insufficient by itself.
+
+\subsection{Sharp finite tests}
+
+It is important that Section~5.4 works with arbitrarily divisible labels. For a finite abelian group of order $n$ put $a=|T[2]|$, $b=|T[4]|$. Let $d$ be the number of the three positive exponents $s_i$ that are odd. The exact cokernel dimension for (C8) on this group is
+\[
+          \frac{d(a-1)(n-a)}2+\mathbf 1_{d=2}(a-1)(a-2).             \tag{C18}
+\]
+For the exterior version (C9) it is
+\[
+                        \frac{(a-1)(n-a)-(b-a)}4.                    \tag{C19}
+\]
+For example $\mathbb Z/8$ has one missing exterior direction and $\mathbb Z/4\oplus\mathbb Z/2$ has two.
+
+To prove these formulas extend scalars to a splitting field. All positive powers equal $J$, which has one line for every nontrivial character. Choose generators permuted under inversion, taking the usual character sums. Tensor coinvariants retain triples of nontrivial characters whose product is one. On them impose simultaneous inversion with sign $(-1)^d$. Independent changes of inversion on a given triple can preserve product one only when the inverted positions have product of order dividing two. In three positions this gives just the original and the simultaneous inverse triple, since one can take the complementary set and a single character equals its inverse when its square is one.
+
+Thus projecting the prescribed three individual parities reaches the entire line on each such orbit unless some individually odd position carries a self-inverse character. An all-self-inverse triple contributes to the target only for even $d$. For exactly one self-inverse position there are $a-1$ choices for that character, $n-a$ choices for one of the others and a forced third. Divide by two for inversion and sum over the $d$ forbidden positions. Two self-inverse positions would imply three. For three there are $(a-1)(a-2)$ ordered choices, missed exactly for $d=2$. This gives (C18).
+
+In the exterior case the characters must also be distinct. In an unordered triple with exactly one self-inverse character, inversion permutes the other two only if they are mutual inverses, which would force the omitted trivial character. Thus (for distinct characters) each missed orbit contributes one line. Count the ordered choices of one non-self-inverse character and the self-inverse one as above. Exclude the $b-a$ choices of a character of exact order four giving repeated remaining entries. Divide by two for switching the two remaining entries and by two for inversion. All other exterior orbits are reached by alternation of the reached tensor orbits. This proves (C19).
+
+The calculation in \smref{common\_reflection.py} works over the rationals without characters. Use coordinates $(x-z,y-z)$ to take simultaneous translation coinvariants on the basis of the full group tensor cube. Impose zero marginals along each of the three directions (the two coordinate directions and the diagonal). This cuts out precisely the cube of augmentation ideals by the splitting of the augmentation in the finite case. Add the simultaneous inversion condition, and in the exterior case the two transposition conditions. The columns are tensor products of the required parity elements, antisymmetrized for (C19). Thus the signed gap is exactly the required cokernel dimension. The matrix calculation tests the factors of two in the proof and includes examples in which each of the formulas is nonzero.
+
+\section{Verification and scope}
+
+\head{Lean.} All nine modules use the prefix \texttt{BeilinsonSoule}. They check against Lean and Mathlib 4.35.0. Their source files give each formal statement together with its hypotheses.
+
+\begin{description}
+\item[\smref{PlaneHeight}] For a system with the indicated descending extensions, this proves the ten-term identity for gradients, constructs a primitive recursively and evaluates it on a finite closed chain.
+\item[\smref{PlaneProjection}] This proves unmarked deletion with repeated fibres, the pentad evaluation formula, the zero result in the absence of all five lists, and the inequality for replacing a mark.
+\item[\smref{RulingNumbers}] The two intersection equalities give support and cardinality assertions, and the inequalities allow replacement by a maximum. One can encode any finite set of comparisons of integral lexicographic weights using a sufficiently large base.
+\item[\smref{RulingFree}] This constructs the integral of each increment on the free group by its action on pairs, proves the direct-sum regular module assertion and performs the correction under the module hypotheses of Section~3.4.
+\item[\smref{RulingReflection}] This checks the pivot conditions and final mark of the five changes in an abelian group and the local coordinate identity over a field.
+\item[\smref{RulingDiagram}] The argument with commuting differentials proves both implications between the quotient tests for related chains, and constructs related chains under the specified lifting hypotheses.
+\item[\smref{RulingForgetting}] This checks the coordinate identity (C3), the axes, composition, and the naturality and relative equivalence for a map of diagrams satisfying the vertex lifting hypothesis of (C5).
+\item[\smref{RulingStabilizers}] Under the group hypotheses in Sections~5.1 and 5.6 it proves equality of the quotient images and the simultaneous conjugation adjustment. It also checks the moment equations for one change and the correction term.
+\item[\smref{RulingMoments}] The operator calculation (C10)--(C12) is formalized with an additive subgroup in a commutative ring, including polarization and removal of the three extra factors.
+\end{description}
+
+The surface geometry, the exactness and module identifications of the geometric resolution, the group homology interpretation and the realizability of geometric inputs are paper arguments. The finite computations are separate from the formal theorems.
+
+\head{Exact arithmetic.}
+We used the source adapter and release build of \cite{re2}. The following table pairs each calculation with the file containing its replay commands.
+\begin{center}
+\small\begin{tabular}{cll}
+\toprule Section & Script & Reproduction note \\
+\midrule
+4.1 & \smref{plane\_switches.py} & \smref{PLANE-SWITCHES.md} \\
+4.2 & \smref{ruling\_resolution.py} & \smref{RULING-RESOLUTION.md} \\
+5.7 & \smref{common\_reflection.py} & \smref{RELATIVE-CENTRES.md} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each script has a production pass and an independent arithmetic replay with the native producer disabled. The checks directory has the certificates and logs. The elementary rank argument in Section~4 remains part of the verification at seven points.
+
+The last computation checks 80 rational gaps on 16 groups. Equations (C18) and (C19) predict all 29 positive gaps. For the all-even input pattern we select a subset of columns by elimination modulo 101 to keep the detailed reply within the output budget. A rational certificate of gap zero for this subset proves gap zero for the full set. Every column in every pattern has its boundary checked over the integers. Review reconstructs all the matrices and selections, and requires rejection of a sign change in each constraint matrix.
+
+\head{Origin of the approach.}
+The supplied \emph{RE2 Beilinson--Soulé Brief}, pp.~10--11 and 20--23, suggests studying attachments and trying to remove fixed faces. Here we retain the positions of two marks during transport. For precedents for the use of earlier neighbours, incidence potentials and separate checking of witnesses see \cite{cat,gln,zeta}. The proofs above are independent of their main theorems.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{blanc} J. Blanc,
+\href{https://arxiv.org/abs/math/0703804}{On the inertia group of elliptic curves in the Cremona group of the plane}, arXiv:math/0703804, 2007.
+\bibitem{bpv} J. Blanc, I. Pan and T. Vust,
+\href{https://arxiv.org/abs/0804.0933}{On birational transformations of pairs in the complex plane},
+\emph{Geom. Dedicata} \textbf{139} (2009), 57--73, Section~3.
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra,
+\href{https://arxiv.org/abs/2606.23863}{The Goncharov Lie coalgebra of a field}, arXiv:2606.23863, 2026.
+\bibitem{first} \emph{Finite lifts for marked cubic fibres on an elliptic curve}, companion manuscript on the first marked test, 2026.
+\bibitem{comp} \emph{The two periods for point sums} and \emph{Correcting a closed lift on every point sum}, accompanying notes \smref{POINT-SUMS.md} and \smref{COMPANION-DEFECT.md}, 2026.
+\bibitem{cubic} \shortref{CUBIC-CIRCUITS.md}{\emph{Cubic circuits}}, accompanying research program at revision \texttt{82de364c}.
+\bibitem{pair} \shortref{PAIR-COMPLEX.md}{\emph{The pair complex}} and \shortref{QUARTIC-SWITCH.md}{\emph{Quartic switches}}, same revision.
+\bibitem{cat} \href{https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026/paper.pdf}{\emph{Harmonic heights and the Artin $K(\pi,1)$ conjecture}}, Section~1.2, revision \texttt{0364b3e0}.
+\bibitem{gln} \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Combinatorics/IncidenceCohomology/CoboundaryKernel.lean}{\emph{constantterm/gln}}, incidence cohomology, revision \texttt{9924a353}.
+\bibitem{zeta} \href{https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81/research/NativeTensorStep4}{\emph{HMarcusWH/zeta-23-lean}}, NativeTensorStep4, revision \texttt{f2df1d93}.
+\bibitem{re2} \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/f90f802c2f7c275b2c979cc412bfe827d7e65563}{\emph{Riemann-Encabulator-2}}, integrated solver and verification, revision \texttt{f90f802c}, 2026.
+\end{thebibliography}
+
+\medskip\hrule\medskip
+\noindent\textcolor{teal}{\textbf{Guide to the supplementary files}}\par\medskip
+\noindent The exact statements with parameters and assumptions are in \smref{checks/statements.txt}. For the arithmetic in Section~4.1, the signed matrices, changes of basis and retained columns are reconstructed by \smref{plane\_switches.py}. For Section~4.2, \smref{ruling\_resolution.py} reconstructs the middle differentials and verifies their compositions. For both, the files ending in \smref{-review.log} record independent replay of the finite certificates. These calculations are reproducible without choosing coordinates on any particular elliptic curve.
+
+\noindent\textit{Open problem.} Determine the image of (B8), in particular its restriction (C2) to relative classes. Even a nonzero class of the group on the left must be followed through the switch maps and the unmarked quotient before it gives an obstruction. The examples in Section~4.1 illustrate the importance of this last step.
+\end{document}

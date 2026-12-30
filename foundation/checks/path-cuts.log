@@ -1,0 +1,18 @@
+jets 2 2 4 3 1 sign rejected
+jets 2 3 16 12 4 sign rejected
+jets 2 4 48 38 10 sign rejected
+jets 2 5 128 104 24 sign rejected
+jets 2 6 320 270 50 sign rejected
+jets 2 7 768 660 108 sign rejected
+jets 2 8 1792 1572 220 sign rejected
+jets 3 2 9 6 3 sign rejected
+jets 3 3 54 38 16 sign rejected
+jets 3 4 243 186 57 sign rejected
+jets 3 5 972 780 192 sign rejected
+jets 4 2 16 10 6 sign rejected
+jets 4 3 128 88 40 sign rejected
+jets 4 4 768 582 186 sign rejected
+cuts 2 25 nonzero 0 types 0 wrong parity 0
+cuts 4 625 nonzero 0 types 0 wrong parity 72
+cuts 6 15625 nonzero 180 types 3 wrong parity 2700
+cuts 8 390625 nonzero 11256 types 9 wrong parity 77952

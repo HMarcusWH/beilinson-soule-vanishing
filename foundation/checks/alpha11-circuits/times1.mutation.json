@@ -1,0 +1,192 @@
+{
+  "format": "encabulator/composition-request-v1",
+  "limits": {
+    "construct_work": 10000000,
+    "max_attempts": 32,
+    "max_bits": 4096,
+    "max_depth": 16,
+    "max_nodes": 16,
+    "max_request_bytes": 262144,
+    "max_result_bytes": 524288,
+    "replay_work": 100000
+  },
+  "objective": {
+    "allowed_assumptions": [],
+    "formal": true,
+    "predicate": "common_tensor_exists",
+    "quantifiers": [
+      "one_tensor",
+      "all_panels"
+    ],
+    "required_rule": "joint_tensor_lift_v1",
+    "scope": "graded_cyclic_presentations"
+  },
+  "objects": {
+    "problem": {
+      "factors": null,
+      "kind": "joint_tensor_lift",
+      "left": [
+        {
+          "degree": 1,
+          "id": "orientation",
+          "order": "0"
+        }
+      ],
+      "panels": [
+        {
+          "coefficients": [
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "chord0",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "1"
+        },
+        {
+          "coefficients": [
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "chord1",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "-1"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "chord2",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "3"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "chord3",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "-2"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "2",
+            "0",
+            "0"
+          ],
+          "id": "chord4",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "1"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-2",
+            "0"
+          ],
+          "id": "chord5",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "-1"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "id": "chord6",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "2"
+        }
+      ],
+      "right": [
+        {
+          "degree": 1,
+          "id": "face494",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "face495",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "face496",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "face497",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "face498",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "face499",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "face500",
+          "order": "0"
+        }
+      ],
+      "ring": "Z"
+    }
+  },
+  "policy": {
+    "allow_experimental": false,
+    "allowed_operations": [
+      "joint_tensor_system_v1",
+      "simultaneous_response_v1",
+      "joint_tensor_decision_v1"
+    ],
+    "version": 2
+  },
+  "subject": "problem"
+}

@@ -1,0 +1,21 @@
+tree 9924a353b78b2920c20fdf585ae0e302d6206451 Lean files 129497 bytes 1237758691
+AnabelianGeometry/CoveringTowers/Exponent/Adams 283f0a67bc25 38,68
+AnabelianGeometry/CoveringTowers/Exponent/Main 8dadeb465405 51
+AnabelianGeometry/Foundations/Curves/ChowRigidity/Vanishing 793c7dac8796 20
+ArtinConjecture/AllFields/EisensteinDivisor/Ladder/CyclicWords/CyclicCutIndependence 83cdac19fe2b 126,169
+ArtinConjecture/AllFields/EisensteinDivisor/Ladder/CyclicWords/FrameRelations 50577312ba06 140,148
+ArtinConjecture/AllFields/EisensteinDivisor/Ladder/CyclicWords/SymbolTracePairing d759c83e13bd 37
+ArtinConjecture/AllFields/EisensteinDivisor/Ladder/Shirshov 927babc932f2 11
+ArtinConjecture/AllFieldsProofs/PatchedComplexes/ArithmeticHomologyFiniteness/HighDegreeVanishing/Main 5b0c53822adc 14
+Challenge 5fce88544524 25994,26005,26040,24293
+literal sorry tokens 516
+GaussianModel/Arakelov/FlagBundles/AdamsOperation 876a000b6d33 181
+GaussianModel/Arakelov/FlagBundles/DiagonalWeight fd42a067ea00 110
+GaussianModel/Ramanujan/Cycles/DimensionFiltration 2a46cd643aa1 129
+Results/All 045bd272daf7 1
+Results/Main 2656a8af4d24 223,146
+line feeds 18202147 ordered paths and Git blob ids 834afa0af8497742bf94e237b18d6f2b24e12e7ac6fb087cc6aca07747f0b86b
+files with literal: {'beilinson': 19, 'soulé': 0, 'soule': 0, 'higher chow': 0, 'higherchow': 0, 'motiviccohom': 0, 'motivic cohom': 1, 'milnork': 0, 'quillenk': 0, 'algebraicktheory': 0, 'k-theory': 0, 'sorry': 1}
+static local imports Results.Main 128001 challenge False
+static local imports Results.All 129496 challenge False
+Static source checks only. No gln declaration was executed.

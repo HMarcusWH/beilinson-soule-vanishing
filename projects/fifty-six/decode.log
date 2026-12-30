@@ -1,0 +1,12 @@
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+3 length bit count 10301 decimal digits 3101
+4 length bit count 12040 decimal digits 3625
+11 length bit count 10301 decimal digits 3101
+12 length bit count 12040 decimal digits 3625
+13 length bit count 12040 decimal digits 3625
+42 length bit count 8318 decimal digits 2504
+47 length bit count 8318 decimal digits 2504
+52 length bit count 12040 decimal digits 3625
+53 length bit count 8318 decimal digits 2504
+PASS 56 words

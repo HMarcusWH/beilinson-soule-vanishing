@@ -1,0 +1,1 @@
+PASS  ordered inputs 46080 , distinct nonzero rows 46080 , full and crossing endpoint residuals 0 0

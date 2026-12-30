@@ -1,0 +1,1256 @@
+theorem BeilinsonSoule.Height.eliminate.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.1054706477._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.g x)
+    (HMul.hMul y
+      (HAdd.hAdd (HMul.hMul (BeilinsonSoule.Height.A x y) (BeilinsonSoule.Height.grad x y))
+        (HMul.hMul (BeilinsonSoule.Height.B x y) (BeilinsonSoule.Height.grad y x)))) :=
+  _
+
+theorem BeilinsonSoule.Height.bezout.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.2025856290._hygCtx._hyg.3 : Field F] (x : F),
+  Eq
+    (HAdd.hAdd
+      (HMul.hMul
+        (HSub.hSub
+          (HSub.hSub (HMul.hMul (Neg.neg (OfNat.ofNat 4)) (HPow.hPow x (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 5) x))
+          (OfNat.ofNat 6)) (BeilinsonSoule.Height.g x))
+      (HMul.hMul (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (OfNat.ofNat 3)) (HPow.hPow x (OfNat.ofNat 2))) x)
+        (BeilinsonSoule.Height.gp x))) (OfNat.ofNat 6) :=
+  _
+
+theorem BeilinsonSoule.Height.grad_inv.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.4076429225._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.grad (Inv.inv x) (Inv.inv y))
+    (Neg.neg (BeilinsonSoule.Height.grad x y)) :=
+  _
+
+theorem BeilinsonSoule.Height.ht_inv.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.4054427679._hygCtx._hyg.3 : Field F] (x y : F),
+  Eq (BeilinsonSoule.Height.ht (Inv.inv x) (Inv.inv y)) (BeilinsonSoule.Height.ht x y) :=
+  _
+
+theorem BeilinsonSoule.Height.ht_cross.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.84586137._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.ht x y)
+    (HSub.hSub (OfNat.ofNat 3)
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd x (HDiv.hDiv (OfNat.ofNat 1) y)) (HDiv.hDiv (Neg.neg y) x))
+            (HDiv.hDiv (OfNat.ofNat 1) x)) y) (HDiv.hDiv (Neg.neg x) y))) :=
+  _
+
+theorem BeilinsonSoule.Height.endpoint_grad.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.2694703815._hygCtx._hyg.3 : Field F] (x : F),
+  Ne x (OfNat.ofNat 0) → Ne (HSub.hSub (OfNat.ofNat 1) x) (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.Height.grad (HSub.hSub (OfNat.ofNat 1) x) x)
+    (HDiv.hDiv (HAdd.hAdd (HSub.hSub (HPow.hPow x (OfNat.ofNat 2)) x) (OfNat.ofNat 1)) x) :=
+  _
+
+theorem BeilinsonSoule.Height.on_inv.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.21089149._hygCtx._hyg.3 : Field F] (d : Derivation Int F F)
+    (x : F),
+  Ne x (OfNat.ofNat 0) → Eq (DFunLike.coe d (Inv.inv x))
+    (HDiv.hDiv (Neg.neg (DFunLike.coe d x)) (HPow.hPow x (OfNat.ofNat 2))) :=
+  _
+
+theorem BeilinsonSoule.Height.on_ht.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.906423675._hygCtx._hyg.3 : Field F] (d : Derivation Int F F)
+    (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (DFunLike.coe d (BeilinsonSoule.Height.ht x y))
+    (HAdd.hAdd (HMul.hMul (BeilinsonSoule.Height.grad x y) (BeilinsonSoule.Height.dl d x))
+      (HMul.hMul (BeilinsonSoule.Height.grad y x) (BeilinsonSoule.Height.dl d y))) :=
+  _
+
+theorem BeilinsonSoule.Height.on_g.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.158177340._hygCtx._hyg.3 : Field F] (d : Derivation Int F F)
+    (x : F),
+  Eq (DFunLike.coe d (BeilinsonSoule.Height.g x)) (HMul.hMul (BeilinsonSoule.Height.gp x) (DFunLike.coe d x)) :=
+  _
+
+theorem BeilinsonSoule.Height.g_dl.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.4088464616._hygCtx._hyg.3 : Field F] (d : Derivation Int F F)
+    (x : F),
+  Ne x (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.gp x) (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.dl d x)
+    (HMul.hMul (HDiv.hDiv (BeilinsonSoule.Height.g x) (HMul.hMul x (BeilinsonSoule.Height.gp x)))
+      (BeilinsonSoule.Height.dl d (BeilinsonSoule.Height.g x))) :=
+  _
+
+theorem BeilinsonSoule.Height.dl_mul.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.3262398470._hygCtx._hyg.3 : Field F] (d : Derivation Int F F)
+    (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.dl d (HMul.hMul x y))
+    (HAdd.hAdd (BeilinsonSoule.Height.dl d x) (BeilinsonSoule.Height.dl d y)) :=
+  _
+
+theorem BeilinsonSoule.Height.dl_inv.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightJacobian.3421661041._hygCtx._hyg.3 : Field F] (d : Derivation Int F F)
+    (x : F),
+  Eq (BeilinsonSoule.Height.dl d (Inv.inv x)) (Neg.neg (BeilinsonSoule.Height.dl d x)) :=
+  _
+
+theorem BeilinsonSoule.Height.big_grad.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.672546331._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.672546331._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F},
+  LT.lt (OfNat.ofNat 1) (DFunLike.coe v x) → Ne y (OfNat.ofNat 0) → LE.le (DFunLike.coe v y) (DFunLike.coe v x) →
+  LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad x y)) (OfNat.ofNat 1) → LE.le
+      (DFunLike.coe v (BeilinsonSoule.Height.grad y x)) (OfNat.ofNat 1) →
+  False :=
+  _
+
+theorem BeilinsonSoule.Height.upper.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.4105984753._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.4105984753._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F},
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad x y))
+      (OfNat.ofNat 1) →
+  LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad y x)) (OfNat.ofNat 1) → LE.le (DFunLike.coe v x)
+    (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.on_torus.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.1207589051._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.1207589051._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F},
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad x y))
+      (OfNat.ofNat 1) →
+  LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad y x)) (OfNat.ofNat 1) → Eq (DFunLike.coe v x) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.prod_bound.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.297762419._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.297762419._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F} {s : Γ},
+  LE.le (DFunLike.coe v x) (OfNat.ofNat 1) → LE.le (DFunLike.coe v y) s → LE.le (DFunLike.coe v (HMul.hMul x y))
+    s :=
+  _
+
+theorem BeilinsonSoule.Height.coeff.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.3404556192._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.3404556192._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F},
+  LE.le (DFunLike.coe v x) (OfNat.ofNat 1) → LE.le (DFunLike.coe v y) (OfNat.ofNat 1) → And
+    (LE.le (DFunLike.coe v (BeilinsonSoule.Height.A x y)) (OfNat.ofNat 1))
+    (LE.le (DFunLike.coe v (BeilinsonSoule.Height.B x y)) (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.Height.root_bound.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.564117690._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.564117690._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F} {s : Γ},
+  Eq (DFunLike.coe v x) (OfNat.ofNat 1) → Eq (DFunLike.coe v y) (OfNat.ofNat 1) → LE.le
+      (DFunLike.coe v (BeilinsonSoule.Height.grad x y)) s →
+  LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad y x)) s → LE.le (DFunLike.coe v (BeilinsonSoule.Height.g x)) s :=
+  _
+
+theorem BeilinsonSoule.Height.gp_lower.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightBounds.1907601982._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightBounds.1907601982._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x : F},
+  Eq (DFunLike.coe v x) (OfNat.ofNat 1) → LT.lt (DFunLike.coe v (BeilinsonSoule.Height.g x)) (OfNat.ofNat 1) → Eq
+      (DFunLike.coe v (OfNat.ofNat 6)) (OfNat.ofNat 1) →
+  LE.le (OfNat.ofNat 1) (DFunLike.coe v (BeilinsonSoule.Height.gp x)) :=
+  _
+
+theorem BeilinsonSoule.Height.swap.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.2605673588._hygCtx._hyg.3 : Field F]
+    (D : BeilinsonSoule.Height.Frame F) (x y z : F),
+  Eq (BeilinsonSoule.Height.jac D y x z) (Neg.neg (BeilinsonSoule.Height.jac D x y z)) :=
+  _
+
+theorem BeilinsonSoule.Height.scale.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.3239802890._hygCtx._hyg.3 : Field F]
+    (x y z : BeilinsonSoule.Height.Col F) (a b c : F),
+  Eq
+    (BeilinsonSoule.Height.det (fun (i : Fin (OfNat.ofNat 3)) => HMul.hMul a (x i))
+      (fun (i : Fin (OfNat.ofNat 3)) => HMul.hMul b (y i)) (fun (i : Fin (OfNat.ofNat 3)) => HMul.hMul c (z i)))
+    (HMul.hMul (HMul.hMul (HMul.hMul a b) c) (BeilinsonSoule.Height.det x y z)) :=
+  _
+
+theorem BeilinsonSoule.Height.expand.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.3476580854._hygCtx._hyg.3 : Field F]
+    (x y z u : BeilinsonSoule.Height.Col F) (a b c : F),
+  Eq
+    (BeilinsonSoule.Height.det (fun (i : Fin (OfNat.ofNat 3)) => HAdd.hAdd (x i) (HMul.hMul a (u i)))
+      (fun (i : Fin (OfNat.ofNat 3)) => HAdd.hAdd (y i) (HMul.hMul b (u i)))
+      (fun (i : Fin (OfNat.ofNat 3)) => HAdd.hAdd (z i) (HMul.hMul c (u i))))
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (BeilinsonSoule.Height.det x y z) (HMul.hMul a (BeilinsonSoule.Height.det u y z)))
+        (HMul.hMul b (BeilinsonSoule.Height.det x u z))) (HMul.hMul c (BeilinsonSoule.Height.det x y u))) :=
+  _
+
+theorem BeilinsonSoule.Height.factor_log.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.270317873._hygCtx._hyg.3 : Field F]
+    (D : BeilinsonSoule.Height.Frame F) (x : F),
+  Ne x (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.gp x) (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.logcol D x)
+    (fun (i : Fin (OfNat.ofNat 3)) =>
+    HMul.hMul (HDiv.hDiv (BeilinsonSoule.Height.g x) (HMul.hMul x (BeilinsonSoule.Height.gp x)))
+      (BeilinsonSoule.Height.logcol D (BeilinsonSoule.Height.g x) i)) :=
+  _
+
+theorem BeilinsonSoule.Height.factor_jac.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.238904314._hygCtx._hyg.3 : Field F]
+    (D : BeilinsonSoule.Height.Frame F) (x y z : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Ne z (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.gp x)
+      (OfNat.ofNat 0) →
+  Ne (BeilinsonSoule.Height.gp y) (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.gp z) (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.Height.jac D x y z)
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HDiv.hDiv (BeilinsonSoule.Height.g x) (HMul.hMul x (BeilinsonSoule.Height.gp x)))
+          (HDiv.hDiv (BeilinsonSoule.Height.g y) (HMul.hMul y (BeilinsonSoule.Height.gp y))))
+        (HDiv.hDiv (BeilinsonSoule.Height.g z) (HMul.hMul z (BeilinsonSoule.Height.gp z))))
+      (BeilinsonSoule.Height.jac D (BeilinsonSoule.Height.g x) (BeilinsonSoule.Height.g y)
+        (BeilinsonSoule.Height.g z))) :=
+  _
+
+theorem BeilinsonSoule.Height.Minors.right.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.3132994416._hygCtx._hyg.3 : Field F]
+    {D : BeilinsonSoule.Height.Frame F} {x y t z θ : F},
+  BeilinsonSoule.Height.Minors D x y t z θ → BeilinsonSoule.Height.Minors D x y z t (Neg.neg θ) :=
+  _
+
+theorem BeilinsonSoule.Height.Minors.exchange.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.155660647._hygCtx._hyg.3 : Field F]
+    {D : BeilinsonSoule.Height.Frame F} {x y t z θ : F},
+  BeilinsonSoule.Height.Minors D x y t z θ → BeilinsonSoule.Height.Minors D t z x y (Neg.neg θ) :=
+  _
+
+theorem BeilinsonSoule.Height.fourth_column.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.4071735019._hygCtx._hyg.3 : Field F]
+    (X Y R S : BeilinsonSoule.Height.Col F) (p q r s : F),
+  (forall (i : Fin (OfNat.ofNat 3)),
+    Eq (HAdd.hAdd (HMul.hMul p (X i)) (HMul.hMul q (Y i))) (HAdd.hAdd (HMul.hMul r (R i)) (HMul.hMul s (S i)))) →
+  And (Eq (HMul.hMul s (BeilinsonSoule.Height.det X Y S)) (HMul.hMul (Neg.neg r) (BeilinsonSoule.Height.det X Y R)))
+    (And (Eq (HMul.hMul s (BeilinsonSoule.Height.det R S X)) (HMul.hMul (Neg.neg q) (BeilinsonSoule.Height.det X Y R)))
+      (Eq (HMul.hMul s (BeilinsonSoule.Height.det R S Y)) (HMul.hMul p (BeilinsonSoule.Height.det X Y R)))) :=
+  _
+
+theorem BeilinsonSoule.Height.make_minors.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightMinors.3089955807._hygCtx._hyg.3 : Field F]
+    (D : BeilinsonSoule.Height.Frame F) {x y t z : F},
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Ne z (OfNat.ofNat 0) → Eq
+      (BeilinsonSoule.Height.ht x y) (BeilinsonSoule.Height.ht t z) →
+  Ne (BeilinsonSoule.Height.grad z t) (OfNat.ofNat 0) → BeilinsonSoule.Height.Minors D x y t z
+    (HDiv.hDiv (BeilinsonSoule.Height.jac D x y t) (BeilinsonSoule.Height.grad z t)) :=
+  _
+
+theorem BeilinsonSoule.Height.small_factor.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightPlaces.525666478._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightPlaces.525666478._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
+    {x y : F} {s : Γ},
+  Eq (DFunLike.coe v (OfNat.ofNat 6)) (OfNat.ofNat 1) → LT.lt s (OfNat.ofNat 1) → Eq (DFunLike.coe v x)
+      (OfNat.ofNat 1) →
+  Eq (DFunLike.coe v y) (OfNat.ofNat 1) → LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad x y)) s → LE.le
+      (DFunLike.coe v (BeilinsonSoule.Height.grad y x)) s →
+  And (Ne (BeilinsonSoule.Height.gp x) (OfNat.ofNat 0))
+    (LE.le (DFunLike.coe v (HDiv.hDiv (BeilinsonSoule.Height.g x) (HMul.hMul x (BeilinsonSoule.Height.gp x)))) s) :=
+  _
+
+theorem BeilinsonSoule.Height.Tests.last.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightPlaces.2624198923._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightPlaces.2624198923._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] {v : Valuation F Γ}
+    {D : BeilinsonSoule.Height.Frame F} {x y t z θ : F},
+  BeilinsonSoule.Height.Tests v D → BeilinsonSoule.Height.Minors D x y t z θ → Ne x (OfNat.ofNat 0) → Ne y
+      (OfNat.ofNat 0) →
+  Ne t (OfNat.ofNat 0) → Ne z (OfNat.ofNat 0) → LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad x y))
+      (DFunLike.coe v (BeilinsonSoule.Height.grad z t)) →
+  LE.le (DFunLike.coe v (BeilinsonSoule.Height.grad y x)) (DFunLike.coe v (BeilinsonSoule.Height.grad z t)) → LE.le
+      (DFunLike.coe v (BeilinsonSoule.Height.grad t z)) (DFunLike.coe v (BeilinsonSoule.Height.grad z t)) →
+  LT.lt (OfNat.ofNat 0) (DFunLike.coe v (BeilinsonSoule.Height.grad z t)) → LE.le (DFunLike.coe v θ)
+    (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Tests.regular.{u_1 u_2} :
+  forall {F : Type u_1} {Γ : Type u_2} [inst._@.Research.HeightPlaces.3747482980._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightPlaces.3747482980._hygCtx._hyg.7 : LinearOrderedCommGroupWithZero Γ] {v : Valuation F Γ}
+    {D : BeilinsonSoule.Height.Frame F} {x y t z θ : F},
+  BeilinsonSoule.Height.Tests v D → BeilinsonSoule.Height.Minors D x y t z θ → Ne x (OfNat.ofNat 0) → Ne y
+      (OfNat.ofNat 0) →
+  Ne t (OfNat.ofNat 0) → Ne z (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.grad z t) (OfNat.ofNat 0) → LE.le
+    (DFunLike.coe v θ) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.LocalOrder.ne.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.3355334771._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F} {n : Int},
+  BeilinsonSoule.Height.LocalOrder v D π x n → Ne x (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.LocalOrder.zero.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.24028081._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  Eq (DFunLike.coe v x) (OfNat.ofNat 1) → (forall (i : Fin (OfNat.ofNat 3)),
+    LE.le (DFunLike.coe v (DFunLike.coe (D i) x)) (OfNat.ofNat 1)) →
+  BeilinsonSoule.Height.LocalOrder v D π x (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.LocalOrder.param.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.2689712747._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π : F},
+  Eq (DFunLike.coe v π) (WithZero.exp (Neg.neg (OfNat.ofNat 1))) → BeilinsonSoule.Height.LocalOrder v D π π
+    (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.LocalOrder.mul.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.2075127268._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x y : F} {n m : Int},
+  BeilinsonSoule.Height.LocalOrder v D π x n → BeilinsonSoule.Height.LocalOrder v D π y m →
+  BeilinsonSoule.Height.LocalOrder v D π (HMul.hMul x y) (HAdd.hAdd n m) :=
+  _
+
+theorem BeilinsonSoule.Height.LocalOrder.inv.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.3294888691._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F} {n : Int},
+  BeilinsonSoule.Height.LocalOrder v D π x n → BeilinsonSoule.Height.LocalOrder v D π (Inv.inv x) (Neg.neg n) :=
+  _
+
+theorem BeilinsonSoule.Height.LocalOrder.pow.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.427477602._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F} {n : Int},
+  BeilinsonSoule.Height.LocalOrder v D π x n → (forall (k : Nat),
+  BeilinsonSoule.Height.LocalOrder v D π (HPow.hPow x k) (HMul.hMul (Nat.cast k) n)) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.unit.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.46841144._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  BeilinsonSoule.Height.Chart v D π → Eq (DFunLike.coe v x) (OfNat.ofNat 1) → BeilinsonSoule.Height.Bounded v
+    (BeilinsonSoule.Height.logcol D x) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.nonunit.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.2547885033._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  BeilinsonSoule.Height.Chart v D π → Ne x (OfNat.ofNat 0) → LT.lt (DFunLike.coe v x) (OfNat.ofNat 1) → Exists
+    (fun (n : Int) => And (LT.lt (OfNat.ofNat 0) n) (BeilinsonSoule.Height.LocalOrder v D π x n)) :=
+  _
+
+theorem BeilinsonSoule.Height.int_bound.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.2239415532._hygCtx._hyg.3 : Field F]
+    (v : Valuation F (WithZero (Multiplicative Int))) (k : Int),
+  LE.le (DFunLike.coe v (Int.cast k)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.small.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.2096300944._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  BeilinsonSoule.Height.Chart v D π → LT.lt (DFunLike.coe v x) (OfNat.ofNat 1) → LE.le
+    (DFunLike.coe v (HDiv.hDiv x π)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.log_form.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightOrders.2765306839._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π : F},
+  BeilinsonSoule.Height.Chart v D π → (forall (x : F),
+  Exists
+    (fun (R : BeilinsonSoule.Height.Col F) =>
+    Exists
+      (fun (a : F) =>
+      And (BeilinsonSoule.Height.Bounded v R)
+        (And (LE.le (DFunLike.coe v a) (OfNat.ofNat 1))
+          (Eq (BeilinsonSoule.Height.logcol D x)
+            (fun (i : Fin (OfNat.ofNat 3)) =>
+            HAdd.hAdd (R i) (HMul.hMul a (BeilinsonSoule.Height.logcol D π i)))))))) :=
+  _
+
+theorem BeilinsonSoule.Height.det_regular.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightLog.4139603211._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {X Y Z : BeilinsonSoule.Height.Col F},
+  BeilinsonSoule.Height.Bounded v X → BeilinsonSoule.Height.Bounded v Y → BeilinsonSoule.Height.Bounded v Z →
+  LE.le (DFunLike.coe v (BeilinsonSoule.Height.det X Y Z)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.small_log.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightLog.2243888590._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  BeilinsonSoule.Height.Chart v D π → LT.lt (DFunLike.coe v x) (OfNat.ofNat 1) → BeilinsonSoule.Height.Bounded v
+    (fun (i : Fin (OfNat.ofNat 3)) => HMul.hMul x (BeilinsonSoule.Height.logcol D π i)) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.simple.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightLog.3505793487._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π : F},
+  BeilinsonSoule.Height.Chart v D π → (forall (x y z c : F),
+  LT.lt (DFunLike.coe v c) (OfNat.ofNat 1) → LE.le (DFunLike.coe v (HMul.hMul c (BeilinsonSoule.Height.jac D x y z)))
+    (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.test.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightLog.2568452067._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π : F},
+  BeilinsonSoule.Height.Chart v D π → BeilinsonSoule.Height.Tests v D :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.regular.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightLog.3747482980._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x y t z θ : F},
+  BeilinsonSoule.Height.Chart v D π → BeilinsonSoule.Height.Minors D x y t z θ → Ne x (OfNat.ofNat 0) → Ne y
+      (OfNat.ofNat 0) →
+  Ne t (OfNat.ofNat 0) → Ne z (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.grad z t) (OfNat.ofNat 0) → LE.le
+    (DFunLike.coe v θ) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.log_minor.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.2680650924._hygCtx._hyg.3 : Field F]
+    (D : BeilinsonSoule.Height.Frame F) (x y t : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.jac D x (BeilinsonSoule.Height.ht x y) t)
+    (HMul.hMul (HDiv.hDiv (BeilinsonSoule.Height.grad y x) (BeilinsonSoule.Height.ht x y))
+      (BeilinsonSoule.Height.jac D x y t)) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.param_small.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.1380659745._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π : F},
+  BeilinsonSoule.Height.Chart v D π → LT.lt (DFunLike.coe v π) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.param_ne.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.1913424242._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π : F},
+  BeilinsonSoule.Height.Chart v D π → Ne π (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.tangent_small.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.153608174._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  BeilinsonSoule.Height.Chart v D π → (forall (i : Fin (OfNat.ofNat 3)),
+  Eq (DFunLike.coe (D i) π) (OfNat.ofNat 0) → LT.lt (DFunLike.coe v x) (OfNat.ofNat 1) → LT.lt
+    (DFunLike.coe v (DFunLike.coe (D i) x)) (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.cross.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.1776985301._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x t u w : F},
+  BeilinsonSoule.Height.Chart v D π → Eq (DFunLike.coe v u) (OfNat.ofNat 1) → Eq (DFunLike.coe v w)
+      (OfNat.ofNat 1) →
+  LT.lt (DFunLike.coe v (HSub.hSub x u)) (OfNat.ofNat 1) → LT.lt (DFunLike.coe v (HSub.hSub t w)) (OfNat.ofNat 1) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 0)) π) (OfNat.ofNat 1) → Eq (DFunLike.coe (D (OfNat.ofNat 1)) π)
+      (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) π) (OfNat.ofNat 0) → Eq (DFunLike.coe (D (OfNat.ofNat 1)) u)
+      (OfNat.ofNat 1) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) u) (OfNat.ofNat 0) → Eq (DFunLike.coe (D (OfNat.ofNat 1)) w)
+      (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) w) (OfNat.ofNat 1) → Eq
+    (DFunLike.coe v
+      (BeilinsonSoule.Height.det (BeilinsonSoule.Height.logcol D x)
+        (fun (i : Fin (OfNat.ofNat 3)) => DFunLike.coe (D i) π) (BeilinsonSoule.Height.logcol D t))) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.nonzero_mixed.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.1382666969._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x t : F},
+  BeilinsonSoule.Height.Chart v D π → (forall {s : F},
+  (forall (n : Int), LT.lt (OfNat.ofNat 0) n → Eq (DFunLike.coe v (Int.cast n)) (OfNat.ofNat 1)) → Eq
+      (DFunLike.coe v x) (OfNat.ofNat 1) →
+  Eq (DFunLike.coe v t) (OfNat.ofNat 1) → Ne s (OfNat.ofNat 0) → LT.lt (DFunLike.coe v s) (OfNat.ofNat 1) → Eq
+      (DFunLike.coe v
+        (BeilinsonSoule.Height.det (BeilinsonSoule.Height.logcol D x)
+          (fun (i : Fin (OfNat.ofNat 3)) => DFunLike.coe (D i) π) (BeilinsonSoule.Height.logcol D t)))
+      (OfNat.ofNat 1) →
+  Ne (BeilinsonSoule.Height.jac D x s t) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.force.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.3341480395._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x y t : F},
+  BeilinsonSoule.Height.Chart v D π → (forall (n : Int),
+    LT.lt (OfNat.ofNat 0) n → Eq (DFunLike.coe v (Int.cast n)) (OfNat.ofNat 1)) →
+  Eq (DFunLike.coe v x) (OfNat.ofNat 1) → Ne y (OfNat.ofNat 0) → Eq (DFunLike.coe v t) (OfNat.ofNat 1) → LT.lt
+      (DFunLike.coe v (BeilinsonSoule.Height.ht x y)) (OfNat.ofNat 1) →
+  Eq
+      (DFunLike.coe v
+        (BeilinsonSoule.Height.det (BeilinsonSoule.Height.logcol D x)
+          (fun (i : Fin (OfNat.ofNat 3)) => DFunLike.coe (D i) π) (BeilinsonSoule.Height.logcol D t)))
+      (OfNat.ofNat 1) →
+  Eq (BeilinsonSoule.Height.jac D x y t) (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.ht x y) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.cannot_invert.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightEndpoint.1211585165._hygCtx._hyg.3 : Field F] (σ : RingHom F F)
+    (x y : F),
+  Eq (DFunLike.coe σ x) (Inv.inv x) → Eq (DFunLike.coe σ y) (Inv.inv y) → Ne
+      (HSub.hSub (HAdd.hAdd (Inv.inv x) (Inv.inv y)) (OfNat.ofNat 1)) (OfNat.ofNat 0) →
+  Ne (BeilinsonSoule.Height.ht x y) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.IntegralAt.add.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.2314059840._hygCtx._hyg.4 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {x y : F},
+  BeilinsonSoule.Height.IntegralAt v D x → BeilinsonSoule.Height.IntegralAt v D y → BeilinsonSoule.Height.IntegralAt
+    v D (HAdd.hAdd x y) :=
+  _
+
+theorem BeilinsonSoule.Height.IntegralAt.mul.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.2075127268._hygCtx._hyg.4 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {x y : F},
+  BeilinsonSoule.Height.IntegralAt v D x → BeilinsonSoule.Height.IntegralAt v D y → BeilinsonSoule.Height.IntegralAt
+    v D (HMul.hMul x y) :=
+  _
+
+theorem BeilinsonSoule.Height.IntegralAt.pow.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.427477602._hygCtx._hyg.4 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {x : F},
+  BeilinsonSoule.Height.IntegralAt v D x → (forall (n : Nat),
+  BeilinsonSoule.Height.IntegralAt v D (HPow.hPow x n)) :=
+  _
+
+theorem BeilinsonSoule.Height.IntegralAt.eval.{u_1 u_2} :
+  forall {F : Type u_1} {K : Type u_2} [inst._@.Research.HeightParameters.4028165292._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightParameters.4028165292._hygCtx._hyg.7 : Field K]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {x : F},
+  BeilinsonSoule.Height.IntegralAt v D x → (forall {f : RingHom K F},
+  (forall (a : K), BeilinsonSoule.Height.IntegralAt v D (DFunLike.coe f a)) → (forall (r : Polynomial K),
+  BeilinsonSoule.Height.IntegralAt v D (Polynomial.eval₂ f x r))) :=
+  _
+
+theorem BeilinsonSoule.Height.scaleFirst_first.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.1476857371._hygCtx._hyg.4 : Field F] (r x : F)
+    (D : BeilinsonSoule.Height.Frame F),
+  Eq (DFunLike.coe (BeilinsonSoule.Height.scaleFirst r D (OfNat.ofNat 0)) x)
+    (HMul.hMul r (DFunLike.coe (D (OfNat.ofNat 0)) x)) :=
+  _
+
+theorem BeilinsonSoule.Height.scaleFirst_other.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.173782318._hygCtx._hyg.4 : Field F] (r x : F)
+    (D : BeilinsonSoule.Height.Frame F) (i : Fin (OfNat.ofNat 3)),
+  Ne i (OfNat.ofNat 0) → Eq (DFunLike.coe (BeilinsonSoule.Height.scaleFirst r D i) x) (DFunLike.coe (D i) x) :=
+  _
+
+theorem BeilinsonSoule.Height.scaleFirst_jac.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.2312936523._hygCtx._hyg.4 : Field F] (r : F)
+    (D : BeilinsonSoule.Height.Frame F) (x y z : F),
+  Eq (BeilinsonSoule.Height.jac (BeilinsonSoule.Height.scaleFirst r D) x y z)
+    (HMul.hMul r (BeilinsonSoule.Height.jac D x y z)) :=
+  _
+
+theorem BeilinsonSoule.Height.Minors.scaled.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.52141077._hygCtx._hyg.4 : Field F]
+    {D : BeilinsonSoule.Height.Frame F} {x y t z θ : F},
+  BeilinsonSoule.Height.Minors D x y t z θ → (forall (r : F),
+  BeilinsonSoule.Height.Minors (BeilinsonSoule.Height.scaleFirst r D) x y t z (HMul.hMul r θ)) :=
+  _
+
+theorem BeilinsonSoule.Height.scaled_parameter.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightParameters.1346360162._hygCtx._hyg.4 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {x : F},
+  Ne x (OfNat.ofNat 0) → Eq (DFunLike.coe (D (OfNat.ofNat 0)) x) (OfNat.ofNat 1) → (forall (i :
+        Fin (OfNat.ofNat 3)),
+    Ne i (OfNat.ofNat 0) → Eq (DFunLike.coe (D i) x) (OfNat.ofNat 0)) →
+  LE.le (DFunLike.coe v (Inv.inv x)) (OfNat.ofNat 1) → BeilinsonSoule.Height.IntegralAt v
+    (BeilinsonSoule.Height.scaleFirst (HPow.hPow x (OfNat.ofNat 2)) D) (Inv.inv x) :=
+  _
+
+theorem BeilinsonSoule.Height.order_exists :
+  forall {s : WithZero (Multiplicative Int)},
+  LT.lt (OfNat.ofNat 0) s → LE.le s (OfNat.ofNat 1) → Exists
+    (fun (n : Nat) => Eq s (WithZero.exp (Neg.neg (Nat.cast n)))) :=
+  _
+
+theorem BeilinsonSoule.Height.finite_order.{u_1 u_2} :
+  forall {F : Type u_1} {K : Type u_2} [inst._@.Research.HeightFractions.3695405908._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightFractions.3695405908._hygCtx._hyg.7 : Field K]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F}
+    (φ : RingHom (Polynomial K) F) (p : Polynomial K),
+  Eq (DFunLike.coe v (DFunLike.coe φ p)) (WithZero.exp (Neg.neg (OfNat.ofNat 1))) → (forall (q : Polynomial K),
+    BeilinsonSoule.Height.IntegralAt v D (DFunLike.coe φ q)) →
+  (forall (q : Polynomial K), LT.lt (DFunLike.coe v (DFunLike.coe φ q)) (OfNat.ofNat 1) → Dvd.dvd p q) →
+  (forall (n : Nat) (q : Polynomial K),
+  Eq (DFunLike.coe v (DFunLike.coe φ q)) (WithZero.exp (Neg.neg (Nat.cast n))) → BeilinsonSoule.Height.LocalOrder v D
+    (DFunLike.coe φ p) (DFunLike.coe φ q) (Nat.cast n)) :=
+  _
+
+theorem BeilinsonSoule.Height.at_infinity.{u_1 u_2} :
+  forall {F : Type u_1} {K : Type u_2} [inst._@.Research.HeightFractions.1538635130._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.HeightFractions.1538635130._hygCtx._hyg.7 : Field K]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {x : F} {f : RingHom K F},
+  Eq (DFunLike.coe v (Inv.inv x)) (WithZero.exp (Neg.neg (OfNat.ofNat 1))) → BeilinsonSoule.Height.IntegralAt v D
+      (Inv.inv x) →
+  (forall (c : K), BeilinsonSoule.Height.IntegralAt v D (DFunLike.coe f c)) → (forall (q : Polynomial K),
+  Eq (DFunLike.coe v (Polynomial.eval₂ f x q)) (WithZero.exp (Nat.cast (Polynomial.natDegree q))) →
+  BeilinsonSoule.Height.LocalOrder v D (Inv.inv x) (Polynomial.eval₂ f x q)
+    (Neg.neg (Nat.cast (Polynomial.natDegree q)))) :=
+  _
+
+theorem BeilinsonSoule.Height.rational_chart.{u_2} :
+  forall {K : Type u_2} [inst._@.Research.HeightFractions.3284223176._hygCtx._hyg.7 : Field K]
+    {V : Valuation (RatFunc K) (WithZero (Multiplicative Int))} {E : BeilinsonSoule.Height.Frame (RatFunc K)}
+    {u : RatFunc K},
+  Eq (DFunLike.coe V (OfNat.ofNat 6)) (OfNat.ofNat 1) → Eq (DFunLike.coe V u)
+      (WithZero.exp (Neg.neg (OfNat.ofNat 1))) →
+  (forall (i : Fin (OfNat.ofNat 3)), LE.le (DFunLike.coe V (DFunLike.coe (E i) u)) (OfNat.ofNat 1)) → (forall (q :
+        Polynomial K),
+    Ne q (OfNat.ofNat 0) → Exists
+      (fun (n : Int) =>
+      BeilinsonSoule.Height.LocalOrder V E u (DFunLike.coe (Algebra.algebraMap (Polynomial K) (RatFunc K)) q) n)) →
+  BeilinsonSoule.Height.Chart V E u :=
+  _
+
+theorem BeilinsonSoule.Height.prime_constant.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.3086413146._hygCtx._hyg.3 : Field K]
+    (P : IsDedekindDomain.HeightOneSpectrum (Polynomial K)) {a : K},
+  Ne a (OfNat.ofNat 0) → Eq (DFunLike.coe (BeilinsonSoule.Height.atPrime P) (DFunLike.coe RatFunc.C a))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.eval_poly.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.1039270866._hygCtx._hyg.3 : Field K] (q : Polynomial K),
+  Eq (Polynomial.eval₂ RatFunc.C RatFunc.X q) (DFunLike.coe (Algebra.algebraMap (Polynomial K) (RatFunc K)) q) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.poly.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.2385251658._hygCtx._hyg.3 : Field K]
+    {D : BeilinsonSoule.Height.Frame (RatFunc K)},
+  BeilinsonSoule.Height.Adapted D → (forall (P : IsDedekindDomain.HeightOneSpectrum (Polynomial K))
+    (q : Polynomial K),
+  BeilinsonSoule.Height.IntegralAt (BeilinsonSoule.Height.atPrime P) D
+    (DFunLike.coe (Algebra.algebraMap (Polynomial K) (RatFunc K)) q)) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.prime.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.1709754894._hygCtx._hyg.3 : Field K]
+    {D : BeilinsonSoule.Height.Frame (RatFunc K)} [inst._@.Research.HeightLine.1709754894._hygCtx._hyg.11 : CharZero K],
+  BeilinsonSoule.Height.Adapted D → (forall (P : IsDedekindDomain.HeightOneSpectrum (Polynomial K))
+    (p : Polynomial K),
+  Ne p (OfNat.ofNat 0) → Eq (IsDedekindDomain.HeightOneSpectrum.asIdeal P) (Ideal.span (Singleton.singleton p)) →
+  BeilinsonSoule.Height.Chart (BeilinsonSoule.Height.atPrime P) D
+    (DFunLike.coe (Algebra.algebraMap (Polynomial K) (RatFunc K)) p)) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.all_primes.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.2394582193._hygCtx._hyg.3 : Field K]
+    {D : BeilinsonSoule.Height.Frame (RatFunc K)} [inst._@.Research.HeightLine.2394582193._hygCtx._hyg.11 : CharZero K],
+  BeilinsonSoule.Height.Adapted D → (forall (P : IsDedekindDomain.HeightOneSpectrum (Polynomial K)),
+  Exists (fun (π : RatFunc K) => BeilinsonSoule.Height.Chart (BeilinsonSoule.Height.atPrime P) D π)) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.infinity.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.3261979304._hygCtx._hyg.3 : Field K]
+    {D : BeilinsonSoule.Height.Frame (RatFunc K)} [inst._@.Research.HeightLine.3261979304._hygCtx._hyg.11 : CharZero K],
+  BeilinsonSoule.Height.Adapted D → (forall [inst._@.Research.HeightLine.3261979304._hygCtx._hyg.16 :
+      DecidableEq (RatFunc K)],
+  BeilinsonSoule.Height.Chart (RatFunc.inftyValuation K)
+    (BeilinsonSoule.Height.scaleFirst (HPow.hPow RatFunc.X (OfNat.ofNat 2)) D) (Inv.inv RatFunc.X)) :=
+  _
+
+theorem BeilinsonSoule.Height.vanish_on_line.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.541690917._hygCtx._hyg.3 : Field K] (θ : RatFunc K)
+    [inst._@.Research.HeightLine.541690917._hygCtx._hyg.16 : DecidableEq (RatFunc K)],
+  (forall (P : IsDedekindDomain.HeightOneSpectrum (Polynomial K)),
+    LE.le (DFunLike.coe (BeilinsonSoule.Height.atPrime P) θ) (OfNat.ofNat 1)) →
+  LE.le (DFunLike.coe (RatFunc.inftyValuation K) (HMul.hMul (HPow.hPow RatFunc.X (OfNat.ofNat 2)) θ))
+      (OfNat.ofNat 1) →
+  Eq θ (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.global_zero.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightLine.4092722800._hygCtx._hyg.3 : Field K]
+    {D : BeilinsonSoule.Height.Frame (RatFunc K)} [inst._@.Research.HeightLine.4092722800._hygCtx._hyg.11 : CharZero K],
+  BeilinsonSoule.Height.Adapted D → (forall {x y t z θ : RatFunc K},
+  BeilinsonSoule.Height.Minors D x y t z θ → Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Ne t
+      (OfNat.ofNat 0) →
+  Ne z (OfNat.ofNat 0) → Ne (BeilinsonSoule.Height.grad z t) (OfNat.ofNat 0) → Eq θ (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Height.critical_constant.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightArc.3980255391._hygCtx._hyg.3 : Field F] {x : F}
+    (d : Derivation Int F F),
+  Eq (BeilinsonSoule.Height.g x) (OfNat.ofNat 0) → Ne (OfNat.ofNat 6) (OfNat.ofNat 0) → Eq (DFunLike.coe d x)
+    (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.invert_zero.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightArc.397743341._hygCtx._hyg.3 : Field F] {x y : F} (σ : RingHom F F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (DFunLike.coe σ x) (Inv.inv x) → Eq (DFunLike.coe σ y)
+      (Inv.inv y) →
+  Eq (BeilinsonSoule.Height.ht x y) (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.g x) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.tangent_ne.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightArc.1435596064._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x : F},
+  BeilinsonSoule.Height.Chart v D π → (forall {u : F} (i : Fin (OfNat.ofNat 3)),
+  Eq (DFunLike.coe (D i) π) (OfNat.ofNat 0) → LT.lt (DFunLike.coe v (HSub.hSub x u)) (OfNat.ofNat 1) → Eq
+      (DFunLike.coe (D i) u) (OfNat.ofNat 1) →
+  Ne (DFunLike.coe (D i) x) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Height.unit_close.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightArc.513943490._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {x u : F},
+  LT.lt (DFunLike.coe v (HSub.hSub x u)) (OfNat.ofNat 1) → Eq (DFunLike.coe v u) (OfNat.ofNat 1) → Eq
+    (DFunLike.coe v x) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.small_height.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightArc.386664807._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {x y u : F},
+  Eq (DFunLike.coe v x) (OfNat.ofNat 1) → Eq (DFunLike.coe v y) (OfNat.ofNat 1) → LT.lt
+      (DFunLike.coe v (HSub.hSub x u)) (OfNat.ofNat 1) →
+  LT.lt (DFunLike.coe v (HSub.hSub y (HSub.hSub (OfNat.ofNat 1) u))) (OfNat.ofNat 1) → LT.lt
+    (DFunLike.coe v (BeilinsonSoule.Height.ht x y)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.Chart.forbid.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightArc.2901681957._hygCtx._hyg.3 : Field F]
+    {v : Valuation F (WithZero (Multiplicative Int))} {D : BeilinsonSoule.Height.Frame F} {π x y t : F},
+  BeilinsonSoule.Height.Chart v D π → (forall {u w : F} (σ : RingHom F F),
+  (forall (n : Int), LT.lt (OfNat.ofNat 0) n → Eq (DFunLike.coe v (Int.cast n)) (OfNat.ofNat 1)) → Eq
+      (DFunLike.coe v u) (OfNat.ofNat 1) →
+  Eq (DFunLike.coe v (HSub.hSub (OfNat.ofNat 1) u)) (OfNat.ofNat 1) → Eq (DFunLike.coe v w) (OfNat.ofNat 1) → LT.lt
+      (DFunLike.coe v (HSub.hSub x u)) (OfNat.ofNat 1) →
+  LT.lt (DFunLike.coe v (HSub.hSub y (HSub.hSub (OfNat.ofNat 1) u))) (OfNat.ofNat 1) → LT.lt
+      (DFunLike.coe v (HSub.hSub t w)) (OfNat.ofNat 1) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 0)) π) (OfNat.ofNat 1) → Eq (DFunLike.coe (D (OfNat.ofNat 1)) π)
+      (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) π) (OfNat.ofNat 0) → Eq (DFunLike.coe (D (OfNat.ofNat 1)) u)
+      (OfNat.ofNat 1) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) u) (OfNat.ofNat 0) → Eq (DFunLike.coe (D (OfNat.ofNat 1)) w)
+      (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) w) (OfNat.ofNat 1) → Eq (DFunLike.coe σ x) (Inv.inv x) → Eq
+      (DFunLike.coe σ y) (Inv.inv y) →
+  Eq (BeilinsonSoule.Height.jac D x y t) (OfNat.ofNat 0) → False) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.jac_zero.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightEqual.2208051109._hygCtx._hyg.3 : Field K]
+    [inst._@.Research.HeightEqual.2208051109._hygCtx._hyg.6 : CharZero K] {D : BeilinsonSoule.Height.Frame (RatFunc K)}
+    {x y t z : RatFunc K},
+  BeilinsonSoule.Height.Adapted D → Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Ne z
+      (OfNat.ofNat 0) →
+  Eq (BeilinsonSoule.Height.ht x y) (BeilinsonSoule.Height.ht t z) → Eq (BeilinsonSoule.Height.jac D x y t)
+    (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.at_zero.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightEqual.3468873778._hygCtx._hyg.3 : Field K]
+    [inst._@.Research.HeightEqual.3468873778._hygCtx._hyg.6 : CharZero K] {D : BeilinsonSoule.Height.Frame (RatFunc K)},
+  BeilinsonSoule.Height.Adapted D → BeilinsonSoule.Height.Chart (BeilinsonSoule.Height.origin K) D RatFunc.X :=
+  _
+
+theorem BeilinsonSoule.Height.Adapted.no_generic.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightEqual.2364195660._hygCtx._hyg.3 : Field K]
+    [inst._@.Research.HeightEqual.2364195660._hygCtx._hyg.6 : CharZero K] {D : BeilinsonSoule.Height.Frame (RatFunc K)}
+    {x y t z : RatFunc K},
+  BeilinsonSoule.Height.Adapted D → (forall (σ : RingHom (RatFunc K) (RatFunc K)) {u w : K},
+  Ne u (OfNat.ofNat 0) → Ne (HSub.hSub (OfNat.ofNat 1) u) (OfNat.ofNat 0) → Ne w (OfNat.ofNat 0) → Eq
+      (DFunLike.coe (D (OfNat.ofNat 1)) (DFunLike.coe RatFunc.C u)) (OfNat.ofNat 1) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) (DFunLike.coe RatFunc.C u)) (OfNat.ofNat 0) → Eq
+      (DFunLike.coe (D (OfNat.ofNat 1)) (DFunLike.coe RatFunc.C w)) (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (D (OfNat.ofNat 2)) (DFunLike.coe RatFunc.C w)) (OfNat.ofNat 1) → LT.lt
+      (DFunLike.coe (BeilinsonSoule.Height.origin K) (HSub.hSub x (DFunLike.coe RatFunc.C u))) (OfNat.ofNat 1) →
+  LT.lt
+      (DFunLike.coe (BeilinsonSoule.Height.origin K)
+        (HSub.hSub y (DFunLike.coe RatFunc.C (HSub.hSub (OfNat.ofNat 1) u)))) (OfNat.ofNat 1) →
+  LT.lt (DFunLike.coe (BeilinsonSoule.Height.origin K) (HSub.hSub t (DFunLike.coe RatFunc.C w))) (OfNat.ofNat 1) → Ne
+      z (OfNat.ofNat 0) →
+  Eq (DFunLike.coe σ x) (Inv.inv x) → Eq (DFunLike.coe σ y) (Inv.inv y) → Ne (BeilinsonSoule.Height.ht x y)
+    (BeilinsonSoule.Height.ht t z)) :=
+  _
+
+theorem BeilinsonSoule.QuotientRule.plain.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightQuotient.369171093._hygCtx._hyg.3 : Field K] (x : RatFunc K),
+  Eq (HMul.hMul x (DFunLike.coe BeilinsonSoule.QuotientRule.put (RatFunc.denom x)))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (RatFunc.num x)) :=
+  _
+
+theorem BeilinsonSoule.QuotientRule.product.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightQuotient.2303367490._hygCtx._hyg.3 : Field K]
+    (d : Derivation Int (Polynomial K) (Polynomial K)) (p q : Polynomial K),
+  Eq (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe d (HMul.hMul p q)))
+    (HAdd.hAdd
+      (HMul.hMul (DFunLike.coe BeilinsonSoule.QuotientRule.put p)
+        (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe d q)))
+      (HMul.hMul (DFunLike.coe BeilinsonSoule.QuotientRule.put q)
+        (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe d p)))) :=
+  _
+
+theorem BeilinsonSoule.QuotientRule.rule.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightQuotient.3555352209._hygCtx._hyg.3 : Field K]
+    (d : Derivation Int (Polynomial K) (Polynomial K)) (x : RatFunc K) (p q : Polynomial K),
+  Eq (HMul.hMul x (DFunLike.coe BeilinsonSoule.QuotientRule.put q)) (DFunLike.coe BeilinsonSoule.QuotientRule.put p) →
+  Eq
+    (HAdd.hAdd (HMul.hMul (BeilinsonSoule.QuotientRule.apply d x) (DFunLike.coe BeilinsonSoule.QuotientRule.put q))
+      (HMul.hMul x (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe d q))))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe d p)) :=
+  _
+
+theorem BeilinsonSoule.QuotientRule.add.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightQuotient.2314059840._hygCtx._hyg.3 : Field K]
+    (d : Derivation Int (Polynomial K) (Polynomial K)) (x y : RatFunc K),
+  Eq (BeilinsonSoule.QuotientRule.apply d (HAdd.hAdd x y))
+    (HAdd.hAdd (BeilinsonSoule.QuotientRule.apply d x) (BeilinsonSoule.QuotientRule.apply d y)) :=
+  _
+
+theorem BeilinsonSoule.QuotientRule.mul.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightQuotient.2075127268._hygCtx._hyg.3 : Field K]
+    (d : Derivation Int (Polynomial K) (Polynomial K)) (x y : RatFunc K),
+  Eq (BeilinsonSoule.QuotientRule.apply d (HMul.hMul x y))
+    (HAdd.hAdd (HMul.hMul x (BeilinsonSoule.QuotientRule.apply d y))
+      (HMul.hMul y (BeilinsonSoule.QuotientRule.apply d x))) :=
+  _
+
+theorem BeilinsonSoule.QuotientRule.lift_apply.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightQuotient.361390238._hygCtx._hyg.3 : Field K]
+    (d : Derivation Int (Polynomial K) (Polynomial K)) (p : Polynomial K),
+  Eq (DFunLike.coe (BeilinsonSoule.QuotientRule.extendToRatFunc d) (DFunLike.coe BeilinsonSoule.QuotientRule.put p))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe d p)) :=
+  _
+
+theorem BeilinsonSoule.Height.liftD_const.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.2899596677._hygCtx._hyg.3 : Field K] (d : Derivation Int K K)
+    (j a : K),
+  Eq
+    (DFunLike.coe (BeilinsonSoule.Height.liftD d j)
+      (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C a)))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C (DFunLike.coe d a))) :=
+  _
+
+theorem BeilinsonSoule.Height.liftD_X.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.420294119._hygCtx._hyg.3 : Field K] (d : Derivation Int K K)
+    (j : K),
+  Eq (DFunLike.coe (BeilinsonSoule.Height.liftD d j) (DFunLike.coe BeilinsonSoule.QuotientRule.put Polynomial.X))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C j)) :=
+  _
+
+theorem BeilinsonSoule.Height.vars_X.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.3001933129._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K),
+  Eq
+    (DFunLike.coe (BeilinsonSoule.Height.vars a b (OfNat.ofNat 0))
+      (DFunLike.coe BeilinsonSoule.QuotientRule.put Polynomial.X)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Height.vars_tangent.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.3203846869._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K) (i : Fin (OfNat.ofNat 3)),
+  Ne i (OfNat.ofNat 0) → Eq
+    (DFunLike.coe (BeilinsonSoule.Height.vars a b i) (DFunLike.coe BeilinsonSoule.QuotientRule.put Polynomial.X))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.vars_const.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.3607611838._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K) (u : K),
+  Eq
+    (DFunLike.coe (BeilinsonSoule.Height.vars a b (OfNat.ofNat 0))
+      (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C u))) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Height.vars_left.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.3191801452._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K) (u : K),
+  Eq
+    (DFunLike.coe (BeilinsonSoule.Height.vars a b (OfNat.ofNat 1))
+      (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C u)))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C (DFunLike.coe a u))) :=
+  _
+
+theorem BeilinsonSoule.Height.vars_right.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.3679635837._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K) (u : K),
+  Eq
+    (DFunLike.coe (BeilinsonSoule.Height.vars a b (OfNat.ofNat 2))
+      (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C u)))
+    (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C (DFunLike.coe b u))) :=
+  _
+
+theorem BeilinsonSoule.Height.vars_preserve.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightVariables.1169342368._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K) (i : Fin (OfNat.ofNat 3)) (u : K),
+  Exists
+    (fun (c : K) =>
+    Eq
+      (DFunLike.coe (BeilinsonSoule.Height.vars a b i)
+        (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C u)))
+      (DFunLike.coe BeilinsonSoule.QuotientRule.put (DFunLike.coe Polynomial.C c))) :=
+  _
+
+theorem BeilinsonSoule.Height.adapted_vars.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightIndependence.1750361977._hygCtx._hyg.3 : Field K]
+    (a b : Derivation Int K K),
+  BeilinsonSoule.Height.Adapted (BeilinsonSoule.Height.vars a b) :=
+  _
+
+theorem BeilinsonSoule.Height.pair_generic.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightIndependence.1740049472._hygCtx._hyg.3 : Field K],
+  BeilinsonSoule.Height.Independent (DFunLike.coe RatFunc.C RatFunc.X) RatFunc.X :=
+  _
+
+theorem BeilinsonSoule.Height.no_equal_height.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightIndependence.4116406881._hygCtx._hyg.3 : Field K]
+    [inst._@.Research.HeightIndependence.4116406881._hygCtx._hyg.6 : CharZero K] {u w : K},
+  BeilinsonSoule.Height.Independent u w → (forall {x y t z : RatFunc K} (σ : RingHom (RatFunc K) (RatFunc K)),
+  BeilinsonSoule.Height.Starts u x → BeilinsonSoule.Height.Starts (HSub.hSub (OfNat.ofNat 1) u) y →
+  BeilinsonSoule.Height.Starts w t → Ne z (OfNat.ofNat 0) → Eq (DFunLike.coe σ x) (Inv.inv x) → Eq
+      (DFunLike.coe σ y) (Inv.inv y) →
+  Ne (BeilinsonSoule.Height.ht x y) (BeilinsonSoule.Height.ht t z)) :=
+  _
+
+theorem BeilinsonSoule.Height.mixed_variables.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightIndependence.207339805._hygCtx._hyg.3 : Field K]
+    [inst._@.Research.HeightIndependence.207339805._hygCtx._hyg.6 : CharZero K]
+    {x y t z : RatFunc (RatFunc (RatFunc K))}
+    (σ : RingHom (RatFunc (RatFunc (RatFunc K))) (RatFunc (RatFunc (RatFunc K)))),
+  BeilinsonSoule.Height.Starts (DFunLike.coe RatFunc.C RatFunc.X) x → BeilinsonSoule.Height.Starts
+      (HSub.hSub (OfNat.ofNat 1) (DFunLike.coe RatFunc.C RatFunc.X)) y →
+  BeilinsonSoule.Height.Starts RatFunc.X t → Ne z (OfNat.ofNat 0) → Eq (DFunLike.coe σ x) (Inv.inv x) → Eq
+      (DFunLike.coe σ y) (Inv.inv y) →
+  Ne (BeilinsonSoule.Height.ht x y) (BeilinsonSoule.Height.ht t z) :=
+  _
+
+theorem BeilinsonSoule.Height.triangle_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTriangles.555863398._hygCtx._hyg.3 : Field F] (a b c K : F),
+  Ne K (OfNat.ofNat 0) → Iff
+    (Eq
+      (HMul.hMul (HMul.hMul (HDiv.hDiv (HMul.hMul a b) K) (HDiv.hDiv (HMul.hMul a c) K)) (HDiv.hDiv (HMul.hMul b c) K))
+      (Neg.neg (OfNat.ofNat 1)))
+    (Eq (HPow.hPow (HMul.hMul (HMul.hMul a b) c) (OfNat.ofNat 2)) (Neg.neg (HPow.hPow K (OfNat.ofNat 3)))) :=
+  _
+
+theorem BeilinsonSoule.Height.triangle_normal.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTriangles.538267908._hygCtx._hyg.3 : Field F] (x y r K : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Ne r (OfNat.ofNat 0) → Eq (HPow.hPow r (OfNat.ofNat 2))
+      (Neg.neg K) →
+  Eq (BeilinsonSoule.Height.trace3 (HMul.hMul r x) (HDiv.hDiv r y) (HDiv.hDiv (HMul.hMul (Neg.neg r) y) x) K)
+    (HMul.hMul r (HSub.hSub (OfNat.ofNat 3) (BeilinsonSoule.Height.ht x y))) :=
+  _
+
+theorem BeilinsonSoule.Height.triangle_trace.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTriangles.874385273._hygCtx._hyg.3 : Field F] (a b c K : F),
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Ne c (OfNat.ofNat 0) → Ne K (OfNat.ofNat 0) → Eq
+      (HPow.hPow (HMul.hMul (HMul.hMul a b) c) (OfNat.ofNat 2)) (Neg.neg (HPow.hPow K (OfNat.ofNat 3))) →
+  Eq (BeilinsonSoule.Height.trace3 a b c K)
+    (HMul.hMul (HDiv.hDiv (HMul.hMul (HMul.hMul a b) c) K)
+      (HSub.hSub (OfNat.ofNat 3)
+        (BeilinsonSoule.Height.ht (HDiv.hDiv K (HMul.hMul b c)) (HDiv.hDiv (HMul.hMul a c) K)))) :=
+  _
+
+theorem BeilinsonSoule.Height.equal_height.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTriangles.3201943531._hygCtx._hyg.3 : Field F] (a b c d e f K : F),
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Ne c (OfNat.ofNat 0) → Ne d (OfNat.ofNat 0) → Ne e
+      (OfNat.ofNat 0) →
+  Ne f (OfNat.ofNat 0) → Ne K (OfNat.ofNat 0) → Eq
+      (HMul.hMul (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul d e) f)) (HPow.hPow K (OfNat.ofNat 3)) →
+  Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) e) f)
+      (HMul.hMul K
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) a) (HDiv.hDiv (OfNat.ofNat 1) b))
+                (HDiv.hDiv (OfNat.ofNat 1) c)) (HDiv.hDiv (OfNat.ofNat 1) d)) (HDiv.hDiv (OfNat.ofNat 1) e))
+          (HDiv.hDiv (OfNat.ofNat 1) f))) →
+  Eq (HMul.hMul (HMul.hMul (HDiv.hDiv (HMul.hMul a b) K) (HDiv.hDiv (HMul.hMul a c) K)) (HDiv.hDiv (HMul.hMul b c) K))
+      (Neg.neg (OfNat.ofNat 1)) →
+  Eq (BeilinsonSoule.Height.ht (HDiv.hDiv K (HMul.hMul b c)) (HDiv.hDiv (HMul.hMul a c) K))
+    (BeilinsonSoule.Height.ht (HDiv.hDiv K (HMul.hMul e f)) (HDiv.hDiv (HMul.hMul d f) K)) :=
+  _
+
+theorem BeilinsonSoule.Tripling.identity1.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.2476568698._hygCtx._hyg.3 : Field F] (x y : F),
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd
+        (HMul.hMul
+          (HMul.hMul (HMul.hMul (Neg.neg (HMul.hMul x y)) (BeilinsonSoule.Tripling.e x y))
+            (BeilinsonSoule.Tripling.d x y)) (BeilinsonSoule.Tripling.a x y))
+        (HMul.hMul (HMul.hMul (BeilinsonSoule.Tripling.d x y) (BeilinsonSoule.Tripling.b x y))
+          (BeilinsonSoule.Tripling.g x y)))
+      (HMul.hMul (HMul.hMul (BeilinsonSoule.Tripling.g x y) (BeilinsonSoule.Tripling.a x y))
+        (BeilinsonSoule.Tripling.c x y)))
+    (HMul.hMul
+      (HMul.hMul (HMul.hMul (Neg.neg (HSub.hSub (HAdd.hAdd x y) (OfNat.ofNat 1))) (BeilinsonSoule.Tripling.e x y))
+        (BeilinsonSoule.Tripling.b x y)) (BeilinsonSoule.Tripling.c x y)) :=
+  _
+
+theorem BeilinsonSoule.Tripling.identity2.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.2484237950._hygCtx._hyg.3 : Field F] (x y : F),
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HMul.hMul
+          (HMul.hMul
+            (HMul.hMul (HMul.hMul (Neg.neg (HMul.hMul x y)) (BeilinsonSoule.Tripling.e x y))
+              (BeilinsonSoule.Tripling.d x y)) (BeilinsonSoule.Tripling.a x y)) (BeilinsonSoule.Tripling.c x y))
+        (HMul.hMul
+          (HMul.hMul (HMul.hMul (BeilinsonSoule.Tripling.d x y) (BeilinsonSoule.Tripling.b x y))
+            (BeilinsonSoule.Tripling.g x y)) (BeilinsonSoule.Tripling.c x y)))
+      (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul x y) (BeilinsonSoule.Tripling.e x y)) (BeilinsonSoule.Tripling.d x y))
+        (HMul.hMul (BeilinsonSoule.Tripling.d x y) (BeilinsonSoule.Tripling.b x y))))
+    (HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HSub.hSub (HAdd.hAdd x y) (HMul.hMul x y))
+          (HPow.hPow (BeilinsonSoule.Tripling.d x y) (OfNat.ofNat 2))) (BeilinsonSoule.Tripling.g x y))
+      (BeilinsonSoule.Tripling.a x y)) :=
+  _
+
+theorem BeilinsonSoule.Tripling.sum1.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.2672922390._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne (BeilinsonSoule.Tripling.a x y) (OfNat.ofNat 0) → Ne (BeilinsonSoule.Tripling.c x y) (OfNat.ofNat 0) → Ne
+      (BeilinsonSoule.Tripling.g x y) (OfNat.ofNat 0) →
+  Eq (HSub.hSub (HAdd.hAdd (BeilinsonSoule.Tripling.first x y) (BeilinsonSoule.Tripling.second x y)) (OfNat.ofNat 1))
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (Neg.neg (HSub.hSub (HAdd.hAdd x y) (OfNat.ofNat 1))) (BeilinsonSoule.Tripling.e x y))
+        (BeilinsonSoule.Tripling.b x y)) (HMul.hMul (BeilinsonSoule.Tripling.g x y) (BeilinsonSoule.Tripling.a x y))) :=
+  _
+
+theorem BeilinsonSoule.Tripling.sum2.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.1462990439._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne (BeilinsonSoule.Tripling.a x y) (OfNat.ofNat 0) → Ne (BeilinsonSoule.Tripling.c x y) (OfNat.ofNat 0) → Ne
+      (BeilinsonSoule.Tripling.g x y) (OfNat.ofNat 0) →
+  Eq
+    (HSub.hSub (HAdd.hAdd (BeilinsonSoule.Tripling.first x y) (BeilinsonSoule.Tripling.second x y))
+      (HMul.hMul (BeilinsonSoule.Tripling.first x y) (BeilinsonSoule.Tripling.second x y)))
+    (HDiv.hDiv
+      (HMul.hMul (HSub.hSub (HAdd.hAdd x y) (HMul.hMul x y))
+        (HPow.hPow (BeilinsonSoule.Tripling.d x y) (OfNat.ofNat 2)))
+      (HPow.hPow (BeilinsonSoule.Tripling.c x y) (OfNat.ofNat 2))) :=
+  _
+
+theorem BeilinsonSoule.Tripling.fraction.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.721729154._hygCtx._hyg.3 : Field F] {u v : F},
+  Ne u (OfNat.ofNat 0) → Ne v (OfNat.ofNat 0) → Eq (BeilinsonSoule.Height.ht u v)
+    (HDiv.hDiv (HMul.hMul (HSub.hSub (HAdd.hAdd u v) (OfNat.ofNat 1)) (HSub.hSub (HAdd.hAdd u v) (HMul.hMul u v)))
+      (HMul.hMul u v)) :=
+  _
+
+theorem BeilinsonSoule.Tripling.reciprocals.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.1577577433._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → And
+    (Eq (BeilinsonSoule.Tripling.a (Inv.inv x) (Inv.inv y))
+      (HDiv.hDiv (Neg.neg (BeilinsonSoule.Tripling.b x y))
+        (HMul.hMul (HPow.hPow x (OfNat.ofNat 3)) (HPow.hPow y (OfNat.ofNat 3)))))
+    (And
+      (Eq (BeilinsonSoule.Tripling.b (Inv.inv x) (Inv.inv y))
+        (HDiv.hDiv (Neg.neg (BeilinsonSoule.Tripling.a x y))
+          (HMul.hMul (HPow.hPow x (OfNat.ofNat 3)) (HPow.hPow y (OfNat.ofNat 3)))))
+      (And
+        (Eq (BeilinsonSoule.Tripling.c (Inv.inv x) (Inv.inv y))
+          (HDiv.hDiv (BeilinsonSoule.Tripling.d x y)
+            (HMul.hMul (HPow.hPow x (OfNat.ofNat 3)) (HPow.hPow y (OfNat.ofNat 3)))))
+        (And
+          (Eq (BeilinsonSoule.Tripling.d (Inv.inv x) (Inv.inv y))
+            (HDiv.hDiv (BeilinsonSoule.Tripling.c x y)
+              (HMul.hMul (HPow.hPow x (OfNat.ofNat 3)) (HPow.hPow y (OfNat.ofNat 3)))))
+          (And
+            (Eq (BeilinsonSoule.Tripling.e (Inv.inv x) (Inv.inv y))
+              (HDiv.hDiv (BeilinsonSoule.Tripling.g x y)
+                (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2)))))
+            (Eq (BeilinsonSoule.Tripling.g (Inv.inv x) (Inv.inv y))
+              (HDiv.hDiv (BeilinsonSoule.Tripling.e x y)
+                (HMul.hMul (HPow.hPow x (OfNat.ofNat 2)) (HPow.hPow y (OfNat.ofNat 2))))))))) :=
+  _
+
+theorem BeilinsonSoule.Tripling.inverted.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.1970923079._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → And
+    (Eq (BeilinsonSoule.Tripling.first (Inv.inv x) (Inv.inv y)) (Inv.inv (BeilinsonSoule.Tripling.first x y)))
+    (Eq (BeilinsonSoule.Tripling.second (Inv.inv x) (Inv.inv y)) (Inv.inv (BeilinsonSoule.Tripling.second x y))) :=
+  _
+
+theorem BeilinsonSoule.Tripling.preserves.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.439784647._hygCtx._hyg.3 : Field F] (x y : F),
+  Ne (BeilinsonSoule.Tripling.a x y) (OfNat.ofNat 0) → Ne (BeilinsonSoule.Tripling.c x y) (OfNat.ofNat 0) → Ne
+      (BeilinsonSoule.Tripling.g x y) (OfNat.ofNat 0) →
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Ne (BeilinsonSoule.Tripling.b x y) (OfNat.ofNat 0) → Ne
+      (BeilinsonSoule.Tripling.d x y) (OfNat.ofNat 0) →
+  Ne (BeilinsonSoule.Tripling.e x y) (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.Height.ht (BeilinsonSoule.Tripling.first x y) (BeilinsonSoule.Tripling.second x y))
+    (BeilinsonSoule.Height.ht x y) :=
+  _
+
+theorem BeilinsonSoule.Tripling.specialize.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.142292568._hygCtx._hyg.3 : Field F] (x : F),
+  And
+    (Eq (BeilinsonSoule.Tripling.a x (HSub.hSub (OfNat.ofNat 1) x))
+      (Neg.neg (HPow.hPow (BeilinsonSoule.Tripling.r x) (OfNat.ofNat 2))))
+    (And
+      (Eq (BeilinsonSoule.Tripling.b x (HSub.hSub (OfNat.ofNat 1) x))
+        (HMul.hMul (Neg.neg (BeilinsonSoule.Tripling.r x)) (BeilinsonSoule.Tripling.m x)))
+      (And
+        (Eq (BeilinsonSoule.Tripling.c x (HSub.hSub (OfNat.ofNat 1) x))
+          (HMul.hMul (BeilinsonSoule.Tripling.r x) (BeilinsonSoule.Tripling.n x)))
+        (And
+          (Eq (BeilinsonSoule.Tripling.d x (HSub.hSub (OfNat.ofNat 1) x))
+            (HPow.hPow (BeilinsonSoule.Tripling.r x) (OfNat.ofNat 2)))
+          (And
+            (Eq (BeilinsonSoule.Tripling.e x (HSub.hSub (OfNat.ofNat 1) x))
+              (HMul.hMul (OfNat.ofNat 3) (BeilinsonSoule.Tripling.r x)))
+            (Eq (BeilinsonSoule.Tripling.g x (HSub.hSub (OfNat.ofNat 1) x))
+              (HPow.hPow (BeilinsonSoule.Tripling.r x) (OfNat.ofNat 2))))))) :=
+  _
+
+theorem BeilinsonSoule.Tripling.endpoint.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightTripling.3473558960._hygCtx._hyg.3 : Field F] (x : F),
+  Ne (BeilinsonSoule.Tripling.r x) (OfNat.ofNat 0) → Ne (BeilinsonSoule.Tripling.n x) (OfNat.ofNat 0) → And
+    (Eq (BeilinsonSoule.Tripling.first x (HSub.hSub (OfNat.ofNat 1) x)) (BeilinsonSoule.Tripling.phi x))
+    (Eq (BeilinsonSoule.Tripling.second x (HSub.hSub (OfNat.ofNat 1) x))
+      (HSub.hSub (OfNat.ofNat 1) (BeilinsonSoule.Tripling.phi x))) :=
+  _
+
+theorem BeilinsonSoule.Height.triangle_obstruction.{u_1} :
+  forall {K : Type u_1} [inst._@.Research.HeightObstruction.2590529200._hygCtx._hyg.3 : Field K]
+    [inst._@.Research.HeightObstruction.2590529200._hygCtx._hyg.6 : CharZero K] (a b c d e f g : RatFunc K)
+    (σ : RingHom (RatFunc K) (RatFunc K)),
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Ne c (OfNat.ofNat 0) → Ne d (OfNat.ofNat 0) → Ne e
+      (OfNat.ofNat 0) →
+  Ne f (OfNat.ofNat 0) → Ne g (OfNat.ofNat 0) → Eq (DFunLike.coe σ a) (Inv.inv a) → Eq (DFunLike.coe σ b)
+      (Inv.inv b) →
+  Eq (DFunLike.coe σ c) (Inv.inv c) → Eq (DFunLike.coe σ g) (Inv.inv g) → Eq
+      (HMul.hMul (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul d e) f)) (HPow.hPow g (OfNat.ofNat 3)) →
+  Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) e) f)
+      (HMul.hMul g
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) a) (HDiv.hDiv (OfNat.ofNat 1) b))
+                (HDiv.hDiv (OfNat.ofNat 1) c)) (HDiv.hDiv (OfNat.ofNat 1) d)) (HDiv.hDiv (OfNat.ofNat 1) e))
+          (HDiv.hDiv (OfNat.ofNat 1) f))) →
+  (forall {u w : K},
+  BeilinsonSoule.Height.Independent u w → BeilinsonSoule.Height.Starts u (HDiv.hDiv g (HMul.hMul b c)) →
+  BeilinsonSoule.Height.Starts (HSub.hSub (OfNat.ofNat 1) u) (HDiv.hDiv (HMul.hMul a c) g) →
+  BeilinsonSoule.Height.Starts w (HDiv.hDiv g (HMul.hMul e f)) → Ne
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (HMul.hMul a b) g) (HDiv.hDiv (HMul.hMul a c) g)) (HDiv.hDiv (HMul.hMul b c) g))
+    (Neg.neg (OfNat.ofNat 1))) :=
+  _
+
+theorem BeilinsonSoule.Height.extend_values.{u_1 u_2} :
+  forall {F : Type u_1} [inst._@.Research.HeightBasis.4209513338._hygCtx._hyg.3 : Field F]
+    [inst._@.Research.HeightBasis.4209513338._hygCtx._hyg.6 : CharZero F] {ι : Type u_2} {x : ι → F},
+  IsTranscendenceBasis Rat x → (forall (v : ι → F),
+  Exists (fun (d : Derivation Int F F) => forall (i : ι), Eq (DFunLike.coe d (x i)) (v i))) :=
+  _
+
+theorem BeilinsonSoule.Height.independent_of_algebraicIndependent.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightBasis.1283312991._hygCtx._hyg.3 : Field F]
+    [inst._@.Research.HeightBasis.1283312991._hygCtx._hyg.6 : CharZero F] {x : Bool → F},
+  AlgebraicIndependent Rat x → BeilinsonSoule.Height.Independent (x Bool.false) (x Bool.true) :=
+  _
+
+theorem BeilinsonSoule.Height.independent_triangle.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightBasis.1124287711._hygCtx._hyg.3 : Field F]
+    [inst._@.Research.HeightBasis.1124287711._hygCtx._hyg.6 : CharZero F] (a b c d e f g : RatFunc F)
+    (σ : RingHom (RatFunc F) (RatFunc F)),
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Ne c (OfNat.ofNat 0) → Ne d (OfNat.ofNat 0) → Ne e
+      (OfNat.ofNat 0) →
+  Ne f (OfNat.ofNat 0) → Ne g (OfNat.ofNat 0) → Eq (DFunLike.coe σ a) (Inv.inv a) → Eq (DFunLike.coe σ b)
+      (Inv.inv b) →
+  Eq (DFunLike.coe σ c) (Inv.inv c) → Eq (DFunLike.coe σ g) (Inv.inv g) → Eq
+      (HMul.hMul (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul d e) f)) (HPow.hPow g (OfNat.ofNat 3)) →
+  Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd a b) c) d) e) f)
+      (HMul.hMul g
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) a) (HDiv.hDiv (OfNat.ofNat 1) b))
+                (HDiv.hDiv (OfNat.ofNat 1) c)) (HDiv.hDiv (OfNat.ofNat 1) d)) (HDiv.hDiv (OfNat.ofNat 1) e))
+          (HDiv.hDiv (OfNat.ofNat 1) f))) →
+  (forall {x : Bool → F},
+  AlgebraicIndependent Rat x → BeilinsonSoule.Height.Starts (x Bool.false) (HDiv.hDiv g (HMul.hMul b c)) →
+  BeilinsonSoule.Height.Starts (HSub.hSub (OfNat.ofNat 1) (x Bool.false)) (HDiv.hDiv (HMul.hMul a c) g) →
+  BeilinsonSoule.Height.Starts (x Bool.true) (HDiv.hDiv g (HMul.hMul e f)) → Ne
+    (HMul.hMul (HMul.hMul (HDiv.hDiv (HMul.hMul a b) g) (HDiv.hDiv (HMul.hMul a c) g)) (HDiv.hDiv (HMul.hMul b c) g))
+    (Neg.neg (OfNat.ofNat 1))) :=
+  _
+
+theorem BeilinsonSoule.Golden.invert.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.2822949201._hygCtx._hyg.3 : Field F] (x : F),
+  Ne x (OfNat.ofNat 0) → Ne (HSub.hSub (OfNat.ofNat 1) x) (OfNat.ofNat 0) → Eq
+    (HMul.hMul
+      (BeilinsonSoule.Golden.compat (HDiv.hDiv (OfNat.ofNat 1) x)
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) x)))
+      (HMul.hMul (HPow.hPow x (OfNat.ofNat 3)) (HPow.hPow (HSub.hSub x (OfNat.ofNat 1)) (OfNat.ofNat 3))))
+    (HMul.hMul (BeilinsonSoule.Golden.both x)
+      (HAdd.hAdd (HSub.hSub (HPow.hPow x (OfNat.ofNat 2)) x) (OfNat.ofNat 1))) :=
+  _
+
+theorem BeilinsonSoule.Golden.clear.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.4058991520._hygCtx._hyg.3 : Field F] (a b c d : F),
+  Ne b (OfNat.ofNat 0) → Ne d (OfNat.ofNat 0) → Eq
+    (HMul.hMul (BeilinsonSoule.Golden.compat (HDiv.hDiv a b) (HDiv.hDiv c d))
+      (HMul.hMul (HPow.hPow d (OfNat.ofNat 3)) (HPow.hPow b (OfNat.ofNat 3))))
+    (HMul.hMul
+      (HMul.hMul (HSub.hSub (HSub.hSub (HMul.hMul a d) (HMul.hMul c b)) (HMul.hMul b d))
+        (HAdd.hAdd (HSub.hSub (HMul.hMul a d) (HMul.hMul c b)) (HMul.hMul b d)))
+      (HSub.hSub (HAdd.hAdd (HMul.hMul a d) (HMul.hMul c b)) (HMul.hMul b d))) :=
+  _
+
+theorem BeilinsonSoule.Golden.change.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.3750073487._hygCtx._hyg.3 : Field F] (x : F),
+  Ne (HSub.hSub (OfNat.ofNat 1) x) (OfNat.ofNat 0) → Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x))
+      (OfNat.ofNat 0) →
+  Eq
+    (HMul.hMul
+      (BeilinsonSoule.Golden.compat
+        (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) x) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)))
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) x)))
+      (HMul.hMul (HPow.hPow (HSub.hSub x (OfNat.ofNat 1)) (OfNat.ofNat 3))
+        (HPow.hPow (HSub.hSub (HMul.hMul (OfNat.ofNat 2) x) (OfNat.ofNat 1)) (OfNat.ofNat 3))))
+    (HMul.hMul (BeilinsonSoule.Golden.both x)
+      (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow x (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 3) x))
+        (OfNat.ofNat 1))) :=
+  _
+
+theorem BeilinsonSoule.Golden.force.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.3341480395._hygCtx._hyg.3 : Field F] (x : F),
+  Ne x (OfNat.ofNat 0) → Ne (HSub.hSub (OfNat.ofNat 1) x) (OfNat.ofNat 0) → Ne
+      (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)) (OfNat.ofNat 0) →
+  Eq
+      (BeilinsonSoule.Golden.compat (HDiv.hDiv (OfNat.ofNat 1) x)
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) x))) (OfNat.ofNat 0) →
+  Eq
+      (BeilinsonSoule.Golden.compat
+        (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) x) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)))
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) x))) (OfNat.ofNat 0) →
+  Or (Eq (BeilinsonSoule.Golden.gold x) (OfNat.ofNat 0))
+    (Eq (BeilinsonSoule.Golden.gold (HSub.hSub (OfNat.ofNat 1) x)) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Golden.pair.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.1024658814._hygCtx._hyg.3 : Field F] (x y : F),
+  Eq (HAdd.hAdd x y) (OfNat.ofNat 1) → Eq (BeilinsonSoule.Golden.gold x) (OfNat.ofNat 0) → And
+    (Eq y (HPow.hPow x (OfNat.ofNat 2)))
+    (And (Eq (HSub.hSub (OfNat.ofNat 1) y) x) (Eq (HSub.hSub x y) (HPow.hPow x (OfNat.ofNat 3)))) :=
+  _
+
+theorem BeilinsonSoule.Golden.simultaneous.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.1172774416._hygCtx._hyg.3 : Field F] (t : F),
+  Ne t (OfNat.ofNat 0) → And
+    (Eq
+      (BeilinsonSoule.Height.ht
+        (HDiv.hDiv (HMul.hMul t t) (HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (HPow.hPow t (OfNat.ofNat 2))))
+        (HDiv.hDiv (Neg.neg (HPow.hPow t (OfNat.ofNat 3)))
+          (HMul.hMul (HPow.hPow t (OfNat.ofNat 2)) (HPow.hPow t (OfNat.ofNat 2)))))
+      (BeilinsonSoule.Height.ht t (HPow.hPow t (OfNat.ofNat 2))))
+    (And
+      (Eq
+        (BeilinsonSoule.Height.ht (HDiv.hDiv t (HPow.hPow t (OfNat.ofNat 2)))
+          (HDiv.hDiv (Neg.neg (HPow.hPow t (OfNat.ofNat 3))) (HPow.hPow t (OfNat.ofNat 2))))
+        (BeilinsonSoule.Height.ht t (HPow.hPow t (OfNat.ofNat 2))))
+      (And
+        (Eq
+          (BeilinsonSoule.Height.ht (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 2)) t)
+            (HDiv.hDiv (HPow.hPow t (OfNat.ofNat 3)) t)) (BeilinsonSoule.Height.ht t (HPow.hPow t (OfNat.ofNat 2))))
+        (Eq (BeilinsonSoule.Height.ht (HPow.hPow t (OfNat.ofNat 2)) t)
+          (BeilinsonSoule.Height.ht t (HPow.hPow t (OfNat.ofNat 2)))))) :=
+  _
+
+theorem BeilinsonSoule.Golden.open_factors.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.HeightGolden.2075919569._hygCtx._hyg.3 : Field F] (x y : F),
+  Eq
+      (HMul.hMul
+        (HMul.hMul (HAdd.hAdd (HSub.hSub (HPow.hPow x (OfNat.ofNat 2)) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) x) y)) y)
+          (HAdd.hAdd (HSub.hSub (HMul.hMul x y) x) y))
+        (HAdd.hAdd (HSub.hSub (HMul.hMul x y) (HMul.hMul (OfNat.ofNat 2) y)) (OfNat.ofNat 1))) (OfNat.ofNat 0) →
+  Or
+    (Eq (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) x)) y) (Neg.neg (HPow.hPow x (OfNat.ofNat 2))))
+    (Or (Eq (HMul.hMul (HAdd.hAdd x (OfNat.ofNat 1)) y) x)
+      (Eq (HMul.hMul (HSub.hSub x (OfNat.ofNat 2)) y) (Neg.neg (OfNat.ofNat 1)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

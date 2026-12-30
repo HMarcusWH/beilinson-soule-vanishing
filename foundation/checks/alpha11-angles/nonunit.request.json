@@ -1,0 +1,45 @@
+{
+  "format": "encabulator/composition-request-v1",
+  "limits": {
+    "construct_work": 10000000,
+    "max_attempts": 32,
+    "max_bits": 4096,
+    "max_depth": 16,
+    "max_nodes": 16,
+    "max_request_bytes": 262144,
+    "max_result_bytes": 524288,
+    "replay_work": 100000
+  },
+  "objective": {
+    "allowed_assumptions": [],
+    "formal": true,
+    "predicate": "filtered_elimination",
+    "quantifiers": [
+      "all_cutoffs",
+      "all_inputs",
+      "all_levels"
+    ],
+    "required_rule": "countable_sweep_v1",
+    "scope": "two_term_product"
+  },
+  "objects": {
+    "problem": {
+      "diagonal": "2",
+      "divisor": 2,
+      "kind": "countable_sweep",
+      "offset": "1",
+      "ring": "Z",
+      "slope": "0"
+    }
+  },
+  "policy": {
+    "allow_experimental": false,
+    "allowed_operations": [
+      "sweep_system_v1",
+      "simultaneous_response_v1",
+      "sweep_decision_v1"
+    ],
+    "version": 2
+  },
+  "subject": "problem"
+}

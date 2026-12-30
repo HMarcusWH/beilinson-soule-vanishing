@@ -1,0 +1,9 @@
+double False packets 6 rows 132 interior 30 exterior 102 columns 39 triangles 1170
+keep 30 rank 30 outside 30 residual 6 hit False
+keep 38 rank 38 outside 38 residual 6 hit False
+keep 39 rank 39 outside 38 residual 5 hit True
+double True packets 10 rows 211 interior 50 exterior 161 columns 62 triangles 1860
+keep 50 rank 50 outside 50 residual 10 hit False
+keep 61 rank 61 outside 61 residual 10 hit False
+keep 62 rank 62 outside 61 residual 9 hit True
+complete review

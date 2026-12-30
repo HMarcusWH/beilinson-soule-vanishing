@@ -1,0 +1,1116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Two changes of completion}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\hypersetup{pdftitle={Two changes of completion for symplectic flags}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+{\LARGE\bfseries\color{ink}Two changes of completion\\[2pt]
+for symplectic flags\par}
+\begin{abstract}
+We study ordinary two-cycles in a quotient of the symplectic
+building of rank two over a polynomial ring. We compute the
+action of a change of self-dual completion at one simple root.
+It has a regular term and four terms from other chambers.
+At a split level of degree three, cycles whose marginal in
+each derivative coordinate vanishes come from products of
+two graphs with shared scalar labels after at most two changes
+of completion. In positive characteristic ordinary products
+of graph cycles suffice. The second change deals
+with the image of infinity under a projectivity determined by
+the three marks. Over the field of three elements we remove
+the marginal hypothesis by a separate rational calculation.
+The dimension is $17\,607$. Already in the component invariant
+under translations, one change at an arbitrary root misses
+$36$ dimensions. We specify the remaining comparison with
+the weight-two problem for fields of curves.
+\end{abstract}
+
+\section{The result}
+
+Let $k$ be a field and $R=k[t]$. Write
+$f=\prod_{i=1}^d(t-r_i)$, with distinct $r_i\in k$.
+Let $H(a)$ denote a free plane with alternating pairing $a$
+on its ordered basis. Put
+\[
+ N=H(1)\perp H(f),\quad P=\Aut_R N,\;
+ J=\ker(P\to\Aut(N^\#/N)),\; S=P/J=\prod_{i=1}^d\SL_2(k).
+\]
+Here the sharp denotes the dual lattice. The isomorphism
+on the right uses the two classes of the last basis divided
+by $f$. Surjectivity follows by reducing elementary matrices
+on that plane. Let $X$ be the self-dual norm building at
+infinity over $k(t)$, and put $\cH=H_2(J\qu X;\QQ)$.
+We use ordinary finite chains.
+
+Complete $N$ to a self-dual lattice by dividing the second
+basis vector of $H(f)$ by $f$. This identifies $J$ with a
+subgroup of $\cG=\Sp_4(R)$. Write $e$ for the first vector of
+that plane. The first chamber of the polynomial sector
+identifies $\cH$ with a subspace of finite chains on
+\[
+       B\qu ((k^4-\{0\})\times k)^d,
+       \qquad B\subset\Sp_4(k)\ \text{upper triangular}.
+\]
+The labels of $Jg$ are $v_i=w(r_i)$ and
+$c_i=\omega(v_i,w'(r_i))$, where $w=g^{-1}e$.
+The group $B$ acts simultaneously on the vectors and fixes
+the scalars. Write $\cH_{\rm mix}$ for cycles with zero sum
+in each $c_i$ with all other data fixed. Equivalently, in
+the scalar slots they lie in $\bigotimes_i\ker(\QQ[k]\to\QQ)$.
+
+The two planes in the completion give a product of two
+trees. The corresponding products of graph cycles, with
+all choices of supports in \S\ref{ex:prod}, span $\cS_0$.
+At a shared root one may also let one graph translate
+the scalar label by $b$ while the other translates by $-b$,
+then take two-cycles on the resulting quotient of the product.
+Write $\cT_0$ for the span of their images.
+Define $\cS_n$ and $\cT_n$ by acting on the two spans
+by elements of $S$ outside the lower triangular subgroup
+in at most $n$ factors. The lower triangular factors act
+already on both initial spans. An operation outside this subgroup
+changes the choice of completion at that root. Put
+$\cS=\cS_d$ and $\cT=\cT_d$.
+
+\begin{thm}\label{ex:main}
+For every field and every split squarefree level of degree three,
+\[
+                 \cH_{\rm mix}\ \subseteq\ \cT_2.
+\]
+Let $I_i$ be the augmentation ideal of the rational group
+ring of the $i$th factor of $S$. Then
+$I_1 I_2 I_3(\cH/\cT)=0$. In positive characteristic
+$\cT_n=\cS_n$ for every $n$.
+\end{thm}
+
+\begin{thm}\label{ex:three}
+For $k=\F_3$ and $f=t^3-t$ one has
+$\cS_2=\cH$ and $\dim\cH=17\,607$.
+On projecting to the simultaneous translation-invariant
+component, the dimensions of $\cS_0,\cS_1,\cS_2$ are
+respectively $255,507,543$.
+\end{thm}
+
+The two assertions have different proofs. The first uses
+the incidence graph of lines and Lagrangian planes and an
+explicit change of coordinates. The second uses a finite
+calculation with integer matrices. In particular the second
+assertion does not enter the proof of the first.
+
+\head{Motivation}
+For a pointed smooth projective curve over an algebraically
+closed field, the polynomial factor in \cite[\S4]{products}
+is $\cH$. Products with graph cycles on the curve, subject
+to a relation in the symplectic group of rank three, map
+onto the weight-two quotient of rational $K_4$ by constants.
+Levels of degrees one and two have zero polynomial factor.
+This makes degree three the first case to analyze. Both
+the relation and its image matter. The present results
+describe cycles in one factor before imposing that relation.
+
+\section{Chamber equations and products}\label{ex:prod}
+
+Use coordinates $(x,y,z,h)$ in the order $e_1,e_2,f_2,f_1$
+with $\omega(e_i,f_i)=1$. Denote by $\ell_0\subset L_0$
+the line on $e_1$ and the plane on $e_1,e_2$.
+The simple positive roots are $\alpha,\beta$, with apartment
+coordinates $a_1-a_2,2a_2$. We use the four positive
+root groups in the following order.
+\[
+\begin{array}{c|c}
+\alpha &(x+b y,y,z-b h,h)\\
+\beta &(x,y+b z,z,h)\\
+\alpha+\beta &(x+b z,y+b h,z,h)\\
+2\alpha+\beta &(x+b h,y,z,h)
+\end{array}
+\]
+For $j=\alpha,\beta$ let $P_j$ enlarge $B$ by the negative
+simple root of type $j$ over $k$. Let $D_j$ enlarge $B$ by
+all polynomial positive root groups containing $j$.
+The polynomial actions on the labels include differentiation
+of the matrix. Write $\pi_H$ for pushforward to $H$-orbits.
+
+\begin{lemma}[First chamber]\label{ex:sector}
+The four equations on the first chamber are
+\[
+        \pi_{P_\alpha}a=\pi_{P_\beta}a=
+        \pi_{D_\alpha}a=\pi_{D_\beta}a=0 .
+\]
+They are necessary and sufficient for $a$ to represent a
+class in $\cH$. With apartment orientation the coefficients
+at any other chamber of the sector are obtained by pushing
+$a$ to the orbits of that chamber's stabilizer in $\cG$.
+\end{lemma}
+
+\begin{proof}
+We recall the argument of \cite[\S5]{products}.
+Inside $\cG$ the two congruences for $J$ are $ge=e\bmod f$
+and $\omega(e,ge)=0\bmod f^2$. They express triviality on
+the discriminant, and imply the stated equality test for
+the labels. Every label occurs by lifting symplectic first
+columns over $R/f^2$ by elementary operations.
+
+The chamber $0<a_2<a_1<1/2$ will be denoted by $\sigma$.
+Use the fundamental sector and the root stabilizers of
+\cite[Theorem 3.2 and Proposition 3.3]{wendt}.
+For a chamber $C$ in the sector, $B_C$ consists of the
+constant torus and positive root groups with polynomial
+degree at most $\lfloor\rho(C)\rfloor$ at the root $\rho$.
+In particular $B_\sigma=B$. Across an interior panel the
+panel stabilizer agrees with the chamber stabilizer farther
+from the origin. Hence along a generic ray the two incident
+pushforwards must agree, forcing every coefficient vector.
+The walls through the origin give the two $P_j$ equations
+and the later panels on these walls impose no new ones.
+
+The actions on the labels factor through $R/f^2$. As the
+simple root $j$ tends to infinity while the other stays
+between zero and one, the stabilizer action therefore becomes
+the $D_j$ action. Conversely wherever $j>2d-1$ that action
+is contained in the stabilizer action. The last two conditions
+are precisely what gives finite support. There are no chains
+in dimension three.
+\end{proof}
+
+\subsection{The rank-one factors}
+
+For a nonempty subset $A$ of the marks put $f_A=\prod_{i\in A}(t-r_i)$.
+Use the analogous kernel $J_2(A)$ on the single plane
+$H(f_A)$, in its self-dual completion. The first edge of the
+quotient tree has labels $(u_i,b_i)_{i\in A}$,
+$0\ne u_i\in k^2$, $b_i\in k$, modulo the common upper
+triangular subgroup $B_2$ of $\SL_2(k)$. A graph cycle
+is a finite chain on these orbits with the following
+two pushforwards zero.
+\begin{enumerate}
+\item Extend $B_2$ to the common $\SL_2(k)$.
+\item Extend it by all polynomial upper shears.
+\end{enumerate}
+This follows by the same propagation on the ray. In particular
+if $u_i=(x_i,h_i)$ with $h_i=0$ at every mark, the second
+test sees the entire label and its coefficient is zero.
+
+Take two nonempty supports $A,D$ with union all marks.
+Insert zero columns with scalar zero at the absent indices.
+From a pair of labels $u_i=(x_i,h_i)$ and $w_i=(y_i,z_i)$,
+with scalar labels $b_i,b'_i$, form
+\begin{equation}\label{ex:spl}
+ \big[(x_i,y_i,z_i,h_i), b_i+b'_i\big]_{i=1}^d
+ -
+ \big[(y_i,x_i,h_i,z_i), b_i+b'_i\big]_{i=1}^d .
+\end{equation}
+The brackets denote entire tuple orbits. Extend bilinearly
+to the two graph cycles. The span of all these products
+is the $\cS_0$ of \S1.
+
+\begin{lemma}\label{ex:raw}
+Formula \eqref{ex:spl} gives classes in $\cH$.
+They have zero coefficient wherever all $h_i$ vanish.
+In every factor the lower triangular subgroup preserves
+$\cS_0$.
+\end{lemma}
+
+\begin{proof}
+Choose an integral symplectic frame in which $e$ has first
+column $(e_A,e_D)$ modulo $f^2$. In the local factor at $i$
+take $e_A$ to be the first standard vector on the first plane
+if $i\in A$, zero otherwise, and use the same rule for $e_D$
+on the second. These columns are unimodular and lift as
+in Lemma~\ref{ex:sector}. The two congruences for $J$ now
+hold on $J_2(A)\times J_2(D)$, by the orthogonal sum and the
+choice of column modulo $f^2$. Thus direct sum of norms
+gives a map on the product of the two orbit graphs. In
+a product of the first two edges the two triangles appear
+with opposite signs, by the ordering of the two positive
+norm coordinates. No other open product of edges can meet
+the initial chamber in the polynomial sector. Indeed after
+using the two polynomial groups separately, the coordinates
+are nonnegative and may only have to be sorted. This gives
+\eqref{ex:spl}. The coefficient assertion follows from the
+second graph equation on whichever plane is first.
+
+A lower shear of the last plane by $b$ acts by
+$c_i\mapsto c_i-f'(r_i)b(r_i)$. A diagonal of residue
+$\lambda,\lambda^{-1}$ acts by
+$(v_i,c_i)\mapsto(\lambda^{-1}v_i,\lambda^{-2}c_i)$.
+For the latter formula take a lift triangular modulo $f^2$
+in the completed plane, with the indicated diagonal at the
+roots. Its existence follows by the elementary reduction
+modulo $f^2$. Each translation can be applied on one
+occupied factor and scaling can be applied on both, which
+preserves the graph tests.
+\end{proof}
+
+\subsection{Sharing one scalar between two graphs}
+
+Let $Z_A$ and $Z_D$ denote the two quotient graphs and let
+$L=(k,+)^{A\cap D}$ act on them together, by opposite translations
+at the common roots. These translations are the actions of lower
+shears in the two discriminant groups. For each pair of
+corresponding lifts in the completed planes, their direct sum
+in the chosen frame belongs to $J$. Indeed the first column
+is unchanged modulo $f$, and the scalar increments cancel.
+Therefore the map of Lemma~\ref{ex:raw} descends to
+\[
+             L\qu(Z_A\times Z_D)\longrightarrow J\qu X .
+\]
+On a product of first edges its labels have a single scalar
+per root, the sum. The two orderings still enter with opposite
+signs. Translations and simultaneous scaling still act. For
+scaling, the two diagonal actions normalize the opposite
+translations by the same scalar at each common mark.
+This defines and proves lower triangular stability of $\cT_0$.
+
+\begin{lemma}\label{ex:localfinite}
+One has $\cS_0\subseteq\cT_0$, with equality in positive
+characteristic.
+\end{lemma}
+\begin{proof}
+The inclusion follows by projecting ordinary products.
+When $\operatorname{char} k>0$, any finite subset of $L$
+generates a finite subgroup. Taking coinvariants of rational
+modules is then exact, by finite averaging followed by
+filtered colimit. Use oriented product cells. There are no
+inversions since the factors preserve edge types and are
+never exchanged by $L$. Hence the chain complex of the
+quotient is the coinvariant complex. Its top homology is
+the image of the top homology of the product, which is
+generated by ordinary products by Künneth over $\QQ$.
+\end{proof}
+
+
+\subsection{Apartments}
+
+For fixed scalar labels and a fixed constant $\Sp_4(k)$-orbit
+of the vectors, use the graph of lines in Lagrangian planes
+in $k^4$, modulo the pointwise stabilizer of the tuple.
+An edge is a flag. Carrying it to the standard flag gives
+its $B$-orbit label. The two $P_j$ tests are just the
+two endpoint sums, with no stabilizer weights.
+The eight flags of a symplectic basis give an alternating
+octagon, called an apartment.
+
+\begin{lemma}\label{ex:oct}
+Take a nonempty set $I$ of slots. Use a scalar difference
+$[b_i]-[b'_i]$ at each $i\in I$ and a single label elsewhere.
+If each of the four coordinate lines of an apartment pairs
+nontrivially with some $v_i$, $i\in I$, then its alternating
+octagon with these labels belongs to $\cT_0$.
+\end{lemma}
+\begin{proof}
+On the two graphs take the differences of the two basis lines
+in each plane, in the rank-one flag description. Use the
+nonzero projections as the two supports. In the quotient
+by $L$ attach the prescribed scalar labels to this rectangle.
+The endpoint sums at the two origins vanish separately.
+As in Lemma~\ref{ex:sector}, propagate on each quadrant of
+the product of rays by the two commuting pushforwards, then
+take the $L$-orbits. At either end at infinity and for
+each of the two lines, some active projected column has
+nonzero last coordinate. A polynomial shear with zero
+values and prescribed derivatives then translates the
+scalar in that slot arbitrarily. The coefficient disappears
+because the sum there is zero. This argument uses the shared
+scalar, so the same difference can serve both graphs.
+Thus the rectangle gives a finite two-cycle. The two
+triangles for each pair of lines give exactly the octagon.
+\end{proof}
+
+\begin{remark}\label{ex:caution}
+In characteristic zero the single difference in a common
+slot cannot just be factored as a sum of products of two
+differences. The first moment $\sum a_b[b]\mapsto\sum a_b b$
+in $k$ vanishes on the square of the augmentation ideal and
+sends $[1]-[0]$ to $1$. When the active sets needed on the
+two graphs are disjoint, the rectangle does come from a
+product of cycles by assigning each difference to its own
+graph. The same holds if a common difference is replaced
+by a convolution of two differences.
+\end{remark}
+
+\section{The action of the other cell}\label{ex:weyl}
+
+Write $N_v u=\omega(v,u)v$. At the active root $i$, put
+$T=t-r_i$ and $T_j=r_j-r_i$. The element
+$U_a=1+(a/T)N_e$ preserves $N$ and acts on the discriminant
+by the upper shear of parameter $a f'(r_i)$ at $i$, trivially
+elsewhere. Write $L(b)$ for the lower shear translating
+$c_i$ by $b$ and fixing the other scalar labels.
+Then
+\[
+  W_i=L(1)U_1 L(1)
+      =\begin{pmatrix}0&f'(r_i)\\-1/f'(r_i)&0\end{pmatrix}
+\]
+in that factor of $S$. Together with the lower triangular
+subgroup it gives the two cells of $\SL_2(k)$.
+
+\begin{thm}\label{ex:formula}
+Apply the following rule linearly to a first-chamber cycle.
+It gives $W_i$ on $\cH$. Write $d_0=c_i$.
+
+\smallskip\noindent
+\emph{Regular term.} If $d_0\ne0$, include one term with
+coefficient $+1$. Put $b=-1/d_0$ and use
+\begin{align}
+  v'_i&=b v_i,& c'_i&=b, \label{ex:reg}\\
+  v'_j&=v_j+(b/T_j)\omega(v_i,v_j)v_i,&
+  c'_j&=c_j+b\big(\omega(v_i,v_j)/T_j\big)^2
+            \quad(j\ne i). \notag
+\end{align}
+
+\smallskip\noindent
+\emph{Four further terms.} For any $d_0$, if $h_i\ne0$,
+normalize $v_i=f_1$ by $B$. Before the last permutation use
+\begin{align}
+  \widehat v_i&=-e_1,&c'_i&=0,\label{ex:out}\\
+  \widehat v_j&=(x_j/T_j+d_0 h_j,\ y_j,\ z_j,\ T_j h_j),&
+  c'_j&=c_j+2x_jh_j/T_j+d_0h_j^2.\notag
+\end{align}
+Apply each of the following substitutions $\pi_p^{-1}$ to
+all $\widehat v_j$, including the active one.
+\[
+\begin{array}{c|c|c|c}
+ p&\pi_p^{-1}(x,y,z,h)&\text{sign}&
+          \text{apartment coordinates of the source}\\ \hline
+ 1&(x,y,z,h)&+&(1+a_1,a_2)\\
+ 2&(y,x,h,z)&-&(1+a_2,a_1)\\
+ 3&(y,-h,x,z)&+&(1-a_2,a_1)\\
+ 4&(-h,y,z,x)&-&(1-a_1,a_2)
+\end{array}
+\]
+The two rules are cumulative. If neither condition holds
+the contribution is zero.
+\end{thm}
+
+\subsection{The regular calculation}
+We first act by $U_a$, $a\ne0$. Let
+$u=g^{-1}e=v+T z$, $v=v_i$, $c=\omega(v,z(r_i))$.
+If $1-ac\ne0$, put $b=a/(1-ac)$. Then
+\[
+              g'=U_a g(1-(b/T)N_v)\in\cG .
+\]
+Indeed after removal of $g$ on the left the expression
+is $(1+(a/T)N_u)(1-(b/T)N_v)$. Its possible pole has
+coefficient $(a-b+abc)N_v=0$, since
+$\omega(u,v)=-T\omega(v,z)$. It is integral everywhere
+on the affine line and symplectic. The right correction
+fixes $\sigma$ at infinity, since it is the identity modulo
+the uniformizer and preserves the standard lattice flag.
+Thus $U_a g\sigma=g'\sigma$ and
+$(g')^{-1}e=(1+(b/T)N_v)u$. At $i$ this gives
+\[
+       v'_i=v/(1-ac),\qquad c'_i=c/(1-ac).
+\]
+At another root differentiation of $b/T$ gives
+\eqref{ex:reg} with this $b$. Applying the calculation to
+the inverse shows that these terms account exactly for
+outputs with $c'_i\ne-1/a$. Inserting the two translations
+for $W_i$ proves the regular rule.
+
+\subsection{The exceptional outputs}
+Set $D=\operatorname{diag}(T,1,1,T^{-1})$. For an output
+$g'\sigma$ of $U_a$ with $c'_i=-1/a$, let $p$ be the
+last nonzero position of its active column. After a constant
+upper triangular change,
+\[
+      \pi_p(g')^{-1}e=(-1/a+T X,T Y,T Z,T(1+T H)).
+\]
+The constant $1$ in the last coordinate after division by
+$T$ follows from the value of the scalar. Then
+\[
+                g=U_{-a}g'\pi_p^{-1}D^{-1}\in\cG .
+\]
+To see integrality put $w=\pi_p(g')^{-1}e$.
+In $(1-(a/T)N_w)D^{-1}$ the only possible pole is in
+the first coordinate. For a test column with first
+coordinate $x$ one has $\omega(w,D^{-1}v)=-x+O(T)$,
+so it cancels. In reverse, if
+\[
+             g^{-1}e=(T(-1/a+T X),T Y,T Z,1+T H)
+\]
+then $U_a gD\pi_p$ is integral. Indeed the pairing of this
+column with $Dv$ is $-h/a+O(T)$, cancelling the last
+coordinate pole. These computations use no division by two.
+
+Consequently the inverse image of the specified outputs
+is on the chamber $D\pi_p\sigma$, with $h_i\ne0$ in its
+source label. Conversely take any such chamber orbit and
+normalize its active column to $f_1$ by $B$. Call its
+current scalar $c$. The additional shear
+$1+T(c-1/a)N_{e_1}$ on the column changes the scalar to
+$1/a$. It is a permitted change of representative since
+the highest root at $D\pi_p\sigma$ is greater than one.
+These operations give precisely the source column displayed
+above. The condition $h_i\ne0$ is invariant under the
+chamber stabilizer, whose evaluations are upper triangular.
+This proves the claimed orbit correspondence in both
+directions, using the invertibility of $U_a$ on the orbit space.
+
+All four chambers in the table are in the dominant sector.
+Lemma~\ref{ex:sector} pushes each initial coefficient once
+to each of them. The signs are the orientations of the
+listed affine maps. Finally the output column is
+$\pi_p^{-1}D^{-1}$ applied to the adjusted source column.
+For $W_i$ the pretranslation makes $c-1/a=d_0$.
+Differentiating $x/T+d_0 h$ and $T h$ gives
+\eqref{ex:out}. The final translation sends $-1$ to zero.
+This completes the proof of Theorem~\ref{ex:formula}.
+
+\begin{remark}
+These formulas are designed for cycles. A single orbit at
+the initial chamber need not extend to a cycle. The four
+outward pushforwards are essential even on inputs with
+$c_i\ne0$.
+\end{remark}
+
+\section{The coefficient at a perpendicular line}\label{ex:def}
+
+From now on $d=3$. A flag $\ell\subset L$ is called
+\emph{perpendicular} for the tuple if every $v_i$ is
+perpendicular to $\ell$, that is, every $h_i=0$ in its
+standard chart. We describe these coefficients for any
+cycle, without imposing the mixed condition.
+
+Write $U=\langle v_1,v_2,v_3\rangle$. On a perpendicular
+flag write $v_i=(x_i,y_i,z_i,0)$ and $u_i=(y_i,z_i)$.
+Suppose the $u_i$ span the quotient plane $\ell^\perp/\ell$.
+Keep this ordered tuple up to a common symplectic change of
+basis, and keep the line $m=L/\ell$ in its coordinates.
+The remaining row $x=(x_i)$ is taken modulo the row space
+$R_u$ of $u$ and modulo common nonzero scaling, by the
+constant root groups preserving the flag. As $\dim R_u=2$,
+there are only two possibilities.
+\begin{itemize}
+\item The zero class gives $\dim U=2$ and $U$ is symplectic.
+This is available exactly when every $u_i\ne0$.
+\item The nonzero class gives $\dim U=3$, and $\ell=U^\perp$.
+\end{itemize}
+
+\begin{lemma}\label{ex:defect}
+All perpendicular coefficients are determined by those for
+$\dim U=2$ with $U$ symplectic. More precisely, for each
+spanning triple of nonzero $u_i$ and scalar tuple $c$ the
+coefficient in the first case is a finite function
+$\delta(u,c;m)$ of sum zero on the projective line.
+The second case has the opposite coefficient.
+All other perpendicular coefficients vanish.
+\end{lemma}
+
+\begin{proof}
+The $D_\beta$ equation kills the flags with all $v_i\in L$.
+Indeed in this locus $z_i=h_i=0$, so the three polynomial
+root groups in $D_\beta$ fix the labels, including the
+scalars. This locus is invariant.
+
+For clarity, if $U$ is totally isotropic all coefficients
+of the tuple vanish. In dimension one the incidence graph
+modulo the stabilizer is a path, according to the last
+nonzero coordinate. In dimension two the stabilizer fixes
+$U$ pointwise and acts by symmetric shears in $U\oplus U^*$.
+The quotient consists of paths
+\[
+  U\ \text{---}\ \ell\ \text{---}\ L_\ell\
+       \text{---}\ \ell^\circ\ \text{---}\ U'
+\]
+for the lines $\ell$ in $U$, with common endpoints.
+Here $L_\ell$ meets $U$ in $\ell$, the other line projects
+to its annihilator, and $U'$ is the orbit of complements.
+This follows since a symmetric map can prescribe the image
+of a nonzero covector. The first edges have just been killed,
+so the wall equations kill each path. This also disposes
+of all projections of rank at most one at perpendicular
+flags, since their original tuple is totally isotropic.
+
+On the perpendicular locus, $D_\alpha$ fixes the scalars.
+It preserves the projected tuple up to its common upper
+triangular action and can adjust $x_i$ independently wherever
+$u_i\ne0$, by polynomial interpolation. If some $u_i=0$
+there is only the second case, and its coefficient is forced
+to vanish. Otherwise the two cases have the same image and
+the sum of their coefficients is zero. At a fixed line the
+wall equation gives sum zero in $m$. In the first case the
+stabilizer is transitive on the lines of $U^\perp$ and
+fixes the projected tuple. In the second case there is only
+one perpendicular line. Thus the sums use exactly one edge
+per $m$ in both cases.
+\end{proof}
+
+We use $\delta$ for this linear extraction of coefficients.
+Lemma~\ref{ex:raw} gives $\delta(\cS_0)=0$.
+The same is true of $\cT_0$, since in either ordering a first
+edge with all last coordinates zero is still a singleton for
+the rank-one cusp map, also after taking opposite translations.
+
+\begin{lemma}\label{ex:kernel}
+If $a\in\cH_{\rm mix}$ has $\delta a=0$, then $a\in\cT_0$.
+\end{lemma}
+\begin{proof}
+In the scalar variables use the tensor basis of differences
+$[b]-[0]$, $b\ne0$. All forbidden coefficients, meaning the
+perpendicular ones, vanish separately in that basis. Fix a
+constant orbit of the vectors. We claim that every remaining
+wall cycle is spanned by apartments with no perpendicular
+coordinate line.
+
+For a symplectic plane $U$ the stabilizer is $\Sp(U^\perp)$.
+The quotient graph has one vertex $w$ for lines in $U^\perp$.
+For each line $n$ in $U$ there is a path
+\[
+       w\ \text{---}\ L_n\ \text{---}\ m_n\
+             \text{---}\ L_* ,
+\]
+and the leaf $n$ at $L_n$. Indeed a Lagrangian is either
+split, or the graph of an anti-isometry $U\to U^\perp$.
+A mixed line projects to some $n$. Deleting $w$ leaves
+no cycle. The isotropic cases were handled above.
+
+If $\dim U=3$, delete the sole line $r=U^\perp$ from
+the incidence graph. Choose a line $o$ not perpendicular
+to $r$. Every Lagrangian plane contains an undeleted line
+perpendicular to $o$. For a plane not containing $o$ take
+its intersection with $o^\perp$, which cannot be $r$.
+Hence every plane is within three steps of $o$, and every
+remaining line is within four. In particular the graph is
+connected. Its quotient by the pointwise stabilizer of the
+tuple has first homology generated by images of cycles of
+this graph. To see this, base a loop at the orbit of a line
+of $U$ different from $r$. Lift its successive edges using
+the group action. The chosen vertex is fixed by the group,
+so the lift closes.
+
+For every vertex choose a shortest path from $o$. Insert
+these paths and their reverses into a closed walk, one pair
+per vertex. This expresses its chain as a sum of closed
+walks of length at most $4+1+3=8$. Any nonzero one is an
+apartment up to sign. Indeed two distinct lines span at
+most one plane, and three pairwise orthogonal lines are in
+a common Lagrangian. These exclude simple cycles of lengths
+four and six. In a simple octagon the opposite lines pair
+nontrivially and consecutive ones are perpendicular, giving
+a symplectic basis after rescaling. Apply Lemma~\ref{ex:oct}
+with all three slots active.
+\end{proof}
+
+\section{Two changes suffice for the mixed part}
+
+For a fixed spanning triple $u$ of nonzero vectors write
+$n_i=[u_i]$. We will prescribe differences in the projective
+line variable $m$ of $\delta$. Square brackets on a line
+itself denote a basis element in the free vector space on
+these lines. The scalar labels in this section are always
+retained.
+
+\subsection{One change}
+Fix $i$ and $m\ne n_i$. Choose a symplectic basis in the
+quotient plane with $u_i=(-1,0)$ and $m$ the second
+coordinate line. Write $u_j=(X_j,H_j)$ for $j\ne i$.
+Denote the other two indices by $j,l$. Define
+\begin{equation}\label{ex:offset}
+              A_i(m)=T_j X_j H_l-T_l X_l H_j .
+\end{equation}
+At least one of $H_j,H_l$ is nonzero.
+
+\begin{prop}\label{ex:one}
+If $A_i(m)\ne0$, $\delta(\cT_1)$ contains the difference
+$[m]-[n_i]$ at precisely the triple $u$, with an arbitrary
+scalar difference in one slot $q\ne i$ with $H_q\ne0$
+and arbitrary single scalar labels elsewhere.
+\end{prop}
+
+\begin{proof}
+Use $W_i$ on an octagon. In an input chart take
+\begin{equation}\label{ex:construction}
+     v_i=f_1,\qquad v_p=(T_p X_p,H_p,0,H_p/T_p)\quad(p=j,l),
+                \qquad c_i=0 .
+\end{equation}
+The three vectors span $e_2^\perp$ by \eqref{ex:offset}.
+Choose the two coordinate lines in the plane
+$P=\langle e_1,e_2\rangle$ to be $k e_1$ and $k(e_1-e_2)$.
+Both pair nontrivially with $v_q$. Choose their two dual
+lines also pairing nontrivially with $v_q$. Indeed start
+with any symplectic completion and add a multiple of each
+primal vector to its own mate, avoiding one value.
+Use the designated scalar difference at $q$.
+By Lemma~\ref{ex:oct} this octagon is in $\cT_0$.
+
+There is no regular output. For $p=1$ in the table of
+Theorem~\ref{ex:formula} a perpendicular output would have
+zero projection of the active vector. It cannot contribute
+to $\delta$. For $p=4$ the line is not perpendicular.
+For the middle two terms a perpendicular output requires
+$z=0$ at every input mark in the normalized chart. Equivalently
+the input plane contains the radical $k e_2$ of the span,
+and its distinguished line pairs nontrivially with $v_i$.
+Only $P$ among the four apartment planes contains this radical,
+since the two chosen lines in $P$ are different from it.
+
+For the first line of $P$, the middle two outputs give the
+same projected tuple $u$ in quotient bases differing by a
+quarter turn. Their marked lines are respectively $n_i,m$
+and the signs are opposite. The row on the perpendicular
+line is $(0,H_j,H_l)$, in $R_u$, so these are the first
+case of Lemma~\ref{ex:defect}. For the other line the
+negative simple root changing the flag adds the first
+coordinate to the second, leaving the last unchanged
+because all $z$ vanish. The new row is
+$(0,H_j+T_jX_j,H_l+T_lX_l)$. It is outside $R_u$ by
+\eqref{ex:offset}, so these two terms supply the opposite
+case. The scalar changes are identical at both lines.
+By choosing the incoming labels and then translating the
+active slot, we prescribe the stated output up to an
+overall sign, which can be reversed.
+\end{proof}
+
+For the next step it is useful to project to the mixed part
+by applying a difference of translations in each slot
+that still carries a single label. This operation preserves
+$\cT_n$, commutes with extracting $\delta$, and does not
+change any vector mark. In particular Proposition~\ref{ex:one}
+supplies arbitrary mixed coefficients on its line difference.
+
+\subsection{The missed direction}
+
+\begin{lemma}\label{ex:bad}
+If only two distinct lines occur among $n_1,n_2,n_3$,
+the differences supplied by Proposition~\ref{ex:one} span
+the full space of line differences after imposing mixed
+scalar labels. If all three are distinct, put
+\[
+  m_\infty=\phi(\infty),\qquad
+  \phi\in\PGL_2(k),\qquad \phi(r_i)=n_i\quad(1\le i\le3).
+\]
+Then the differences supplied in this way span those
+supported off $m_\infty$.
+\end{lemma}
+\begin{proof}
+In the first case choose $i$ on the repeated line. One
+of $H_j,H_l$ is zero and the other nonzero. The corresponding
+$X$ at a zero is nonzero, proving $A_i(m)\ne0$ for every
+$m\ne n_i$.
+
+In the second case both $H_j,H_l$ are nonzero. Equality
+$A_i(m)=0$ holds exactly when
+\begin{equation}\label{ex:b}
+   X_j=b H_j/T_j,\qquad X_l=b H_l/T_l
+\end{equation}
+with the same $b$. It is nonzero since the other two lines
+are distinct. In these coordinates the required projectivity
+is $s\mapsto[b:s-r_i]$, with value $m$ at infinity.
+This proves the claim by uniqueness of the projectivity.
+\end{proof}
+
+We next show that an exceptional term of the second change
+cannot interfere at the missed line in the particular
+construction below.
+
+\begin{lemma}\label{ex:noharm}
+Suppose $\delta a$ is supported on triples with only two
+distinct projected lines. For any $i$, the four exceptional
+terms of $W_i a$ have total coefficient zero in the first
+case of Lemma~\ref{ex:defect} at $m_\infty$ of every
+three-distinct-line triple.
+\end{lemma}
+
+\begin{proof}
+Only term $3$ in the table can contribute. Term $2$ marks
+$n_i$, and terms $1,4$ are excluded as in
+Proposition~\ref{ex:one}. Fix the incoming vector tuple,
+the scalars and an incident plane $P$ up to the pointwise
+stabilizer. To produce such a term we can use coordinates
+with $P=\langle e_1,e_2\rangle$, $v_i=f_1$ and all $z=0$.
+Here $k e_2$ is the only line of $P$ perpendicular to $v_i$.
+The remaining lines can be brought to $k e_1$ by
+\[
+              y\mapsto y+\lambda x,\qquad
+              h\mapsto h-\lambda z .
+\]
+This fixes $v_i$. Write $d_0=c_i$, and use the common
+projected chart of terms $2,3$. Then
+\[
+       X_p=x_p/T_p+d_0 h_p,\qquad H_p=T_p h_p
+            \quad(p=j,l).
+\]
+The output scalars, projected vectors and marked line of
+term $3$ are independent of $\lambda$. At the missed line
+\eqref{ex:b} forces $x_p=(b-d_0)H_p$. Consequently the
+condition $(y_j,y_l)\in k(H_j,H_l)$ selecting the first
+case is independent of $\lambda$ as well.
+
+If $b=d_0$ the incoming tuple is totally isotropic, and
+has zero coefficient. Otherwise at the excluded input
+line $k e_2$ the projected tuple is
+\[
+         (0,1),\qquad
+         ((b-d_0) H_j,H_j/T_j),\qquad
+         ((b-d_0) H_l,H_l/T_l).
+\]
+It has three distinct lines because $T_j\ne T_l$ and
+$H_j H_l\ne0$. The excluded edge is perpendicular and
+its coefficient vanishes by the hypothesis and
+Lemma~\ref{ex:defect}. Now the plane equation makes the
+sum on all the other edges zero. This argument sums over
+edge orbits once each, including when a stabilizer identifies
+several choices of $\lambda$. It proves the assertion.
+\end{proof}
+
+\subsection{The second change}
+
+\begin{proof}[Proof of Theorem~\ref{ex:main}]
+Let $u$ have three distinct projected lines and take
+$m=m_\infty$. Use the coordinates in \eqref{ex:b} and fix $i$.
+If $e',f'$ denote the coordinate vectors of this quotient
+plane, put
+\[
+           E=f'/b,\qquad F=-b e',\qquad
+           w_i=F,\quad w_p=b H_p E\quad(p=j,l).
+\]
+The basis $E,F$ is symplectic. The projected triple $w$
+has repeated line $k E$ at $j,l$. Apply
+Proposition~\ref{ex:one} at $j$ with complementary
+line $k F$. In that proposition the only other slot pairing
+nontrivially with the active vector is $i$. We can therefore
+obtain $a\in\cT_1$ whose only defect is
+\[
+               [k E]-[k F]\quad\text{at }w,
+       \qquad [-b]-[0]\quad\text{in slot }i,
+\]
+with arbitrary single labels at $j,l$.
+
+Apply $W_i$. At scalar zero there is no regular term.
+At $-b$ the regular term takes $F$ to $F/b=-e'$ and takes
+$b H_p E$ to
+\[
+       b H_p E-(H_p/T_p)F=(b H_p/T_p)e'+H_p f'=u_p .
+\]
+This regular operation preserves the span of the tuple in
+the ambient vector space, by invertible column operations.
+It preserves perpendicularity in both directions and sends
+the two marks to $m_\infty$ and $n_i$. Hence its coefficient
+at the missed line is one with the chosen sign and there
+are no other missed-line coefficients. By
+Lemma~\ref{ex:noharm} the exceptional terms add nothing
+there, for any scalar labels. All desired scalar labels
+can be set using the two free labels, the known shifts in
+\eqref{ex:reg}, and a final translation at $i$.
+
+Apply the three translation differences now. This produces
+any prescribed elementary mixed coefficient at the missed
+line, with errors supported only off the missed lines.
+The resulting cycle is in $\cT_2\cap\cH_{\rm mix}$.
+After removing the missed-line coefficients of a given
+cycle in this way, the remaining defects are balanced
+in the line variable and mixed in the scalar variables.
+Lemma~\ref{ex:bad} and Proposition~\ref{ex:one} remove
+them. These are finite subtractions because all chains
+have finite support. Lemma~\ref{ex:kernel} finishes the
+generation argument.
+
+For the group-ring assertion work modulo $\cT$, which
+is stable under $S$. A product of three translation
+differences in distinct slots has image in $\cH_{\rm mix}$,
+hence acts by zero in this quotient. Fix the two other
+differences. Their image is stable under the remaining
+factor of $S$, so if the lower unipotent subgroup fixes
+it pointwise, all conjugates do also. These generate
+$\SL_2(k)$ by elementary elimination. Apply this argument
+successively in each of the three slots. This gives
+$I_1 I_2 I_3(\cH/\cT)=0$. The last assertion follows from
+Lemma~\ref{ex:localfinite}.
+\end{proof}
+
+\begin{cor}\label{ex:bal}
+Let $V$ be a right $\QQ[S]$-module. In the balanced
+product $V\otimes_{\QQ[S]}\cH$, the image of
+$V I_1 I_2 I_3\otimes_{\QQ[S]}\cH$ is contained in the
+image of $V\otimes_{\QQ[S]}\cT$.
+\end{cor}
+\begin{proof}
+Move the three differences to the second factor.
+\end{proof}
+
+For the polynomial product in \cite[\S4]{products} this
+applies to the loop module with simultaneous frame changes
+over each fibre, using inverse action for the right module.
+On crossing cycles and pushing to the diagonal quotient,
+the resulting map factors through this balanced product.
+The conclusion requires no exactness of coinvariants over
+an infinite group.
+
+
+\section{A finite computation without marginal hypotheses}
+
+\begin{proof}[Proof of Theorem~\ref{ex:three}]
+Work over $\QQ(\xi)$, $\xi^2+\xi+1=0$. Use the coordinates
+$\xi^{k\cdot c}$ on the three scalar slots, with frequency
+$k\in\F_3^3$. Here $k$ denotes the frequency only in this
+section. All orbit enumeration is over $\F_3$, and all
+linear dimensions are in characteristic zero.
+
+\head{Upper bounds}
+The program \texttt{split.py} in the accompanying archive
+forms all $80^3$ ordered tuples of nonzero vectors and
+their $2160$ orbits under the constant torus and the four
+positive root groups. It adds the negative simple roots
+separately for the wall maps. For each cusp map the extra
+positive root operations are independent across the slots.
+In a frequency with support $I$, retain a column in the
+$\alpha$ cusp map just when $h_i=0$ for every $i\in I$.
+For the $\beta$ cusp map require $z_i=h_i=0$ there.
+Indeed at any other slot in $I$ a shear derivative can
+translate the scalar freely, so the Fourier sum vanishes.
+In the retained columns differentiating the allowed
+parameters contributes zero to these scalar slots.
+The vector operations determine the rows.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$|I|$ & Frequencies & Constraint rank & $\dim\cH_k$ &
+  $\dim(\cS_0)_k$ & Certified in $(\cS_2)_k$\\
+\midrule
+0 & 1  &1617&543&255&543\\
+1 & 6  &1544&616&440&616\\
+2 &12  &1502&658&554&658\\
+3 & 8  &1476&684&624&684\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the sum of the dimensions with multiplicity
+is $17\,607$. Here and below a subscript on a subspace
+denotes projection to that frequency.
+
+\head{Product columns}
+In rank one allow zero vectors at absent marks. Each
+orbit is an edge between its constant group orbit and
+its upper shear orbit. At frequency $k$ the latter vertex
+is omitted when a last coordinate at an active mark is
+nonzero. For each support put those ends at a single
+auxiliary vertex. Its equation follows by summing the
+first endpoint equations and subtracting the retained
+second ones. The fundamental cycles for a spanning
+forest give a basis. For every unordered pair with union
+all marks form \eqref{ex:spl}. In a common slot the scalar
+map is addition, so exactly equal frequencies on the
+two factors contribute. This gives the entire initial
+span by Fourier inversion. For the two rank-two wall maps
+alone, the same forest procedure gives $792$ chords.
+Recording only their coordinates is injective on wall cycles.
+
+\head{Changing a completion}
+If $h$ and $k$ agree off $i$, apply
+Theorem~\ref{ex:formula} to a column at frequency $h$
+and project to frequency $k$. For an input vector orbit,
+sum over the three choices $b$ of the active label, with
+other labels zero, and over the outputs of the formula.
+The multiplier at an output with scalar tuple $c'$ is
+\[
+                 \operatorname{sign}\,\xi^{h_i b-k\cdot c'} .
+\]
+This omits the harmless common factor $1/3$. Other frequency
+pairs give zero. Each projection is a linear combination of
+translations and hence costs no change of completion.
+
+At zero frequency the following ranks use the initial span
+and all single changes from the indicated roots.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Allowed single changes & none & $0$ & $0,1$ & $0,1,2$\\
+\midrule
+Dimension &255&479&503&507\\
+\bottomrule
+\end{tabular}
+\end{center}
+For this calculation include the incoming zero frequency
+and the two conjugate nontrivial frequencies at the changed
+root. For the latter, taking both rational coordinates of
+one set of conjugate columns gives their combined span
+after extension of scalars. This exhausts the single changes
+by the two-cell decomposition and lower triangular stability.
+Indeed over $\F_3$ the diagonal subgroup acts by sign on
+the vector at the slot, fixes its scalar, and commutes with
+the Weyl element.
+
+For two changes it suffices to exhibit independent columns.
+Adjoin columns obtained by changing at $0$, then at $1$,
+allowing the unchanged columns at either stage.
+A representative list of frequencies is
+\[
+                 000,\ 100,\ 110,\ 120,\ 111,\ 112 .
+\]
+The root permutations are affine changes of variable in
+$\F_3$, with a common possible sign on the derivative
+labels. They preserve the number of changes, by transport
+of the completed lattices and the lower triangular subgroups.
+Conjugation of $\xi$ reverses the common sign. The last
+column in the first table records the result for all six
+representatives.
+
+\head{Reproduction}
+Use the commands in the source guide. The calculation
+selects columns modulo $1009$ at $\xi=374$, then verifies
+the selected columns again over the rationals. A column
+$a+b\xi$ gives the two columns $(a,b)$ and $(-b,a-b)$
+for restriction of scalars. The six required rational
+ranks are $1086,1232,1316,1316,1368,1368$.
+The reduction to smaller rank problems uses elementary
+integer elimination. With pivot vector $v$ and entry $v_j\ne0$
+replace every other vector $u$ meeting coordinate $j$ by
+$v_j u-u_j v$ and divide out any common factor. Delete
+the pivot, recording one rank. The constraint matrices
+use unit elimination on wall equations. All operations
+preceding the final matrices are recomputed by the script.
+There are four constraint, four initial span, three
+single-change and six two-change rank certificates.
+The independent Python checker of \cite{re2} verifies the
+residual matrices with the native producer disabled. Each
+certificate is also tested against a matrix with one sign
+reversed. The full ranks follow by adding back the pivot
+counts. Finally extension from $\QQ$ to $\QQ(\xi)$ preserves
+rank, proving the assertion over $\QQ$.
+\end{proof}
+
+\section{Scope}
+
+The Lean project checks the pole and jet identities, the
+two exceptional charts, the scalar criterion for the
+missed line, the cancellation and linear replacement
+steps, and the extension of a mixed identity under the
+stated generation hypothesis. It includes the earlier
+first-order symplectic lemmas. The chamber interpretation,
+the graph and apartment arguments and the synthesis of
+Theorem~\ref{ex:main} are mathematical proofs in this
+manuscript. The finite theorem has a separate executable
+verification.
+
+For more marks the row space $R_u$ still has dimension
+two on a spanning projection, but the quotient by it can
+have dimension greater than one. The two alternatives
+of Lemma~\ref{ex:defect} then no longer exhaust the fibre.
+Even at degree three the general marginal components
+and the effect of sharing a scalar in characteristic zero
+need further study. The vanishing of the resulting
+weight-two map, and the extension to general weights,
+remain open here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{products}
+\emph{Polynomial flags and congruence loops on curves},
+companion research manuscript, 30 December 2026,
+especially \S\S4--7, included with the source.
+\bibitem{wendt}
+M. Wendt, \emph{On homology of linear groups over $k[t]$},
+\href{https://arxiv.org/abs/1011.5110}{arXiv:1011.5110}.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}
+\end{document}

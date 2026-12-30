@@ -1,0 +1,152 @@
+{
+  "contributions/higher-incidence": {
+    "count": 22,
+    "file": "BS-Higher-Incidence-Replay.zip",
+    "members": "f396d2c19659f09fb0bf8beadfa95ca76bd54839d8c91087932303bd3aadf958",
+    "sha256": "b262cbe6754e93c4075d3fd5d3ef83215c2a21b2cbd6f046a0723fdbe5d1f687"
+  },
+  "contributions/loop": {
+    "count": 39,
+    "file": "BS-Loop-Replay.zip",
+    "members": "0dcf3d94cc15c4692d7917b7d446c9d17eb90b91501ffb88f06a24b85ee96dbe",
+    "sha256": "b89aa9f01cd39027ce2992eeeb8cabe0960f4e0228941eb3238baed20a68721d"
+  },
+  "contributions/re2": {
+    "count": 31,
+    "file": "RE2-Beilinson-Soule-Replay.zip",
+    "members": "602704e83f591e4c44ddb16332a62edc2214f1c978962e5cfde43dac3f1d4239",
+    "sha256": "72b3f7585e20a37af461f3e71c4ab56d542197f868ea889431fc72299707bab1"
+  },
+  "contributions/structural": {
+    "count": 32,
+    "file": "BS-Structural-Replay.zip",
+    "members": "435fa736622c6752daf4c035eb2f0acba1308c6c0a6ff568157ee9c466938402",
+    "sha256": "83f0198d1f867d4e33834362a462ae7a5e73b4c44d5d5bca90b4167f0496ea91"
+  },
+  "contributions/termination": {
+    "count": 29,
+    "file": "BS-Termination-Replay.zip",
+    "members": "654c5c67ebc4d26718ece1f5ca8cf3088a189e53722ca16e41f5c63042009e1d",
+    "sha256": "8bc880b45055b830d8f2be2493a3e8f9de43d98cb2e7f6ac3f0894d5d90a5d61"
+  },
+  "contributions/transfer": {
+    "count": 21,
+    "file": "BS-Transfer-Replay.zip",
+    "members": "e91c6c40252b7c321e323610914906f88375038cf22297f6cac04d8958587a2f",
+    "sha256": "da7e8ac738c470ea7a097da29933251df23acba3e275a12e2d8407a147c351a3"
+  },
+  "foundation": {
+    "count": 3697,
+    "file": "Research-source-and-certificates.zip",
+    "members": "6dfd4134e73cb3c181c2a6c48cc08c4feb6a42a8f5062b16199262c8cc2f45fa",
+    "sha256": "1b5cdfacb03bdf973e6b265768d2da9e454c9799b181a79be5724e8d9413ccd3"
+  },
+  "projects/boundary-certificate": {
+    "count": 16,
+    "file": "Boundary-certificate.zip",
+    "members": "78272d231cba81ba7164978107a7d0f643075de8ed61dbe6f2389384083ff8ae",
+    "sha256": "c5dc7873db24592ba2e6fb4d5809eb65f0c125d76aa2014964fa4d93e968d2c0"
+  },
+  "projects/cubic-bound": {
+    "count": 53,
+    "file": "Cubic-bound.zip",
+    "members": "fde473d62022082f8e6b7778d24ad46dd8a9dbc48cae7c4c8b27d5af2a5ebd31",
+    "sha256": "1d2ae10d5a975c8bad720087dba875f6069433a1a019ba8610d4fac79a7ab18f"
+  },
+  "projects/exterior-relations": {
+    "count": 41,
+    "file": "Exterior-relations.zip",
+    "members": "b37c79bbc752bc5893bc9399a39094a7cef55ca9453b50eb88458d6b55f3d767",
+    "sha256": "6175753cb90754d4ec4f39358396ecd3ed8b1cca28b95e76279efd4f369eb4c0"
+  },
+  "projects/fifty-six": {
+    "count": 62,
+    "file": "Fifty-six.zip",
+    "members": "caf67fb055405b88f073766020200bf38d959d2558465891d3a9400a607f4b09",
+    "sha256": "cd92b9037aa2d4a8475addd522bef22a91d0b1b89837104ec909124ed3dda68f"
+  },
+  "projects/height-obstruction": {
+    "count": 128,
+    "file": "Height-obstruction.zip",
+    "members": "6364babb1645eb15a19eaa5cfb23d94932b01915a1176738469622f5ce93affd",
+    "sha256": "6f47855043dcaed979947d2557e06524a5d7c277da995aa3635cabde58af9221"
+  },
+  "projects/lean-incidence": {
+    "count": 196,
+    "file": "Lean-incidence.zip",
+    "members": "be23018e2054650e6a8020948f73d99d7227073aab83e06406543482412d2fd4",
+    "sha256": "b3cfd170590de0648707b2e886058edce36146f501679564b2e90d87b397ee83"
+  },
+  "projects/lean-k-theory": {
+    "count": 55,
+    "file": "Lean-K-theory.zip",
+    "members": "5561309199018b50244ab987d00e07cd6a52a51585cfcd16e3d88a612804d306",
+    "sha256": "601c2f601f14378b8b54db6d5ff879ea2585b9484212adf4dc95c50b193e8861"
+  },
+  "projects/loop-gluing": {
+    "count": 70,
+    "file": "Loop-gluing.zip",
+    "members": "dc7ce2cb77ee9089c8f774102dc0986a439f10550e6c67dbbfd21dd55d040add",
+    "sha256": "fb5f96e83b8ffcaea0db40abcc4922dbe4db9b019714961a8c838a02cb920429"
+  },
+  "projects/norm-one-symbols": {
+    "count": 66,
+    "file": "Norm-one-symbols.zip",
+    "members": "60120cc5538b4909acbf22c51c20390577f1e10ead903239e40b7c219a4b1920",
+    "sha256": "1b3b51f892faf3ad2f0447c56317811f706da8685bc8045f6aaa54f72968b5f3"
+  },
+  "projects/one-correspondence": {
+    "count": 82,
+    "file": "One-correspondence.zip",
+    "members": "7b43ee0c7d4f18ed629d2018ef1384328cdd70d0ef6c653e2d787fe807f58376",
+    "sha256": "56f663fbfe64193df325593dbcdeae74250733df307a39150d3f02266173d1ff"
+  },
+  "projects/paired-configurations": {
+    "count": 64,
+    "file": "Paired-configurations.zip",
+    "members": "8aabaedc3255832efae0ecda1ae04dfee687d4edb224f1ec3f7ac9ab25ed3e9c",
+    "sha256": "27af18a274e752d9a106ff9cf85908eb548764b7437d6b087bb23cbf57266de1"
+  },
+  "projects/polynomial-flags": {
+    "count": 54,
+    "file": "Polynomial-flags.zip",
+    "members": "fd510bad7e22196eeab979cb483e8004521c54b0b3c32f0fc93b65fa15be6cc7",
+    "sha256": "10b961d1eb1b5fe75c07e760d63cecdefcca39097de576b2ebc6d65d207b28d2"
+  },
+  "projects/six-tuples": {
+    "count": 65,
+    "file": "Six-tuples.zip",
+    "members": "65a1962012ace8ba6e61556281e818655477e24f3320ba8d4f704290e05c5f9f",
+    "sha256": "84e78a8ddf183839b2548018bb6d6ee9da2161801a571272aac526f610e26877"
+  },
+  "projects/structural-replay": {
+    "count": 106,
+    "file": "Structural-replay.zip",
+    "members": "ac442f3f9eb47d10df81e1bb96b4d564ad511bc07a7946ea00c3de78f82c4dc7",
+    "sha256": "f07f0e349f9fe206987db68caea449e55ff2f3c5c964466e60cb947826938245"
+  },
+  "projects/structural-replay-ii": {
+    "count": 229,
+    "file": "Structural-replay-II.zip",
+    "members": "8fc9814999ca45991ac7981cfb90dc2d65182975c951933f8942c2818efffc70",
+    "sha256": "06e7e09cf082ce363aed9db0cc525c1788afc821f8ef6980cadd9b4a1a402b17"
+  },
+  "projects/structural-replay-iii": {
+    "count": 93,
+    "file": "Structural-replay-III.zip",
+    "members": "3e0365c0c8c88ad6eca320565eda1e4b0299071d626146f28dc2ee5363a47491",
+    "sha256": "3f14c719f4de9bdad0d7d22189436a7ee4c68f52c9708957a3fb80166bfd8f8c"
+  },
+  "projects/symplectic-flags": {
+    "count": 57,
+    "file": "Symplectic-flags.zip",
+    "members": "a1e9c396b1a9c63e33c193de184d7772f079ed9150db7cbbb604d17922d807fc",
+    "sha256": "82264d1661a4ebc25ce398d5a152cf6a60d419737b10af8834570df654864a33"
+  },
+  "projects/two-completions": {
+    "count": 48,
+    "file": "Two-completions.zip",
+    "members": "f1574bee1104bdac53462137d208883d1521997424684d51ce1ca5ddff7ad0a2",
+    "sha256": "f857dcc6d586097fe7c97dd6c5d1e814539590e4306980036cec670bd1117f3c"
+  }
+}

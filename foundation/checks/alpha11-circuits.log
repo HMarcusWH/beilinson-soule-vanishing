@@ -1,0 +1,8 @@
+{'inside': 540, 'outside': 0, 'columns': 1080, 'rank_W': 39, 'rank_A': 501, 'rank_out': 0, 'wanted': 501, 'covered': 501, 'missing': 0}
+tree 39 seeds 7 pivots 494 witness rows 7 even rows 1080
+doubled circuits 501 max l1 208 total l1 20344
+integral sign change rejected
+times1 {'separator': {'modulus': '2', 'obstruction': ['1', '0', '0', '0', '0', '0', '0']}, 'status': 'obstructed'}
+times2 {'denominator': '1', 'numerators': ['1', '-1', '3', '-2', '1', '-1', '2'], 'status': 'certified'}
+full support 79
+orientation changes rejected

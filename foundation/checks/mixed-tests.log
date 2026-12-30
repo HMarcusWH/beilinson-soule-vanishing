@@ -1,0 +1,41 @@
+python -X utf8 -IB roadmap/mixed_curve.py
+[-239, -1724, -6071, -33071] 32 masks
+python -X utf8 -IB roadmap/pencil_invariants.py --all
+control {1: 925356494, 2: 337982652, 4: 621504396, 8: 655288106, 16: None}
+all odd masks 16
+switched pencils 540
+python -X utf8 -IB roadmap/mixed_lifts.py --replay roadmap/mixed-lifts-witness.json
+{'control': {'inside': 20, 'outside': 140, 'columns': 15, 'rank_W': 19, 'rank_A': 15, 'rank_out': 14, 'wanted': 1, 'covered': 1, 'missing': 0}, 'panel': {'inside': 160, 'outside': 0, 'columns': 15, 'rank_W': 145, 'rank_A': 15, 'rank_out': 0, 'wanted': 15, 'covered': 15, 'missing': 0}}
+omitted_top {'columns': 85, 'inside': 80, 'outside': 370, 'rank': 85, 'exterior_rank': 85, 'covered': 0} dual 7
+held_out {'columns': 86, 'inside': 80, 'outside': 370, 'rank': 86, 'exterior_rank': 85, 'covered': 1} primal 31
+restored {'columns': 91, 'inside': 80, 'outside': 380, 'rank': 90, 'exterior_rank': 89, 'covered': 1} primal 31
+replay ok
+python -X utf8 -IB roadmap/mixed_overlap.py
+({'inside': 320, 'outside': 0, 'columns': 30, 'rank_W': 291, 'rank_A': 29, 'rank_out': 0, 'wanted': 29, 'covered': 29, 'missing': 0}, {'inside': 300, 'outside': 0, 'columns': 30, 'rank_W': 272, 'rank_A': 28, 'rank_out': 0, 'wanted': 28, 'covered': 28, 'missing': 0})
+python -X utf8 -IB roadmap/pencil_star.py --size 4
+{'n': 4, 'split': 48, 'blocks': {28: 4, 2: 486, 1: 1080}, 'inside': 2164, 'outside': 0, 'columns': 81, 'rank_W': 2083, 'rank_A': 81, 'rank_out': 0, 'wanted': 81, 'covered': 81, 'missing': 0}
+python -X utf8 -IB roadmap/pencil_star.py --size 5
+{'n': 5, 'split': 198, 'blocks': {28: 10, 2: 2430, 1: 17550}, 'inside': 22690, 'outside': 0, 'columns': 405, 'rank_W': 22285, 'rank_A': 405, 'rank_out': 0, 'wanted': 405, 'covered': 405, 'missing': 0}
+python -X utf8 -IB roadmap/pencil_star.py --size 6
+{'n': 6, 'split': 619, 'blocks': {28: 20, 2: 7290, 1: 103680}, 'inside': 118820, 'outside': 0, 'columns': 1215, 'rank_W': 117605, 'rank_A': 1215, 'rank_out': 0, 'wanted': 1215, 'covered': 1215, 'missing': 0}
+python -X utf8 -IB roadmap/bar_intersections.py --full
+(6, False, 4) {'ordinary': 120, 'full doubles': 36, 'repeated doubles': 14}
+(3, True, 4) {'ordinary': 120, 'full doubles': 24, 'repeated doubles': 6}
+(7, False, 5) {'ordinary': 720, 'full doubles': 66, 'repeated doubles': 42}
+(8, False, 4) {'ordinary': 840, 'full doubles': 104, 'repeated doubles': 16}
+(8, False, 5) {'ordinary': 2520, 'full doubles': 136, 'repeated doubles': 44}
+(8, False, 6) {'ordinary': 5040, 'full doubles': 120, 'repeated doubles': 48}
+(4, True, 4) {'ordinary': 840, 'repeated doubles': 0, 'full doubles': 40}
+(4, True, 5) {'ordinary': 2520, 'full doubles': 56, 'repeated doubles': 16}
+(4, True, 6) {'ordinary': 5040, 'full doubles': 48, 'repeated doubles': 8}
+python -X utf8 -IB roadmap/support_verify.py ../six.tab ../six.json
+4 8 16 {1: 3, 5: 1, 6: 2, 9: 1, 16: 1}
+5 48 17 {1: 31, 4: 7, 5: 2, 7: 4, 15: 2, 17: 2}
+6 652 21 {1: 210, 2: 76, 3: 50, 4: 43, 5: 33, 6: 55, 7: 17, 8: 37, 9: 10, 10: 26, 11: 13, 12: 12, 13: 14, 14: 7, 15: 14, 16: 6, 17: 6, 18: 20, 21: 3}
+verified 708 selector and negative control ok
+python -X utf8 -IB roadmap/support_verify.py ../seven.tab ../seven.json
+4 8 16 {1: 3, 5: 1, 6: 2, 9: 1, 16: 1}
+5 48 17 {1: 31, 4: 7, 5: 2, 7: 4, 15: 2, 17: 2}
+6 652 21 {1: 210, 2: 76, 3: 50, 4: 43, 5: 33, 6: 55, 7: 17, 8: 37, 9: 10, 10: 26, 11: 13, 12: 12, 13: 14, 14: 7, 15: 14, 16: 6, 17: 6, 18: 20, 21: 3}
+7 4342 11 {1: 1011, 2: 1390, 3: 370, 4: 233, 5: 418, 6: 386, 7: 154, 8: 200, 9: 176, 11: 4}
+verified 5050 selector and negative control ok

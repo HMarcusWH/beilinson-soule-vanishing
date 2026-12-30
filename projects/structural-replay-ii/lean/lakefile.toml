@@ -1,0 +1,24 @@
+name = "SourceAudit"
+defaultTargets = ["SourceAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+leanOptions = {autoImplicit = false}
+
+[[lean_lib]]
+name = "WeightProof"
+
+globs = ["WeightProof.+"]
+
+[[lean_lib]]
+name = "Research"
+globs = ["Research.+"]
+
+[[lean_lib]]
+name = "SourceAudit"

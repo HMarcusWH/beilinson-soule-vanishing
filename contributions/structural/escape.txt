@@ -1,0 +1,4 @@
+PASS  hit column zero's private row, ordered endpoint change = 0
+forbidden endpoint values including inverses = 990 , selected c,v0,v1 = (2, 2, 3)
+full nonzero rows = 24 , rows on forbidden fibers = 2
+PASS  restriction to old endpoint fibers is exactly the target label minus its reference

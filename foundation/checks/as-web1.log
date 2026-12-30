@@ -1,0 +1,21 @@
+moment-4-1 mixed (6, 4) rank 4 free 0 negative 3
+moment-5-1 mixed (6, 5) rank 4 free 1 negative 3
+moment-6-1 mixed (6, 6) rank 4 free 2 negative 3
+moment-6-2 mixed (12, 6) rank 6 free 0 negative 3
+moment-7-2 mixed (12, 7) rank 6 free 1 negative 3
+moment-8-2 mixed (12, 8) rank 6 free 2 negative 3
+moment-8-3 mixed (20, 8) rank 8 free 0 negative 3
+moment-9-3 mixed (20, 9) rank 8 free 1 negative 3
+moment-10-3 mixed (20, 10) rank 8 free 2 negative 3
+moment-10-4 mixed (30, 10) rank 10 free 0 negative 3
+moment-11-4 mixed (30, 11) rank 10 free 1 negative 3
+moment-12-4 mixed (30, 12) rank 10 free 2 negative 3
+planes (10, 5) rank 4 sign reversals 5 negative 1
+order 3 shift 0 shape (7, 5) rank 4 negative 1
+order 3 shift 1 shape (7, 5) rank 4 negative 1
+order 4 shift 0 shape (18, 10) rank 9 negative 1
+order 4 shift 1 shape (18, 10) rank 10 negative 1
+order 5 shift 0 shape (40, 20) rank 19 negative 1
+order 5 shift 1 shape (40, 20) rank 20 negative 1
+order 6 shift 0 shape (73, 30) rank 29 negative 1
+order 6 shift 1 shape (73, 30) rank 30 negative 1

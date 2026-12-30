@@ -1,0 +1,9 @@
+four blocks: 36 edge coordinates, divergence rank 32, triangle rank 4
+walls 4 edges 6 divergence 6 triangle rank 0
+walls 5 edges 10 divergence 9 triangle rank 0
+tetra {'denominator': '1', 'numerators': ['1', '-3', '7', '-5'], 'status': 'certified'}
+tetra mutation rejected
+pin4 {'separator': {'modulus': '0', 'obstruction': ['0', '0', '-1', '0', '0', '0', '0', '0', '0', '0', '0', '0', '1']}, 'status': 'obstructed'}
+pin4 mutation rejected
+pin5 {'denominator': '1', 'numerators': ['1', '1', '1', '1', '1', '1', '1', '1', '1', '1'], 'status': 'certified'}
+pin5 mutation rejected

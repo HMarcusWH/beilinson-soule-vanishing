@@ -1,0 +1,59 @@
+
+\section{Prescribed inputs and special parameters}\label{sec:special}
+
+Two results locate the quantifier missing from Theorem~\ref{thm:star}. One may arrange for an arbitrary finite support to occur among the secondary lists of a single root. On the other hand, restricting the generators to quartics incident to finitely many fixed pencils cannot even generate all of $R_5$.
+
+\subsection{Common pairs after a translation}
+Write $\Gamma_P$ for the residual divisor to the diagonal in $E\times_{\PP^1}E$, viewed in $E^2$. Off the diagonal its ordered pairs consist of different members of one fibre. Write $\delta(x,y)=x-y$ and write $[d]_{\pm}$ for the point of $E/\{\pm1\}$ represented by $d$.
+
+\begin{lemma}\label{lem:meet}
+For any cubic pencils $P,Q$, a general translation $Q+u$ of $Q$ has exactly three unordered reduced pairs in common with $P$. They lie in distinct reduced fibres on both sides, away from any prescribed finite sets of fibres on either side. Their completions give a nontrivial switch between $P$ and $Q+u$.
+\end{lemma}
+\begin{proof}
+The divisor $\Gamma_P$ is reduced, since the maps are separable and a general fibre is reduced. Each component is finite over either projection and maps nonconstantly by $\delta$. Indeed a constant nonzero difference would make translation by that difference preserve $P$, excluded in Lemma~\ref{lem:repeat}. The diagonal is not a component. With $F_1,F_2$ the two coordinate fibre classes, numerically
+\[
+           \Gamma_P\equiv 3F_1+3F_2-\Delta,\quad
+           \Gamma_P\cdot\Delta=6,\quad
+           \Gamma_P\cdot\Gamma_Q=18-12=6 .
+\]
+The first formula follows by pulling back the diagonal of $\PP^1\times\PP^1$. Here $F_i^2=\Delta^2=0$ and all pairwise intersections of distinct classes are one.
+
+Consider the fibre product of the normalizations of $\Gamma_P,\Gamma_Q$ over $\delta:E^2\to E$. A point $((x,y),(z,w))$ gives the translation $u=x-z=y-w$. Away from finitely many differences the two finite covers of $E$ are étale and both image curves are smooth there. The excluded differences account for just finitely many translations. A component on which $u$ is constant can also be excluded. On every other component the map to $u$ is generically étale by characteristic zero. In local coordinates given by the common difference, a simple preimage of $u$ is a transverse intersection of $\Gamma_P$ and $\Gamma_Q+(u,u)$. Thus the intersection consists of six simple points. The same finiteness over differences allows one to avoid the diagonal, ramified fibres and any fixed finite list of fibres on either side.
+
+Exclude also $m_P=m_Q+3u$. Interchanging entries acts freely and gives three unordered pairs. If two lay in one fibre on either side, they would share a point and hence lie in the same fibre on the other side. The two complete rows would then agree, contrary to different sums. Their pair sums are distinct, since the omitted points on the $P$ side are distinct. Lemma~\ref{lem:three} now gives the assertion.
+\end{proof}
+
+\begin{prop}\label{prop:cover}
+Fix any root pencil $P$. For every finite support of $L$ triple coordinates there is a list of at most $6L$ root fibres and a selection of marked triples and their admissible four-row extensions as in Section~\ref{sec:star} whose secondary lists contain representatives of the entire support. It is enough to use triples of auxiliary rows. The assertion allows special parameters and makes no requirements on unused markings.
+\end{prop}
+\begin{proof}
+Translate $P$ to have sum zero. For an input pencil $Q$ select a point $x$ on each required fibre, including any nonreduced fibre. Take the common pairs in Lemma~\ref{lem:meet}. We want to append to the three root fibres the root fibre through each $t=x+u$. These new root fibres are pairwise distinct for general $u$, since equality for two choices on different fibres would force a nontrivial translation symmetry of $P$.
+
+We must also avoid the three root fibres of the common pairs. Membership of $t$ in one of the pairs is already excluded on the $Q$ side. If $t$ were the remaining point of a common-pair fibre, the other two points would give
+\begin{equation}\label{eq:avoid}
+               C_P(x+u)-u=C_Q(m_Q-m_P+x+3u).
+\end{equation}
+Subtraction on the left translates both points. For a pencil $R$ let $\rho_R:E\to E/\{\pm1\}$ return the unordered difference of $C_R(z)$. It has degree six. Indeed the normalization of $\Gamma_R$ maps to $z=m_R-x-y$ with total degree two and to the difference with total degree six by the intersection with a translated diagonal. Passing to the unordered difference doubles the latter degree, giving $2\deg\rho_R=12$. The two sides of \eqref{eq:avoid} therefore give functions of $u$ of degrees $6$ and $54$ after taking differences. They cannot agree identically. This removes only finitely many more $u$.
+
+Mark the three root fibres by the complements of the common pairs. Their switch is the prescribed $Q+u$. Extension by each $t$ is admissible, since on the switched side the extra point misses all three switched fibres. In more detail, the prospective fifth pair has sum $m_Q+3u-t$, different from each of the three old pair sums by that avoidance. It differs from the fourth pair sum by $m_Q+3u-m_P\ne0$. At the secondary pencil its new fibre is precisely the required translate of $F_Q(x)$, by Lemma~\ref{lem:four}. The choices for successive pencils may avoid the finitely many root fibres previously used. This costs three root fibres for each input pencil and at most three more per triple.
+\end{proof}
+
+The proof deliberately puts target triples among rows with three auxiliaries. On the open of Theorem~\ref{thm:star} such triples have singleton switch classes. A nonzero cycle represented using only them therefore forces special incidence. Generic separation cannot be inferred from the freedom to choose $u$.
+
+\subsection{A limitation of fixed incident generators}
+Say a quartic is incident to a pencil if one of its five lists is on that pencil up to signed translation.
+
+\begin{prop}\label{prop:fixed}
+For every finite set $\mathcal P$ of pencils the span of quartics incident to at least one member of $\mathcal P$ is a proper subspace of $R_5$.
+\end{prop}
+\begin{proof}
+Choose a pencil $Q$ outside these orbits. This is possible since pencils with sum zero are parametrized by the complement of the cubic in the plane of projection centres, and signed equivalence on this plane uses a finite group. We construct four reduced fibres of $Q$. For every two of them require that no single signed translate of a pencil in $\mathcal P\cup\{Q\}$, other than $Q$ itself, contain a pair from each of the two fibres.
+
+Here are the finite exclusions proving that such choices exist. For a prescribed reduced fibre and one of its three pairs, only finitely many signed translates of a fixed pencil can contain that pair. For a fixed sign this is the equation of equality of two values at a fixed nonzero difference, and no nonzero translation preserves the pencil. For each of these finitely many pencils $R\ne Q$, only finitely many $Q$-fibres supply a common pair. To see the last assertion, the map $(Q,R)$ to $\PP^1\times\PP^1$ is birational onto its image. Otherwise its degree divides three and equals three, making the two maps projectively equivalent with no change of source. A finite birational map from a smooth curve is injective off the finite singular locus. This proves the required finiteness and allows successive choices.
+
+We can impose at the same time that the four faces are distinct and nonzero after signing and that the marking is admissible. A signed automorphism of the source preserving $Q$ has translation parameter satisfying the fixed equation on sums, hence these automorphisms form a finite group. None except the identity acts trivially on the base. For translations this was proved above, and an involution cannot act freely on a general three-element fibre. Avoid the finitely many fixed points on the base and repetitions of these finite orbits. The prohibited mark sums exclude finitely many choices of each successive fibre.
+
+Complete the marked quartet by Lemma~\ref{lem:four}. Each other pencil of this pentad shares three residual pairs with $Q$, and has a different sum, so it cannot be signed equivalent to $Q$ by the construction. Consequently the original $Q$ part of this quartic has four nonzero coordinates. Now consider a quartic incident to $\mathcal P$. If it contributed to any of these coordinates, translate and if needed invert its contributing pencil onto $Q$. The incident pencil would share three residual pairs with it. Any three rows of the four contributing rows contain at least two of these pairs, contradicting the choice of fibres. Thus even a single one of the four coordinates separates the constructed quartic from the indicated span.
+\end{proof}
+
+This obstruction concerns a restriction on the allowed generators. The separating vector is itself a quartic, and so is zero in $\K/R_5$.

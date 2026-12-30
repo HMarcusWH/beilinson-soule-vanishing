@@ -1,0 +1,2 @@
+linear certificates checked 56
+checked finite receipts 32 recompiled joins 2

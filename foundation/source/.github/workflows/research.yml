@@ -1,0 +1,95 @@
+name: Research checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check the claim graph and early regressions
+        run: |
+          python -IB tests/audit_claims.py
+          python -IB tests/test_workspace.py
+          python -IB tests/test_roadmap.py
+          python -IB tests/test_links.py
+      - name: Install exact arithmetic dependencies
+        run: >-
+          python -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0 python-flint==0.9.0
+      - name: Verify the archive and replay all six pilot sets
+        run: python -B verify.py --enumerate
+      - name: Check the December 2026 plan's scripts (quick rows)
+        run: python -B tests/test_plan.py
+      - name: Confirm replay did not rewrite evidence
+        run: git diff --exit-code
+      - name: Check out the Encabulator 2 checkers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: HMarcusWH/Riemann-Encabulator-2
+          ref: d6bd63f748196c6728807f4a00d954a2ed86b5ff
+          path: engine
+          sparse-checkout: |
+            verification
+            companions/discovery
+          persist-credentials: false
+      - name: Replay the evidence registry with standard-library checkers
+        run: |
+          python -IB tests/audit_evidence.py --engine engine --python-only --require-recheck
+          python -IB tests/test_evidence.py engine
+      - name: Check flag coverage, joint cancellation and two-puncture chains
+        run: |
+          python -IB roadmap/stable_flags.py --engine engine
+          python -IB roadmap/panel_orbits.py --engine engine
+          python -IB roadmap/two_punctures.py --engine engine
+          python -IB roadmap/double_boundaries.py --engine engine
+          python -IB roadmap/anchor_pairs.py --engine engine
+          python -IB roadmap/puncture_transfer.py --engine engine
+          python -IB roadmap/active_cubes.py --engine engine
+          python -IB roadmap/matrix_loops.py --engine engine
+          python -IB roadmap/translated_boxes.py --engine engine
+          python -IB roadmap/four_patterns.py --full --engine engine
+          python -IB roadmap/flag_cut.py --engine engine
+          python -IB roadmap/low_commutators.py --engine engine
+          python -IB roadmap/quartic_fibres.py --engine engine
+          python -IB roadmap/short_nerve.py --engine engine
+          python -IB roadmap/flag_incidence.py --engine engine
+          python -IB roadmap/mixed_quartics.py --engine engine
+          python -IB roadmap/high_traces.py --engine engine
+          python -IB roadmap/uniform_generation.py --engine engine
+          python -IB roadmap/picard_flags.py --engine engine
+          python -IB roadmap/bounded_relations.py --engine engine
+          python -IB roadmap/trace_fibres.py --engine engine
+          python -IB roadmap/determinant_symbols.py --engine engine
+          python -IB roadmap/projective_symbols.py --engine engine
+          python -IB roadmap/pole_descent.py --engine engine
+          python -IB roadmap/plucker_reduction.py --engine engine
+          python -IB roadmap/pole_window.py --engine engine
+          python -IB roadmap/terminal_differential.py --engine engine
+          python -IB roadmap/column_pool.py --engine engine
+          python -IB roadmap/shared_faces.py --engine engine
+          python -IB roadmap/rank_two.py --engine engine
+          python -IB roadmap/star_kernel.py --engine engine
+          python -IB roadmap/odd_star.py --full --engine engine
+          python -IB roadmap/paired_stars.py --engine engine
+          python -IB roadmap/determinant_links.py --full --engine engine
+          python -IB roadmap/strict_grids.py --engine engine
+          python -IB roadmap/grid_blocks.py --engine engine
+          python -IB roadmap/terminal_grids.py --engine engine
+          python -IB roadmap/terminal_flags.py --engine engine
+          python -IB roadmap/flag_transfers.py --engine engine
+          python -IB roadmap/translated_gluing.py --full --engine engine
+          python -IB roadmap/source_factorization.py --full --engine engine
+          python -IB roadmap/source_torus.py --engine engine
+          python -IB roadmap/common_source.py --engine engine

@@ -1,0 +1,2 @@
+Upper bound from specializing at 117: 32
+Verified all 32 independent targets and primitives, including symbolic affine cancellations.

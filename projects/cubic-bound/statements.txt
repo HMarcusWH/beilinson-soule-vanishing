@@ -1,0 +1,723 @@
+theorem BeilinsonSoule.OrderWitness.one :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.603995082._hygCtx._hyg.3 : Field k]
+    (d : BeilinsonSoule.OrderWitness.Order k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v d (OfNat.ofNat 1)) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.OrderWitness.inv :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.3294888691._hygCtx._hyg.3 : Field k]
+    (d : BeilinsonSoule.OrderWitness.Order k) (z : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v d (Inv.inv z)) (Neg.neg (BeilinsonSoule.OrderWitness.Order.v d z)) :=
+  _
+
+theorem BeilinsonSoule.OrderWitness.neg :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.1717405508._hygCtx._hyg.3 : Field k]
+    (d : BeilinsonSoule.OrderWitness.Order k) (z : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v d (Neg.neg z)) (BeilinsonSoule.OrderWitness.Order.v d z) :=
+  _
+
+theorem BeilinsonSoule.OrderWitness.above_unit :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.263082751._hygCtx._hyg.3 : Field k]
+    (d : BeilinsonSoule.OrderWitness.Order k) (a w : Units k),
+  LT.lt (BeilinsonSoule.OrderWitness.Order.v d a) (BeilinsonSoule.OrderWitness.Order.v d w) →
+  BeilinsonSoule.OrderWitness.above (BeilinsonSoule.OrderWitness.Order.v d) a (Units.val w) :=
+  _
+
+theorem BeilinsonSoule.OrderWitness.obstruction :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.3177865847._hygCtx._hyg.3 : Field k]
+    (d : BeilinsonSoule.OrderWitness.Order k) (w : Units k),
+  Not (BeilinsonSoule.OrderWitness.above (BeilinsonSoule.OrderWitness.Order.v d) w (Units.val w)) :=
+  _
+
+theorem BeilinsonSoule.OrderWitness.leading :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.1383424813._hygCtx._hyg.3 : Field k]
+    (d : BeilinsonSoule.OrderWitness.Order k) (a b c e f g : Units k),
+  LT.lt (BeilinsonSoule.OrderWitness.Order.v d a) (BeilinsonSoule.OrderWitness.Order.v d b) → LT.lt
+      (BeilinsonSoule.OrderWitness.Order.v d a) (BeilinsonSoule.OrderWitness.Order.v d c) →
+  LT.lt (BeilinsonSoule.OrderWitness.Order.v d a) (BeilinsonSoule.OrderWitness.Order.v d e) → LT.lt
+      (BeilinsonSoule.OrderWitness.Order.v d a) (BeilinsonSoule.OrderWitness.Order.v d f) →
+  LT.lt (BeilinsonSoule.OrderWitness.Order.v d a) (BeilinsonSoule.OrderWitness.Order.v d g) → Ne
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (Units.val a) (Units.val b)) (Units.val c)) (Units.val e))
+        (Units.val f)) (Units.val g)) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.OrderWitness.nonzero :
+  forall {k : Type 0} [inst._@.Research.OrderWitness.3400490582._hygCtx._hyg.3 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (a b c d e f : Units k),
+  Eq
+      (BeilinsonSoule.OrderWitness.clear (BeilinsonSoule.OrderWitness.Order.v v a)
+        (BeilinsonSoule.OrderWitness.Order.v v b) (BeilinsonSoule.OrderWitness.Order.v v c)
+        (BeilinsonSoule.OrderWitness.Order.v v d) (BeilinsonSoule.OrderWitness.Order.v v e)
+        (BeilinsonSoule.OrderWitness.Order.v v f)) Bool.true →
+  Ne
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (Units.val a) (Units.val b)) (Units.val c)) (Units.val d))
+        (Units.val e)) (Units.val f)) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.denominator :
+  forall {k : Type 0} [inst._@.Research.FrameRoute.2624994381._hygCtx._hyg.5 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.test (BeilinsonSoule.FrameRoute.cost v p)) Bool.true → And
+    (Ne (BeilinsonSoule.FrameRoute.dn p) (OfNat.ofNat 0)) (Ne (BeilinsonSoule.FrameRoute.nm p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.cost_next :
+  forall {k : Type 0} [inst._@.Research.FrameRoute.1112241307._hygCtx._hyg.5 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (p : BeilinsonSoule.FrameRoute.Q (Units k))
+    (i : BeilinsonSoule.FrameRoute.Op),
+  Eq (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.FrameRoute.run1 i p))
+    (BeilinsonSoule.FrameRoute.push i (BeilinsonSoule.FrameRoute.cost v p)) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.mon_next :
+  forall {G : Type 0} [inst._@.Research.FrameRoute.1566745441._hygCtx._hyg.8 : CommGroup G]
+    (p : BeilinsonSoule.FrameRoute.Q G) (m : BeilinsonSoule.FrameRoute.Q Int) (i : BeilinsonSoule.FrameRoute.Op),
+  Eq (BeilinsonSoule.FrameRoute.mon (BeilinsonSoule.FrameRoute.pull i m) (BeilinsonSoule.FrameRoute.run1 i p))
+    (BeilinsonSoule.FrameRoute.mon m p) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.pairing :
+  forall {G : Type 0} [inst._@.Research.FrameRoute.4223530733._hygCtx._hyg.8 : CommGroup G]
+    (l : List BeilinsonSoule.FrameRoute.Op) (m : BeilinsonSoule.FrameRoute.Q Int) (p : BeilinsonSoule.FrameRoute.Q G),
+  Eq (BeilinsonSoule.FrameRoute.mon (BeilinsonSoule.FrameRoute.charge l m) (BeilinsonSoule.FrameRoute.last l p))
+    (BeilinsonSoule.FrameRoute.mon m p) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.transport :
+  forall {k V : Type 0} [inst._@.Research.FrameRoute.897712042._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.FrameRoute.897712042._hygCtx._hyg.11 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (l : List BeilinsonSoule.FrameRoute.Op) (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.valid l (BeilinsonSoule.FrameRoute.cost v p)) Bool.true → Eq
+      (F (BeilinsonSoule.FrameRoute.last l p)) (OfNat.ofNat 0) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.pair_end :
+  forall {k V : Type 0} [inst._@.Research.FrameRoute.630374084._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.FrameRoute.630374084._hygCtx._hyg.11 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (l : List BeilinsonSoule.FrameRoute.Op) (p : BeilinsonSoule.FrameRoute.Q (Units k))
+    (m : BeilinsonSoule.FrameRoute.Q Int),
+  Eq (BeilinsonSoule.FrameRoute.valid l (BeilinsonSoule.FrameRoute.cost v p)) Bool.true → Eq
+      (BeilinsonSoule.FrameRoute.mon m p) (OfNat.ofNat 1) →
+  Eq (BeilinsonSoule.FrameRoute.charge l m)
+      (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.FrameRoute.one_end :
+  forall {k V : Type 0} [inst._@.Research.FrameRoute.729772247._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.FrameRoute.729772247._hygCtx._hyg.11 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (l : List BeilinsonSoule.FrameRoute.Op) (p : BeilinsonSoule.FrameRoute.Q (Units k))
+    (m : BeilinsonSoule.FrameRoute.Q Int),
+  Eq (BeilinsonSoule.FrameRoute.valid l (BeilinsonSoule.FrameRoute.cost v p)) Bool.true → Eq
+      (BeilinsonSoule.FrameRoute.mon m p) (Neg.neg (OfNat.ofNat 1)) →
+  Eq (BeilinsonSoule.FrameRoute.charge l m)
+      (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ab4_valid :
+  Eq
+    (BeilinsonSoule.FrameRoute.valid BeilinsonSoule.CubicPaths.ab4
+      (Prod.mk (Neg.neg (OfNat.ofNat 8)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 6) (OfNat.ofNat 2)))))
+    Bool.true :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ab4_charge :
+  Eq
+    (BeilinsonSoule.FrameRoute.charge BeilinsonSoule.CubicPaths.ab4
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 4))))))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ab4_zero :
+  forall {k V : Type 0} [inst._@.Research.CubicPaths.2819500105._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicPaths.2819500105._hygCtx._hyg.7 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.cost v p)
+      (Prod.mk (Neg.neg (OfNat.ofNat 8))
+        (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 6) (OfNat.ofNat 2)))) →
+  Eq
+      (BeilinsonSoule.FrameRoute.mon
+        (Prod.mk (Neg.neg (OfNat.ofNat 1))
+          (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 4))))) p) (OfNat.ofNat 1) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ac4_valid :
+  Eq
+    (BeilinsonSoule.FrameRoute.valid BeilinsonSoule.CubicPaths.ac4
+      (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 3) (Prod.mk (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 2)))))
+    Bool.true :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ac4_charge :
+  Eq
+    (BeilinsonSoule.FrameRoute.charge BeilinsonSoule.CubicPaths.ac4
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2)))))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ac4_zero :
+  forall {k V : Type 0} [inst._@.Research.CubicPaths.3697736893._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicPaths.3697736893._hygCtx._hyg.7 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.cost v p)
+      (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 3) (Prod.mk (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 2)))) →
+  Eq
+      (BeilinsonSoule.FrameRoute.mon
+        (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2)))) p)
+      (OfNat.ofNat 1) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.bc4_valid :
+  Eq
+    (BeilinsonSoule.FrameRoute.valid BeilinsonSoule.CubicPaths.bc4
+      (Prod.mk (Neg.neg (OfNat.ofNat 5))
+        (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 6) (Neg.neg (OfNat.ofNat 2)))))) Bool.true :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.bc4_charge :
+  Eq
+    (BeilinsonSoule.FrameRoute.charge BeilinsonSoule.CubicPaths.bc4
+      (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 1))))))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.bc4_zero :
+  forall {k V : Type 0} [inst._@.Research.CubicPaths.2914158642._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicPaths.2914158642._hygCtx._hyg.7 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.cost v p)
+      (Prod.mk (Neg.neg (OfNat.ofNat 5))
+        (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 6) (Neg.neg (OfNat.ofNat 2))))) →
+  Eq
+      (BeilinsonSoule.FrameRoute.mon
+        (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 1))))) p)
+      (OfNat.ofNat 1) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ab23_valid :
+  Eq
+    (BeilinsonSoule.FrameRoute.valid BeilinsonSoule.CubicPaths.ab23
+      (Prod.mk (OfNat.ofNat 8) (Prod.mk (Neg.neg (OfNat.ofNat 2)) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2)))))
+    Bool.true :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ab23_charge :
+  Eq
+    (BeilinsonSoule.FrameRoute.charge BeilinsonSoule.CubicPaths.ab23
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (Neg.neg (OfNat.ofNat 3)) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 1)))))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ab23_zero :
+  forall {k V : Type 0} [inst._@.Research.CubicPaths.1891125262._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicPaths.1891125262._hygCtx._hyg.7 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.cost v p)
+      (Prod.mk (OfNat.ofNat 8) (Prod.mk (Neg.neg (OfNat.ofNat 2)) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2)))) →
+  Eq
+      (BeilinsonSoule.FrameRoute.mon
+        (Prod.mk (Neg.neg (OfNat.ofNat 1))
+          (Prod.mk (Neg.neg (OfNat.ofNat 3)) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 1)))) p) (OfNat.ofNat 1) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ac23_valid :
+  Eq
+    (BeilinsonSoule.FrameRoute.valid BeilinsonSoule.CubicPaths.ac23
+      (Prod.mk (OfNat.ofNat 7) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 9))))))
+    Bool.true :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ac23_charge :
+  Eq
+    (BeilinsonSoule.FrameRoute.charge BeilinsonSoule.CubicPaths.ac23
+      (Prod.mk (Neg.neg (OfNat.ofNat 2))
+        (Prod.mk (Neg.neg (OfNat.ofNat 6)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.ac23_zero :
+  forall {k V : Type 0} [inst._@.Research.CubicPaths.2435809432._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicPaths.2435809432._hygCtx._hyg.7 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.cost v p)
+      (Prod.mk (OfNat.ofNat 7)
+        (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 9))))) →
+  Eq
+      (BeilinsonSoule.FrameRoute.mon
+        (Prod.mk (Neg.neg (OfNat.ofNat 2))
+          (Prod.mk (Neg.neg (OfNat.ofNat 6)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))) p)
+      (Neg.neg (OfNat.ofNat 1)) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.bc23_valid :
+  Eq
+    (BeilinsonSoule.FrameRoute.valid BeilinsonSoule.CubicPaths.bc23
+      (Prod.mk (OfNat.ofNat 3) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 3) (OfNat.ofNat 1)))))
+    Bool.true :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.bc23_charge :
+  Eq
+    (BeilinsonSoule.FrameRoute.charge BeilinsonSoule.CubicPaths.bc23
+      (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 2) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))))
+    (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.CubicPaths.bc23_zero :
+  forall {k V : Type 0} [inst._@.Research.CubicPaths.3978842674._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicPaths.3978842674._hygCtx._hyg.7 : Zero V] (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (v : BeilinsonSoule.OrderWitness.Order k)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Eq (BeilinsonSoule.FrameRoute.cost v p)
+      (Prod.mk (OfNat.ofNat 3) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 3) (OfNat.ofNat 1)))) →
+  Eq
+      (BeilinsonSoule.FrameRoute.mon
+        (Prod.mk (OfNat.ofNat 2)
+          (Prod.mk (OfNat.ofNat 2) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))))) p)
+      (Neg.neg (OfNat.ofNat 1)) →
+  Eq (F p) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.vpow :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.3076680646._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s : Units k) (m : Nat),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v (HPow.hPow s m))
+    (HMul.hMul (Nat.cast m) (BeilinsonSoule.OrderWitness.Order.v v s)) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.vdiv :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.1763163091._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (x y : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v (HDiv.hDiv x y))
+    (HSub.hSub (BeilinsonSoule.OrderWitness.Order.v v x) (BeilinsonSoule.OrderWitness.Order.v v y)) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ab4_product :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.773447031._hygCtx._hyg.4 : Field k] (s t l z w : Units k),
+  Eq
+    (BeilinsonSoule.FrameRoute.mon
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 4)))))
+      (BeilinsonSoule.PoleUnits.ab4Q s t l z w)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ab4_cost :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.1481864360._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l z w : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) (OfNat.ofNat 1) → Eq (BeilinsonSoule.OrderWitness.Order.v v t)
+      (Neg.neg (OfNat.ofNat 2)) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v l) (OfNat.ofNat 0) → Eq (BeilinsonSoule.OrderWitness.Order.v v z)
+      (Neg.neg (OfNat.ofNat 5)) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v w) (Neg.neg (OfNat.ofNat 5)) → Eq
+    (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.PoleUnits.ab4Q s t l z w))
+    (Prod.mk (Neg.neg (OfNat.ofNat 8)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 6) (OfNat.ofNat 2)))) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ac4_product :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.279793760._hygCtx._hyg.4 : Field k] (s t l z w : Units k),
+  Eq
+    (BeilinsonSoule.FrameRoute.mon
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2))))
+      (BeilinsonSoule.PoleUnits.ac4Q s t l z w)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ac4_cost :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.1755428169._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l z w : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) (OfNat.ofNat 1) → Eq (BeilinsonSoule.OrderWitness.Order.v v t)
+      (OfNat.ofNat 1) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v l) (OfNat.ofNat 0) → Eq (BeilinsonSoule.OrderWitness.Order.v v z)
+      (OfNat.ofNat 1) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v w) (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.PoleUnits.ac4Q s t l z w))
+    (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 3) (Prod.mk (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.bc4_product :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.341034471._hygCtx._hyg.4 : Field k] (s t l z w : Units k),
+  Eq
+    (BeilinsonSoule.FrameRoute.mon
+      (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 0) (Neg.neg (OfNat.ofNat 1)))))
+      (BeilinsonSoule.PoleUnits.bc4Q s t l z w)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.bc4_cost :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.1562377149._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l z w : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) (Neg.neg (OfNat.ofNat 1)) → Eq
+      (BeilinsonSoule.OrderWitness.Order.v v t) (Neg.neg (OfNat.ofNat 1)) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v l) (Neg.neg (OfNat.ofNat 1)) → Eq
+      (BeilinsonSoule.OrderWitness.Order.v v z) (Neg.neg (OfNat.ofNat 4)) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v w) (Neg.neg (OfNat.ofNat 4)) → Eq
+    (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.PoleUnits.bc4Q s t l z w))
+    (Prod.mk (Neg.neg (OfNat.ofNat 5))
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 6) (Neg.neg (OfNat.ofNat 2))))) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ab23_product :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.3373713991._hygCtx._hyg.4 : Field k] (s t l w : Units k),
+  Eq
+    (BeilinsonSoule.FrameRoute.mon
+      (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (Neg.neg (OfNat.ofNat 3)) (Prod.mk (OfNat.ofNat 1) (OfNat.ofNat 1))))
+      (BeilinsonSoule.PoleUnits.ab23Q s t l w)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ab23_cost :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.53923741._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l w : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) (Neg.neg (OfNat.ofNat 1)) → Eq
+      (BeilinsonSoule.OrderWitness.Order.v v t) (OfNat.ofNat 1) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v l) (Neg.neg (OfNat.ofNat 2)) → Eq
+      (BeilinsonSoule.OrderWitness.Order.v v w) (Neg.neg (OfNat.ofNat 2)) →
+  Eq (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.PoleUnits.ab23Q s t l w))
+    (Prod.mk (OfNat.ofNat 8) (Prod.mk (Neg.neg (OfNat.ofNat 2)) (Prod.mk (OfNat.ofNat 0) (OfNat.ofNat 2)))) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ac23_product :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.283031484._hygCtx._hyg.4 : Field k] (s t l w : Units k),
+  Eq
+    (BeilinsonSoule.FrameRoute.mon
+      (Prod.mk (Neg.neg (OfNat.ofNat 2))
+        (Prod.mk (Neg.neg (OfNat.ofNat 6)) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1)))))
+      (BeilinsonSoule.PoleUnits.ac23Q s t l w)) (Neg.neg (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.ac23_cost :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.2932231949._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l w : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) (OfNat.ofNat 1) → Eq (BeilinsonSoule.OrderWitness.Order.v v t)
+      (OfNat.ofNat 2) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v l) (OfNat.ofNat 0) → Eq (BeilinsonSoule.OrderWitness.Order.v v w)
+      (OfNat.ofNat 2) →
+  Eq (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.PoleUnits.ac23Q s t l w))
+    (Prod.mk (OfNat.ofNat 7) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 9))))) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.bc23_product :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.2854984258._hygCtx._hyg.4 : Field k] (s t l w : Units k),
+  Eq
+    (BeilinsonSoule.FrameRoute.mon
+      (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 2) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1)))))
+      (BeilinsonSoule.PoleUnits.bc23Q s t l w)) (Neg.neg (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.PoleUnits.bc23_cost :
+  forall {k : Type 0} [inst._@.Research.PoleUnits.162055623._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l w : Units k),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) (Neg.neg (OfNat.ofNat 2)) → Eq
+      (BeilinsonSoule.OrderWitness.Order.v v t) (Neg.neg (OfNat.ofNat 1)) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v l) (Neg.neg (OfNat.ofNat 4)) → Eq
+      (BeilinsonSoule.OrderWitness.Order.v v w) (Neg.neg (OfNat.ofNat 6)) →
+  Eq (BeilinsonSoule.FrameRoute.cost v (BeilinsonSoule.PoleUnits.bc23Q s t l w))
+    (Prod.mk (OfNat.ofNat 3) (Prod.mk (Neg.neg (OfNat.ofNat 1)) (Prod.mk (OfNat.ofNat 3) (OfNat.ofNat 1)))) :=
+  _
+
+theorem BeilinsonSoule.CubicBound.cancel4 :
+  forall {k V : Type 0} [inst._@.Research.CubicBound.3470759438._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicBound.3470759438._hygCtx._hyg.7 : AddCommGroup V]
+    (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (s t l z w : Units k)
+    (v₁ v₂ v₃ : BeilinsonSoule.OrderWitness.Order k),
+  BeilinsonSoule.CubicBound.witness4 v₁ s t l z w (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 0)
+      (Neg.neg (OfNat.ofNat 5)) (Neg.neg (OfNat.ofNat 5)) →
+  BeilinsonSoule.CubicBound.witness4 v₂ s t l z w (OfNat.ofNat 1) (OfNat.ofNat 1) (OfNat.ofNat 0) (OfNat.ofNat 1)
+      (OfNat.ofNat 0) →
+  BeilinsonSoule.CubicBound.witness4 v₃ s t l z w (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 1))
+      (Neg.neg (OfNat.ofNat 1)) (Neg.neg (OfNat.ofNat 4)) (Neg.neg (OfNat.ofNat 4)) →
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (Neg.neg (F (BeilinsonSoule.PoleUnits.ab4Q s t l z w))) (F (BeilinsonSoule.PoleUnits.ac4Q s t l z w)))
+      (F (BeilinsonSoule.PoleUnits.bc4Q s t l z w))) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicBound.cancel23 :
+  forall {k V : Type 0} [inst._@.Research.CubicBound.1356934363._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CubicBound.1356934363._hygCtx._hyg.7 : AddCommGroup V]
+    (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (s t l w : Units k)
+    (v₁ v₂ v₃ : BeilinsonSoule.OrderWitness.Order k),
+  BeilinsonSoule.CubicBound.witness23 v₁ s t l w (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 2))
+      (Neg.neg (OfNat.ofNat 2)) →
+  BeilinsonSoule.CubicBound.witness23 v₂ s t l w (OfNat.ofNat 1) (OfNat.ofNat 2) (OfNat.ofNat 0) (OfNat.ofNat 2) →
+  BeilinsonSoule.CubicBound.witness23 v₃ s t l w (Neg.neg (OfNat.ofNat 2)) (Neg.neg (OfNat.ofNat 1))
+      (Neg.neg (OfNat.ofNat 4)) (Neg.neg (OfNat.ofNat 6)) →
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (Neg.neg (F (BeilinsonSoule.PoleUnits.ab23Q s t l w))) (F (BeilinsonSoule.PoleUnits.ac23Q s t l w)))
+      (F (BeilinsonSoule.PoleUnits.bc23Q s t l w))) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CubicBound.through_kernel :
+  forall {H : Type 0} [inst._@.Research.CubicBound.4013824227._hygCtx._hyg.11 : AddCommGroup H]
+    [inst._@.Research.CubicBound.4013824227._hygCtx._hyg.14 : Module Rat H] (B : Submodule Rat H) (x y z : H),
+  Membership.mem B y → Membership.mem B z → Eq (HSMul.hSMul (OfNat.ofNat 4) x)
+      (HSub.hSub y (HSMul.hSMul (OfNat.ofNat 2) z)) →
+  Membership.mem B x :=
+  _
+
+theorem BeilinsonSoule.CubicBound.finite_sum :
+  forall {H : Type 0} [inst._@.Research.CubicBound.3019453644._hygCtx._hyg.11 : AddCommGroup H]
+    [inst._@.Research.CubicBound.3019453644._hygCtx._hyg.14 : Module Rat H] {I : Type 0}
+    [inst._@.Research.CubicBound.3019453644._hygCtx._hyg.21 : Fintype I] (B : Submodule Rat H) (x : H) (w : I → Rat)
+    (y z : I → H),
+  (forall (i : I), Membership.mem B (y i)) → (forall (i : I), Membership.mem B (z i)) → Eq
+      (HSMul.hSMul (OfNat.ofNat 4) x)
+      (HSub.hSub (Finset.sum Finset.univ (fun (i : I) => HSMul.hSMul (w i) (y i)))
+        (HSMul.hSMul (OfNat.ofNat 2) (Finset.sum Finset.univ (fun (i : I) => HSMul.hSMul (w i) (z i))))) →
+  Membership.mem B x :=
+  _
+
+theorem BeilinsonSoule.PoleCovers.four :
+  forall {k : Type 0} [inst._@.Research.PoleCovers.553726029._hygCtx._hyg.3 : Field k] (s t : k),
+  Ne s (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Ne (HSub.hSub s (OfNat.ofNat 1)) (OfNat.ofNat 0) → (forall (v :
+      k),
+  Ne v (OfNat.ofNat 0) → Ne (HSub.hSub v (OfNat.ofNat 1)) (OfNat.ofNat 0) → Eq v
+      (HMul.hMul s (HSub.hSub (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 3)))) →
+  Eq
+    (BeilinsonSoule.PoleCovers.data s v (HDiv.hDiv (HSub.hSub s v) (HMul.hMul v (HSub.hSub s (OfNat.ofNat 1))))
+      (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub s (OfNat.ofNat 1))))
+      (HMul.hMul (HMul.hMul v (HSub.hSub s (OfNat.ofNat 1))) t))
+    (Prod.mk (HPow.hPow t (OfNat.ofNat 4))
+      (Prod.mk (HDiv.hDiv (Neg.neg (HMul.hMul (HMul.hMul s v) t)) (HSub.hSub v (OfNat.ofNat 1)))
+        (Prod.mk
+          (HDiv.hDiv (Neg.neg (HMul.hMul (HMul.hMul s (HSub.hSub v (OfNat.ofNat 1))) t)) (HSub.hSub s (OfNat.ofNat 1)))
+          (Prod.mk (Neg.neg t)
+            (Prod.mk (HMul.hMul (HMul.hMul v (HSub.hSub s (OfNat.ofNat 1))) t)
+              (Inv.inv (HPow.hPow t (OfNat.ofNat 2))))))))) :=
+  _
+
+theorem BeilinsonSoule.PoleCovers.mixed :
+  forall {k : Type 0} [inst._@.Research.PoleCovers.1791895795._hygCtx._hyg.3 : Field k] (s t u v : k),
+  Ne s (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Eq u (HPow.hPow s (OfNat.ofNat 2)) → Eq v
+      (HPow.hPow t (OfNat.ofNat 6)) →
+  Ne (HSub.hSub u v) (OfNat.ofNat 0) → Ne (HSub.hSub u (OfNat.ofNat 1)) (OfNat.ofNat 0) → Ne
+      (HSub.hSub v (OfNat.ofNat 1)) (OfNat.ofNat 0) →
+  Eq
+    (BeilinsonSoule.PoleCovers.data u v (HDiv.hDiv (Neg.neg v) (HSub.hSub u v))
+      (HDiv.hDiv (HMul.hMul v (HSub.hSub u (OfNat.ofNat 1))) (HSub.hSub u v))
+      (HDiv.hDiv (HSub.hSub u v) (HMul.hMul s t)))
+    (Prod.mk (HDiv.hDiv (Neg.neg (HPow.hPow t (OfNat.ofNat 5))) (HPow.hPow s (OfNat.ofNat 3)))
+      (Prod.mk (HDiv.hDiv s t)
+        (Prod.mk (HDiv.hDiv (Neg.neg s) (HMul.hMul t (HSub.hSub u (OfNat.ofNat 1))))
+          (Prod.mk (HDiv.hDiv (HSub.hSub u (OfNat.ofNat 1)) (HMul.hMul s t))
+            (Prod.mk (HDiv.hDiv (HSub.hSub u v) (HMul.hMul s t))
+              (HDiv.hDiv (Neg.neg (HMul.hMul s (HPow.hPow t (OfNat.ofNat 5)))) (HSub.hSub u v))))))) :=
+  _
+
+theorem BeilinsonSoule.PoleCovers.root4 :
+  forall {k : Type 0} [inst._@.Research.PoleCovers.3923443057._hygCtx._hyg.3 : Field k] (u v t : k),
+  Ne u (OfNat.ofNat 0) → Eq (HPow.hPow t (OfNat.ofNat 3)) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv v u)) → Eq v
+    (HMul.hMul u (HSub.hSub (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 3)))) :=
+  _
+
+theorem BeilinsonSoule.PoleCovers.recover4 :
+  forall {k : Type 0} [inst._@.Research.PoleCovers.3665197234._hygCtx._hyg.3 : Field k] (u v t : k),
+  Ne u (OfNat.ofNat 0) → Eq v (HMul.hMul u (HSub.hSub (OfNat.ofNat 1) (HPow.hPow t (OfNat.ofNat 3)))) → Eq
+    (HPow.hPow t (OfNat.ofNat 3)) (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv v u)) :=
+  _
+
+theorem BeilinsonSoule.PoleCovers.intermediate4 :
+  forall {k : Type 0} [inst._@.Research.PoleCovers.2705648574._hygCtx._hyg.3 : Field k] (u v U W : k),
+  Ne u (OfNat.ofNat 0) → Ne v (OfNat.ofNat 0) → Ne (HSub.hSub u (OfNat.ofNat 1)) (OfNat.ofNat 0) → Ne
+      (HSub.hSub u v) (OfNat.ofNat 0) →
+  Eq U (HDiv.hDiv (HSub.hSub u v) (HMul.hMul v (HSub.hSub u (OfNat.ofNat 1)))) → Eq W
+      (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub u (OfNat.ofNat 1)))) →
+  Eq (HMul.hMul (HDiv.hDiv (HSub.hSub U W) (HSub.hSub u v)) (HDiv.hDiv U u))
+    (HPow.hPow (HDiv.hDiv W v) (OfNat.ofNat 2)) :=
+  _
+
+theorem BeilinsonSoule.PoleCovers.intermediate23 :
+  forall {k : Type 0} [inst._@.Research.PoleCovers.1622013210._hygCtx._hyg.3 : Field k] (u v U W : k),
+  Ne u (OfNat.ofNat 0) → Ne v (OfNat.ofNat 0) → Ne (HSub.hSub u (OfNat.ofNat 1)) (OfNat.ofNat 0) → Ne
+      (HSub.hSub (OfNat.ofNat 1) v) (OfNat.ofNat 0) →
+  Ne (HSub.hSub u v) (OfNat.ofNat 0) → Eq U (HDiv.hDiv (Neg.neg v) (HSub.hSub u v)) → Eq W
+      (HDiv.hDiv (HMul.hMul v (HSub.hSub u (OfNat.ofNat 1))) (HSub.hSub u v)) →
+  Eq
+    (HMul.hMul
+      (HMul.hMul (HDiv.hDiv (HSub.hSub U W) (HSub.hSub u v))
+        (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) U) (HSub.hSub (OfNat.ofNat 1) u))) (HDiv.hDiv W v))
+    (HMul.hMul (Neg.neg (HDiv.hDiv U u))
+      (HPow.hPow (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) W) (HSub.hSub (OfNat.ofNat 1) v)) (OfNat.ofNat 3))) :=
+  _
+
+theorem BeilinsonSoule.CoverOrders.sum_min :
+  forall {k : Type 0} [inst._@.Research.CoverOrders.3066419713._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (x y z : Units k),
+  Eq (HAdd.hAdd (Units.val x) (Units.val y)) (Units.val z) → LT.lt (BeilinsonSoule.OrderWitness.Order.v v x)
+      (BeilinsonSoule.OrderWitness.Order.v v y) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v z) (BeilinsonSoule.OrderWitness.Order.v v x) :=
+  _
+
+theorem BeilinsonSoule.CoverOrders.sub_min :
+  forall {k : Type 0} [inst._@.Research.CoverOrders.1805884859._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (x y z : Units k),
+  Eq (HSub.hSub (Units.val x) (Units.val y)) (Units.val z) → Ne (BeilinsonSoule.OrderWitness.Order.v v x)
+      (BeilinsonSoule.OrderWitness.Order.v v y) →
+  Eq (BeilinsonSoule.OrderWitness.Order.v v z)
+    (Min.min (BeilinsonSoule.OrderWitness.Order.v v x) (BeilinsonSoule.OrderWitness.Order.v v y)) :=
+  _
+
+theorem BeilinsonSoule.CoverOrders.order4 :
+  forall {k : Type 0} [inst._@.Research.CoverOrders.3230940299._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l z w : Units k),
+  Eq (Units.val l) (HSub.hSub (Units.val s) (OfNat.ofNat 1)) → Eq (Units.val z)
+      (HMul.hMul (Units.val s) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Units.val t) (OfNat.ofNat 3)))) →
+  Eq (Units.val w) (HSub.hSub (Units.val z) (OfNat.ofNat 1)) → (forall (a b : Int),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) a → Eq (BeilinsonSoule.OrderWitness.Order.v v t) b → Ne a
+      (OfNat.ofNat 0) →
+  Ne b (OfNat.ofNat 0) → Ne (HAdd.hAdd a (Min.min (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 3) b))) (OfNat.ofNat 0) →
+  BeilinsonSoule.CubicBound.witness4 v s t l z w a b (Min.min a (OfNat.ofNat 0))
+    (HAdd.hAdd a (Min.min (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 3) b)))
+    (Min.min (HAdd.hAdd a (Min.min (OfNat.ofNat 0) (HMul.hMul (OfNat.ofNat 3) b))) (OfNat.ofNat 0))) :=
+  _
+
+theorem BeilinsonSoule.CoverOrders.order23 :
+  forall {k : Type 0} [inst._@.Research.CoverOrders.1445495059._hygCtx._hyg.4 : Field k]
+    (v : BeilinsonSoule.OrderWitness.Order k) (s t l w : Units k),
+  Eq (Units.val l) (HSub.hSub (HPow.hPow (Units.val s) (OfNat.ofNat 2)) (OfNat.ofNat 1)) → Eq (Units.val w)
+      (HSub.hSub (HPow.hPow (Units.val s) (OfNat.ofNat 2)) (HPow.hPow (Units.val t) (OfNat.ofNat 6))) →
+  (forall (a b : Int),
+  Eq (BeilinsonSoule.OrderWitness.Order.v v s) a → Eq (BeilinsonSoule.OrderWitness.Order.v v t) b → Ne a
+      (OfNat.ofNat 0) →
+  Ne (HMul.hMul (OfNat.ofNat 2) a) (HMul.hMul (OfNat.ofNat 6) b) → BeilinsonSoule.CubicBound.witness23 v s t l w a b
+    (Min.min (HMul.hMul (OfNat.ofNat 2) a) (OfNat.ofNat 0))
+    (Min.min (HMul.hMul (OfNat.ofNat 2) a) (HMul.hMul (OfNat.ofNat 6) b))) :=
+  _
+
+theorem BeilinsonSoule.CoverOrders.four :
+  forall {k V : Type 0} [inst._@.Research.CoverOrders.553726029._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CoverOrders.553726029._hygCtx._hyg.7 : AddCommGroup V]
+    (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (s t l z w : Units k)
+    (v₁ v₂ v₃ : BeilinsonSoule.OrderWitness.Order k),
+  Eq (Units.val l) (HSub.hSub (Units.val s) (OfNat.ofNat 1)) → Eq (Units.val z)
+      (HMul.hMul (Units.val s) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Units.val t) (OfNat.ofNat 3)))) →
+  Eq (Units.val w) (HSub.hSub (Units.val z) (OfNat.ofNat 1)) → And
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ s) (OfNat.ofNat 1))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ t) (Neg.neg (OfNat.ofNat 2))) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ s) (OfNat.ofNat 1))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ t) (OfNat.ofNat 1)) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ s) (Neg.neg (OfNat.ofNat 1)))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ t) (Neg.neg (OfNat.ofNat 1))) →
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (Neg.neg (F (BeilinsonSoule.PoleUnits.ab4Q s t l z w))) (F (BeilinsonSoule.PoleUnits.ac4Q s t l z w)))
+      (F (BeilinsonSoule.PoleUnits.bc4Q s t l z w))) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.CoverOrders.mixed :
+  forall {k V : Type 0} [inst._@.Research.CoverOrders.1791895795._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.CoverOrders.1791895795._hygCtx._hyg.7 : AddCommGroup V]
+    (F : BeilinsonSoule.FrameRoute.Q (Units k) → V),
+  BeilinsonSoule.FrameRoute.Law F → (forall (s t l w : Units k)
+    (v₁ v₂ v₃ : BeilinsonSoule.OrderWitness.Order k),
+  Eq (Units.val l) (HSub.hSub (HPow.hPow (Units.val s) (OfNat.ofNat 2)) (OfNat.ofNat 1)) → Eq (Units.val w)
+      (HSub.hSub (HPow.hPow (Units.val s) (OfNat.ofNat 2)) (HPow.hPow (Units.val t) (OfNat.ofNat 6))) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ s) (Neg.neg (OfNat.ofNat 1)))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ t) (OfNat.ofNat 1)) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ s) (OfNat.ofNat 1))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ t) (OfNat.ofNat 2)) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ s) (Neg.neg (OfNat.ofNat 2)))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ t) (Neg.neg (OfNat.ofNat 1))) →
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd (Neg.neg (F (BeilinsonSoule.PoleUnits.ab23Q s t l w))) (F (BeilinsonSoule.PoleUnits.ac23Q s t l w)))
+      (F (BeilinsonSoule.PoleUnits.bc23Q s t l w))) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.OpenFrame.flag_zero :
+  forall {k L I V : Type 0} [inst._@.Research.OpenFrame.2794850736._hygCtx._hyg.6 : Field k]
+    [inst._@.Research.OpenFrame.2794850736._hygCtx._hyg.9 : Field L]
+    [inst._@.Research.OpenFrame.2794850736._hygCtx._hyg.12 : Zero V] (f : Filter I) (e : Units k → I → Units L)
+    (F : BeilinsonSoule.FrameRoute.Q (Units L) → V) (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Iff (Eq (BeilinsonSoule.OpenFrame.flag f e F p) (OfNat.ofNat 0))
+    (Filter.Eventually (fun (i : I) => Eq (F (BeilinsonSoule.OpenFrame.values e p i)) (OfNat.ofNat 0)) f) :=
+  _
+
+theorem BeilinsonSoule.OpenFrame.moves :
+  forall {k L I : Type 0} [inst._@.Research.OpenFrame.1848336561._hygCtx._hyg.6 : Field k]
+    [inst._@.Research.OpenFrame.1848336561._hygCtx._hyg.9 : Field L] (f : Filter I) (e : Units k → I → Units L),
+  BeilinsonSoule.OpenFrame.Specializes f e → (forall (j : BeilinsonSoule.FrameRoute.Op)
+    (p : BeilinsonSoule.FrameRoute.Q (Units k)),
+  Filter.Eventually
+    (fun (i : I) =>
+    Eq (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.FrameRoute.run1 j p) i)
+      (BeilinsonSoule.FrameRoute.run1 j (BeilinsonSoule.OpenFrame.values e p i))) f) :=
+  _
+
+theorem BeilinsonSoule.OpenFrame.lift :
+  forall {k L I V : Type 0} [inst._@.Research.OpenFrame.1136412005._hygCtx._hyg.6 : Field k]
+    [inst._@.Research.OpenFrame.1136412005._hygCtx._hyg.9 : Field L]
+    [inst._@.Research.OpenFrame.1136412005._hygCtx._hyg.12 : Zero V] (f : Filter I) (e : Units k → I → Units L)
+    (F : BeilinsonSoule.FrameRoute.Q (Units L) → V),
+  BeilinsonSoule.OpenFrame.Specializes f e → BeilinsonSoule.FrameRoute.Law F → BeilinsonSoule.FrameRoute.Law
+    (BeilinsonSoule.OpenFrame.flag f e F) :=
+  _
+
+theorem BeilinsonSoule.OpenFrame.four_open :
+  forall {k L I V : Type 0} [inst._@.Research.OpenFrame.1597240892._hygCtx._hyg.6 : Field k]
+    [inst._@.Research.OpenFrame.1597240892._hygCtx._hyg.9 : Field L]
+    [inst._@.Research.OpenFrame.1597240892._hygCtx._hyg.12 : Zero V] (f : Filter I) (e : Units k → I → Units L)
+    (F : BeilinsonSoule.FrameRoute.Q (Units L) → V),
+  BeilinsonSoule.OpenFrame.Specializes f e → BeilinsonSoule.FrameRoute.Law F → (forall (s t l z w : Units k)
+    (v₁ v₂ v₃ : BeilinsonSoule.OrderWitness.Order k),
+  Eq (Units.val l) (HSub.hSub (Units.val s) (OfNat.ofNat 1)) → Eq (Units.val z)
+      (HMul.hMul (Units.val s) (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Units.val t) (OfNat.ofNat 3)))) →
+  Eq (Units.val w) (HSub.hSub (Units.val z) (OfNat.ofNat 1)) → And
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ s) (OfNat.ofNat 1))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ t) (Neg.neg (OfNat.ofNat 2))) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ s) (OfNat.ofNat 1))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ t) (OfNat.ofNat 1)) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ s) (Neg.neg (OfNat.ofNat 1)))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ t) (Neg.neg (OfNat.ofNat 1))) →
+  Filter.Eventually
+    (fun (i : I) =>
+    And (Eq (F (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.PoleUnits.ab4Q s t l z w) i)) (OfNat.ofNat 0))
+      (And (Eq (F (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.PoleUnits.ac4Q s t l z w) i)) (OfNat.ofNat 0))
+        (Eq (F (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.PoleUnits.bc4Q s t l z w) i)) (OfNat.ofNat 0)))) f) :=
+  _
+
+theorem BeilinsonSoule.OpenFrame.mixed_open :
+  forall {k L I V : Type 0} [inst._@.Research.OpenFrame.2132445234._hygCtx._hyg.6 : Field k]
+    [inst._@.Research.OpenFrame.2132445234._hygCtx._hyg.9 : Field L]
+    [inst._@.Research.OpenFrame.2132445234._hygCtx._hyg.12 : Zero V] (f : Filter I) (e : Units k → I → Units L)
+    (F : BeilinsonSoule.FrameRoute.Q (Units L) → V),
+  BeilinsonSoule.OpenFrame.Specializes f e → BeilinsonSoule.FrameRoute.Law F → (forall (s t l w : Units k)
+    (v₁ v₂ v₃ : BeilinsonSoule.OrderWitness.Order k),
+  Eq (Units.val l) (HSub.hSub (HPow.hPow (Units.val s) (OfNat.ofNat 2)) (OfNat.ofNat 1)) → Eq (Units.val w)
+      (HSub.hSub (HPow.hPow (Units.val s) (OfNat.ofNat 2)) (HPow.hPow (Units.val t) (OfNat.ofNat 6))) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ s) (Neg.neg (OfNat.ofNat 1)))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₁ t) (OfNat.ofNat 1)) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ s) (OfNat.ofNat 1))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₂ t) (OfNat.ofNat 2)) →
+  And (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ s) (Neg.neg (OfNat.ofNat 2)))
+      (Eq (BeilinsonSoule.OrderWitness.Order.v v₃ t) (Neg.neg (OfNat.ofNat 1))) →
+  Filter.Eventually
+    (fun (i : I) =>
+    And (Eq (F (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.PoleUnits.ab23Q s t l w) i)) (OfNat.ofNat 0))
+      (And (Eq (F (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.PoleUnits.ac23Q s t l w) i)) (OfNat.ofNat 0))
+        (Eq (F (BeilinsonSoule.OpenFrame.values e (BeilinsonSoule.PoleUnits.bc23Q s t l w) i)) (OfNat.ofNat 0)))) f) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

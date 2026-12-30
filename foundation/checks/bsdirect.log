@@ -1,0 +1,3 @@
+{"bad_inputs_rejected": 10, "replayed": 37, "tampering_rejected": 27}
+{"bad_inputs_rejected": 15, "replayed": 31, "solver_batches": 10, "tampering_rejected": 38}
+{"bad_inputs_rejected": 7, "replayed": 42, "tampering_rejected": 27}

@@ -1,0 +1,3 @@
+PASS  192 pentads equal the boundary of 424 six-tuples modulo 124 explicit transports
+PASS  all pentads and six-tuples generic, 133560 mixed or auxiliary four-sets verified
+PASS  wrong sign on a single six-tuple rejected

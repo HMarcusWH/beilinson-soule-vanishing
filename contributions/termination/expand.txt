@@ -1,0 +1,4 @@
+PASS  16588800 raw corners, 40320 virtual bad corners, 16548480 actual corners
+PASS  62208000 active face terms cancel inside their assigned boxes
+PASS  20736000 inactive terms in 986475 exact path keys, all coefficients zero
+PASS  signed endpoint expansions for all 720 frame/permutation pairs

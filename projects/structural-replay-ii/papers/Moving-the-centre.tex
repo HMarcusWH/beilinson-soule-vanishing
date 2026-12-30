@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Moving the centre of a plane cubic}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\hypersetup{pdftitle={Moving the centre of a plane cubic and rational group homology}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries BIRATIONAL GEOMETRY AND GROUP HOMOLOGY \hfill 30 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Moving the centre of a plane cubic\\[4pt]
+and rational group homology\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad Characteristic zero}
+\end{center}
+
+\begin{abstract}
+Let $U$ be a subgroup of a discrete group $A$. We give a sufficient
+condition for $U\to A$ to induce an isomorphism on rational homology.
+The comparison of two fixed cosets uses a finite conjugation orbit
+of elements carrying one coset to the other. We prove that finite
+subsets have a common fixed coset for a group of plane maps fixing
+a smooth cubic and having constant normal multiplier. We then construct
+a degree-$37$ element for which the finite-orbit condition fails. A
+nodal cubic and a double blowup provide two fixed centres with incompatible
+derivatives. This separates a homological question arising in weight two
+from a stronger assertion about moving centres.
+\end{abstract}
+
+\section{The comparison criterion}
+
+We take homology with trivial rational coefficients unless indicated.
+Give $A/U$ its left $A$-action. The two conditions we use are as follows.
+
+\begin{enumerate}
+\item[(F)] Every finite subset of $A$ fixes some coset $hU$.
+\item[(T)] If a finitely generated subgroup $\Gamma\le U$ fixes $hU$,
+some $c\in hU$ has finite orbit under conjugation by $\Gamma$.
+\end{enumerate}
+By the orbit--stabilizer formula, (T) asks for $c$ centralizing a
+finite-index subgroup of $\Gamma$. The element $c$ can depend on both
+$\Gamma$ and $hU$. We use no common bound for these indices.
+
+\begin{thm}\label{t:main}
+Under (F) the map $H_d(U)\to H_d(A)$ is surjective for every $d$.
+Its kernel is spanned by differences of the two maps from $H_d(\Gamma)$
+induced by
+\[
+  f(x)=x,\qquad g(x)=h^{-1}xh,\qquad
+  \Gamma\le U\cap hUh^{-1},\quad \Gamma\text{ finitely generated}.
+\]
+Condition (T) makes all these differences zero. In particular (F) and
+(T) together imply an isomorphism in every degree.
+\end{thm}
+
+For a smooth plane cubic $E$ let $A$ denote the group specified in
+\S\ref{s:group}, and take the subgroup $U$ fixing a centre off $E$
+by a local isomorphism. The geometric result of this paper is that (F)
+holds and (T) fails. This leaves open the injectivity in
+Theorem~\ref{t:main} for this pair.
+
+
+\section{Averaging a prism}\label{s:prism}
+
+We record the exact chain identity used in the proof. Let $f,g\colon
+\Gamma\to U$ be arbitrary homomorphisms. Use right homogeneous chains,
+so a tuple $(x_0,\ldots,x_d)$ is taken modulo common right multiplication,
+and its boundary is alternating deletion. Write $N$ for passage to
+coinvariants and $F$ for the vertex map $x\mapsto f(x)$. Given $b\in U$
+write $G_b(x)=g(x)b$. Before coinvariants form the prism
+\[
+ P_b(x_0,\ldots,x_d)=
+ \sum_{j=0}^d(-1)^j
+  (F x_0,\ldots,F x_j,G_b x_j,\ldots,G_b x_d).
+\]
+Deleting at a repeated position cancels between consecutive prisms
+except at the endpoints. All other deletions give the source boundary.
+Thus $\partial P_b+P_b\partial=(G_b)_*-F_*$.
+
+\begin{lemma}\label{l:avg}
+Suppose $\Gamma$ acts on $U$ by $a\cdot b=g(a)b f(a)^{-1}$ and $B$
+is a finite invariant subset. If the weights $w_b$ are invariant and
+sum to $s$, the sum of prisms $\sum_{b\in B} w_b P_b$ descends to a chain
+homotopy between $s f_*$ and $s g_*$. In particular the existence of
+a nonempty finite orbit implies equality on rational homology. Over
+$\Z$ the size of any finite orbit annihilates the difference.
+\end{lemma}
+
+\begin{proof}
+After translating all source vertices on the right by $a$, the $F$
+entries acquire the common right factor $f(a)$. For the other entries
+use
+\[
+              g(xa)b=g(x)(a\cdot b) f(a).
+\]
+Summing with invariant weights just permutes the terms, leaving the
+same common factor. The sum therefore descends. On the endpoints
+$N(G_b)_*=Ng_*$, since the right factor $b$ is common. Sum the
+boundary identities. For a finite orbit use weight one at each point
+and divide by the orbit size over $\QQ$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+A cycle uses finitely many group elements. By (F) one simultaneous
+conjugation puts them in $U$. Inner conjugation preserves homology,
+as follows also by taking a singleton orbit in Lemma~\ref{l:avg}.
+This gives surjectivity.
+
+A cycle in $U$ bounding in $A$ has a finite bounding chain. Choose
+$hU$ fixed by every entry of both chains, and let $\Gamma$ be generated
+by the entries of the cycle. The conjugated cycle already bounds in $U$.
+This expresses the original kernel class as a single difference. Every
+such difference dies in $A$ by inner conjugation. For $c$ from (T),
+put $b=h^{-1}c\in U$. Its orbit under the twisted action is
+$h^{-1}\{\gamma c\gamma^{-1}:\gamma\in\Gamma\}$. Apply
+Lemma~\ref{l:avg}.
+\end{proof}
+
+This extends the single centralizer argument for transitive sets in
+\cite{math}. The finite-orbit statement also follows from rational
+transfer to the centralizer. The prism gives representatives and keeps
+track of the integral multiple.
+
+
+\section{The group of plane maps}\label{s:group}
+
+Work over $k=\kk$. Mark a smooth plane cubic by an abstract elliptic
+curve $E$. Plane changes are generated by complete projective
+identifications and ordinary quadratic transformations at three
+distinct noncollinear points of the current smooth cubic. The resulting
+plane model is again a smooth cubic. Indeed the conics through the
+three points restrict injectively to a complete degree-three system.
+Along a path we keep the abstract identification of $E$. On a return
+to the base plane allow the resulting action on $E$ to be a translation
+or a translated inversion. Let $H$ be the resulting group of plane maps,
+and $I$ its kernel on $E$.
+
+For $\alpha\in I$ the induced map of the normal line at the generic
+point of $E$ is multiplication by a rational function $a_\alpha$.
+Set
+\[
+ A=\{\alpha\in I:\operatorname{div}a_\alpha=0\},\qquad
+ U=\{\alpha\in A:\alpha\text{ is a local isomorphism at }o,\
+                         \alpha(o)=o\}
+\]
+for $o\in\PP^2\setminus E$. The normal multiplier is constant on $A$.
+The group $A$ is normal in $H$, by the chain rule on the normal line.
+A finite-order element of $I$ lies in $A$.
+
+\begin{lemma}\label{l:move}
+Any two points off $E$ can be joined by an element of $A$ which is a
+local isomorphism at the first point. One can use at most six cubic
+involutions.
+\end{lemma}
+
+\begin{proof}
+For a general point $p$ of $E$ use the classical cubic involution
+$\sigma_p$ fixing both residual points on each general line through
+$p$ \cite{blanc}. To check membership in our specified group, take
+$p=[1:0:0]$ and write the cubic as $X^2L+XB+C=0$, where $L,B,C$ are
+binary forms in $Y,Z$ of degrees $1,2,3$. The formula is
+\[
+ [X:Y:Z]\longmapsto
+ [-BX-2C:(2LX+B)Y:(2LX+B)Z].
+\]
+The fibre matrix has trace zero and determinant $4LC-B^2$. The
+involution has multiplicity at least two at $p$ and passes through
+the four residual tangency points $r_i$ with $2r_i=m-p$ in the
+elliptic group law, where $m$ is the sum of a line section.
+These points are distinct, and for $p$ not a flex they differ from
+$p$. They lie on four distinct lines through $p$.
+
+No three of the $r_i$ are collinear. Doubling a putative line sum
+would give $2m=3(m-p)$, making $p$ a flex. Make a quadratic change at
+$p,r_1,r_2$, then another at the transformed pivot and the transforms
+of $r_3,r_4$. The new pivot corresponds to the line $r_1r_2$.
+The ruling by lines at the pivot is unchanged, so the second triple
+is noncollinear. The two unused points avoid the contracted sides.
+
+
+Writing $\ell$ for a line and $e_x$ for a total exceptional class,
+the final line class is $3\ell-2e_p-\sum_i e_{r_i}$. Its complete
+linear system has dimension two, being the pullback of a plane system
+by a birational morphism from the blowup. The displayed three cubic
+coordinates are independent by birationality and lie in that system.
+Thus $\sigma_p\in I$ and hence $\sigma_p\in A$.
+
+Fix $x$ off $E$. For general $p$ the map is a local isomorphism at
+$x$, and $\sigma_p(x)$ is distinct from $x$ on $px$. Indeed the bad
+lines through $x$ tangent to $E$ form a finite set and the only fixed
+points of each general fibre involution are the two residual points.
+Let $C_j$ be the closure of the images of $x$ by $j$ successive such
+involutions, varying their centres in the open subset of $E^j$ where
+the moves are local isomorphisms off $E$. These closures are irreducible
+by rational dependence on the centres. The first is a curve, since a
+constant image other than $x$ is impossible on varying lines.
+
+If $C_j$ and $C_{j+1}$ are curves, for general $p$ the strict image
+of $C_j$ under $\sigma_p$ equals $C_{j+1}$. In fact none of the five
+base points meets $C_j$ for general $p$, since $C_j\cap E$ is finite
+and every fixed $r_i$ determines $p$. Intersecting with the line
+class above gives $\deg C_{j+1}=3\deg C_j$. The same positive
+intersection excludes contraction. If $C_1,C_2,C_3$ were all curves,
+$C_1\subseteq C_3$ by using two identical final involutions. This
+contradicts the degrees. Hence in at most three steps the set of
+attainable points contains a dense open, by constructibility. For
+two initial points intersect their opens and reverse the second path.
+\end{proof}
+
+\section{A common fixed coset}
+
+\begin{prop}\label{p:fixed}
+Every finite subset of $A$ fixes a coset of $U$. A common fixed
+point can be chosen over a general point of $E$ after two blowups.
+\end{prop}
+
+\begin{proof}
+Choose $p\in E$ where each prescribed map and its inverse are regular
+local isomorphisms. Blow up $p$, then the point of the strict curve
+on the exceptional divisor. Let $z$ be the intersection of the two
+exceptional curves on the resulting surface. This point lies off the
+strict transform of $E$. All the prescribed maps fix $z$ as local
+isomorphisms. More precisely write $(t,w)$ at $p$ with $E=(w=0)$.
+With units $a,c$ and regular $b$, each map has the form
+$t'=at+bw$, $w'=cw$, where $a(p)=1$. At $z$ use $t=uv$, $w=u^2v$.
+Then
+\[
+                 u'=\frac{uc}{a+bu},\qquad
+                 v'=\frac{v(a+bu)^2}{c}.
+\]
+In particular a map with normal multiplier one has identity
+derivative at $z$.
+
+
+We explain why this point represents a coset of the prescribed
+subgroup. Choose a quadratic change at $p$ and two general further
+points of $E$. After the first blowup it is a local isomorphism at
+the second centre. The two sides at $p$ can avoid the tangent direction,
+and the opposite side misses $p$. The first exceptional curve becomes
+a line transverse to the cubic at the image of the second centre.
+Use that image and two more general points for a second quadratic
+change. Its two sides there avoid the direction of this transverse
+line, so after the blowup it is a local isomorphism at $z$ with image
+off the cubic. Both changes may simultaneously be chosen to avoid
+$o$ and its image on all contracted sides. Each avoidance excludes a
+proper closed condition on the two auxiliary points.
+
+Identify the final plane with the base plane by a projectivity inducing
+a translation on $E$. This is possible since line bundles of degree
+three differ by a translation pullback, using surjectivity of
+multiplication by three. We have constructed $\beta\in H$ locally
+identifying both $o$ and the point $z$ on the twofold blowup with
+off-curve points in the final plane. By Lemma~\ref{l:move} choose
+$\alpha\in A$ carrying the first image to the second locally.
+Then $h=\beta^{-1}\alpha\beta\in A$ lifts to a local isomorphism from
+$o$ to $z$. Consequently conjugation by $h^{-1}$ takes every
+prescribed map into $U$. This argument uses a lift at $z$, with no
+assumption that a contraction is a local isomorphism in the original
+plane.
+\end{proof}
+
+\section{A pencil with two incompatible derivatives}\label{s:pencil}
+
+\begin{thm}\label{t:failure}
+Over $\kk$ take the smooth plane cubic
+\[
+             E:\quad Y^2 Z=X^3-X Z^2
+\]
+and the point $o=[-8:24:0]$. There is $g\in U$ of plane degree $37$
+and $h\in A$ with $h^{-1}g h\in U$ such that
+\[
+        \operatorname{Spec}(D_o g)=\{4,1/4\},\qquad
+                  D_o(h^{-1}g h)=1 .
+\]
+Thus (T) fails, already for an infinite cyclic subgroup. By
+Lemma~\ref{l:move} the same failure holds for every choice of off-curve
+centre for this cubic.
+\end{thm}
+
+\subsection{The nine points}
+
+Take the rational cubic $N$ parametrized by
+\[
+            [X:Y:Z]=[t(t-3)(3t+1):24+t-t^3:t-t^3].
+\]
+This is the image of $[t^2-1:t(t^2-1):1]$ under the matrix
+\[
+                   \begin{pmatrix}-8&3&-8\\0&-1&24\\0&-1&0\end{pmatrix}
+\]
+of determinant $-192$. The original cubic has affine equation
+$y^2=x^2(x+1)$. The two preimages of its node are $t=\pm1$,
+giving $o$ on $N$. The points at $t=0,3$ give respectively the origin
+$O=[0:1:0]$ and $T=[0:0:1]$ of order two on $E$ (with $O$ as identity).
+
+
+Substitution into $Y^2Z-X^3+XZ^2$ gives $t(t-3)R(t)$, where
+\[
+ R=-25t^7+133t^6-102t^5-162t^4+15t^3+157t^2-80t-192.
+\]
+There are seven distinct remaining roots, disjoint from $0,3,1,-1$.
+Indeed $R$ is irreducible modulo $23$, and modulo $29$ it is
+\[
+             4(t^2-9t+5)(t^5+6t^4+9t^3-4t^2-12t+2)
+\]
+with both factors irreducible. These small calculations can be checked
+by reducing $t^{p^j}-t$ modulo each polynomial and taking gcds for
+$1\le j\le\lfloor\deg/2\rfloor$ as in the accompanying script. The
+substituted polynomial has degree nine. Hence all intersections are
+simple and none is at $t=\infty$.
+
+The Galois group on the seven points is $S_7$. Frobenius at the two
+primes gives cycle types $(7)$ and $(2,5)$, the latter giving a
+transposition on taking the fifth power. Conjugating this transposition
+by powers of a seven-cycle gives the swaps of a connected graph.
+There is no collinear triple of the nine points. Otherwise fix two
+entries and permute a third from the seven roots through at least five
+possibilities, contrary to intersection with $E$.
+
+Let $B$ be the blowup of the nine points. The pencil $\pi$ spanned by
+$E$ and $N$ is base-point free on $B$, and its fibres are irreducible
+and reduced. A reducible or nonreduced plane cubic would contain a
+line. Its intersection with $E$ would contribute three of the nine
+simple base points. No exceptional component occurs because the two
+generating cubics intersect transversely at every base point.
+
+\subsection{Two involutions in the allowed group}
+
+For a base point $P$ let $\lambda_P$ be the ruling by lines from $P$.
+The morphism
+\[
+             (\pi,\lambda_P):B\longrightarrow\PP^1\times\PP^1
+\]
+is finite of degree two. Each irreducible fibre of $\pi$ has degree
+two under $\lambda_P$, so the map is proper with finite fibres.
+The quadratic function field extension gives a deck involution $j_P$
+on $B$ by normality. On each smooth general cubic it exchanges the
+two residual points. The same description holds on $E$ and $N$.
+For example at the generic point of either reduced fibre there is
+one prime and the residue degree is two, so the deck involution induces
+its nontrivial automorphism.
+
+We verify that $j_P$ uses only ordinary quadratic changes, a requirement
+on the group in this question. The involution fixes the class
+$r=\ell-e_P$. It exchanges each of the other eight exceptional sections
+$e_Q$ with the line of class $r-e_Q$. Indeed these are the two
+components above the line $PQ$ in the ruling, each mapping with degree
+one to the pencil.
+
+
+Pair the eight indices different from $P$ arbitrarily. For each
+pair $i,j$ make one quadratic change at the current pivot and that
+pair, continuing with the pivot opposite the old one. For example
+the first change replaces the line and pivot classes by
+\[
+        2\ell-e_P-e_i-e_j,\qquad \ell-e_i-e_j .
+\]
+It retains $r$ and replaces the pair of exceptional classes by
+$r-e_i,r-e_j$ up to order. Each intermediate model is again an
+ordinary nine-point blowup, since the unused points miss the sides.
+The new nine points are on the smooth image of $E$. Three collinear
+ones would give a vertical curve of square $-2$ on $B$, impossible
+since every fibre is irreducible of square zero. To justify the count,
+any line through three points already meets the smooth cubic in
+exactly those three points.
+
+At the end the ruling and the set of eight exchanged sections determine
+the new line class uniquely. In fact
+$-K_B=2\ell+r-\sum_{Q\ne P}e_Q$ in each of these frames. Thus the
+line class equals the pullback under $j_P$ and is
+\[
+                    5\ell-4e_P-\sum_{Q\ne P}e_Q .
+\]
+The two complete plane maps differ by projectivity. Since on $E$
+the action of $j_P$ is $x\mapsto -P-x$, this proves $j_P\in H$.
+The formulas also permit a direct check of the degrees. In the
+lattice put $F=-K_B$. The involution $j_P^*$ fixes
+$r=\ell-e_P$ and $F$, and carries $e_Q$ to $r-e_Q$ for $Q\ne P$.
+Applying these rules to $(j_T^*j_O^*)^2\ell$ gives line coefficient
+$37$, as recorded in \texttt{pencil.py}.
+
+\subsection{The derivatives}
+
+Set $g=(j_Oj_T)^2$. The restriction of $j_Oj_T$ to $E$ is translation
+by $T-O$. Its square fixes $E$ pointwise. Since the pencil parameter
+is preserved, at the generic point of its smooth fibre $E$ the normal
+multiplier of $g$ is one. Hence $g\in A$. It fixes the unique singular
+point of $N$ and acts regularly there with regular inverse, since
+$o$ is off the base locus. Thus $g\in U$.
+
+Put $u=(t-1)/(t+1)$ on the normalization of $N$. The product of the
+three $u$-values on a general line is one. Indeed its equation in $t$
+has the same value at $1$ and $-1$. Consequently $j_P$ on $N$ has
+the formula $u\mapsto 1/(u(P)u)$. As $u(O)=-1$ and $u(T)=1/2$,
+$g$ acts by $u\mapsto u/4$. The two tangent lines at the ordinary
+node are independent, with multipliers $1/4$ and $4$.
+
+Apply Proposition~\ref{p:fixed} to $g$ to obtain $h$ carrying $o$
+locally to $z$. The formula at $z$ gives $D_o(h^{-1}g h)=1$. If
+$c=hb$, $b\in U$, commuted with a positive power $g^n$, we would have
+\[
+                (h^{-1}g h)^n=b g^n b^{-1}.
+\]
+Applying the derivative representation of $U$ is impossible. The
+right side has eigenvalues $4^n,4^{-n}$. Thus the action of
+$\langle g\rangle$ on $hU$ by conjugation has no finite orbit.
+This proves Theorem~\ref{t:failure}.\hfill$\square$
+
+
+\section{Implications for the elliptic comparison}
+
+We make precise the limitation of the example. Write
+$L_b=\ker(H_b(U)\to H_b(A))$ and
+$J=\ker(\QQ[A/U]\to\QQ)$ for the augmentation kernel.
+By (F), the long exact sequence and Shapiro's lemma give
+\[
+                          H_b(A;J)\simeq L_b
+                       \quad \text{for all } b\ge0 .
+\]
+In particular $L_0=0$. Suppose a larger group $H$ has normal
+subgroup $A$, contains a subgroup $G$ with $H=AG$ and
+$A\cap G=U$, and acts on $H/G=A/U$ by left multiplication.
+For a rational character $\chi$ trivial on $A$, set $C=H/A$.
+The homology spectral sequence for the extension, with coefficients
+$J\otimes\chi$, shows that $H_4(H,G;\chi)$ has a filtration whose
+factors are subquotients of
+\[
+              (L_3\otimes\chi)_C,\qquad H_1(C;L_2\otimes\chi),
+                     \qquad H_2(C;L_1\otimes\chi).
+\]
+Here the augmentation sequence gives the relative group in the form
+$H_3(H;J\otimes\chi)$, by the induced-module model for the map from
+$G$ to $H$. This is the reduction used for the marked plane comparison
+in the accompanying research project.
+
+Theorem~\ref{t:failure} obstructs using (T) to discard these three
+terms simultaneously. It gives no nonzero class in any of them.
+Indeed the source $\langle g\rangle$ of the displayed comparison
+has no rational homology in degrees two and three. Even in degree one,
+the two induced classes could coincide in the abelianization of $U$.
+The problem asks only for the image of the relevant relative classes
+after forgetting marks. Neither the injectivity question for $U$ nor
+the Beilinson--Soul\'e conjecture is decided here.
+
+\section{What the finite tests measure}
+
+The companion calculation replaces genuine points by the following
+finite sets. For $4\le n\le7$ take the orbit of $e_1$ in the blowup
+lattice under permutations and reflection in $\ell-e_1-e_2-e_3$.
+A candidate is a subset with positive pairwise intersections. Write
+$W$ for this finite reflection group. For two candidates $P,Q$ in
+one orbit let
+\[
+          K=\Stab_W(P)\cap\Stab_W(Q),\qquad
+          T_{P,Q}=\{w\in W:wP=Q\}.
+\]
+The least index of a subgroup of $K$ centralizing a transporter is
+the smallest $K$-orbit size on $T_{P,Q}$. The image of augmentation on
+$\Z[T_{P,Q}]^K$ is generated by the gcd of these sizes, since the
+orbit sums are an integral basis. The two integers agree for every
+pair here. For the empty candidate the identity suffices.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Least index & Pair orbits & Ordered pairs\\
+\midrule
+1 & 59 & 6,223,080\\
+2 & 20 & 946,260\\
+4 & 5 & 53,460\\
+8 & 4 & 123,120\\
+\midrule
+Total & 88 & 7,345,920\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script \texttt{transporters.py} enumerates all $4,282$ candidates
+and the orbits of simultaneous conjugation on the transporters.
+For every nonempty candidate it checks the stabilizer order against
+the orbit of the line class times $n!$, divided by the candidate orbit
+size. The stabilizer of the line class permutes the exceptional basis,
+as it preserves the canonical class and the negative integral form
+orthogonal to $\ell$. All permutations occur. The companion
+\texttt{degrees.py} verifies the Smith factors and rational equations
+for augmentation using RE2 \cite{re2}.
+
+These checks measure the denominators for finite lattices. Theorem
+\ref{t:failure} explains why their success cannot imply (T) for plane
+maps. Even the integral obstruction here concerns invariant transporters,
+which is stronger than an obstruction on homology.
+
+\head{Verification.}
+The accompanying Lean files \texttt{Transport}, \texttt{Pointed} and
+\texttt{Obstruction} prove the rational prism formula, the injectivity
+and surjectivity implications and the abstract criterion for failure
+using a group representation. The implementation uses the homogeneous
+chain model in \cite{bar}. The geometry and the spectral sequence
+argument are on paper. The standard-library Python script
+\texttt{pencil.py} verifies the coordinate identities, polynomial
+certificates and Picard lattice computations in \S\ref{s:pencil}.
+
+\begin{thebibliography}{9}
+\bibitem{blanc}
+J. Blanc, \emph{On the inertia group of elliptic curves in the Cremona
+group of the plane}, \href{https://arxiv.org/abs/math/0703804}{arXiv:math/0703804},
+especially the definition preceding Theorem 6.
+\bibitem{math}
+\emph{TransitiveCanonical}, lines 92--108,
+\href{https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/GroupTheory/SimpleAmenable/Homology/TransitiveCanonical.lean#L92-L108}{HMarcusWH/math, revision 0364b3e0}.
+\bibitem{bar}
+\emph{RegImage.Slat.Homology},
+\href{https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Homology.lean#L166-L269}{HMarcusWH/math, revision 0364b3e0}.
+\bibitem{re2}
+\emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+sparse LP 86 900 status optimal
+J07 31 450 signed support 6 pending ['remaining_support_exclusions']
+J07 31 450 signed support 6 pending ['remaining_support_exclusions']
+J07 26 450 signed support 6 pending ['remaining_support_exclusions']
+J07 6 12 signed support 6 pending ['remaining_support_exclusions']
+J07 cut projection {'excluded_through': 5, 'eligible': [1, 5, 10, 10, 5], 'span_exceptions': [0, 0, 0, 0, 0], 'subsets_checked': 31}
+rejected label signed basis substitution
+rejected lower_count size 3 has 10 eligible subsets
+rejected primal LP certificate: the primal point is infeasible

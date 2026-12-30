@@ -1,0 +1,136 @@
+{
+  "goal": {
+    "complex": {
+      "d": [
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "2",
+          "-1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "degrees": [
+        -16,
+        -16,
+        -16,
+        -15,
+        -15
+      ],
+      "grading": "cochain"
+    },
+    "filtration": [
+      -16,
+      -16,
+      -16,
+      -14,
+      -1
+    ],
+    "format": "encabulator/solver-goal-v1",
+    "kind": "spectral.page",
+    "map": [
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "method": "filtered_lifts",
+    "page": 15,
+    "ring": "Q",
+    "target": {
+      "complex": {
+        "d": [
+          [
+            "0",
+            "0",
+            "-3"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "degrees": [
+          -16,
+          -16,
+          -15
+        ],
+        "grading": "cochain"
+      },
+      "filtration": [
+        -16,
+        -16,
+        -1
+      ]
+    }
+  },
+  "limits": {
+    "construct_work": 100000000,
+    "max_attempts": 1,
+    "max_bits": 1024,
+    "replay_work": 100000000
+  },
+  "mode": "auto",
+  "objective": {
+    "allowed_assumptions": [],
+    "conclusion": {
+      "type": "filtered_lifts"
+    },
+    "scope": "finite_complex"
+  }
+}

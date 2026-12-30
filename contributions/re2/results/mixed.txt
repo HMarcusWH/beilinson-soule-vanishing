@@ -1,0 +1,5 @@
+{'control': {'inside': 20, 'outside': 140, 'columns': 15, 'rank_W': 19, 'rank_A': 15, 'rank_out': 14, 'wanted': 1, 'covered': 1, 'missing': 0}, 'panel': {'inside': 160, 'outside': 0, 'columns': 15, 'rank_W': 145, 'rank_A': 15, 'rank_out': 0, 'wanted': 15, 'covered': 15, 'missing': 0}}
+omitted_top {'columns': 85, 'inside': 80, 'outside': 370, 'rank': 85, 'exterior_rank': 85, 'covered': 0} dual 7
+held_out {'columns': 86, 'inside': 80, 'outside': 370, 'rank': 86, 'exterior_rank': 85, 'covered': 1} primal 31
+restored {'columns': 91, 'inside': 80, 'outside': 380, 'rank': 90, 'exterior_rank': 89, 'covered': 1} primal 31
+replay ok

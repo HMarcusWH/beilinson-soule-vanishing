@@ -1,0 +1,7 @@
+240 reorderings 30 matched pairs of triples 180 distinct slots
+disjoint pairs of matchings 60 marginal ranks [[1, 18, 13], [2, 36, 31], [3, 54, 49], [5, 90, 85], [8, 144, 139], [13, 234, 229]]
+Split-algebra check 13 370 345
+Split-algebra check 16 373 343
+Split-algebra check 19 386 363
+Split-algebra check 23 443 408
+46 certificates, each including a negative control

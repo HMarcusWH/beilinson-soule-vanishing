@@ -1,0 +1,41 @@
+# Lean and computational projects
+
+The projects are independent Lake roots. Some carry the same module names and different snapshots. Use a single root at a time. Each links to its own statement, dependencies and check commands. The number in the last column counts explicit axiom queries in the named audit file. Repeated statements occur in several projects. These numbers must not be added as a count of distinct results.
+
+[Machine-readable list](../tools/lean-projects.csv) · [Reading guide](../papers/README.md) · [Reproduction guide](../REPRODUCING.md)
+
+| Project | Entry point | Axiom queries |
+| --- | --- | ---: |
+| [foundation](../foundation/README.md) | [BeilinsonSoule.lean](../foundation/source/lean/BeilinsonSoule.lean) | see guide |
+| [lean-k-theory](../projects/lean-k-theory/README.md) | [WeightProof.lean](../projects/lean-k-theory/WeightProof.lean) | see guide |
+| [cubic-bound](../projects/cubic-bound/README.md) | [CubicAudit.lean](../projects/cubic-bound/lean/CubicAudit.lean) | 67 |
+| [fifty-six](../projects/fifty-six/README.md) | [IncidenceAudit.lean](../projects/fifty-six/lean/IncidenceAudit.lean) | 29 |
+| [height-obstruction](../projects/height-obstruction/README.md) | [HeightAudit.lean](../projects/height-obstruction/lean/HeightAudit.lean) | 128 |
+| [lean-incidence](../projects/lean-incidence/README.md) | [BeilinsonSoule.lean](../projects/lean-incidence/lean/BeilinsonSoule.lean) | see guide |
+| [loop-gluing](../projects/loop-gluing/README.md) | [LoopAudit.lean](../projects/loop-gluing/lean/LoopAudit.lean) | 90 |
+| [norm-one-symbols](../projects/norm-one-symbols/README.md) | [NormAudit.lean](../projects/norm-one-symbols/lean/NormAudit.lean) | 87 |
+| [one-correspondence](../projects/one-correspondence/README.md) | [HeckeAudit.lean](../projects/one-correspondence/lean/HeckeAudit.lean) | 76 |
+| [paired-configurations](../projects/paired-configurations/README.md) | [PentadAudit.lean](../projects/paired-configurations/lean/PentadAudit.lean) | 83 |
+| [polynomial-flags](../projects/polynomial-flags/README.md) | [ProductAudit.lean](../projects/polynomial-flags/lean/ProductAudit.lean) | 46 |
+| [six-tuples](../projects/six-tuples/README.md) | [SixAudit.lean](../projects/six-tuples/lean/SixAudit.lean) | 86 |
+| [structural-replay](../projects/structural-replay/README.md) | [TransferAudit.lean](../projects/structural-replay/lean/TransferAudit.lean) | 47 |
+| [structural-replay-ii](../projects/structural-replay-ii/README.md) | [SourceAudit.lean](../projects/structural-replay-ii/lean/SourceAudit.lean) | 67 |
+| [structural-replay-iii](../projects/structural-replay-iii/README.md) | [GridAudit.lean](../projects/structural-replay-iii/lean/GridAudit.lean) | 101 |
+| [symplectic-flags](../projects/symplectic-flags/README.md) | [StarAudit.lean](../projects/symplectic-flags/lean/StarAudit.lean) | 27 |
+| [two-completions](../projects/two-completions/README.md) | [ExchangeAudit.lean](../projects/two-completions/lean/ExchangeAudit.lean) | 70 |
+| [binary-pencils](../ongoing/binary-pencils/README.md) | [PencilAudit.lean](../ongoing/binary-pencils/lean/PencilAudit.lean) | 41 |
+
+## Which entry should I use?
+
+* For the original campaigns and mixed lifts, start at [foundation/source](../foundation/source/README.md). The [standalone incidence release](lean-incidence/README.md) is a smaller snapshot. The full foundation includes additional files.
+* For the rational all-fields statement, start at [WeightProof](lean-k-theory/README.md). The universal proposition is defined. The paper explains the external comparison with Quillen K-theory.
+* For the latest relation bound, start at [Fifty-six](fifty-six/README.md). For the geometric route see [Loop gluing](loop-gluing/README.md).
+* The [binary pencil project](../ongoing/binary-pencils/README.md) is a separate investigation of higher weights.
+
+## Computation-only packages
+
+* [Boundary certificate](boundary-certificate/README.md) checks the explicit ordered lift on 1,440 configurations.
+* [Exterior relations](exterior-relations/README.md) contains exact search data and a paper.
+* The three [structural transfer](../notes/Structural-transfers.md), [second pass](../notes/Structural-transfers-II.md) and [third pass](../notes/Structural-transfers-III.md) notes identify techniques and the hypotheses needed to apply them. Each has a corresponding Lean and replay package in the table.
+
+The standalone Lean files supplied with the [RE2 brief](../contributions/re2/README.md) and [transfer map](../contributions/transfer/BS-Transfer-Map.md) use the instructions in those directories. They are outside the 18 Lake roots.

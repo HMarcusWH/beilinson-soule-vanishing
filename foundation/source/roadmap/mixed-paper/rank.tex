@@ -1,0 +1,169 @@
+\section{Moving the whole cycle to independent triples}\label{sec:rank}
+
+Here we work with arbitrary mixed support. The argument will also be used over a field with independent parameters. It uses rank on the entries of a complete triple. In particular there is no hypothesis on marked lifts.
+
+Put $V=E(k)\otimes_{\Z}\QQ$. Fix a finite-dimensional subspace $B$ of $V$. Translate the common sum of an ordered triple to zero. Write $r(T)$ for the dimension in $V/B$ spanned by the nine entries. The choice of translation makes no difference since the ambiguity is torsion. Each row has sum zero, so $0\le r(T)\le6$.
+
+\begin{thm}\label{thm:rank}
+Every $b\in\K$ has a representative modulo $R_5$ supported on triples of rank six modulo $B$. In particular $B$ may contain all original points. The number of quartics for this move is bounded by an absolute constant times the number of input triples.
+\end{thm}
+
+We give the proof in several steps. A second version uses the same $E$ over an algebraically closed extension $\Omega$ of $k$ of infinite transcendence degree. In that case take $B=E(k)\otimes\QQ$ inside $E(\Omega)\otimes\QQ$. A fresh point can always be chosen generic over the finitely generated extension carrying the data already in use.
+
+\subsection{Independence of two residual differences}
+
+For a pencil $P$ put $C_P(t)=[y_P]+[z_P]$ and $D_P(t)=y_P-z_P$. An ordering is used only up to the sign of the difference.
+
+\begin{lemma}\label{lem:fresh}
+Given finitely many pencils and a finite enlargement of the old span, choose one $t$ outside any prescribed finite set. It can be chosen so that $t,D_P(t)$ are independent modulo that span for every $P$, and
+\[
+                        t,\ D_P(t),\ D_Q(t)
+\]
+are independent there for every two different pencils of which at least one is noncyclic. In the extension version one uses a generic $t$ and includes the constant subspace in the old span.
+\end{lemma}
+
+\begin{proof}
+A noncyclic pencil has monodromy $S_3$. Thus the residual ordering is a connected double cover of $E$. Use smooth projective models. Its difference map is nonconstant, since a constant difference would give a translation preserving the pencil. Its degree is six by the calculation of Lemma~\ref{lem:meet}. Different quadratic characters distinguish differences by sign on a common cover. It remains to compare two maps on the \emph{same} double cover.
+
+Proportionality modulo constant maps would give equality up to sign modulo constants, by equality of the degrees and $\deg [a]=a^2$. After interchanging one ordering, the sums $y_P+z_P=m_P-t$ show that $y_Q-y_P$ and $z_Q-z_P$ are both constant. The covering involution makes these constants equal, say to $h$. Then $\Gamma_Q=\Gamma_P+(0,h)$. By symmetry of the two projections also $\Gamma_Q=\Gamma_P+(h,0)$. Thus $(h,-h)$ preserves $\Gamma_P$. In a general fibre over $t$ the residual sum after that translation is $m_P-(t-h)-2h=m_P-t-h$. This forces $h=0$. The residual correspondence determines the pencil, contrary to the choice of $P,Q$.
+
+For a cyclic pencil choose a fixed point of a generator as origin. Its nontrivial linear part $\zeta$ has order three, and $D_P(t)=(\zeta-\zeta^2)t$ up to sign and a constant. The two endomorphisms $1,\zeta-\zeta^2$ are rationally independent. A noncyclic difference is anti-invariant over $t$. These observations prove the generic assertions, since any relation over the old span would be an identity modulo constants on the parameter curve.
+
+For algebraic points we include the specialization argument of \cite[Residual grades, \S4]{repo}. Take a number field of definition of all data, including the identifications of coincident covers, the constants and points spanning the old subspace. By Hilbert irreducibility \cite[\S\S3.3--3.4]{Serre} take rational values of $E/\{\pm1\}$ with irreducible fibres on $E$, on each residual cover and on each normalized fibre product for two different quadratic characters. The latter covers are geometrically irreducible because the two quadratic extensions are distinct. These are finitely many maps of degrees two, four and eight. Work on their common unramified open. These values have unbounded height by Northcott's theorem.
+
+On any one residual cover the height pairing of a pair of difference maps after specialization, divided by a degree-one height tending to infinity, converges to the polarization of degree. This follows by applying \cite[Thm.~9.3]{Silverman} to each map and their sum in the constant family. The limiting degree form is positive definite on an independent pair. Indeed, after embedding in $\mathbb C$, degree is the normalized squared norm of the pullback of a nonzero invariant differential. Its polarization has rational entries, so a singular Gram matrix would give a rational dependence modulo constants. All our pairs therefore remain independent at sufficiently large heights. A single difference remains nontorsion by the same argument. The distinct sign characters over the field of $t$ remain distinct by irreducibility of the product fibres. Averaging against the characters separates their contributions from each other and from the fixed points. Finally $t$ is nontorsion of degree two with conjugate $-t$. The same conjugation negates $\zeta t$ when needed. A nonzero endomorphism has finite kernel. This gives the asserted independence modulo the old span.
+\end{proof}
+
+We may ignore a switch with both pencils cyclic in a difference of signed triples. For completeness, choose generators with the same linear part $\zeta$. A common residual pair $x,y$ must be traversed in opposite directions, since otherwise the generators agree. A double point would also force agreement. Write
+\[
+                  y=\zeta x+\alpha,\qquad x=\zeta y+\beta .
+\]
+The three disjoint residual pairs therefore differ by the three translations in $\ker(1-\zeta)$, since $1+\zeta$ is a unit. The two completing marks for the first pair sum to $x+y$ by the switch formula. Reflection about this sum exchanges the completions and interchanges the other two rows. The two signs cancel. This is the cyclic exception in \cite[Fibre energy, \S2]{repo}.
+
+\subsection{The nine other switches}\label{sec:tests}
+
+A centred array is specified by six entries, two per row. In these coordinates write $x_i$ for the selected entry, $d_i$ for the difference of the other two entries and $S=x_1+x_2+x_3$. Temporarily number the rows $1,2,3$. Switching keeps the $d_i$ and sends $x_i$ to $x_i-2S/3$. In particular it preserves the rank of the whole triple.
+
+Orient a nontrivial switch by its source minus target. Append the fibre through $t$ at both ends, marked at $t$. Lemma~\ref{lem:four} gives a pentad with the three old pairs and $C_P(t),C_Q(t)$, where $P,Q$ are the end pencils. Indeed with uncentred sums $m,n$ the total is $m+n-t$. Exclude the finitely many inadmissible choices. In the quartic oriented by this edge, the nine other edges are precisely the other three-subsets of the five pairs. For $r=r(T)$ their ranks are as follows.
+\begin{enumerate}
+\item Six edges retain two old pairs. At one of the two old pencils they replace one complete row by the fibre through $t$. Their rank is two plus the rank of the retained two rows. Call the omitted row \emph{active} when this is $r$.
+\item Three edges retain only the $i$th old pair. Their rank is
+\begin{equation}\label{eq:cross}
+             3+\rank(d_i,S,x_j-x_k),\qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+Call equality with $r$ a tie for this test.
+\end{enumerate}
+In the first case use Lemma~\ref{lem:fresh} for one pencil. For the second set $m=0$ so $n=-S$. The three pair sums are $-x_i,-t,-S-t$. The differences within pairs are $d_i,D_P(t),D_Q(t)$. The pair sums modulo common shift supply $t-x_i,S$. The two completion parameters differ up to sign by $x_j-x_k$. These six coordinates recover the centred entries, since the sum of the completion parameters equals the sum of the pair sums. Apply Lemma~\ref{lem:fresh} for the two pencils. Both formulas show that rank never decreases.
+
+Here is a finite calculation that will be useful twice. Let $L=\QQ^6$ be the space of scalar assignments to a centred array. For each vertex of the forty-vertex graph, the kernel of retaining two rows defines a plane $A\subset L$. For an edge and each $i$, the kernel of the three forms in \eqref{eq:cross} is a three-space $C\subset L$. Coordinates are always transported to the initial chart. Reversing the edge preserves the three tests as a set. For the actual tuple let $W\subset L$ consist of its scalar evaluations by all linear functionals on $V/B$. Its dimension is $r$. A row is active exactly when $A\subset W$, by the rank formula for projection. Likewise the other tie means $C\subset W$.
+
+\begin{lemma}[Finite calculation]\label{lem:flats}
+For a proper subspace $W\subset L$ put $W_0$ equal to the sum of all the indicated $A,C$ contained in $W$. Call a vertex free if it has no active row. Retain edges with no tie of type \eqref{eq:cross}. If there are free vertices, the graph on them is connected and every other vertex has at least eighteen retained edges to free vertices. Otherwise $W=W_0$ is a hyperplane. In every chart it is given by equality of two entries in different rows, unique as an unordered pair. The edges whose marks avoid both entries at their source are retained, are reversible with the same restriction, and give a connected graph on all forty vertices.
+\end{lemma}
+
+\begin{proof}
+The following are exact enumeration details. There are $120$ distinct planes and $270$ distinct three-spaces. Starting at zero, add each of these spaces to each sum obtained so far, discarding the full space and repetitions. Use rational row reduction. The subspaces retained in $W_0$ are precisely those retained in $W$, so the $835$ proper sums suffice. For each, construct the incidence graph with the stated deletions and test connectivity by breadth first search.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+Count & $\dim W_0$ & Free & One & Two & Choices & Edges\\
+\midrule
+1&0&40&0&0&--&540\\
+120&2&39&1&0&27&513\\
+270&3&36&4&0&24&432\\
+45&4&24&16&0&18&108\\
+216&4&30&10&0&18&300\\
+120&4&39&0&1&27&513\\
+27&5&0&40&0&--&240\\
+36&5&30&0&10&18&300\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle columns count vertices by the number of active rows. Choices is the minimum number of retained neighbours in the free set for a vertex outside it when both exist. Edges counts the edges tested for connectivity, using the restricted graph of the statement when the free set is empty. In that case compare the equation of the hyperplane with the $27$ cross-row differences at every vertex, then test both marks on each directed edge. The script \texttt{full\_rank.py} checks the table and the exceptional marking assertions. Its direct mode also checks the enumeration without using symmetries. The rank check on a representative of every line of the table uses the incidence matrix after the consistent sign change of Section~\ref{sec:cube}. The sum of the coordinates is its left null vector. A deliberate change of sign violates that equation.
+\end{proof}
+
+\subsection{Elimination at minimum rank}\label{sec:ordinary}
+
+Work at the smallest rank $r<6$ in the support of $b$. We explain the reduction on orbits with a free vertex. For a triple with an active row choose a switch to a free vertex as in Lemma~\ref{lem:flats}. A trivial switch is impossible here since activity is intrinsic. At the opposite end every replacement has larger rank. All three tests \eqref{eq:cross} also have larger rank. At the starting end precisely the active replacements tie.
+
+An active deletion retains two rows of rank $r-2$. Every term of the input contributing to this same pair has rank at most $r$ and hence exactly $r$. Its deleted row is active as well. In fact the set of linear relations is already entirely supported on the retained rows, so in these coordinates it is identical for all the terms meeting this pair. This recovers the other active rows, and also the type of the orbit in Lemma~\ref{lem:flats}. Thus an active row cannot link the exceptional and ordinary cases. Group the terms by their pencil and list of inactive rows. Bring the active rows to the front with the permutation sign.
+
+Here and below, at one pencil orbit lift the equations to literal equations by averaging over the finite signed stabilizer. Indeed any stabilizing translation fixes the line bundle and is killed by three. Including inversion there are at most eighteen possibilities. For a fixed list use the subgroup preserving the inactive rows as a set, with the permutation signs. Deleting any active row recovers this same block. Averaging gives the ordinary alternating cycle equation on the active lists, including augmentation for lists of length one.
+
+Choose the same fresh $t$ throughout such a block, using Lemma~\ref{lem:fresh} for all the edge pairs. Subtract the oriented quartics extending the chosen switches with the coefficients of the starting triples. At the starting pencil the coefficient of a replacement in the same position is the negative of that of the initial triple, by alternating deletion. The tied replacements therefore sum to zero. This is the ordinary boundary identity for a cone on the active lists. Agreement of the other marks is unnecessary since the entire row through $t$ occurs at this end.
+
+There is also an opposite end for every tied replacement. To check it, place the mark $t$ in the slot of the deleted mark. The two new coordinates are independent over the retained rows, so the space of relations in this chart is exactly the original space of relations. The same marked switch therefore takes the replacement to a free vertex, just as it took the initial triple to a free vertex. These opposite ends are kept. All remaining terms of rank $r$ in these orbits are now free.
+
+The switch equation holds separately at rank $r$ since rank is switch invariant. Express its free part by differences along the connected free graph in each orbit. We recall explicitly the signed specialization argument. Fix one ordered actual array and evaluate the forty formal charts on it, using their consistent signs. Every switch path is obtained in this way, transporting the remaining path whenever rows or slots are reordered or the tuple is translated or inverted. Hence all oriented differences in a signed component can be taken between the resulting forty images, including a difference with the negative of a representative if the component has a negative loop. In that case divide that difference by two as needed. A relation with zero switch image is a sum of these differences, by collecting at a base vertex. If only free coordinates occur, their lifts are free, so the paths can be taken inside the retained free graph. Equivalently one can average over the finite stabilizer of the formal orbit. Each edge difference with nonzero image is replaced by terms of strictly higher rank by the extension above. A difference already zero needs no replacement.
+
+\subsection{The exceptional pair}\label{sec:anchors}
+
+The remaining possibility in Lemma~\ref{lem:flats} has rank five. There is a unique pair of points $r_0,s_0$ in different rows whose images coincide modulo $B$. Here they are actual distinct points. For this subsection write $r,s$ for those points. At every chart the restricted switches keep $r,s$ literally, with no change of order required before normalization. The third row is the unique active row. Put it last, with the row of $r$ first. Work separately for each unordered distinguished pair up to signed translation.
+
+Choose representatives with fixed $r,s$. The switch equation on the block gives a sum of edges $h$ with these two points fixed by the restricted graph of Lemma~\ref{lem:flats}, using the specialization argument above. Write $\delta h$ for its sum of source minus target triples. Average $h$ over the whole stabilizer of $\{r,s\}$, reordering rows as necessary. This group has size at most four, since the linear part and the image of $r$ specify the map. This includes the extra symmetries when $r-s$ has order two. Reflection $j(x)=r+s-x$ followed by interchanging the first two rows has positive sign. The averaged $\delta h$ is the literal averaged input on this block. Its sum at each fixed pair of first two rows is zero. Indeed their rank is three, so every term meeting that deletion is at rank five and has this same distinguished pair. The deletion equation descends and lifts by the same averaging.
+
+\paragraph{Separating the choices of marks.}
+Denote the first two fibres and the two retained pairs by
+\[
+  H=(\{r,x,u\},\{s,j(z),j(v)\}),\quad
+  x+u+z+v=r+3s,\qquad
+  U=\{r,x\},\quad V'=\{s,j(z)\}.
+\]
+Translate once so $r=0$. Hence $s$ has zero image modulo $B$. The four entries $x,u,z,v$ in the quotient have rank three with sole relation that their sum is zero. Call $(x,z)$ a slot. Record an incidence $I(H;x,z)$ at each end of an edge, positive at the source and negative at the target. For $h$ the resulting vector has zero sums at each $H$ and at each slot. It is invariant under transpose by the reflection $j$ above.
+
+We adapt the rectangle argument of \cite[Fibre energy, \S4]{repo}. The independence restriction here requires a smaller set of rectangles. Choose a \emph{single common} $g$ independent modulo the entire span so far. For each used $H$ and each of its four slots $x,z$, take the quadruple
+\[
+                       x,\ z,\ g,\ r+3s-x-z-g
+\]
+in all orders. Any three of these entries are independent modulo $B$. Every corresponding $H$ therefore consists of two disjoint rows with the same sum and determines a pencil. Include the transposes. For fixed $x$, the points $z,v$ determine $H$. Write
+\[
+ D_x(z,v)= I(H;x,z)-I(H;x,v).
+\]
+For each first entry $x$ use one fresh $l_x$ and include the triangles
+\begin{equation}\label{eq:smalltri}
+                 D_x(z,v)+D_x(v,l_x)+D_x(l_x,z)
+\end{equation}
+for the indicated rows of all these quadruples, and their transposes. Only finitely many incidences are involved.
+
+We claim the incidence vector is in their span. Against a functional killing the triangles, average by transpose. Write its values as $F_H(x,z)$. From \eqref{eq:smalltri} they take the form
+\[
+              F_H(x,z)=a_x(z)+b_H(x),\qquad a_x(z)=F(D_x(z,l_x)).
+\]
+By transposition this equals $a_z(x)+b_{H^{\mathsf T}}(z)$. The alternating function $f(x,z)=a_x(z)-a_z(x)$ has zero rectangular difference on each included partition $(x,u;z,v)$. For four entries $x,y,z,v$ put
+\[
+ (A,B',C,D,E',F')=(f(x,y),f(x,z),f(x,v),f(y,z),f(y,v),f(z,v)).
+\]
+The three rectangles give
+\[
+      B'-C-D+E'=0,\quad A-C+D+F'=0,\quad A-B'+E'-F'=0.
+\]
+Thus $A+D=B'$. Applying this to $x,z,g$ gives $f(x,z)=f(x,g)-f(z,g)$ on every original slot. Subtract $f(x,g)$ from $a_x$ and add it to $b_H(x)$. The former values are now symmetric on the original slots. Equality with the transpose makes the latter independent of the choice within $H$. Hence on the old support the functional is a slot function plus a function of $H$, both of which annihilate the incidence vector. Finite rational duality proves the claim.
+
+\paragraph{Realizing the triangles.}
+For \eqref{eq:smalltri} set $p=s(U)$, $a=j(z), b'=j(v), d=j(l_x)$ and $c=s$. In this paragraph $s(U)$ denotes group sum. Set $Z=\{a,b',d,c\}$ and $q=s(Z)-p$. At the pencil determined by
+\[
+                  U+[q-d],\qquad [a]+[b']+[c]
+\]
+take the residual pair $W$ at $p-d$. This point misses the two displayed fibres for a fresh choice, and $s(W)=q$. For $e=d,a,b'$ the three triples
+\[
+             (U+[q-e],\ Z-[e],\ W+[p-e])
+\]
+are connected cyclically by the switches changing the omitted position. Indeed, to omit $e'$ instead of $e$, mark the added entries and $e'$ in the middle row. The increment is $e-e'$. The incidence of the three differences is \eqref{eq:smalltri} up to overall sign, and their triple output is zero. For each $x$ choose $p-d$ by Lemma~\ref{lem:fresh} simultaneously on the finitely many starting pencils. This is allowed since $d=r+s-l_x$. The third row adds two independent directions to the starting pair. Each triple therefore has rank five, retaining the same distinguished points. All needed disjointness and nontriviality conditions follow from independence or exclude finitely many points. Subtract the computed combination from $h$. The resulting edge sum has the same output, and its incidence at every slot and every $H$ is zero individually.
+
+\paragraph{Cancelling both ends.}
+At a slot keep $U,V'$ fixed and write $q'=s(V')$. An incidence amounts to a pencil sum $m$, since these two pairs completed at $m$ recover $H$. Thus the remaining edges form a cycle on the sums $m$. An edge $m,n$ is determined by these endpoints. At $m$ the missing third row is the fibre through $p+q'-n$ with that point marked, by the switch formula. Extend each such edge by the same fresh point $t$ for this slot. The three edges of this quartic retaining both $U,V'$ are the boundary of the triangle on
+\[
+                          m,\quad n,\quad p+q'-t.
+\]
+This follows from the five pair sums, with the signs of double deletion. The two added edges cancel over the cycle as whole differences, including their opposite ends. The other seven edges all have rank six by Lemma~\ref{lem:flats} and \eqref{eq:cross}. Indeed no mark uses $r,s$, only the third row is active, and no tie of the second type occurs. Lemma~\ref{lem:fresh} applies simultaneously to the required end pairs. In this block two cyclic ends are impossible since their three residual pairs would be translates by torsion and the triple would have rank at most two. This completes the exceptional reduction.
+
+\subsection{Termination and cost}
+At each of the six levels eliminate that minimum rank completely, retaining all higher terms. Empty levels cost nothing. All changes to the complete triples are quartics, since the incidence changes have zero triple output. This proves Theorem~\ref{thm:rank}.
+
+For an explicit generous bound let $N$ be the number of input triples at a stage, including the higher ones. Averaging and coning in the ordinary blocks cost at most $18N$ quartics. At most $361N$ terms then require paths of length at most $39$. For the exceptional case the path construction with averaging uses at most $156N$ edge occurrences. Per occurrence there are two ends, each requiring at most $1+4\cdot24$ ordered records before transposition. Two first-entry choices and transposition give fewer than $1000$ triangle columns per occurrence. Each uses three edges, after which one quartic per edge suffices. Thus $A=2\cdot10^6$ bounds the cost per input term at each level, and the next size is at most $(1+20A)N$. For an input of size $N_0$ the total cost is at most
+\[
+                  A N_0\sum_{j=0}^5(1+20A)^j .
+\]
+This counts quartic occurrences, without a bound on the arithmetic complexity of the chosen points.

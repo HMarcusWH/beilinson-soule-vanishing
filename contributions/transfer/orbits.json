@@ -1,0 +1,255 @@
+[
+  {
+    "models": 5,
+    "switches": 10,
+    "pentads": 1,
+    "rank_J": 9,
+    "rank_T": 1,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 4,
+    "r": 0,
+    "partner": false,
+    "patterns": 1,
+    "pair_intersections": []
+  },
+  {
+    "models": 3,
+    "switches": 3,
+    "pentads": 0,
+    "rank_J": 3,
+    "rank_T": 0,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 4,
+    "r": 1,
+    "partner": false,
+    "patterns": 10,
+    "pair_intersections": []
+  },
+  {
+    "models": 1,
+    "switches": 0,
+    "pentads": 0,
+    "rank_J": 0,
+    "rank_T": 0,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 4,
+    "r": 2,
+    "partner": false,
+    "patterns": 15,
+    "pair_intersections": [
+      1
+    ]
+  },
+  {
+    "models": 16,
+    "switches": 80,
+    "pentads": 16,
+    "rank_J": 65,
+    "rank_T": 15,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 5,
+    "r": 0,
+    "partner": false,
+    "patterns": 1,
+    "pair_intersections": []
+  },
+  {
+    "models": 11,
+    "switches": 40,
+    "pentads": 5,
+    "rank_J": 35,
+    "rank_T": 5,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 5,
+    "r": 1,
+    "partner": false,
+    "patterns": 16,
+    "pair_intersections": []
+  },
+  {
+    "models": 6,
+    "switches": 12,
+    "pentads": 0,
+    "rank_J": 12,
+    "rank_T": 0,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 5,
+    "r": 2,
+    "partner": false,
+    "patterns": 40,
+    "pair_intersections": [
+      1
+    ]
+  },
+  {
+    "models": 72,
+    "switches": 720,
+    "pentads": 216,
+    "rank_J": 530,
+    "rank_T": 190,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 6,
+    "r": 0,
+    "partner": false,
+    "patterns": 1,
+    "pair_intersections": []
+  },
+  {
+    "models": 56,
+    "switches": 480,
+    "pentads": 120,
+    "rank_J": 370,
+    "rank_T": 110,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 6,
+    "r": 1,
+    "partner": false,
+    "patterns": 27,
+    "pair_intersections": []
+  },
+  {
+    "models": 40,
+    "switches": 272,
+    "pentads": 48,
+    "rank_J": 225,
+    "rank_T": 47,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 6,
+    "r": 2,
+    "partner": false,
+    "patterns": 135,
+    "pair_intersections": [
+      1
+    ]
+  },
+  {
+    "models": 24,
+    "switches": 96,
+    "pentads": 0,
+    "rank_J": 95,
+    "rank_T": 0,
+    "marked_gap": 1,
+    "unmarked_gap": 0,
+    "nonpentad_support": 96,
+    "unmarked_support": 0,
+    "n": 6,
+    "r": 3,
+    "partner": false,
+    "patterns": 45,
+    "pair_intersections": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "models": 576,
+    "switches": 10080,
+    "pentads": 4032,
+    "rank_J": 6749,
+    "rank_T": 3331,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 7,
+    "r": 0,
+    "partner": false,
+    "patterns": 1,
+    "pair_intersections": []
+  },
+  {
+    "models": 504,
+    "switches": 8280,
+    "pentads": 3096,
+    "rank_J": 5669,
+    "rank_T": 2611,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 7,
+    "r": 1,
+    "partner": false,
+    "patterns": 56,
+    "pair_intersections": []
+  },
+  {
+    "models": 432,
+    "switches": 6560,
+    "pentads": 2240,
+    "rank_J": 4620,
+    "rank_T": 1940,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 7,
+    "r": 2,
+    "partner": false,
+    "patterns": 756,
+    "pair_intersections": [
+      1
+    ]
+  },
+  {
+    "models": 432,
+    "switches": 6480,
+    "pentads": 2160,
+    "rank_J": 4589,
+    "rank_T": 1891,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 7,
+    "r": 2,
+    "partner": true,
+    "patterns": 28,
+    "pair_intersections": [
+      2
+    ]
+  },
+  {
+    "models": 360,
+    "switches": 4920,
+    "pentads": 1464,
+    "rank_J": 3602,
+    "rank_T": 1318,
+    "marked_gap": 0,
+    "unmarked_gap": 0,
+    "n": 7,
+    "r": 3,
+    "partner": false,
+    "patterns": 2520,
+    "pair_intersections": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "models": 288,
+    "switches": 3360,
+    "pentads": 768,
+    "rank_J": 2615,
+    "rank_T": 744,
+    "marked_gap": 1,
+    "unmarked_gap": 0,
+    "nonpentad_support": 96,
+    "unmarked_support": 0,
+    "n": 7,
+    "r": 4,
+    "partner": false,
+    "patterns": 630,
+    "pair_intersections": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+]

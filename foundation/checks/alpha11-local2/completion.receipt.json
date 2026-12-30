@@ -1,0 +1,21 @@
+{
+  "assumptions": [],
+  "conclusion": {
+    "delay": 0,
+    "formal_scope": "source_strong",
+    "head_free": 0,
+    "source_sha256": "e7dc780e64304263cafbee562381979bcd55fd2b3dec2f190d488997bf369d2f",
+    "status": "certified",
+    "strong_convergence": true,
+    "target": "colimit",
+    "torsion": []
+  },
+  "formal": true,
+  "format": "encabulator/composition-check-v1",
+  "objective_met": true,
+  "proof_sha256": "6b8bd9dcb0f7a0b79593be40aa08b7e34aeeed51ec96324613b83ae7baecd723",
+  "request_sha256": "be3363671e39dd63ea344818368903dcf413468d682c2e0e251775e3e183efc8",
+  "rule": "contraction_to_couple_v1",
+  "scope": "original_filtered_complex",
+  "status": "verified"
+}

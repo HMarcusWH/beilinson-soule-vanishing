@@ -1,0 +1,33 @@
+order 4 chart checked for symbolic n=36 lambda
+reference examples 37
+tower-1-0 active [0] [] member False obligations ['theorem_8_2']
+tower-1--1 active [0, 1] [1] member True obligations ['theorem_8_2']
+tower-1-1 active [0, 1] [1] member True obligations ['theorem_8_2']
+tower-1--2 active [0, 1] [1] member False obligations ['theorem_8_2']
+tower-1-2 active [0, 1] [1] member False obligations ['theorem_8_2']
+tower-1-36 active [0, 1] [1] member False obligations ['theorem_8_2']
+tower-1-72 active [0, 1] [1] member False obligations ['theorem_8_2']
+selection 1 8 unique 6
+tower-3-0 active [0] [] member False obligations ['theorem_8_2']
+tower-3--1 active [0, 3] [3] member True obligations ['theorem_8_2']
+tower-3-1 active [0, 3] [3] member True obligations ['theorem_8_2']
+tower-3--2 active [0, 3] [3] member False obligations ['theorem_8_2']
+tower-3-2 active [0, 3] [3] member False obligations ['theorem_8_2']
+tower-3-36 active [0, 3] [3] member False obligations ['theorem_8_2']
+tower-3-72 active [0, 3] [3] member False obligations ['theorem_8_2']
+selection 3 8 unique 6
+tower-5-0 active [0] [] member False obligations ['theorem_8_2']
+tower-5--1 active [0, 5] [5] member True obligations ['theorem_8_2']
+tower-5-1 active [0, 5] [5] member True obligations ['theorem_8_2']
+tower-5--2 active [0, 5] [5] member False obligations ['theorem_8_2']
+tower-5-2 active [0, 5] [5] member False obligations ['theorem_8_2']
+tower-5-36 active [0, 5] [5] member False obligations ['theorem_8_2']
+tower-5-72 active [0, 5] [5] member False obligations ['theorem_8_2']
+selection 5 8 unique 6
+21 towers and three selections, all mutations rejected
+formal original specified_integral_family alteration rejected
+formal reduced specified_integral_family alteration rejected
+formal schur integral_filtered_complex alteration rejected
+formal registered-direct graded_filtered_family alteration rejected
+formal registered-crossing graded_filtered_family alteration rejected
+complete

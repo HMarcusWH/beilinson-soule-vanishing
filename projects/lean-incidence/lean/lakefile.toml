@@ -1,0 +1,38 @@
+name = "BeilinsonSoule"
+defaultTargets = ["BeilinsonSoule", "BSCountermodel"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "BeilinsonSoule"
+
+# The skeleton and countermodel both declare BS.CurveSetting.
+# Keep the latter in an independent root.
+[[lean_lib]]
+name = "BSSkeleton"
+
+[[lean_lib]]
+name = "BSCountermodel"
+
+[[lean_lib]]
+name = "BSLinear"
+
+[[lean_lib]]
+name = "Cone"
+srcDir = "../campaign4"
+
+[[lean_lib]]
+name = "Lift"
+srcDir = "../campaign5"
+
+[[lean_lib]]
+name = "Triangle"
+srcDir = "../campaign6"
+
+[[lean_lib]]
+name = "Campaigns"
+srcDir = ".."
+roots = ["campaign13.Descent", "campaign14.Incidence", "campaign15.Descent", "campaign19.Bridge"]

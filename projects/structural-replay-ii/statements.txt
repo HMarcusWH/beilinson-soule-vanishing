@@ -1,0 +1,935 @@
+theorem BeilinsonSoule.Transport.prism_change :
+  forall {G H : Type 0} (f g k : G → H) (p : G → G) (q : H → H),
+  (forall (a : G), Eq (f (p a)) (q (f a))) → (forall (a : G), Eq (g (p a)) (q (k a))) → (forall (x :
+      OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain G),
+  Eq
+    (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.prism f g)
+      (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.send p) x))
+    (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.send q)
+      (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.prism f k) x))) :=
+  _
+
+theorem BeilinsonSoule.Transport.average_apply :
+  forall {G H : Type 0} [inst._@.Research.Transport.3432842886._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Transport.3432842886._hygCtx._hyg.7 : Group H] {ι : Type 0}
+    [inst._@.Research.Transport.3432842886._hygCtx._hyg.14 : Fintype ι] (f g : MonoidHom G H) (b : ι → H)
+    (w : ι → Rat) (z : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain G),
+  Eq (DFunLike.coe (BeilinsonSoule.Transport.average f g b w) z)
+    (Finset.sum Finset.univ
+      (fun (i : ι) =>
+      HSMul.hSMul (w i)
+        (DFunLike.coe
+          (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.prism (DFunLike.coe f)
+            (Function.comp
+              (fun (x._@.Research.Transport.3432842886._hygCtx._hyg.70 : H) =>
+              HMul.hMul x._@.Research.Transport.3432842886._hygCtx._hyg.70 (b i)) (DFunLike.coe g))) z))) :=
+  _
+
+theorem BeilinsonSoule.Transport.average_degree :
+  forall {G H : Type 0} [inst._@.Research.Transport.2610782185._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Transport.2610782185._hygCtx._hyg.7 : Group H] {d : Nat} {ι : Type 0}
+    [inst._@.Research.Transport.2610782185._hygCtx._hyg.14 : Fintype ι] (f g : MonoidHom G H) (b : ι → H)
+    (w : ι → Rat) {z : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain G},
+  Membership.mem (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Degree G d) z → Membership.mem
+    (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Degree H (HAdd.hAdd d (OfNat.ofNat 1)))
+    (DFunLike.coe (BeilinsonSoule.Transport.average f g b w) z) :=
+  _
+
+theorem BeilinsonSoule.Transport.average_boundary :
+  forall {G H : Type 0} [inst._@.Research.Transport.326721872._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Transport.326721872._hygCtx._hyg.7 : Group H] {ι : Type 0}
+    [inst._@.Research.Transport.326721872._hygCtx._hyg.14 : Fintype ι] (f g : MonoidHom G H) (b : ι → H)
+    (w : ι → Rat) (z : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain G),
+  Eq
+    (DFunLike.coe OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.N
+      (DFunLike.coe OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.raw
+        (DFunLike.coe (BeilinsonSoule.Transport.average f g b w) z)))
+    (HSub.hSub
+      (HSMul.hSMul (Finset.sum Finset.univ (fun (h : ι) => w h))
+        (HSub.hSub
+          (DFunLike.coe OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.N
+            (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.push g) z))
+          (DFunLike.coe OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.N
+            (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.push f) z))))
+      (DFunLike.coe OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.N
+        (DFunLike.coe (BeilinsonSoule.Transport.average f g b w)
+          (DFunLike.coe OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.raw z)))) :=
+  _
+
+theorem BeilinsonSoule.Transport.average_equivariant :
+  forall {G H : Type 0} [inst._@.Research.Transport.1608468628._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Transport.1608468628._hygCtx._hyg.7 : Group H] {ι : Type 0}
+    [inst._@.Research.Transport.1608468628._hygCtx._hyg.14 : Fintype ι] (f g : MonoidHom G H) (b : ι → H)
+    (w : ι → Rat) (e : G → Equiv.Perm ι),
+  (forall (a : G) (i : ι),
+    Eq (HMul.hMul (DFunLike.coe g a) (b i)) (HMul.hMul (b (DFunLike.coe (e a) i)) (DFunLike.coe f a))) →
+  (forall (a : G) (i : ι), Eq (w (DFunLike.coe (e a) i)) (w i)) → (forall (a : G)
+    (z : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain G),
+  Eq
+    (DFunLike.coe (BeilinsonSoule.Transport.average f g b w)
+      (DFunLike.coe
+        (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.send
+          (fun (x._@.Research.Transport.1608468628._hygCtx._hyg.96 : G) =>
+          HMul.hMul x._@.Research.Transport.1608468628._hygCtx._hyg.96 a)) z))
+    (DFunLike.coe
+      (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.send
+        (fun (x._@.Research.Transport.1608468628._hygCtx._hyg.110 : H) =>
+        HMul.hMul x._@.Research.Transport.1608468628._hygCtx._hyg.110 (DFunLike.coe f a)))
+      (DFunLike.coe (BeilinsonSoule.Transport.average f g b w) z))) :=
+  _
+
+theorem BeilinsonSoule.Transport.weighted_transport :
+  forall {G H : Type 0} [inst._@.Research.Transport.2671236946._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Transport.2671236946._hygCtx._hyg.7 : Group H] {ι : Type 0}
+    [inst._@.Research.Transport.2671236946._hygCtx._hyg.14 : Fintype ι] (f g : MonoidHom G H) (b : ι → H)
+    (w : ι → Rat) (e : G → Equiv.Perm ι),
+  (forall (a : G) (i : ι),
+    Eq (HMul.hMul (DFunLike.coe g a) (b i)) (HMul.hMul (b (DFunLike.coe (e a) i)) (DFunLike.coe f a))) →
+  (forall (a : G) (i : ι), Eq (w (DFunLike.coe (e a) i)) (w i)) → Eq (Finset.sum Finset.univ (fun (x : ι) => w x))
+      (OfNat.ofNat 1) →
+  (forall (d : Nat),
+  Eq (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d f)
+    (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d g)) :=
+  _
+
+theorem BeilinsonSoule.Transport.finite_transport :
+  forall {G H : Type 0} [inst._@.Research.Transport.1039944497._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Transport.1039944497._hygCtx._hyg.7 : Group H] {ι : Type 0}
+    [inst._@.Research.Transport.1039944497._hygCtx._hyg.14 : Fintype ι] (f g : MonoidHom G H) (b : ι → H)
+    [inst._@.Research.Transport.1039944497._hygCtx._hyg.35 : Nonempty ι] (e : G → Equiv.Perm ι),
+  (forall (a : G) (i : ι),
+    Eq (HMul.hMul (DFunLike.coe g a) (b i)) (HMul.hMul (b (DFunLike.coe (e a) i)) (DFunLike.coe f a))) →
+  (forall (d : Nat),
+  Eq (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d f)
+    (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d g)) :=
+  _
+
+theorem BeilinsonSoule.Transport.finite_orbit :
+  forall {G H : Type 0} [inst._@.Research.Pointed.513351521._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Pointed.513351521._hygCtx._hyg.7 : Group H] (f g : MonoidHom G H) (b : H),
+  Set.Finite (Set.range (fun (x : G) => HMul.hMul (HMul.hMul (DFunLike.coe g x) b) (Inv.inv (DFunLike.coe f x)))) →
+  (forall (d : Nat),
+  Eq (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d f)
+    (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d g)) :=
+  _
+
+theorem BeilinsonSoule.Transport.finite_orbit_into :
+  forall {G H : Type 0} [inst._@.Research.Pointed.3178504083._hygCtx._hyg.4 : Group G]
+    [inst._@.Research.Pointed.3178504083._hygCtx._hyg.7 : Group H] (U : Subgroup H)
+    (f g : MonoidHom G (Subtype (fun (x : H) => Membership.mem U x))) (h c : H),
+  Membership.mem U (HMul.hMul (Inv.inv h) c) → (forall (a : G),
+    Eq (Subtype.val (DFunLike.coe g a)) (HMul.hMul (HMul.hMul (Inv.inv h) (Subtype.val (DFunLike.coe f a))) h)) →
+  Set.Finite
+      (Set.range
+        (fun (a : G) =>
+        HMul.hMul (HMul.hMul (Subtype.val (DFunLike.coe f a)) c) (Inv.inv (Subtype.val (DFunLike.coe f a))))) →
+  (forall (d : Nat),
+  Eq (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d f)
+    (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d g)) :=
+  _
+
+theorem BeilinsonSoule.Transport.into_push_inj :
+  forall {H : Type 0} [inst._@.Research.Pointed.1046873462._hygCtx._hyg.7 : Group H] (U : Subgroup H),
+  Function.Injective
+    (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.push (Subgroup.subtype U))) :=
+  _
+
+theorem BeilinsonSoule.Transport.lift_chain :
+  forall {H : Type 0} [inst._@.Research.Pointed.3290518383._hygCtx._hyg.7 : Group H] {d : Nat} (U : Subgroup H)
+    {x : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain H},
+  Membership.mem (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Graded H d) x → (forall (a : H),
+    Membership.mem (WeightProof.labels x) a → Membership.mem U a) →
+  Exists
+    (fun (y :
+        OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain
+          (Subtype (fun (x : H) => Membership.mem U x))) =>
+    And
+      (Membership.mem
+        (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Graded (Subtype (fun (x : H) => Membership.mem U x))
+          d) y)
+      (Eq (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.push (Subgroup.subtype U)) y) x)) :=
+  _
+
+theorem BeilinsonSoule.Transport.lift_cycle :
+  forall {H : Type 0} [inst._@.Research.Pointed.1789185595._hygCtx._hyg.7 : Group H] {d : Nat} (U : Subgroup H)
+    (x :
+      Subtype
+        (fun (x : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain H) =>
+        Membership.mem (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Cycle H d) x)),
+  (forall (a : H), Membership.mem (WeightProof.labels (Subtype.val x)) a → Membership.mem U a) → Exists
+    (fun (y :
+        Subtype
+          (fun (x :
+              OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain
+                (Subtype (fun (x : H) => Membership.mem U x))) =>
+          Membership.mem
+            (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Cycle
+              (Subtype (fun (x : H) => Membership.mem U x)) d) x)) =>
+    Eq (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.pushCycle d (Subgroup.subtype U)) y)
+      x) :=
+  _
+
+theorem BeilinsonSoule.Transport.conjugate_apply :
+  forall {H : Type 0} [inst._@.Research.Pointed.1330226309._hygCtx._hyg.7 : Group H] (h x : H),
+  Eq (DFunLike.coe (BeilinsonSoule.Transport.conjugate h) x) (HMul.hMul (HMul.hMul (Inv.inv h) x) h) :=
+  _
+
+theorem BeilinsonSoule.Transport.lift_conjugate :
+  forall {H : Type 0} [inst._@.Research.Pointed.3523641601._hygCtx._hyg.7 : Group H] {d : Nat} (U : Subgroup H) (h : H)
+    {x : OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain H},
+  Membership.mem (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Graded H d) x → (forall (a : H),
+    Membership.mem (WeightProof.labels x) a → Membership.mem U (HMul.hMul (HMul.hMul (Inv.inv h) a) h)) →
+  Exists
+    (fun (y :
+        OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Chain
+          (Subtype (fun (x : H) => Membership.mem U x))) =>
+    And
+      (Membership.mem
+        (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Graded (Subtype (fun (x : H) => Membership.mem U x))
+          d) y)
+      (Eq (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.push (Subgroup.subtype U)) y)
+        (DFunLike.coe
+          (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.push (BeilinsonSoule.Transport.conjugate h))
+          x))) :=
+  _
+
+theorem BeilinsonSoule.Transport.pointed_injective :
+  forall {H : Type 0} [inst._@.Research.Pointed.1957495010._hygCtx._hyg.7 : Group H] (U : Subgroup H),
+  BeilinsonSoule.Transport.CommonFixed U → BeilinsonSoule.Transport.Virtual U → (forall (d : Nat),
+  Function.Injective
+    (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d (Subgroup.subtype U)))) :=
+  _
+
+theorem BeilinsonSoule.Transport.pointed_surjective :
+  forall {H : Type 0} [inst._@.Research.Pointed.1982831604._hygCtx._hyg.7 : Group H] (U : Subgroup H),
+  BeilinsonSoule.Transport.CommonFixed U → (forall (d : Nat),
+  Function.Surjective
+    (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d (Subgroup.subtype U)))) :=
+  _
+
+theorem BeilinsonSoule.Transport.pointed_bijective :
+  forall {H : Type 0} [inst._@.Research.Pointed.3315966224._hygCtx._hyg.7 : Group H] (U : Subgroup H),
+  BeilinsonSoule.Transport.CommonFixed U → BeilinsonSoule.Transport.Virtual U → (forall (d : Nat),
+  Function.Bijective
+    (DFunLike.coe (OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.fwd d (Subgroup.subtype U)))) :=
+  _
+
+theorem BeilinsonSoule.Transport.orbit_infinite :
+  forall {H L : Type 0} [inst._@.Research.Obstruction.774908003._hygCtx._hyg.4 : Group H]
+    [inst._@.Research.Obstruction.774908003._hygCtx._hyg.7 : Group L] (U : Subgroup H)
+    (a b : Subtype (fun (x : H) => Membership.mem U x)) (h : H),
+  Eq (Subtype.val b) (HMul.hMul (HMul.hMul (Inv.inv h) (Subtype.val a)) h) → (forall (D :
+      MonoidHom (Subtype (fun (x : H) => Membership.mem U x)) L),
+  Eq (DFunLike.coe D b) (OfNat.ofNat 1) → Function.Injective (fun (n : Nat) => HPow.hPow (DFunLike.coe D a) n) →
+  (forall (c : H),
+  Membership.mem U (HMul.hMul (Inv.inv h) c) → Function.Injective
+    (fun (n : Nat) =>
+    HMul.hMul (HMul.hMul (HPow.hPow (Subtype.val a) n) c) (Inv.inv (HPow.hPow (Subtype.val a) n))))) :=
+  _
+
+theorem BeilinsonSoule.Transport.virtual_fails :
+  forall {H L : Type 0} [inst._@.Research.Obstruction.2851115602._hygCtx._hyg.4 : Group H]
+    [inst._@.Research.Obstruction.2851115602._hygCtx._hyg.7 : Group L] (U : Subgroup H)
+    (a b : Subtype (fun (x : H) => Membership.mem U x)) (h : H),
+  Eq (Subtype.val b) (HMul.hMul (HMul.hMul (Inv.inv h) (Subtype.val a)) h) → (forall (D :
+      MonoidHom (Subtype (fun (x : H) => Membership.mem U x)) L),
+  Eq (DFunLike.coe D b) (OfNat.ofNat 1) → Function.Injective (fun (n : Nat) => HPow.hPow (DFunLike.coe D a) n) → Not
+    (BeilinsonSoule.Transport.Virtual U)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.range_le :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2762754992._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2762754992._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2762754992._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2762754992._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2762754992._hygCtx._hyg.22 : Module k V]
+    {S : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)} {f : BeilinsonSoule.ProductRanks.Maps k U V},
+  Membership.mem S f → LE.le (LinearMap.range f) (BeilinsonSoule.ProductRanks.output S) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.mem_output :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2177030302._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2177030302._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2177030302._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2177030302._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2177030302._hygCtx._hyg.22 : Module k V]
+    {S : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)} {f : BeilinsonSoule.ProductRanks.Maps k U V},
+  Membership.mem S f → (forall (x : V),
+  Membership.mem (BeilinsonSoule.ProductRanks.output S) (DFunLike.coe f x)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.vanish_le :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.292247268._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.292247268._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.292247268._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.292247268._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.292247268._hygCtx._hyg.22 : Module k V]
+    {S : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)} {f : BeilinsonSoule.ProductRanks.Maps k U V},
+  Membership.mem S f → LE.le (BeilinsonSoule.ProductRanks.vanish S) (LinearMap.ker f) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.output_mono :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.4025191331._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.4025191331._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.4025191331._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.4025191331._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.4025191331._hygCtx._hyg.22 : Module k V]
+    {S T : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)},
+  LE.le S T → LE.le (BeilinsonSoule.ProductRanks.output S) (BeilinsonSoule.ProductRanks.output T) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.output_sup :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2729964660._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2729964660._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2729964660._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2729964660._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2729964660._hygCtx._hyg.22 : Module k V]
+    (S T : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)),
+  Eq (BeilinsonSoule.ProductRanks.output (Max.max S T))
+    (Max.max (BeilinsonSoule.ProductRanks.output S) (BeilinsonSoule.ProductRanks.output T)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.vanish_sup :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2428729679._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2428729679._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2428729679._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2428729679._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2428729679._hygCtx._hyg.22 : Module k V]
+    (S T : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)),
+  Eq (BeilinsonSoule.ProductRanks.vanish (Max.max S T))
+    (Min.min (BeilinsonSoule.ProductRanks.vanish S) (BeilinsonSoule.ProductRanks.vanish T)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.sum_rank :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2651422642._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2651422642._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2651422642._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2651422642._hygCtx._hyg.15 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.2651422642._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2651422642._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.2651422642._hygCtx._hyg.26 : FiniteDimensional k V]
+    {S T : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)} {f g : BeilinsonSoule.ProductRanks.Maps k U V},
+  Membership.mem S f → Membership.mem T g → LE.le
+    (HAdd.hAdd (HAdd.hAdd (BeilinsonSoule.ProductRanks.size (Max.max S T)) (BeilinsonSoule.ProductRanks.rk f))
+      (BeilinsonSoule.ProductRanks.rk g))
+    (HAdd.hAdd (HAdd.hAdd (BeilinsonSoule.ProductRanks.size S) (BeilinsonSoule.ProductRanks.size T))
+      (BeilinsonSoule.ProductRanks.rk (HAdd.hAdd f g))) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.positive :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.803789783._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.803789783._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.803789783._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.803789783._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.803789783._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.803789783._hygCtx._hyg.26 : FiniteDimensional k V]
+    {f : BeilinsonSoule.ProductRanks.Maps k U V},
+  Ne f (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) (BeilinsonSoule.ProductRanks.rk f) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.mem_gen :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.3536676552._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.3536676552._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.3536676552._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.3536676552._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.3536676552._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I : Finset ι} {i : ι},
+  Membership.mem I i → Membership.mem (BeilinsonSoule.ProductRanks.gen x I) (x i) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.gen_empty :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2929940384._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2929940384._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2929940384._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2929940384._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2929940384._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V),
+  Eq (BeilinsonSoule.ProductRanks.gen x EmptyCollection.emptyCollection) Bot.bot :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.gen_one :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.510756592._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.510756592._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.510756592._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.510756592._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.510756592._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (i : ι),
+  Eq (BeilinsonSoule.ProductRanks.gen x (Singleton.singleton i)) (Submodule.span k (Singleton.singleton (x i))) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.gen_union :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2666571357._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2666571357._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2666571357._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2666571357._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2666571357._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    [inst._@.Research.CutBound.2666571357._hygCtx._hyg.67 : DecidableEq ι]
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (A B : Finset ι),
+  Eq (BeilinsonSoule.ProductRanks.gen x (Union.union A B))
+    (Max.max (BeilinsonSoule.ProductRanks.gen x A) (BeilinsonSoule.ProductRanks.gen x B)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.Separates.ne :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.3355334771._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.3355334771._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.3355334771._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.3355334771._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.3355334771._hygCtx._hyg.22 : Module k V] {f : BeilinsonSoule.ProductRanks.Maps k U V}
+    {ι : Type 0} {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I : Finset ι}
+    [inst._@.Research.CutBound.3355334771._hygCtx._hyg.67 : DecidableEq ι],
+  BeilinsonSoule.ProductRanks.Separates x I f → Finset.Nonempty I → Ne f (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.disjoint_summand :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.4215548070._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.4215548070._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.4215548070._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.4215548070._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.4215548070._hygCtx._hyg.22 : Module k V]
+    {X Y Z : Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)},
+  Disjoint (Max.max X Y) Z → Disjoint X Y → Disjoint (Max.max X Z) Y :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.Separates.proj :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.880065716._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.880065716._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.880065716._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.880065716._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.880065716._hygCtx._hyg.22 : Module k V] {f g : BeilinsonSoule.ProductRanks.Maps k U V}
+    {ι : Type 0} {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I A B : Finset ι}
+    [inst._@.Research.CutBound.880065716._hygCtx._hyg.67 : DecidableEq ι],
+  BeilinsonSoule.ProductRanks.Separates x I (HAdd.hAdd f g) → Membership.mem (BeilinsonSoule.ProductRanks.gen x A)
+      f →
+  Membership.mem (BeilinsonSoule.ProductRanks.gen x B) g → Eq (Union.union A B) I → Disjoint
+      (BeilinsonSoule.ProductRanks.gen x A) (BeilinsonSoule.ProductRanks.gen x B) →
+  BeilinsonSoule.ProductRanks.Separates x A f :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.separates_of_connected :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.312351129._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.312351129._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.312351129._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.312351129._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.312351129._hygCtx._hyg.22 : Module k V] {f : BeilinsonSoule.ProductRanks.Maps k U V}
+    {ι : Type 0} {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I : Finset ι}
+    [inst._@.Research.CutBound.312351129._hygCtx._hyg.67 : DecidableEq ι],
+  Not (BeilinsonSoule.ProductRanks.Split x I) → Membership.mem (BeilinsonSoule.ProductRanks.gen x I) f → Ne f
+      (OfNat.ofNat 0) →
+  BeilinsonSoule.ProductRanks.Separates x I f :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.separates_erase :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.106258948._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.106258948._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.106258948._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.106258948._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.106258948._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I : Finset ι}
+    [inst._@.Research.CutBound.106258948._hygCtx._hyg.67 : DecidableEq ι],
+  Not (BeilinsonSoule.ProductRanks.Split x I) → (forall {i : ι},
+  Membership.mem I i → Finset.Nonempty (Finset.erase I i) → BeilinsonSoule.ProductRanks.Separates x
+    (Finset.erase I i) (x i)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.output_one :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.4086583417._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.4086583417._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.4086583417._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.4086583417._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.4086583417._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (i : ι),
+  Eq (BeilinsonSoule.ProductRanks.output (BeilinsonSoule.ProductRanks.gen x (Singleton.singleton i)))
+    (LinearMap.range (x i)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.vanish_one :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.1265870420._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.1265870420._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.1265870420._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.1265870420._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.1265870420._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (i : ι),
+  Eq (BeilinsonSoule.ProductRanks.vanish (BeilinsonSoule.ProductRanks.gen x (Singleton.singleton i)))
+    (LinearMap.ker (x i)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.size_one :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.3455742523._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.3455742523._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.3455742523._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.3455742523._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.3455742523._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.3455742523._hygCtx._hyg.26 : FiniteDimensional k V] {ι : Type 0}
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (i : ι),
+  Eq (BeilinsonSoule.ProductRanks.size (BeilinsonSoule.ProductRanks.gen x (Singleton.singleton i)))
+    (HMul.hMul (OfNat.ofNat 2) (BeilinsonSoule.ProductRanks.rk (x i))) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.nonzero_rank_one :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2141553662._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2141553662._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2141553662._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2141553662._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2141553662._hygCtx._hyg.22 : Module k V] {f : BeilinsonSoule.ProductRanks.Maps k U V},
+  Eq (BeilinsonSoule.ProductRanks.rk f) (OfNat.ofNat 1) → Ne f (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.sides_lt :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.1247892272._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.1247892272._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.1247892272._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.1247892272._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.1247892272._hygCtx._hyg.22 : Module k V] {ι : Type 0}
+    {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I A B : Finset ι}
+    [inst._@.Research.CutBound.1247892272._hygCtx._hyg.67 : DecidableEq ι],
+  (forall (i : ι), Membership.mem I i → Eq (BeilinsonSoule.ProductRanks.rk (x i)) (OfNat.ofNat 1)) → Eq
+      (Union.union A B) I →
+  Disjoint (BeilinsonSoule.ProductRanks.gen x A) (BeilinsonSoule.ProductRanks.gen x B) → Finset.Nonempty B → LT.lt A
+    I :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.rank_separating :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2203040023._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.15 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.26 : FiniteDimensional k V] {ι : Type 0}
+    {x : ι → BeilinsonSoule.ProductRanks.Maps k U V}
+    [inst._@.Research.CutBound.2203040023._hygCtx._hyg.67 : DecidableEq ι] (I : Finset ι),
+  Finset.Nonempty I → (forall (i : ι),
+    Membership.mem I i → Eq (BeilinsonSoule.ProductRanks.rk (x i)) (OfNat.ofNat 1)) →
+  (forall (f : BeilinsonSoule.ProductRanks.Maps k U V),
+  BeilinsonSoule.ProductRanks.Separates x I f → LE.le
+    (BeilinsonSoule.ProductRanks.size (BeilinsonSoule.ProductRanks.gen x I))
+    (HAdd.hAdd
+      (Module.finrank k
+        (Subtype
+          (fun (x : BeilinsonSoule.ProductRanks.Maps k U V) => Membership.mem (BeilinsonSoule.ProductRanks.gen x I) x)))
+      (BeilinsonSoule.ProductRanks.rk f))) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.product :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.2303367490._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.15 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.26 : FiniteDimensional k V] {ι : Type 0}
+    {x : ι → BeilinsonSoule.ProductRanks.Maps k U V} {I : Finset ι}
+    [inst._@.Research.CutBound.2303367490._hygCtx._hyg.67 : DecidableEq ι],
+  Finset.Nonempty I → (forall (i : ι),
+    Membership.mem I i → Eq (BeilinsonSoule.ProductRanks.rk (x i)) (OfNat.ofNat 1)) →
+  Not (BeilinsonSoule.ProductRanks.Split x I) → LE.le
+    (BeilinsonSoule.ProductRanks.size (BeilinsonSoule.ProductRanks.gen x I))
+    (HAdd.hAdd
+      (Module.finrank k
+        (Subtype
+          (fun (x : BeilinsonSoule.ProductRanks.Maps k U V) => Membership.mem (BeilinsonSoule.ProductRanks.gen x I) x)))
+      (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.product_partition :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.3280612390._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.15 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.26 : FiniteDimensional k V] {ι : Type 0}
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.67 : DecidableEq ι] {W : Type 0}
+    [inst._@.Research.CutBound.3280612390._hygCtx._hyg.71 : AddCommMonoid W] (y : ι → W)
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (I : Finset ι),
+  (forall (i : ι), Membership.mem I i → Eq (BeilinsonSoule.ProductRanks.rk (x i)) (OfNat.ofNat 1)) → Exists
+    (fun (P : Finset (Finset ι)) =>
+    And
+      (forall (B : Finset ι),
+      Membership.mem P B → And (LE.le B I)
+        (And (Finset.Nonempty B)
+          (And (Not (BeilinsonSoule.ProductRanks.Split x B))
+            (LE.le (BeilinsonSoule.ProductRanks.size (BeilinsonSoule.ProductRanks.gen x B))
+              (HAdd.hAdd
+                (Module.finrank k
+                  (Subtype
+                    (fun (x : BeilinsonSoule.ProductRanks.Maps k U V) =>
+                    Membership.mem (BeilinsonSoule.ProductRanks.gen x B) x))) (OfNat.ofNat 1))))))
+      (And
+        (forall (i : ι),
+        Membership.mem I i → Exists (fun (B : Finset ι) => And (Membership.mem P B) (Membership.mem B i)))
+        (And (Eq (Finset.sum P (fun (B : Finset ι) => Finset.card B)) (Finset.card I))
+          (And
+            (Eq
+              (Finset.sum P
+                (fun (B : Finset ι) =>
+                Module.finrank k
+                  (Subtype
+                    (fun (x : BeilinsonSoule.ProductRanks.Maps k U V) =>
+                    Membership.mem (BeilinsonSoule.ProductRanks.gen x B) x))))
+              (Module.finrank k
+                (Subtype
+                  (fun (x : BeilinsonSoule.ProductRanks.Maps k U V) =>
+                  Membership.mem (BeilinsonSoule.ProductRanks.gen x I) x))))
+            (Eq (Finset.sum P (fun (B : Finset ι) => Finset.sum B (fun (a : ι) => y a)))
+              (Finset.sum I (fun (x : ι) => y x))))))) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.finite_rank_loss :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.4265715691._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.15 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.26 : FiniteDimensional k V] {ι : Type 0}
+    [inst._@.Research.CutBound.4265715691._hygCtx._hyg.67 : DecidableEq ι]
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (I : Finset ι)
+    (F : ι → Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)),
+  (forall (i : ι), Membership.mem I i → Membership.mem (F i) (x i)) → LE.le
+    (HAdd.hAdd
+      (BeilinsonSoule.ProductRanks.size
+        (iSup
+          (fun (i : ι) =>
+          iSup (fun (h._@.Research.CutBound.4265715691._hygCtx._hyg.130 : Membership.mem I i) => F i))))
+      (Finset.sum I (fun (i : ι) => BeilinsonSoule.ProductRanks.rk (x i))))
+    (HAdd.hAdd (Finset.sum I (fun (i : ι) => BeilinsonSoule.ProductRanks.size (F i)))
+      (BeilinsonSoule.ProductRanks.rk (Finset.sum I (fun (a : ι) => x a)))) :=
+  _
+
+theorem BeilinsonSoule.ProductRanks.finite_nonzero_count :
+  forall {k U V : Type 0} [inst._@.Research.CutBound.1558604610._hygCtx._hyg.5 : Field k]
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.8 : AddCommGroup U]
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.11 : Module k U]
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.15 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.19 : AddCommGroup V]
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.22 : Module k V]
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.26 : FiniteDimensional k V] {ι : Type 0}
+    [inst._@.Research.CutBound.1558604610._hygCtx._hyg.67 : DecidableEq ι]
+    (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) (I : Finset ι)
+    (F : ι → Submodule k (BeilinsonSoule.ProductRanks.Maps k U V)),
+  (forall (i : ι), Membership.mem I i → Membership.mem (F i) (x i)) → Eq (Finset.sum I (fun (a : ι) => x a))
+      (OfNat.ofNat 0) →
+  (forall (keep : ι → Sort 0) [inst._@.Research.CutBound.1558604610._hygCtx._hyg.135 : DecidablePred keep],
+  (forall (i : ι), Membership.mem I i → keep i → Ne (x i) (OfNat.ofNat 0)) → LE.le
+    (HAdd.hAdd
+      (BeilinsonSoule.ProductRanks.size
+        (iSup
+          (fun (i : ι) =>
+          iSup (fun (h._@.Research.CutBound.1558604610._hygCtx._hyg.182 : Membership.mem I i) => F i))))
+      (Finset.sum I (fun (i : ι) => ite (keep i) (OfNat.ofNat 1) (OfNat.ofNat 0))))
+    (Finset.sum I (fun (i : ι) => BeilinsonSoule.ProductRanks.size (F i)))) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.maximizer :
+  forall {ι : Type 0} (I : Finset ι) (d : Finset ι → Nat),
+  Exists
+    (fun (A : Finset ι) =>
+    And (LE.le A I)
+      (And
+        (forall (B : Finset ι),
+        LE.le B I → LE.le (BeilinsonSoule.WebRanks.score d B) (BeilinsonSoule.WebRanks.score d A))
+        (forall (B : Finset ι),
+        LE.le B I → LT.lt (Finset.card A) (Finset.card B) → LT.lt (BeilinsonSoule.WebRanks.score d B)
+          (BeilinsonSoule.WebRanks.score d A)))) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.score_bound :
+  forall {ι : Type 0} [inst._@.Research.CutBound.3698759904._hygCtx._hyg.3 : DecidableEq ι] {d : Finset ι → Nat}
+    {I A S : Finset ι},
+  LE.le S (SDiff.sdiff I A) → Finset.Nonempty S → LE.le A I → (forall (B : Finset ι),
+    LE.le B I → LT.lt (Finset.card A) (Finset.card B) → LT.lt (BeilinsonSoule.WebRanks.score d B)
+      (BeilinsonSoule.WebRanks.score d A)) →
+  LT.lt (Finset.card S) (HMul.hMul (OfNat.ofNat 3) (BeilinsonSoule.WebRanks.relative d A S)) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.small_layer :
+  forall {ι : Type 0} [inst._@.Research.CutBound.2407390483._hygCtx._hyg.3 : DecidableEq ι] {d : Finset ι → Nat}
+    {A S : Finset ι} {h : Finset ι → Nat} {P : Finset (Finset ι)},
+  BeilinsonSoule.WebRanks.Blocks d h A S P → (forall (B : Finset ι),
+    LE.le B S → Finset.Nonempty B → LT.lt (Finset.card B)
+      (HMul.hMul (OfNat.ofNat 3) (BeilinsonSoule.WebRanks.relative d A B))) →
+  (forall (B : Finset ι), LE.le B S → LE.le (BeilinsonSoule.WebRanks.relative d A B) (d B)) → LE.le (Finset.card S)
+    (HMul.hMul (OfNat.ofNat 2) (h S)) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.many_blocks :
+  forall {ι : Type 0} [inst._@.Research.CutBound.2050495114._hygCtx._hyg.3 : DecidableEq ι] {d : Finset ι → Nat}
+    {A R : Finset ι} {h : Finset ι → Nat} {P : Finset (Finset ι)},
+  BeilinsonSoule.WebRanks.Blocks d h A R P → (forall (B : Finset ι),
+    LE.le B R → LE.le (BeilinsonSoule.WebRanks.relative d A B) (d B)) →
+  BeilinsonSoule.WebRanks.Residual d A R P → LE.le
+    (HMul.hMul (OfNat.ofNat 2) (BeilinsonSoule.WebRanks.relative d A R)) (h R) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.layer_subset :
+  forall {ι : Type 0} (R : Finset ι) (n : ι → Nat) (t : Nat), LE.le (BeilinsonSoule.WebRanks.layer R n t) R :=
+  _
+
+theorem BeilinsonSoule.WebRanks.count_layers :
+  forall {ι : Type 0} {R : Finset ι} (n : ι → Nat) (N : Nat),
+  (forall (i : ι), Membership.mem R i → And (LE.le (OfNat.ofNat 2) (n i)) (LE.le (n i) N)) → Eq
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Finset.card R))
+      (Finset.sum (Finset.range N) (fun (t : Nat) => Finset.card (BeilinsonSoule.WebRanks.layer R n t))))
+    (Finset.sum R (fun (a : ι) => n a)) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.jet_lower :
+  forall {ι : Type 0} {R : Finset ι} {h : Finset ι → Nat} {n : ι → Nat} {N : Nat} {q : Finset ι → Nat},
+  (forall (i : ι), Membership.mem R i → And (LE.le (OfNat.ofNat 2) (n i)) (LE.le (n i) N)) →
+  BeilinsonSoule.WebRanks.Jet q h R n N → (forall (S : Finset ι),
+    LE.le S R → LE.le (Finset.card S) (HMul.hMul (OfNat.ofNat 2) (h S))) →
+  LE.le (HAdd.hAdd (q R) (h R)) (Finset.card R) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.extremal :
+  forall {ι : Type 0} [inst._@.Research.CutBound.3367637325._hygCtx._hyg.3 : DecidableEq ι] {d : Finset ι → Nat}
+    {I A : Finset ι} {h : Finset ι → Nat} {n : ι → Nat} {N : Nat},
+  (forall (i : ι), Membership.mem I i → And (LE.le (OfNat.ofNat 2) (n i)) (LE.le (n i) N)) → LE.le A I → LE.le
+      (HMul.hMul (OfNat.ofNat 3) (d A)) (Finset.card A) →
+  (forall (S : Finset ι),
+    LE.le S (SDiff.sdiff I A) → Finset.Nonempty S → LT.lt (Finset.card S)
+      (HMul.hMul (OfNat.ofNat 3) (BeilinsonSoule.WebRanks.relative d A S))) →
+  BeilinsonSoule.WebRanks.Projected I d A n N h → LT.lt (Finset.card I) (HMul.hMul (OfNat.ofNat 3) (d I)) → And
+    (Eq A EmptyCollection.emptyCollection)
+    (And (Eq (HAdd.hAdd (Finset.card I) (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 3) (d I)))
+      (And (Eq (HAdd.hAdd (h I) (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) (d I)))
+        (Exists
+          (fun (P : Finset (Finset ι)) => And (BeilinsonSoule.WebRanks.Blocks d h A I P) (Membership.mem P I))))) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.sharp_bound :
+  forall {ι : Type 0} [inst._@.Research.CutBound.3621451480._hygCtx._hyg.3 : DecidableEq ι] {d : Finset ι → Nat}
+    {I : Finset ι} {n : ι → Nat} {N : Nat},
+  Eq (d EmptyCollection.emptyCollection) (OfNat.ofNat 0) → (forall (i : ι),
+    Membership.mem I i → And (LE.le (OfNat.ofNat 2) (n i)) (LE.le (n i) N)) →
+  (forall (A : Finset ι),
+    LE.le A I → (forall (i : ι),
+      Membership.mem (SDiff.sdiff I A) i → LT.lt (OfNat.ofNat 0)
+        (BeilinsonSoule.WebRanks.relative d A (Singleton.singleton i))) →
+    Exists (fun (h : Finset ι → Nat) => BeilinsonSoule.WebRanks.Projected I d A n N h)) →
+  LE.le (HMul.hMul (OfNat.ofNat 3) (d I)) (HAdd.hAdd (Finset.card I) (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.RankModel.partition :
+  forall {ι k U V Y Z : Type 0} [inst._@.Research.CutBound.3517932640._hygCtx._hyg.8 : DecidableEq ι]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.11 : Field k]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.14 : AddCommGroup U]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.17 : Module k U]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.21 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.25 : AddCommGroup V]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.28 : Module k V]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.32 : FiniteDimensional k V]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.36 : AddCommGroup Y]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.39 : Module k Y]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.47 : AddCommGroup Z]
+    [inst._@.Research.CutBound.3517932640._hygCtx._hyg.50 : Module k Z] {I A : Finset ι} {d : Finset ι → Nat}
+    {n : ι → Nat} {N : Nat} {x : ι → BeilinsonSoule.ProductRanks.Maps k U V}
+    {y : ι → BeilinsonSoule.ProductRanks.Maps k Y Z}
+    {J : Finset ι → Submodule k (BeilinsonSoule.ProductRanks.Maps k Y Z)},
+  BeilinsonSoule.WebRanks.RankModel I d A n N x y J → (forall (S : Finset ι),
+  LE.le S (SDiff.sdiff I A) → Exists
+    (fun (P : Finset (Finset ι)) =>
+    And (BeilinsonSoule.WebRanks.Blocks d (BeilinsonSoule.WebRanks.productDim x) A S P)
+      (And
+        (forall (i : ι),
+        Membership.mem S i → Exists (fun (B : Finset ι) => And (Membership.mem P B) (Membership.mem B i)))
+        (Eq (Finset.sum P (fun (B : Finset ι) => Finset.sum B (fun (i : ι) => y i)))
+          (Finset.sum S (fun (i : ι) => y i)))))) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.RankModel.projected :
+  forall {ι k U V Y Z : Type 0} [inst._@.Research.CutBound.1531621673._hygCtx._hyg.8 : DecidableEq ι]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.11 : Field k]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.14 : AddCommGroup U]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.17 : Module k U]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.21 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.25 : AddCommGroup V]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.28 : Module k V]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.32 : FiniteDimensional k V]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.36 : AddCommGroup Y]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.39 : Module k Y]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.43 : FiniteDimensional k Y]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.47 : AddCommGroup Z]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.50 : Module k Z]
+    [inst._@.Research.CutBound.1531621673._hygCtx._hyg.54 : FiniteDimensional k Z] {I A : Finset ι}
+    {d : Finset ι → Nat} {n : ι → Nat} {N : Nat} {x : ι → BeilinsonSoule.ProductRanks.Maps k U V}
+    {y : ι → BeilinsonSoule.ProductRanks.Maps k Y Z}
+    {J : Finset ι → Submodule k (BeilinsonSoule.ProductRanks.Maps k Y Z)},
+  BeilinsonSoule.WebRanks.RankModel I d A n N x y J → BeilinsonSoule.WebRanks.Projected I d A n N
+    (BeilinsonSoule.WebRanks.productDim x) :=
+  _
+
+theorem BeilinsonSoule.WebRanks.matrix_bound :
+  forall {ι k U V Y Z : Type 0} [inst._@.Research.CutBound.1744407518._hygCtx._hyg.8 : DecidableEq ι]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.11 : Field k]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.14 : AddCommGroup U]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.17 : Module k U]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.21 : FiniteDimensional k U]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.25 : AddCommGroup V]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.28 : Module k V]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.32 : FiniteDimensional k V]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.36 : AddCommGroup Y]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.39 : Module k Y]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.43 : FiniteDimensional k Y]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.47 : AddCommGroup Z]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.50 : Module k Z]
+    [inst._@.Research.CutBound.1744407518._hygCtx._hyg.54 : FiniteDimensional k Z] {I : Finset ι}
+    {d : Finset ι → Nat} {n : ι → Nat} {N : Nat},
+  Eq (d EmptyCollection.emptyCollection) (OfNat.ofNat 0) → (forall (i : ι),
+    Membership.mem I i → And (LE.le (OfNat.ofNat 2) (n i)) (LE.le (n i) N)) →
+  (forall (A : Finset ι),
+    LE.le A I → (forall (i : ι),
+      Membership.mem (SDiff.sdiff I A) i → LT.lt (OfNat.ofNat 0)
+        (BeilinsonSoule.WebRanks.relative d A (Singleton.singleton i))) →
+    Exists
+      (fun (x : ι → BeilinsonSoule.ProductRanks.Maps k U V) =>
+      Exists
+        (fun (y : ι → BeilinsonSoule.ProductRanks.Maps k Y Z) =>
+        Exists
+          (fun (J : Finset ι → Submodule k (BeilinsonSoule.ProductRanks.Maps k Y Z)) =>
+          BeilinsonSoule.WebRanks.RankModel I d A n N x y J)))) →
+  LE.le (HMul.hMul (OfNat.ofNat 3) (d I)) (HAdd.hAdd (Finset.card I) (OfNat.ofNat 1)) :=
+  _
+
+theorem BeilinsonSoule.LocalRows.remainder_apply :
+  forall {k C F V E : Type 0} [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.11 : AddCommGroup C]
+    [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.14 : Module k C]
+    [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.18 : AddCommGroup F]
+    [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.21 : Module k F] (base : LinearMap (RingHom.id k) C F)
+    (vertex : V → LinearMap (RingHom.id k) C F) (edge : E → LinearMap (RingHom.id k) C F)
+    [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.63 : Fintype V]
+    [inst._@.Research.LocalRows.4031949557._hygCtx._hyg.66 : Fintype E] (x : C),
+  Eq (DFunLike.coe (BeilinsonSoule.LocalRows.remainder base vertex edge) x)
+    (HSub.hSub (HAdd.hAdd (DFunLike.coe base x) (Finset.sum Finset.univ (fun (e : E) => DFunLike.coe (edge e) x)))
+      (Finset.sum Finset.univ (fun (v : V) => DFunLike.coe (vertex v) x))) :=
+  _
+
+theorem BeilinsonSoule.LocalRows.local_zero :
+  forall {k C F V E : Type 0} [inst._@.Research.LocalRows.962195197._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.LocalRows.962195197._hygCtx._hyg.11 : AddCommGroup C]
+    [inst._@.Research.LocalRows.962195197._hygCtx._hyg.14 : Module k C]
+    [inst._@.Research.LocalRows.962195197._hygCtx._hyg.18 : AddCommGroup F]
+    [inst._@.Research.LocalRows.962195197._hygCtx._hyg.21 : Module k F] (base : LinearMap (RingHom.id k) C F)
+    (vertex : V → LinearMap (RingHom.id k) C F) (edge : E → LinearMap (RingHom.id k) C F)
+    [inst._@.Research.LocalRows.962195197._hygCtx._hyg.63 : Fintype V]
+    [inst._@.Research.LocalRows.962195197._hygCtx._hyg.66 : Fintype E] {x : C},
+  BeilinsonSoule.LocalRows.Local base vertex edge x → Eq
+    (DFunLike.coe (BeilinsonSoule.LocalRows.remainder base vertex edge) x) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.LocalRows.local_pair :
+  forall {k C F V E : Type 0} [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.11 : AddCommGroup C]
+    [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.14 : Module k C]
+    [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.18 : AddCommGroup F]
+    [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.21 : Module k F] (base : LinearMap (RingHom.id k) C F)
+    (vertex : V → LinearMap (RingHom.id k) C F) (edge : E → LinearMap (RingHom.id k) C F)
+    [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.63 : Fintype V]
+    [inst._@.Research.LocalRows.2710162636._hygCtx._hyg.66 : Fintype E] {x y : C},
+  BeilinsonSoule.LocalRows.Local base vertex edge x → BeilinsonSoule.LocalRows.Local base vertex edge y → Eq
+    (DFunLike.coe (BeilinsonSoule.LocalRows.remainder base vertex edge) (HSub.hSub x y)) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.LocalRows.residual_mem :
+  forall {k C F V E : Type 0} [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.11 : AddCommGroup C]
+    [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.14 : Module k C]
+    [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.18 : AddCommGroup F]
+    [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.21 : Module k F] (base : LinearMap (RingHom.id k) C F)
+    (vertex : V → LinearMap (RingHom.id k) C F) (edge : E → LinearMap (RingHom.id k) C F)
+    [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.63 : Fintype V]
+    [inst._@.Research.LocalRows.1793104193._hygCtx._hyg.66 : Fintype E] (old : Submodule k F) {s : Set C} {z : C},
+  Membership.mem (Submodule.span k s) z → (forall (x : C),
+    Membership.mem s x → Or
+      (And (Membership.mem old (DFunLike.coe base x))
+        (And (forall (v : V), Membership.mem old (DFunLike.coe (vertex v) x))
+          (forall (e : E), Membership.mem old (DFunLike.coe (edge e) x))))
+      (Exists
+        (fun (a : C) =>
+        Exists
+          (fun (b : C) =>
+          And (Eq x (HSub.hSub a b))
+            (And (BeilinsonSoule.LocalRows.Local base vertex edge a)
+              (BeilinsonSoule.LocalRows.Local base vertex edge b)))))) →
+  Membership.mem old (DFunLike.coe (BeilinsonSoule.LocalRows.remainder base vertex edge) z) :=
+  _
+
+theorem BeilinsonSoule.LocalRows.residual_cycle :
+  forall {k C F V E : Type 0} [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.11 : AddCommGroup C]
+    [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.14 : Module k C]
+    [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.18 : AddCommGroup F]
+    [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.21 : Module k F] (base : LinearMap (RingHom.id k) C F)
+    (vertex : V → LinearMap (RingHom.id k) C F) (edge : E → LinearMap (RingHom.id k) C F)
+    [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.63 : Fintype V]
+    [inst._@.Research.LocalRows.2188597430._hygCtx._hyg.66 : Fintype E] (sym old : Submodule k F) {s : Set C} {z : C},
+  Membership.mem (Submodule.span k s) z → And (Membership.mem sym (DFunLike.coe base z))
+      (And (forall (v : V), Membership.mem sym (DFunLike.coe (vertex v) z))
+        (forall (e : E), Membership.mem sym (DFunLike.coe (edge e) z))) →
+  (forall (x : C),
+    Membership.mem s x → Or
+      (And (Membership.mem old (DFunLike.coe base x))
+        (And (forall (v : V), Membership.mem old (DFunLike.coe (vertex v) x))
+          (forall (e : E), Membership.mem old (DFunLike.coe (edge e) x))))
+      (Exists
+        (fun (a : C) =>
+        Exists
+          (fun (b : C) =>
+          And (Eq x (HSub.hSub a b))
+            (And (BeilinsonSoule.LocalRows.Local base vertex edge a)
+              (BeilinsonSoule.LocalRows.Local base vertex edge b)))))) →
+  Membership.mem (Min.min sym old) (DFunLike.coe (BeilinsonSoule.LocalRows.remainder base vertex edge) z) :=
+  _
+
+theorem BeilinsonSoule.LocalRows.recombine :
+  forall {k C F D V E : Type 0} [inst._@.Research.LocalRows.191125859._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.11 : AddCommGroup C]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.14 : Module k C]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.18 : AddCommGroup F]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.21 : Module k F]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.25 : AddCommGroup D]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.28 : Module k D] (base : LinearMap (RingHom.id k) C F)
+    (vertex : V → LinearMap (RingHom.id k) C F) (edge : E → LinearMap (RingHom.id k) C F)
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.63 : Fintype V]
+    [inst._@.Research.LocalRows.191125859._hygCtx._hyg.66 : Fintype E] (eval : LinearMap (RingHom.id k) F D)
+    (target : Submodule k D) {z : C},
+  Membership.mem target (DFunLike.coe eval (DFunLike.coe (BeilinsonSoule.LocalRows.remainder base vertex edge) z)) →
+  (forall (v : V), Membership.mem target (DFunLike.coe eval (DFunLike.coe (vertex v) z))) → (forall (e : E),
+    Membership.mem target (DFunLike.coe eval (DFunLike.coe (edge e) z))) →
+  Membership.mem target (DFunLike.coe eval (DFunLike.coe base z)) :=
+  _
+
+theorem BeilinsonSoule.Cost.dichotomy :
+  forall {X : Type 0} {C : Set X → Sort 0},
+  BeilinsonSoule.Cost.ClosedRules C → (forall {Z : Set X},
+  BeilinsonSoule.Cost.Irred C Z → (forall {S : Set X},
+  BeilinsonSoule.Cost.Pieces C S → Or
+    (Exists (fun (W : Set X) => And (C W) (And (Not (LE.le Z W)) (LE.le (Inter.inter Z S) W))))
+    (Exists (fun (W : Set X) => And (C W) (And (Not (LE.le Z W)) (LE.le (SDiff.sdiff Z W) S)))))) :=
+  _
+
+theorem BeilinsonSoule.Cost.single_bound :
+  forall {X : Type 0} {C : Set X → Sort 0},
+  BeilinsonSoule.Cost.ClosedRules C → (forall (T : Nat → Set X),
+  Monotone T → (forall (n : Nat), BeilinsonSoule.Cost.Pieces C (T n)) → (forall (Z : Set X),
+    C Z → BeilinsonSoule.Cost.Irred C Z → Exists (fun (n : Nat) => BeilinsonSoule.Cost.DenseOn C Z (T n))) →
+  Exists (fun (n : Nat) => forall (x : X), Membership.mem (T n) x)) :=
+  _
+
+theorem BeilinsonSoule.Cost.uniform_iff :
+  forall {X : Type 0} {C : Set X → Sort 0},
+  BeilinsonSoule.Cost.ClosedRules C → (forall (T : Nat → Set X),
+  Monotone T → (forall (n : Nat), BeilinsonSoule.Cost.Pieces C (T n)) → Iff
+    (Exists (fun (n : Nat) => forall (x : X), Membership.mem (T n) x))
+    (forall (Z : Set X),
+    C Z → BeilinsonSoule.Cost.Irred C Z → Exists (fun (n : Nat) => BeilinsonSoule.Cost.DenseOn C Z (T n)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

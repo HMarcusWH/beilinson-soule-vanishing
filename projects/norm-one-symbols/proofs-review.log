@@ -1,0 +1,10 @@
+4 3 1 1 1 1 1 1 2 2 0 1 0 {'max_atoms': 1, 'deg1': 1, 'deg2': 1, 'forbidden': 1, 'deg4': 1}
+5 3 2 0 1 0 0 0 0 0 0 0 0 {'max_atoms': 1, 'deg1': 2, 'deg2': 1, 'forbidden': 2, 'nonsplit': 2}
+7 14 6 2 2 1 4 1 80 20 4 3 0 {'max_atoms': 2, 'deg1': 4, 'deg2': 4, 'nonsplit': 12, 'forbidden': 6, 'deg3': 4, 'deg4': 2}
+8 27 9 3 3 3 21 3 270 198 36 9 0 {'max_atoms': 3, 'deg1': 3, 'deg2': 9, 'nonsplit': 27, 'forbidden': 10, 'deg3': 3, 'deg4': 12}
+11 94 20 4 4 2 79 0 2592 1172 223 14 0 {'max_atoms': 4, 'deg1': 8, 'deg2': 20, 'nonsplit': 104, 'forbidden': 26, 'deg3': 30, 'deg4': 36}
+13 195 30 5 5 2 193 0 7040 3768 719 22 0 {'max_atoms': 5, 'deg1': 10, 'deg2': 35, 'nonsplit': 216, 'forbidden': 44, 'deg3': 62, 'deg4': 88}
+16 460 49 7 7 7 756 1 22022 18950 4532 49 0 {'max_atoms': 5, 'deg1': 7, 'deg2': 49, 'deg3': 84, 'forbidden': 84, 'nonsplit': 576, 'deg4': 320}
+17 613 56 7 7 3 758 0 30240 19368 4044 45 0 {'max_atoms': 5, 'deg1': 14, 'deg2': 70, 'nonsplit': 694, 'forbidden': 100, 'deg3': 180, 'deg4': 349}
+19 984 72 8 8 4 1305 0 53312 36140 7769 60 0 {'max_atoms': 5, 'deg1': 16, 'deg2': 88, 'nonsplit': 1116, 'forbidden': 140, 'deg3': 290, 'deg4': 590}
+37 rank certificates

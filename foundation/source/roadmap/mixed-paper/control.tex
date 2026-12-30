@@ -1,0 +1,130 @@
+
+\section{An explicit mixed lift and its dual test}\label{sec:control}
+Take the curve, pencil and fibres of \cite{control}
+\[
+ E:\ y^2=x^3-x+1,\qquad P=y,\qquad c=2,3,4,6.
+\]
+Use the point at infinity as origin. The discriminants of the four cubics in $x$ are $-239,-1724,-6071,-33071$. Fix an embedding into an algebraic closure of the $p$-adics for $p=1\,000\,009\,183$. Order the roots by the following reductions, marking the first in each row.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$c$& Marked $x$ & Second $x$ & Third $x$\\\midrule
+2 & 85469387 & 226954869 & 687584927\\
+3 & 206841014 & 873630242 & 919547110\\
+4 & 589915196 & 633047540 & 777055630\\
+6 & 305070665 & 827489415 & 867458286\\\bottomrule
+\end{tabular}
+\end{center}
+These prescriptions are unambiguous by simplicity of the roots. Use Lemma~\ref{lem:four}, then take $t$ with $x=131$ and $y$ reducing to $470250014$. The calculations below concern algebraic points in characteristic zero. All asserted equalities between two completions come from the geometric lemmas. Distinct reductions rule out equalities. We never infer equality of algebraic points from agreement at one prime.
+
+\begin{prop}\label{prop:control}
+These data give a separated configuration. The original five pencils are inequivalent under translation and inversion. The signed sum $b=-q_\varnothing$ belongs to $\K$, whereas its original-pencil part has four nonzero switch coordinates. Reversing the sign on that part leaves four nonzero switch coordinates.
+\end{prop}
+\begin{proof}
+We detail the finite verification and its lifting argument. With $m=(u,v)\ne0$ use sections $1,x,h$ for $|2[0]+[m]|$, where $h=(y+v)/(x-u)$. The function $h$ has simple poles at $m$ and the origin in the cases used here. For $m=0$ use $h=y$. A row determines a line $h=Ax+B$ in the affine chart used by the calculation. In a pencil interpolate the two line equations to get the section through the desired point. Substitute $y=(x-u)(Ax+B)-v$ in the curve and remove the known roots $u$ and the input abscissa. For $m=0$ remove just the input abscissa. The remaining quadratic gives the residual pair. All divisions, simple roots and distinct supports used here are checked after reduction. Thus the steps are defined at the chosen lifts and commute with reduction.
+
+For completeness one can distinguish the pencils independently of their listed fibres. For simple ramification define the invariant
+\[
+           J(P)=\sum_{r\ {\rm ramified}}x(3r-m_P)
+\]
+when the terms are finite. The arguments of $x$ change by at most sign under a signed translation of $P$. The initial pencil has a triple fibre at infinity. For the other four pencils the reduced ramification is simple and the respective $J$ values, with omissions $0,1,2,3$, are
+\[
+             925356494,\quad337982652,\quad621504396,\quad655288106 .
+\]
+Here is a way to compute them without splitting a sextic. Write $f=x^3-x+1$ and the quotient of two sections as $(y-q)/(y-r)$ for quadratics $q,r$. Its Wronskian in the invariant differential is $A+yB$, with
+\[
+ A=f'(q-r)+2f(r'-q'),\qquad B=2(q'r-r'q).
+\]
+The two sections of $4[0]$ have the common zero $-m$ introduced by multiplying by $x-u$. Remove its double contribution. The polynomial $(A^2-fB^2)/(x-u)^2$ is squarefree of degree six. In its quotient algebra take $y=-A/B$ and the trace of the multiplication operator by $x(3(x,y)-m)$. All inversions are checked in that algebra. This verifies finiteness and simplicity, hence the separation also holds at the lift.
+
+Normalize each ordered list by all choices of an entry as origin, both signs, and sorting the rows and their members. Record the sign of the sorting permutation times the inversion character. For marked lists include $M-5u$ for the chosen origin $u$, with the same inversion. Reject opposite signs on one key. For switches specialize the integer formulas in Section~\ref{sec:cube}. After choosing an entry as origin their coefficient sums are divisible by three, so a form $v$ on the first two points of each of the three rows is evaluated as
+$\sum v_i x_i-(\sum v_i/3)m$. This avoids dividing a point of the reduced group by three.
+
+The test gives $160$ distinct triple positions and $160$ pair positions. It produces $80$ disjoint orbits of size $40$ with two input positions each and the predicted signs. Every prescribed adjacency is checked by the actual change of the three marked points. This verifies separation, since reduction preserves any identification at the lift. The original part is $-\dd H_4$ and meets four different orbits once each. The opposite contributions cancel in $b$ and double under the sign error. The commands in Appendix~\ref{sec:replay} reproduce these tests.
+\end{proof}
+
+\subsection{Correction with the original pentad withheld}
+Use $r(T,i)$ for the marked four-list at $T$ omitting $i$, marked by the added points. Its total is $a_{Ti}$. To obtain $\alpha(T,i)$, change the mark in the first retained row. If its ordered residual points are $(a,b')$ and its added point is $c$, take $(c,b')$ as the new residual pair and recompute the total. The ordering is the one in the witness file, with residual roots taken by the stated square-root rule in the code. Define
+\[
+ \begin{split}
+ C_{Ti}&=r(T,i)-\alpha(T,i),\qquad
+ L_T=\sum_i(-1)^i r(T,i),\\
+ W_S&=\sum_i(-1)^i r(Si,i),\qquad
+ \cD=\{(T,i): |T|=1,\ Ti\ne\varnothing\}.
+ \end{split}
+\]
+Here $W_S$ is the marked boundary of the pentad $S$. We have $BC_{Ti}=BL_T=0$. All $80$ ordinary and $80$ alternative four-lists are admissible and distinct after signed normalization. Their triple incidences are $160$ ordinary coordinates of multiplicity two and $320$ alternative coordinates of multiplicity one, disjoint from the ordinary ones. These assertions are tested with the total included.
+
+\begin{prop}\label{prop:primal}
+The following is a solution of \eqref{eq:lift} on the full marked row set.
+\begin{equation}\label{eq:correction}
+ \begin{split}
+ f&=\sum_{(T,i)\in\cD}(-1)^i\alpha(T,i),\\
+ u&=\sum_{(T,i)\in\cD}(-1)^iC_{Ti}+\sum_{|T|=3,5}L_T,\\
+ f+u&=\sum_{S\ne\varnothing,\ |S|\ {\rm even}} W_S,\qquad Bf=b .
+ \end{split}
+\end{equation}
+No face of $W_\varnothing$ occurs in these candidates. Restoring those faces by replacing the second sum in $u$ with $-\sum_{|T|=1}L_T$ gives $f+u=-W_\varnothing$.
+\end{prop}
+\begin{proof}
+The changes restore the ordinary marking in each of the twenty terms of $f$. After including the displayed $L_T$, every $(T,i)$ with $Ti\ne\varnothing$ occurs exactly once with coefficient $(-1)^i$. Regroup by $Ti$. This gives the equality of marked lists, hence both equalities in \eqref{eq:lift}. Applying $B$ gives $b$ by \eqref{eq:sum}. The alternate formula follows by subtracting $\sum_T L_T=\sum_S W_S$.
+\end{proof}
+
+\subsection{Exterior equations and a six-row separator}
+For a matrix $A$ of the $\ds$ images of the allowed corrections take the inside to be the $80$ rows of $-\ds f$. Denote by $A_e$ the exterior restriction. The dimension attained with all exterior entries zero is $\rank A-\rank A_e$ by rank-nullity. In the first search take all $75$ changes with $Ti\ne\varnothing$ and the ten $L_T$ with $|T|=3$. In the second add $L_I$. In the third also add the five singleton $L_T$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Family & Columns & Exterior rows & $\rank A$ & $\rank A_e$ & Attained\\\midrule
+Without $L_I$ or singletons &85&370&85&85&0\\
+Original pentad withheld &86&370&86&85&1\\
+Restored &91&380&90&89&1\\\bottomrule
+\end{tabular}
+\end{center}
+The middle solution uses $31$ nonzero coefficients. Reversing just its $L_I$ coefficient makes no error on the inside and leaves twenty nonzero exterior entries. The first search also succeeds if the exterior is ignored. Both checks are therefore sensitive to the inclusion of the exterior equations.
+
+Absorb the outer sign $(-1)^i$ into the coefficient of each marking. For a chain with ordinary and alternative arrays $z,z'$ put $H_T(i)=z_T(i)+z'_T(i)$. For even $S$ the three indicated marked boundary rows give the functional
+\[
+    D_{S;i,j}=
+    \underbrace{z_{Si}(i)-z_{Sj}(j)}_{\text{one ordinary row}}
+       +z'_{Si}(i)-z'_{Sj}(j)=H_{Si}(i)-H_{Sj}(j).
+\]
+Each alternative coefficient is read on a private row with its incidence sign. The sum
+\[
+                 D_{\{0,1\};1,2}+D_{\{0,1,2,3\};3,4}
+\]
+equals one on $f$, kills changes of marking, and reads $v_{\{0\}}-v_I$ on $\sum v_T L_T$. Its negative therefore separates $-\ds f$ from the first family and evaluates to one on $\ds L_I$. This is a finite obstruction to the specified first search only.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{path.pdf}
+\caption{The two comparisons use consecutive edges at each even mask. The middle odd mask cancels for a lifted five-fibre deletion. Each comparison uses one ordinary and two private rows.}
+\label{fig:dual}
+\end{figure}
+
+For the complete triples the fifteen withheld columns have rank $15$, with rank $14$ on the $140$ exterior coordinates of the twenty-row target. With two choices of $t$, the second given by $x=182$ and $y$ reducing to $805253543$, also include the twenty triples containing both new fibres at an original pencil. These have singleton switch classes on this enlarged support. The resulting $320$ coordinates have simultaneous kernel dimension $29$, exhausted by the thirty columns. After removing the original twenty coordinates and every equation touching them, the relative system has $300$ coordinates and dimension $28$. This last computation checks the relative argument separately from the full system.
+
+\subsection{The optimal number of marked rows}
+The six observations in Figure~\ref{fig:dual} are necessary, even for a test which can decide compatibility from any chosen set of observed rows. Here is a result for a larger formal system as well.
+
+\begin{prop}\label{prop:cuts}
+Take $2d+1$ indices with $d>0$. Use the two arrays and the ordinary and private rows above, allowing changes of marking at every $T,i$ with $Ti\ne\varnothing$ and allowing $L_T$ except at singletons and the full mask. Use the same initial arrays
+\[
+            z_T(i)=0,\qquad z'_T(i)=e_T-b_{Ti},
+ \qquad e_T=[|T|=1],\quad b_S=[S=\varnothing].
+\]
+The minimum number of rows detecting every chain obtained by these changes is $3d$. A linear combination of $3d$ rows is identically one on the corrected chains.
+\end{prop}
+\begin{proof}
+A correction adds $(c_{T,i}+v_T,-c_{T,i})$ at $T,i$, with $c_{T,i}=0$ at $Ti=\varnothing$ and $v_T=0$ at the two excluded sizes. Assign heights
+\[
+ h(T)=3\lfloor |T|/2\rfloor,\qquad
+ g(S,i)=\max\{0,3|S|/2-1-[i\in S]\}.
+\]
+Each private row compares $h(T)$ and $g(Ti,i)$, and each ordinary row compares $g(S,i)$ and $g(S,j)$. In both cases the two heights differ by at most one, directly by the toggling rule. For $0\le a<3d$ put $u(x)=[x\le a]$ and choose
+\[
+ v_T=u(h(T))-e_T,\qquad c_{T,i}=u(g(Ti,i))-b_{Ti}-v_T .
+\]
+These satisfy all exclusions. The resulting private row equals $u(h(T))-u(g(Ti,i))$. The ordinary row equals $u(g(S,i))-u(g(S,j))$. Consequently every observed row detects at most one of the $3d$ chains. Conversely walk from a singleton to the full mask by adding two indices at each step. Sum the $d$ comparisons $D_{S;i,j}$ along that walk. The result telescopes to one, since the vertical coefficients vanish at both ends.
+\end{proof}
+For $d=2$ the separated rows are realized by the arithmetic calculation above. The statement for higher $d$ is purely combinatorial. The supplied certificates include the common signed lift on all $450$ rows and a check of the support lower bound after projection to six coordinates. Proposition~\ref{prop:cuts} supplies the lower bound on the original rows without projection.

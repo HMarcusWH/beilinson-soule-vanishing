@@ -1,0 +1,11 @@
+# Exact replays include SHA256SUMS over the original bytes. Never rewrite EOLs.
+* -text
+*.md diff
+*.lean diff
+*.tex diff
+*.py diff
+*.pdf binary
+*.gz binary
+*.zip binary
+*.json diff
+*.csv diff

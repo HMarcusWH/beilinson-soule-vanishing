@@ -1,0 +1,26 @@
+ordered four-mark pairs 14400 [('111', 1920), ('12', 5760), ('3', 3840), ('None', 2880)]
+11111 1 [0, 0, 0]
+1112 10 [-2, 0, 0]
+113 20 [0, 0, -3]
+122 15 [0, 0, -4]
+14 30 [0, -4, 0]
+23 20 [-3, -2, 0]
+5 24 [0, 0, -5]
+q 4 sites 1 arising 1 matched 2 pole tests 6 ranks 0 0 0 1 signed pole 0 unseen 0
+   residual 0
+q 5 sites 0 arising 0 matched 0 pole tests 0 ranks 0 0 0 0 signed pole 0 unseen 0
+   residual 0
+q 7 sites 7 arising 4 matched 80 pole tests 480 ranks 3 4 5 6 signed pole 2 unseen 3
+   residual 1
+q 8 sites 27 arising 21 matched 270 pole tests 1890 ranks 18 25 25 27 signed pole 0 unseen 6
+   residual 0
+q 11 sites 84 arising 79 matched 2592 pole tests 25920 ranks 79 84 84 84 signed pole 40 unseen 5
+   residual 0
+q 13 sites 202 arising 193 matched 7040 pole tests 84480 ranks 193 202 202 202 signed pole 99 unseen 9
+   residual 0
+q 16 sites 768 arising 756 matched 22022 pole tests 330330 ranks 755 768 768 768 signed pole 0 unseen 12
+   residual 0
+q 17 sites 771 arising 758 matched 30240 pole tests 483840 ranks 758 771 771 771 signed pole 380 unseen 13
+   residual 0
+q 7 to 49 (23, 39, 27, 11) pole i {(2, 2, 2, 3): 1}
+31 rank certificates

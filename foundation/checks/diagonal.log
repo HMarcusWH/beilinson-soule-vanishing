@@ -1,0 +1,8 @@
+formal pair coordinates 60
+period tests 20736
+group variables equations rank kernel ((4,), 64, 224, 59, 5)
+group variables equations rank kernel ((6,), 216, 1056, 204, 12)
+group variables equations rank kernel ((2, 3), 216, 1056, 204, 12)
+group variables equations rank kernel ((8,), 512, 3200, 491, 21)
+group variables equations rank kernel ((4, 2), 512, 3200, 496, 16)
+group variables equations rank kernel ((2, 2, 2), 512, 3200, 512, 0)

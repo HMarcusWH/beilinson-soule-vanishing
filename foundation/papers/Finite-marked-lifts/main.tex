@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Finite lifts for marked cubic fibres}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\GG}{\operatorname{Aff}_1}
+\newcommand{\Period}{\mathcal L}
+\newcommand{\Ax}{\mathcal A}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\loc}[1]{\hyperref[sec:#1]{Section~\ref*{sec:#1}}}
+\newcommand{\partref}[1]{\hyperref[sec:#1]{\S\ref*{sec:#1}}}
+\newcommand{\source}[2]{\shortref{#1}{#2}}
+\newcommand{\taglocal}[1]{\tag{\thesection.#1}}
+\hypersetup{pdftitle={Finite lifts for marked cubic fibres on an elliptic curve},pdfauthor={Research manuscript for review}}
+\begin{document}
+\begin{center}
+  {\color{teal}\footnotesize\bfseries RESEARCH MANUSCRIPT FOR REVIEW\quad $\cdot$\quad 29 DECEMBER 2026\par}
+  \vspace{15pt}
+  {\LARGE\bfseries\color{ink} Finite lifts for marked cubic fibres\\[4pt] on an elliptic curve\par}
+  \vspace{9pt}
+  {\normalsize The first marked-pair obstruction\par}
+\end{center}
+\begin{abstract}
+Let $E$ be an elliptic curve over $\kk$. A switch compares the two cubic completions of three residual pairs on $E$. We study cycles of unmarked complete triples in the image of the switch map. We give an argument that their switch lifts can be made closed on the full marked-pair rows. The inputs are a moving theorem for individual complete triples and an incidence presentation by affine labels. The main calculation classifies a functional on a general labelled four-list. Translation of reciprocal labels produces a functional equation on the affine line. Two applications of the relation between the four distinguished positions isolate a pointwise logarithmic period. Symmetric changes of marking then eliminate its contribution. The argument concerns finite chains. The remaining quotient of three-cycles by changes of lift is separate.
+\end{abstract}
+
+\section{The lifting problem}\label{sec:introduction}
+
+There are two different ways to forget information about a marked cubic fibre. One may retain its three points and forget which one was marked. Alternatively one may retain the two unmarked points and discard the third. The lifting problem arises when both operations occur in the same boundary calculation.
+
+Let $T=E(\kk)$ with a fixed origin. For a divisor $X$ on $E$, let $s(X)$ be its group sum, with multiplicities. A \emph{pair} is an effective divisor of degree two. A cubic pencil means a base-point-free pencil of degree three. Its complete fibres have a common sum $m$. A marked fibre has a selected point $r$ and residual pair $X$, so $r=m-s(X)$. We allow repeated entries. Fibre lists are alternating, and in a list on a pencil we use distinct fibres. All spaces are rational, with simultaneous translations identified and inversion acting as minus one. Chains have finite support.
+
+An ordered triple of disjoint pairs $X_1,X_2,X_3$ of distinct sums $p_i$ has two completions counted with multiplicity. For a completion parameter $m$ the three divisors $X_i+[m-p_i]$ are fibres of a pencil. The two parameters $m,n$ satisfy $m+n=p_1+p_2+p_3$. This is the degree-two determinant calculation in \cite{quartic}. See also \source{QUINTIC.md}{the incidence presentation}. For $m\ne n$, a \emph{switch} is the indicated triple with the two completions in order. Interchanging them negates the switch, as does a transposition of two rows. A double completion gives zero. Let $S$ be the resulting space.
+
+Write $A_r$ for the space of unmarked lists of $r$ complete fibres on a common pencil, and $C$ for the space of ordered pairs of marked fibres. Use the maps
+\[
+  \delta:S\longrightarrow A_3,\qquad
+  \rho:S\longrightarrow C,\qquad
+  q:C\longrightarrow A_2 .
+\]
+Here $\delta$ is the difference of the two ends after forgetting the marks. The map $\rho$ is their difference after alternating deletion of one row, keeping the other two marks. The map $q$ forgets the marks of a pair. With $\partial$ denoting alternating deletion we have $q\rho=\partial\delta$. Let
+\[
+                   K=\ker\partial\cap\im\delta\subset A_3 .
+\]
+
+\begin{thm}[First marked test]\label{thm:main}
+Assume the moving theorem and the incidence inputs specified in \loc{model}. Then
+\[
+        \ker q\cap\im\rho=\rho(\ker\delta).
+\]
+Equivalently each $b\in K$ has a lift $h\in S$ with $\delta h=b$ and $\rho h=0$.
+\end{thm}
+
+For a given lift $h_0$, the error $\rho h_0$ lies in the left hand side. If the asserted equality holds, subtracting a lift of that error in $\ker\delta$ gives the desired $h$. Conversely apply the lifting assertion to $b=\delta h_0$.
+
+\paragraph{Scope.}
+Let $\theta$ send a formal quartic relation to its switch lift. We have $\rho\theta=0$. The theorem would reduce quartic generation to the independent question whether
+\[
+          \ker\rho=\im\theta+(\ker\rho\cap\ker\delta).
+\]
+The term in parentheses is essential. The volume example in \source{PAIR-COMPLEX.md}{the pair complex} detects cycles of zero unmarked output for which a fixed lift does not bound. We make no inference here that the elliptic $K$-group or the all-field Beilinson--Soul\'e groups vanish. The proof is a research argument subject to review. Selected incidence and subdivision lemmas are checked separately in Lean. Theorem~\ref{thm:main} is not among those declarations.
+
+\paragraph{Organization.}
+The proof first fixes a functional on the obstruction group. A logarithmic period on lists is evaluated explicitly on changes of marking. The scalar calculation then isolates this period for an arbitrary functional on a common open. The last step moves the input only after the open has been determined. Throughout, \emph{general} means on a nonempty Zariski open of the indicated parameter space. All functions on rational points may be arbitrary. In particular a generic identity cannot be used at a special point by continuity.
+
+\begingroup
+\setcounter{tocdepth}{1}
+\small
+\makeatletter
+\let\oldtocline\l@section
+\renewcommand{\l@section}[2]{\vspace{-3pt}\oldtocline{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+
+\section{Incidence inputs and label conventions}\label{sec:model}
+
+\subsection{The complete-triple input}
+Normalize a cubic pencil to sum zero by a translation. There are finitely many normalizations. In the plane model $|3[0]|$ the parameter space of complete triples consists of a centre outside $E$ and three different lines through it. It is irreducible of dimension five. We use the following moving result from the companion manuscript \cite{quartic}.
+
+\begin{quote}
+For every nonempty open in this parameter space each $b\in K$ can be changed by an element of $\delta\theta$ so that every triple, in every normalization, ordering, inversion and switch image, lies in the prescribed open. The change is a finite sum. For the resulting representative one can take a finite switch lift using only these images.
+\end{quote}
+
+The last assertion uses the finite orbit projection of \source{QUARTIC-SWITCH.md}{the switch presentation}. In particular the image of $b$ in the first marked test is unchanged. For later use, the fibre pair obtained by forgetting one of the three rows can be general among disjoint cubic divisors of equal sum. Indeed any such pair spans a pencil with a one-parameter family of third rows.
+
+\subsection{Lists with one distinguished position}
+A simple list of length $n$ has distinct positions $a_r\in T$ with distinct scalar labels $\lambda_r\in\kk$. The list is alternating in its entries, and all labels may be changed by the same affine transformation of nonzero slope. Distinguish one entry. Impose the relation that summing over the $n$ choices, keeping the order, gives zero. We call this the \emph{diagonal relation}. The boundary deletes each entry other than the distinguished one with its alternating sign. In calculations with the distinguished entry first we may change the overall sign of this differential to start the arm deletions at plus.
+
+The complex $C^{(2)}$ uses labels interpolable by a map of degree two on $E$. We also use the first-derivative convention in \source{FINITE-COMPANIONS.md}{the list presentation}. A double position has a common label and a nonzero derivative in the invariant tangent coordinate. Forget the derivative if one copy is deleted. Alternation kills a repetition outside the distinguished entry. Only the simple lists are used in the general-domain argument.
+
+For a degree-two map, each fibre has the same elliptic sum $p$. This parameter is unchanged by a projective transformation of the scalar line. We call $p$ the pole sum. For four distinct positions $a,b,c,d$, the series with sum $p$ gives distinct labels precisely when no two positions have sum $p$. Every assignment of four distinct scalar labels arises. The two possible sums, counted with multiplicity, are
+\[
+                        p,\qquad a+b+c+d-p.
+\]
+We use the interpolation and companion assertions of \source{FINITE-LIFT.md}{the four-entry calculation} and \source{FINITE-COMPANIONS.md}{the residue presentation}. One way to see the degree in the simple case is to set $a=0$ and use a function with poles $0,p$. The ratio of its differences at three other positions has the two zeros and poles computed in \loc{boxes}. A projective transformation matches three given labels, and this one ratio fixes the fourth.
+
+After translation put the distinguished position at zero, and set
+\[
+                     Y_a=(\lambda_a-\lambda_0)^{-1}
+\]
+at every other position. In these coordinates the distinguished label is infinity. The other labels are finite, nonzero and distinct, and changing their common scale preserves the affine class in the original coordinates. We call the other entries \emph{arms}. Keeping only the projective class permits a further common translation of all the $Y_a$. We use $f_{ijk}$ for the value of a functional at distinguished zero and ordered arms $i,j,k$.
+
+\subsection{The obstruction in list homology}
+Here are the incidence inputs from \source{MARKED-PAIRS.md}{the one-mark changes} and \source{FINITE-COMPANIONS.md}{the list presentation}. A pair $U$ of sum $p$ determines a function $f_U$ with poles $U$, up to affine transformation. The difference $B_U(a,b;c)$ changes the second mark on the row $\{a,b,c\}$, with the first row $U+[a+b+c-p]$ marked at its added point. Explicitly it is the second mark $a$ minus the second mark $b$. With this convention the star of $(a,b,d,c)$, distinguished last, is
+\[
+                B_U(b,d;c)-B_U(a,d;c)+B_U(a,b;c).
+\]
+Its scalar labels are supplied by $f_U$. On deleting the position from a four-list one retains the same degree-two function. Two different realizing sums give the same four-list. The difference of their stars is the marked boundary of a switch sum with zero unmarked output.
+
+For any pair of complete rows take the alternating rectangle of two choices on each row, and add its exchange in the space of ordered rows before imposing the exchange sign. This is a \emph{symmetric rectangle}. A sum of these with zero combined residual image, obtained by forgetting the two marks but retaining the two residual pairs, gives a class in a subgroup $H_0\subseteq H_4(C^{(2)})$. The marked-pair and list calculations identify
+\[
+       \frac{\ker q\cap\im\rho}{\rho(\ker\delta)}
+             \simeq H'/H_0\ \subseteq\ H_4(C^{(2)})/H_0 .
+\]
+Here $H'$ consists of classes whose star sums, after imposing the exchange sign, belong to $\im\rho$. The incidence construction we use first lifts a marked error by one-mark changes and subtracts symmetric rectangles to kill its ordered residual image. It then uses two fresh points to express the resulting cycle in stars. We review its parameter requirements in \loc{first}. We use the same presentation for rectangle cycles with zero combined residual image, which have zero marked output. All these assertions use the signed coinvariants on the chain spaces. In particular no exactness of coinvariants by the infinite translation group is assumed.
+
+\subsection{Two preliminary tests}
+For $r\ne0$ take symbols $[r;a]$ subject to
+\[
+                   [r;r-a]=-[r;a],\qquad [-r;-a]=-[r;a].
+\]
+The axis period $\Ax$ on the ordered arms $i,j,k$ at pole sum $p$ is the cyclic sum of $[i;p-j]-[i;p-k]$. It vanishes on the star cycles arising from marked errors and on the rectangle cycles used below. This is the square-boundary test of \source{PRIVATE-POINTS.md}{the individual pair calculation}. The argument uses the axes in the link at a fixed pair. Opposite edges of a square have opposite evaluations. In a star the contributions from the fixed pole pair telescope, leaving precisely the displayed formula.
+
+We also use the unrestricted-label calculation of \source{FINITE-COMPANIONS.md}{the list presentation}, in which the interpolation requirement is dropped. In degree four the odd homology is detected by the mixed tensor in
+\[
+           (T\otimes_{\Z}\QQ)\otimes_{\QQ}(\kk^\times\otimes_{\Z}\QQ).
+\]
+It is the value of the ordinary triangle cocycle $\sum_{\rm cyc}(a_j-a_i)\otimes(\lambda_j-\lambda_i)$ on the diagonal class of a lifted boundary. We recall the comparison of unrestricted and open resolutions in \loc{first}. The next section gives a pointwise version of this invariant and the evaluations on rectangles that will be needed.
+
+\paragraph{References to formulas.}
+Displayed formulas tagged by a single number are local to the section. When changing sections we specify the source section. The first marked test is the right-hand quotient of the pair-complex exact sequence. No assertion about its left-hand quotient is used as input.
+\input{log}
+\input{ridge}
+\input{boxes}
+\input{pair}
+\input{local}
+\input{inter}
+\input{diag}
+\input{axis}
+\input{second}
+
+\section{Projective calculations}\label{sec:proj}
+
+We give the operator identities needed to use the decomposition on an open. Set $R=\QQ[T]$, with basis $t_p$ and augmentation $\epsilon$. Let $L$ be free over $R$ on $X_r$ for $r\ne0$. All exterior products are over $R$. Write a projected triangle with pole sum $p$ as $t_p X_i\wedge X_j\wedge X_k$. The term projected refers here to retaining the projective class of the labels. Define two commuting involutions by
+\[
+  I(t_p)=t_{-p},\qquad IX_r=X_{-r},\qquad
+  J(t_p)=t_p,\qquad JX_r=t_{-r}X_{-r}.
+\]
+The first is semilinear and the second is linear. Their product takes a triangle to its companion. Alternation is already built into the exterior product. In the odd quotient the appropriate projection is $\Pi=(1-I)(1-J)/4$. For each degree only faces with the required fibre exclusions will be evaluated geometrically.
+
+Let $d,d'$ be the $R$-linear contractions with $dX_r=1$ and $d'X_r=t_{-r}$. Put $d_U=(d+d')/2$ and $d_V=(d-d')/2$. Then $JdJ=d'$ and $d_U$ commutes with $J$, while $d_V$ anticommutes. In the splitting $L=U_+\oplus V_-$ by the $J$ sign, the first contraction kills a $V_-$ factor and the second kills a $U_+$ factor in exterior degree one. The two contractions square to zero and anticommute. In particular $dd'=2d_Vd_U$.
+
+For $z=\Pi(t_p X_i\wedge X_j\wedge X_k)$ the quantity $\epsilon d_U z$ is the ordinary deletion with odd projection, since $\epsilon d'=\epsilon d$. The coefficient of $X_i$ in $dd'$ of the original triangle before projection is $t_{p-j}-t_{p-k}$. In degree one the quotient $t_a X_i\mapsto[i;a]$ for the axis test imposes $I=-1$ and $J=+1$. Its restriction to these eigenspaces is injective by averaging. Since $dd'$ commutes with $I$ and reverses the $J$ sign, $d_Vd_Uz$ therefore represents one half the axis period. This also establishes the signs in the calculation on the open.
+\input{first}
+
+\section{Checks and limitations}\label{sec:checks}
+
+The following checks accompany the manuscript. They are supplementary to the proofs and have explicitly different domains.
+\begin{itemize}
+\item The period calculation expands the four-triangle rectangle identity on 96 formal coordinates and checks the comparison loop using the evenness of the sigma arguments. The symbolic box calculation verifies the four changes of coordinates, the assignment to the three ordered labels and the commutators. Its elliptic replay uses 220 configurations in a finite field.
+\item On $y^2=x^3-x$ over $\mathbb F_{1031}$ the trace calculation checks 14,216 regular instances from fourteen position triples. It compares all 558 split fibres with four distinct preimages and tests twelve specializations with coinciding labels at the switched position.
+\item The second diagonal identity is checked with rational labels using exterior products in the free space on primes. The two expansions have sixty nonzero coordinates when the unordered pair is retained. Changing the sign on one pair breaks the identity. The cyclic sign calculation for the period uses $12^4$ inputs. Six separate finite groups give a check of the coefficient equations on their full domains.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Group & Variables & Rank & Kernel dimension\\
+\midrule
+$\Z/4$ &64&59&5\\
+$\Z/6$ &216&204&12\\
+$\Z/2\times\Z/3$ &216&204&12\\
+$\Z/8$ &512&491&21\\
+$\Z/4\times\Z/2$ &512&496&16\\
+$(\Z/2)^3$ &512&512&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rational incidence replays use \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/v2.0.0-alpha.11}{Riemann Encabulator 2.0.0-alpha.11}. Reproduction scripts in the accompanying source are \texttt{log\_periods.py}, \texttt{affine\_boxes.py}, \texttt{pair\_terms.py}, and \texttt{diagonal\_checks.py}. Their headers give the exact commands. In Lean, \texttt{BeilinsonSoule.Interchange.rectangle} proves the six-equation rectangle comparison for a central extension and \texttt{skew\_mul} proves the commutator identity. The projective operator module separately checks finite identities. The open-domain and elliptic geometry arguments require review on paper. In particular none of the finite-group computations proves an identity of arbitrary functions on an open of the elliptic curve.
+
+\begin{thebibliography}{9}
+\bibitem{quartic} \emph{Quartic fillings for cubic pencils on elliptic curves}, companion research manuscript, 29 December 2026. See the sections on rank and moving complete triples.
+\bibitem{incidence} HMarcusWH, \emph{Beilinson--Soul\'e Encabulator}, research notes on \source{MARKED-PAIRS.md}{marked pairs}, \source{FINITE-COMPANIONS.md}{companions}, \source{FINITE-LIFT.md}{the mixed tensor} and \source{PAIR-COMPLEX.md}{the pair complex}, revision \texttt{82de364c}. Links in the text refer to the same revision.
+\bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/23.2.E15}{Equation 23.2.15} and \href{https://dlmf.nist.gov/23.10.E3}{Equation 23.10.3}, Weierstrass sigma function.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/00IN}{Tag 00IN}, Artin--Rees lemma.
+\end{thebibliography}
+\end{document}

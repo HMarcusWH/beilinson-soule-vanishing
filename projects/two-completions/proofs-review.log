@@ -1,0 +1,42 @@
+prepared 2160
+top dimension 17607
+representative checks 0 255 7.7
+representative checks 1 695 9.5
+representative checks 2 1249 12.7
+representative checks 3 1873 19.6
+raw0 input 630 14866 pivots 242 end 121 40 1577 bits 3 aim 13
+raw1 input 1524 5762 pivots 420 end 88 28 248 bits 2 aim 20
+raw2 input 2256 6576 pivots 539 end 45 42 126 bits 1 aim 15
+raw3 input 2808 8160 pivots 599 end 42 66 132 bits 1 aim 25
+one1 input 1390 35532 pivots 474 end 42 36 909 bits 3 aim 5
+one2 input 2525 67161 pivots 501 end 39 79 2341 bits 3 aim 2
+one3 input 3660 99841 pivots 502 end 64 15 377 bits 3 aim 5
+stage (0, 0, 0) 1 479 24852 31.2
+stage (0, 1, 0) 1 600 12795 31.8
+stage (0, 2, 0) 1 600 12627 34.7
+stage (0, 0, 0) 2 543 31401 37.4
+span (0, 0, 0) 543 255 37.4
+full000 input 1086 33434 pivots 1044 end 146 42 1971 bits 4 aim 42
+stage (1, 0, 0) 1 552 11774 42.8
+stage (1, 1, 0) 1 634 9316 43.0
+stage (1, 2, 0) 1 634 9316 43.3
+stage (1, 0, 0) 2 616 16143 43.4
+span (1, 0, 0) 616 440 43.4
+full100 input 1232 16829 pivots 1190 end 90 42 826 bits 4 aim 42
+stage (1, 1, 0) 2 658 12230 44.1
+span (1, 1, 0) 658 554 44.1
+full110 input 1316 13420 pivots 1274 end 88 42 695 bits 3 aim 42
+stage (1, 2, 0) 2 658 12230 44.7
+span (1, 2, 0) 658 554 44.7
+full120 input 1316 13408 pivots 1274 end 88 42 717 bits 3 aim 42
+stage (1, 1, 1) 1 672 7640 45.4
+stage (1, 2, 1) 1 672 7640 45.6
+stage (1, 1, 1) 2 684 9014 45.7
+span (1, 1, 1) 684 624 45.7
+full111 input 1368 8438 pivots 1326 end 84 42 598 bits 3 aim 42
+stage (1, 1, 2) 1 672 7640 46.2
+stage (1, 2, 2) 1 672 7640 46.3
+stage (1, 1, 2) 2 684 9014 46.5
+span (1, 1, 2) 684 624 46.5
+full112 input 1368 8453 pivots 1326 end 84 42 596 bits 3 aim 42
+checked 17 certificates

@@ -1,0 +1,81 @@
+{
+  "stars": [
+    [
+      120,
+      384,
+      120,
+      119,
+      120
+    ],
+    [
+      120,
+      384,
+      120,
+      119,
+      120
+    ],
+    [
+      192,
+      564,
+      191,
+      190,
+      191
+    ],
+    [
+      144,
+      432,
+      143,
+      143,
+      144
+    ]
+  ],
+  "plane_4_0": {
+    "models": 5,
+    "switches": 10,
+    "pentads": 1,
+    "rank_J": 9,
+    "rank_T": 1,
+    "marked_gap": 0,
+    "unmarked_gap": 0
+  },
+  "plane_5_0": {
+    "models": 16,
+    "switches": 80,
+    "pentads": 16,
+    "rank_J": 65,
+    "rank_T": 15,
+    "marked_gap": 0,
+    "unmarked_gap": 0
+  },
+  "plane_6_0": {
+    "models": 72,
+    "switches": 720,
+    "pentads": 216,
+    "rank_J": 530,
+    "rank_T": 190,
+    "marked_gap": 0,
+    "unmarked_gap": 0
+  },
+  "plane_6_3": {
+    "models": 24,
+    "switches": 96,
+    "pentads": 0,
+    "rank_J": 95,
+    "rank_T": 0,
+    "marked_gap": 1,
+    "unmarked_gap": 0,
+    "nonpentad_support": 96,
+    "unmarked_support": 0
+  },
+  "plane_7_4": {
+    "models": 288,
+    "switches": 3360,
+    "pentads": 768,
+    "rank_J": 2615,
+    "rank_T": 744,
+    "marked_gap": 1,
+    "unmarked_gap": 0,
+    "nonpentad_support": 96,
+    "unmarked_support": 0
+  }
+}

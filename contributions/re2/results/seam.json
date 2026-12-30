@@ -1,0 +1,21 @@
+{
+  "vertices": 3886,
+  "edges": 9715,
+  "seams": 5,
+  "sample_nonzero_periods": [
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  ],
+  "signed_difference_verified": true,
+  "upper_bound": 58325
+}

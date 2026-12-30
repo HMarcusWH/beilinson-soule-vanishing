@@ -1,0 +1,45 @@
+{
+  "alternatives": [
+    {
+      "depth": 3,
+      "engine": "rust",
+      "estimate": {
+        "goal_bytes": 8785,
+        "min_attempts": 3,
+        "min_replay_work": 3
+      },
+      "missing": [],
+      "nodes": 3,
+      "rule": "joint_tensor_lift_v1",
+      "slots": [
+        {
+          "id": "system",
+          "method": "joint_tensor_system_v1",
+          "parents": []
+        },
+        {
+          "id": "response",
+          "method": "simultaneous_response_v1",
+          "parents": [
+            "system"
+          ]
+        },
+        {
+          "id": "root",
+          "method": "joint_tensor_decision_v1",
+          "parents": [
+            "system",
+            "response"
+          ]
+        }
+      ],
+      "strategy": "joint_tensor"
+    }
+  ],
+  "format": "encabulator/composition-plan-v1",
+  "missing": [],
+  "registry_sha256": "865ce5e2fa6b83e1f53baeefab0f233f3494113f3f3f8f958d088c25d2bac9f8",
+  "request_sha256": "c3d651eae7b3bfaade36883cf0b8bf97731928cf00394b913f03b033fbc0411a",
+  "status": "planned",
+  "subject_sha256": "ee6923303ba7fa5c61ed8f63766b1e78f0a68ef72416f35d5fec45c3c14ed933"
+}

@@ -1,0 +1,10 @@
+nonzero endpoint classes = 150 out of 150
+column sizes by endpoint class = [(8, 90), (12, 60)]
+distinct oriented affine columns = 540
+absolute class totals = [(8, 90), (24, 60)]
+distinct choices per class = [(3, 60), (4, 90)]
+rational-function rows per multiplicity = [(1, 4500), (2, 180), (3, 360), (6, 360)]
+columns forced to zero by singleton rows = 540 remaining = 0
+endpoint classes contradicted = 150
+first obstruction, required coefficient = 8 eliminated row indices (zero-based) = [0, 10, 14, 18]
+PASS  no exact cancellation preserving these endpoint class totals in this affine dictionary

@@ -1,0 +1,17 @@
+4 0 5 10 30 1 1 1 0 restricted {10: 1}
+4 1 3 3 15 0 0 0 0 restricted {3: 1}
+5 0 16 80 160 16 15 15 0 restricted {10: 16}
+5 1 11 40 100 5 5 5 0 restricted {10: 5, 3: 10, 0: 1}
+5 2 6 12 48 0 0 0 0 restricted {3: 8, 0: 8}
+6 0 72 720 1080 216 190 190 0 restricted {10: 216}
+6 1 56 480 800 120 110 110 0 restricted {10: 120, 3: 80, 0: 16}
+6 2 40 272 536 48 47 47 0 restricted {3: 112, 10: 48, 0: 56}
+6 3 24 96 288 0 1 0 1 restricted {0: 120, 3: 96}
+exception: cone support 40 visits 23 coefficient counts {-1: 20, 1: 20}
+full support 40 visible 32
+7 0 576 10080 12096 4032 6749 3331 exact by binary minors
+7 1 504 8280 10368 3096 5669 2611 exact by binary minors
+7 2 432 6560 8672 2240 4620 1940 exact by binary minors
+7 3 360 4920 7008 1464 3602 1318 exact by binary minors
+7 4 288 3360 5376 768 theta 744 removed 2520 last 288 96 gap 1
+complete solve

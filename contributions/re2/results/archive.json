@@ -1,0 +1,457 @@
+{
+  "manifests": [
+    3076,
+    155
+  ],
+  "lean_sources": 140,
+  "exported_names": 1170,
+  "counts": {
+    "spectral.page_ranks": 42,
+    "flag.joint": 18,
+    "relation.batch": 3
+  },
+  "exact": 63,
+  "receipts": [
+    {
+      "path": "checks/as-coordinates/form-0_1_0-deg3-gap2.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-0_1_0-deg3-gap2.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-0_1_0-deg3-gap2.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_-2_3_-4-deg2-gap3.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_-2_3_-4-deg2-gap3.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_-2_3_-4-deg2-gap3.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_-2_3_-4-deg2-gap3.36.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_-2_3_-4-deg2-gap3.48.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_-3_2-deg1-gap2.full.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.108.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.120.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.36.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.48.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.60.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.72.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.84.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_0_1_0-deg4-gap1.96.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1-deg4-gap1.full.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_0-deg1-gap3.full.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_0-deg4-gap3.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_0-deg4-gap3.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_0-deg4-gap3.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg1-gap1.full.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg1-gap3.full.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg2-gap2.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg2-gap2.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg3-gap1.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg3-gap1.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1-deg3-gap1.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1-deg1-gap1.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1-deg1-gap1.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1-deg1-gap1.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.0.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.12.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.24.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.36.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.48.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.60.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/form-1_1_1_1_1-deg1-gap2.72.request.json",
+      "kind": "spectral.page_ranks",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-2-1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-2-2.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-2-3.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-2-4.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-3-1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-3-2.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-3-3.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-3-4.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-4-1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-4-2.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-5-1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/independent-5-2.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/same.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-coordinates/zero.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/high.flag1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/high.hermite.request.json",
+      "kind": "relation.batch",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/opposite.flag1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/opposite.hermite.request.json",
+      "kind": "relation.batch",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/three.flag1.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/three.flag2.request.json",
+      "kind": "flag.joint",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    },
+    {
+      "path": "checks/as-depth/three.hermite.request.json",
+      "kind": "relation.batch",
+      "verified": true,
+      "identical": true,
+      "tamper_rejected": true
+    }
+  ]
+}

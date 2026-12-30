@@ -1,0 +1,67 @@
+'BeilinsonSoule.OrderWitness.one' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OrderWitness.inv' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OrderWitness.neg' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OrderWitness.above_unit' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OrderWitness.obstruction' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OrderWitness.leading' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OrderWitness.nonzero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.denominator' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.cost_next' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.mon_next' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.pairing' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.transport' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.pair_end' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.FrameRoute.one_end' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicPaths.ab4_valid' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ab4_charge' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ab4_zero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicPaths.ac4_valid' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ac4_charge' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ac4_zero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicPaths.bc4_valid' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.bc4_charge' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.bc4_zero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicPaths.ab23_valid' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ab23_charge' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ab23_zero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicPaths.ac23_valid' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ac23_charge' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.ac23_zero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicPaths.bc23_valid' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.bc23_charge' does not depend on any axioms
+'BeilinsonSoule.CubicPaths.bc23_zero' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.vpow' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.vdiv' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.ab4_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleUnits.ab4_cost' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.ac4_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleUnits.ac4_cost' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.bc4_product' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.bc4_cost' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.ab23_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleUnits.ab23_cost' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.ac23_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleUnits.ac23_cost' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.PoleUnits.bc23_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleUnits.bc23_cost' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CubicBound.cancel4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CubicBound.cancel23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CubicBound.through_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CubicBound.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleCovers.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleCovers.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleCovers.root4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleCovers.recover4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleCovers.intermediate4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.PoleCovers.intermediate23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CoverOrders.sum_min' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CoverOrders.sub_min' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CoverOrders.order4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CoverOrders.order23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CoverOrders.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.CoverOrders.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.OpenFrame.flag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.OpenFrame.moves' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.OpenFrame.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.OpenFrame.four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeilinsonSoule.OpenFrame.mixed_open' depends on axioms: [propext, Classical.choice, Quot.sound]

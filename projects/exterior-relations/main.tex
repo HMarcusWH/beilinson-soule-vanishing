@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Exterior relations on curve fields}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\hypersetup{pdftitle={A sharp transcendence degree bound for exterior relations on curve fields}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY \hfill 30 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries A sharp transcendence degree bound for\\[4pt]
+exterior relations on curve fields\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad Characteristic zero}
+\end{center}
+
+\begin{abstract}
+Let $L_1,\ldots,L_r$ be fields of transcendence degree one over an algebraically
+closed field $k$ of characteristic zero, inside a common field. Suppose nonzero
+alternating tensors on their multiplicative groups modulo constants sum to zero
+and no proper nonempty subsum vanishes. We prove that the transcendence degree $d$
+of the compositum satisfies $r\ge 3d-1$. At equality, for $d\ge2$,
+every tensor is decomposable and the entire space of relations on these fields
+has dimension one. Chains of five-term symbols attain the bound in every
+dimension $d\ge2$. The proof combines relative logarithmic jets with a rank
+estimate on two independent copies of the field. We apply the estimate to
+cuts of cycles in the alternating projective configuration complex.
+\end{abstract}
+
+\section{Exterior relations}
+
+Fix an algebraically closed field $k$ of characteristic zero and an extension
+$P/k$. For each intermediate field $L$ write
+\[
+ V(L)=(L^\times/k^\times)\otimes_{\mathbb Z}\QQ,\qquad
+ \delta x=[x]\wedge[1-x]\quad (x\ne0,1).
+\]
+Here $[x]$ denotes the multiplicative class, written additively. All exterior
+powers of $V$ are over $\QQ$. The spaces $V(L)$ and their exterior powers
+embed in the corresponding spaces of $P$.
+
+\begin{thm}\label{t:main}
+For $i$ in a nonempty finite set $I$ let $L_i\subseteq P$ have transcendence degree
+one over $k$, and let $0\ne T_i\in\bigwedge^2 V(L_i)$. Assume that
+\begin{equation}\label{eq:rel}
+ \sum_{i\in I} T_i=0,\qquad
+ \sum_{i\in B}T_i\ne0\quad(\varnothing\ne B\subsetneq I).
+\end{equation}
+Put $r=|I|$ and $d=\trdeg_k k(L_i:i\in I)$. Then
+\[
+                         \boxed{r\ge 3d-1.}
+\]
+If $d\ge2$ and $r=3d-1$, every two fields generate a field of
+transcendence degree two, each $T_i$ is decomposable, and
+\begin{equation}\label{eq:unique}
+ \dim_{\QQ}\ker\left(\bigoplus_{i\in I}\bigwedge^2 V(L_i)
+       \longrightarrow\bigwedge^2 V(P)\right)=1.
+\end{equation}
+The map in \eqref{eq:unique} is summation.
+\end{thm}
+
+The condition on subsums is imposed on the given tensors with their given
+coefficients. In particular we make no assumption on relations with new
+coefficients. Several $L_i$ may coincide. For $d=1$ the bound is sharp
+by taking a tensor and its negative, of arbitrary rank.
+
+One motivation is the five-term relation among the $\delta x$. The first
+case with independent variables has five summands in dimension two. One can
+join such relations by cancelling a shared symbol. Section~\ref{s:sharp}
+shows that the resulting count is optimal, even among relations allowing
+arbitrary alternating tensors. For the use of five-term relations in the
+Bloch group see Suslin~\cite{suslin}. The two-variable exterior calculation
+in \cite{web} motivated the question in this generality.
+
+Two issues arise in passing to higher dimension. The available logarithmic
+jets may concentrate on a subset of small transcendence degree. We first
+choose such a subset by maximization, then keep all mixed jets with at
+least one derivative transverse to it. The resulting product of tangent
+spaces can split into several coordinate blocks. To control this splitting
+we evaluate the original relation on two independent generic points.
+Its nonvanishing on proper subsums is essential in this step.
+
+
+\section{Two rank estimates}\label{s:rank}
+
+We use the rank of an element of $U\otimes W$ as that of its linear map
+$U^*\to W$. The next arguments work over any field in finite dimension.
+
+\begin{lemma}\label{l:loss}
+If $Z_j\in U_j\otimes W_j$ are tensors in subspaces of $U,W$,
+respectively, set
+\[
+ b_U=\sum_j\dim U_j-\dim\sum_j U_j,\qquad
+ b_W=\sum_j\dim W_j-\dim\sum_j W_j.
+\]
+Then
+\[
+ \rk\left(\sum_j Z_j\right)\ \ge\ \sum_j\rk Z_j-b_U-b_W .
+\]
+\end{lemma}
+\begin{proof}
+Place the tensors on the diagonal of
+$(\bigoplus U_j)\otimes(\bigoplus W_j)$. The rank is the sum of the
+individual ranks. Apply the two addition maps. On the source of the
+linear map one restricts to a subspace of codimension $b_U$.
+On the target one quotients by a kernel of dimension $b_W$.
+\end{proof}
+
+The following form of the product bound is related to the Kneser theorem
+for coordinatewise products of codes \cite[Theorem 3.3]{mz}.
+We include a direct proof to specify exactly which partition we use.
+
+\begin{lemma}\label{l:product}
+For finitely many nonzero tensors $a_i\otimes b_i$ of rank one
+there is a partition into nonempty blocks $B$ such that the spans of
+the tensors in the different blocks are in direct sum and
+\begin{equation}\label{eq:product}
+ h(B):=\dim\langle a_i\otimes b_i:i\in B\rangle
+ \ \ge\ \dim\langle a_i:i\in B\rangle+
+          \dim\langle b_i:i\in B\rangle-1.
+\end{equation}
+The partition can be chosen so that no block admits a further splitting
+of its tensor span as a direct sum on disjoint nonempty sets of indices.
+\end{lemma}
+\begin{proof}
+Select a basis from the tensors and begin with singletons on its indices.
+For each remaining tensor join all current parts touched by its basis
+expansion. Suppose these are $B_1,\ldots,B_q$. Group that expansion
+into the corresponding nonzero tensors $Z_1,\ldots,Z_q$.
+Use Lemma~\ref{l:loss} on the spans of the factors in each part.
+Since the sum has rank one, the two dimension losses add up to at least
+$q-1$. The sum of the $q$ inequalities \eqref{eq:product} on the
+old parts therefore implies \eqref{eq:product} on their union.
+Adding the new tensor changes neither factor span, as is seen by
+contraction in the opposite factor. At the end these parts have
+disjoint basis supports. Every splitting with direct tensor spans must
+respect every merger, by uniqueness of the basis expansion.
+\end{proof}
+
+\section{Relative logarithmic jets}\label{s:jets}
+
+We may work with finitely generated fields. Retain the finitely many
+multiplicative classes used by the tensors and a nonconstant element of
+each $L_i$, and take their compositum for $P$. This preserves the
+transcendence degree of every subfamily. In proving uniqueness we
+include the entries of any proposed second relation as well.
+Write
+\[
+ d(S)=\trdeg_k k(L_i:i\in S),\qquad d(\varnothing)=0 .
+\]
+Let $U_i\subset V(L_i)$ be the support of $T_i$, the image of
+contraction by all linear functionals. Put $n_i=\dim_\QQ U_i$.
+Then $n_i$ is even and at least two. The tensor $T_i\in\bigwedge^2 U_i$
+gives a nondegenerate alternating form on $U_i^*$.
+
+Choose a subset $A\subseteq I$ and write $R=I\setminus A$. Denote by
+$\ell_i$ the cotangent vector of a separating parameter of $L_i$
+at a common general point of a smooth model of $P$. We choose this
+point so that for all subsets $S$,
+\begin{equation}\label{eq:geom}
+ \dim_k\langle \ell_i:i\in S\rangle=d(S).
+\end{equation}
+Indeed this holds at the generic point by separability. There are finitely
+many ranks to preserve, and all choices below impose only finitely many
+further open conditions. Use overbars for the quotient of the cotangent
+space by $\langle\ell_i:i\in A\rangle$. Put
+\[
+ q(S)=d(A\cup S)-d(A),\qquad
+ h(S)=\dim_k\langle\ell_i\otimes\barl_i:i\in S\rangle
+ \quad(S\subseteq R).
+\]
+In particular $q(S)=\dim\langle\barl_i:i\in S\rangle$.
+
+\begin{lemma}\label{l:jets}
+If $\sum_i T_i=0$ and $q(\{i\})=1$ for each $i\in R$, then,
+for $R_a=\{i\in R:n_i\ge a\}$,
+\begin{equation}\label{eq:jet}
+ q(R)+h(R)+\sum_{a\ge3} h(R_a)
+                 \ \le\ \frac12\sum_{i\in R}n_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take formal coordinates at the chosen point. The first $d(A)$ of them
+are centered parameters of a transcendence basis selected from $A$.
+Every one of our functions in fields indexed by $A$ has expansion in
+these first coordinates alone. To see this, take its separable equation
+over the basis field and stay off poles and the zero locus of its
+derivative in the dependent variable. The formal implicit function
+theorem then applies.
+
+Represent bases of the $U_i$ by functions, clearing rational denominators.
+Choose the point where they are all units. Take formal logarithms
+after division by their value at the point, through degree
+$N=\max_i n_i$. This defines a linear map on the span of the
+classes after extension to $k$, since logarithms turn multiplication
+into addition. Remove every monomial involving only the first $d(A)$
+coordinates. In degree $a$ this is quotient by the symmetric power of
+the cotangent subspace from $A$. Let $W$ be the span of the retained
+jets. All contributions from $A$ vanish. The dual injection
+\[
+                     W^*\ \longrightarrow\
+               \bigoplus_{i\in R}(U_i\otimes_\QQ k)^*
+\]
+has isotropic image for $\bigoplus_{i\in R}T_i$, by applying the jet
+map in both slots of the relation. Thus $2\dim W\le\sum_{i\in R}n_i$.
+
+On each curve the logarithms span all orders $1,\ldots,n_i$
+through order $n_i$ at a general point. Here are details.
+The logarithmic differentials of independent multiplicative classes
+are $k$-linearly independent. Taking residues on a smooth projective
+curve reduces this to the independence of their divisor vectors.
+Those vectors have rational entries and the divisor map modulo
+constants is injective. For a separating parameter $t$, divide these
+differentials by $dt$. The resulting functions have nonzero Wronskian
+for $d/dt$, whose constant field is $k$. Indeed division of the
+functions by the first one reduces the Wronskian test to the
+derivatives of the remaining ratios, by triangular row operations.
+Induction gives the assertion. This Wronskian, up to nonzero
+factorials, is exactly the determinant of coefficients of orders
+$1,\ldots,n_i$ of the logarithms.
+
+Consequently for each $a\le n_i$ we have a jet with leading form
+$\ell_i^a$. At order one these give rank $q(R)$. At order
+$a\ge2$ polarize, retaining the quotient in the last slot. The images
+are $\ell_i^{\otimes(a-1)}\otimes\barl_i$. Contract $a-2$ slots
+against a common vector on which no $\ell_i$ vanishes. The resulting
+span has dimension $h(R_a)$. These are lower bounds on the successive
+graded dimensions of $W$. Their sum proves \eqref{eq:jet}.
+\end{proof}
+
+
+\section{The bound and its equality case}
+
+We now use the hypothesis on subsums. We continue to write $h$ for
+the rank of the mixed products in Section~\ref{s:jets}.
+
+\begin{lemma}\label{l:two}
+Suppose \eqref{eq:rel} holds. Partition $R\ne\varnothing$ into $t$
+nonempty blocks $B$ as in Lemma~\ref{l:product} applied to
+$\ell_i\otimes\barl_i$, all assumed nonzero. Unless $A=\varnothing$
+and $t=1$, one has
+\[
+                               h(R)\ge 2q(R).
+\]
+In the exceptional case $h(R)\ge 2d-1$.
+\end{lemma}
+\begin{proof}
+Put $b=\sum_B q(B)-q(R)$ and $c=\sum_B(d(B)-q(B))$.
+Lemma~\ref{l:product} gives
+\begin{equation}\label{eq:bct}
+                 h(R)\ \ge\ 2q(R)+2b+c-t .
+\end{equation}
+In the exceptional case this is the assertion. Otherwise all blocks are
+proper subsets of $I$.
+
+We evaluate the differential forms over the field rather than at the
+chosen point. Write $M=\Omega^1_{P/k}$ and $M_B$ for the $P$-span
+of the differentials from the fields indexed by $B$. Hence
+$\dim M_B=d(B)$ and the image $\overline M_B$ in $M/M_A$ has
+dimension $q(B)$. The logarithmic differential induces an injection
+$V(P)\otimes_\QQ k\to M$ of $k$-vector spaces. As for curves,
+use the orders on prime divisors of a normal projective model of $P$,
+taking residues at their regular generic points. A function with zero
+divisor is constant.
+
+Apply $\dlog$ to the two factors, embedding wedges as antisymmetric
+tensors. The two evaluations are independent, over
+$K=\operatorname{Frac}(P\otimes_k P)$. The tensor product of the
+fields is a domain by geometric integrality over $k$, and
+$M\otimes_k M$ is free over $P\otimes_k P$. Passing to $K$ therefore
+preserves the injectivity just used. Write $M^{(1)},M^{(2)}$ for
+base change along the two copies of $P$. For every block $B$ the
+subsum gives a nonzero tensor in
+\[
+                  M_B^{(1)}\otimes_K M_B^{(2)} .
+\]
+Project both factors modulo $M_A$, and denote the result by $Z_B$.
+If $d(B)=q(B)$ then both projections on this block are injective,
+so $Z_B\ne0$. All $Z_B$ sum to zero since the omitted terms from $A$
+project to zero. Apply Lemma~\ref{l:loss} to the two families of projected
+spaces. The two dimension losses are both $b$. We obtain
+\[
+        \#\{B:d(B)=q(B)\}\le\sum_B\rk Z_B\le 2b .
+\]
+Each remaining block contributes at least one to $c$.
+Hence $2b+c\ge t$, as required in \eqref{eq:bct}.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{t:main}]
+It suffices to treat $r<3d$. Choose $A$ maximizing
+$|A|-3d(A)$ and maximal by inclusion among the maximizers.
+The empty set has value zero, so $|A|\ge3d(A)$ and
+$R=I\setminus A$ is nonempty. For every nonempty $S\subseteq R$,
+\begin{equation}\label{eq:sparse}
+                           |S|\le 3q(S)-1.
+\end{equation}
+In particular all $\barl_i$ for $i\in R$ are nonzero.
+Apply Lemma~\ref{l:product} on any such $S$. On each block $B$
+of this partition,
+\[
+ |B|\le 3q(B)-1\le 2(2q(B)-1)
+       \le 2(d(B)+q(B)-1)\le 2h(B).
+\]
+Summing yields $|S|\le2h(S)$, also true for the empty set.
+Since $n_i\ge2$, Lemma~\ref{l:jets} gives
+\[
+ 2q(R)+2h(R)+\sum_{a\ge3}|R_a|
+       \le\sum_{i\in R}n_i=2|R|+\sum_{a\ge3}|R_a|.
+\]
+Thus $|R|\ge q(R)+h(R)$. Outside the exceptional case of
+Lemma~\ref{l:two} this implies
+\[
+                   r\ge3d(A)+3q(R)=3d,
+\]
+contrary to the case under consideration. We must have $A=\varnothing$
+and a single product block. It follows that
+$r\ge d+(2d-1)=3d-1$.
+\end{proof}
+
+\begin{proof}[Proof of the equality assertions]
+Assume $r=3d-1$ and $d\ge2$. If two fields generate a field of
+transcendence degree one, combine their tensors by addition. Their sum
+is nonzero by \eqref{eq:rel}, and the new family still satisfies
+\eqref{eq:rel} with the same $d$. This contradicts the inequality.
+Hence the $\ell_i$ are pairwise nonproportional.
+
+We have seen that $A=\varnothing$, $h(I)=2d-1$, and the square
+tensors $\ell_i\otimes\ell_i$ form one block. For every nonempty
+$S$, the inequality $|S|\le 2h(S)$ in the proof is now strict.
+Indeed, for each block of rank at least two,
+$3q(B)-1<2(2q(B)-1)$, and a block of rank one consists of a
+single index. Equality in the jet bound therefore forces $R_3$ to be
+empty. All $n_i=2$, and each $T_i$ is decomposable.
+
+Choose nonzero decompositions and apply the logarithms as in
+Lemma~\ref{l:jets}. In each tensor the coefficient of orders $(1,2)$
+on its curve is nonzero by the Wronskian calculation. The equation
+in this bidegree, followed by multiplication of the two polynomial
+slots, gives
+\begin{equation}\label{eq:cubic}
+                     \sum_i u_i\ell_i^3=0,\qquad u_i\ne0 .
+\end{equation}
+To see uniqueness, let $C\subset k^I$ be the space of evaluations
+$(\ell_i(v))_i$ on tangent vectors $v$ and $C^2$ the span of
+coordinatewise products of two such vectors. Then
+$\dim C=d$, $\dim C^2=2d-1$. Polarizing \eqref{eq:cubic} gives
+$uC\subseteq(C^2)^\perp$, where multiplication is coordinatewise.
+The dimensions give equality. Any second coefficient vector $u'$
+satisfies $(u'/u) C\subseteq C$. If the entries of $u'/u$ are not all
+equal, polynomial interpolation gives a proper nonzero coordinate
+projection preserving $C$. It also preserves $C^2$, contradicting
+the single block for the square tensors. Indeed a splitting of the
+row space on disjoint coordinate sets splits the column spans.
+Thus \eqref{eq:cubic} is unique up to scale. At every order $a>3$
+the powers $\ell_i^a$ are independent. At order four a dependence,
+contracted with any tangent vector, would give a coefficient vector
+proportional to $u$. This would make all $\ell_i$ proportional if
+the dependence were nonzero. Higher orders follow by contraction.
+
+Finally, suppose there are two independent rational relations.
+On finite spaces containing both, take the injective series of
+formal logarithms on each curve. Independence persists over $k$ by
+the residue and Wronskian arguments. A nonzero $k$-linear combination
+of the two relations kills all the $(1,2)$ coefficients by uniqueness
+of \eqref{eq:cubic}. Choose a nonzero remaining curve coefficient of
+bidegree $(a,b)$ of least total degree. This degree is at least four.
+Substitution of the curve parameters into the ambient series in two
+independent slots now gives a dependence of
+$\ell_i^a\otimes\ell_i^b$, since lower total degrees vanish.
+Multiplication contradicts independence at degree $a+b$.
+This proves \eqref{eq:unique}.
+\end{proof}
+
+\begin{cor}\label{c:higher}
+The inequality $r\ge 3d-1$ remains valid for \eqref{eq:rel} with
+$T_i\in\bigwedge^p V(L_i)$ for any $p\ge2$.
+\end{cor}
+\begin{proof}
+On the finite span of all entries choose $p-2$ rational linear
+functionals and contract every tensor successively. These functionals
+can be chosen to keep all nonzero subsums nonzero. Each is a nonempty
+open condition on the tuple, as contraction of a nonzero exterior tensor
+to a two-vector can be made nonzero using coordinate functionals.
+There are only finitely many conditions and $\QQ$ is infinite.
+Apply Theorem~\ref{t:main} to the contracted family.
+\end{proof}
+
+
+\section{Sharp examples}\label{s:sharp}
+
+Take independent $x_1,\ldots,x_d$, $d\ge2$. For $x=x_i$, $y=x_{i+1}$
+put
+\[
+                 a_i=y/x,\qquad b_i=(1-x)/(1-y).
+\]
+Expanding in multiplicative classes gives
+\begin{equation}\label{eq:five}
+       \delta x_i-\delta x_{i+1}+\delta a_i
+               -\delta(a_i b_i)+\delta b_i=0.
+\end{equation}
+For instance $1-a_i=(x-y)/x$, $1-b_i=(x-y)/(1-y)$,
+and $1-a_i b_i=(x-y)/(x(1-y))$.
+Sum \eqref{eq:five} over $1\le i<d$. The result has
+$2+3(d-1)=3d-1$ nonzero terms. Their arguments generate the full
+field since $x_1$ and the $a_i$ suffice.
+
+In any linear dependence among these terms, contract with the order at
+$x_i-x_{i+1}$. Only the three mixed terms on the $i$-th pair
+contribute. The classes $[a_i],[b_i]$ are independent, as the orders
+at $x_i$ and $1-x_i$ show. Since $[a_i b_i]=[a_i]+[b_i]$, the
+three coefficients have ratio $1:-1:1$. Use \eqref{eq:five} to
+replace each such triple by the corresponding difference.
+The $\delta x_i$ are independent by their orders at $x_i$ and
+$1-x_i$. Thus the coefficients of successive triples agree and the
+two endpoint coefficients are forced. In particular there is no
+proper vanishing subsum. This proves sharpness.
+
+\begin{prop}\label{p:branch}
+Starting with \eqref{eq:five}, choose any term $c\,\delta x$,
+adjoin an independent variable $y$, and replace that term by
+\[
+ c\big(\delta y-\delta(y/x)+\delta(y(1-x)/(x(1-y)))
+                     -\delta((1-x)/(1-y))\big).
+\]
+Every finite iteration attains equality in Theorem~\ref{t:main}.
+\end{prop}
+\begin{proof}
+The replacement increases the number of terms by three and the
+transcendence degree by one, since $y$ and $y/x$ recover $x$.
+In any dependence the order at $y=x$ forces the three mixed coefficients
+as above. After recombining them the remaining coefficient of $\delta y$
+must be zero, by contraction at $y=0$. Thus the four new coefficients
+are forced by one old coefficient. Induction proves the claim.
+\end{proof}
+
+\begin{cor}\label{c:all}
+Suppose $\sum_{i=1}^m c_i\delta y_i=0$, with $c_i\in\QQ^\times$
+and $y_i$ nonconstant. Suppose no two $y_i$ are related by the
+six transformations generated by $y\mapsto 1-y$ and $y\mapsto 1/y$.
+Then
+\[
+            \trdeg_k k(y_1,\ldots,y_m)\le\left\lfloor 2m/5\right\rfloor .
+\]
+If $5\trdeg_k k(y_1,\ldots,y_m)=2m$, the relation is a sum of
+five-term blocks in dimension two, and the transcendence degrees of
+their fields add.
+\end{cor}
+\begin{proof}
+Each $\delta x$ is nonzero for nonconstant $x$. Two terms cannot
+cancel. Indeed proportionality implies equality of the planes
+spanned by $[x],[1-x]$ and $[y],[1-y]$. Apply logarithmic
+differentiation to the invertible rational change of basis.
+The ratio $-y/(1-y)$ of the second differential to the first is a
+fractional linear function of $-x/(1-x)$. Hence $y$ is fractional
+linear in $x$. By clearing denominators in the multiplicative
+identities, all zeros and poles of $y,1-y$ on the $x$-line lie
+over $0,1,\infty$. The transformation therefore permutes these three
+points, contrary to the assumption.
+
+Split into minimal nonempty vanishing subsums. A part of
+transcendence degree one costs at least three terms. A part of degree
+$d'\ge2$ costs at least $3d'-1\ge 5d'/2$, with equality only at
+$d'=2$. Now use subadditivity of transcendence degree.
+\end{proof}
+
+Here a five-term block means five summands in a relation. Identifying
+their arguments with a classical five-term configuration uses the
+additional two-dimensional rigidity result in \cite{web}. The numerical
+bound and the decomposition by size do not require that identification.
+
+\section{Cutting projective cycles}\label{s:cut}
+
+For a field $F\supseteq k$ write $P_j(F)$ for the rational vector
+space on ordered $j$-tuples of distinct projective points modulo
+alternation and projectivities. Write $\dd$ for signed deletion,
+starting with positive sign. Set
+\[
+                       D(F)=\ker(\dd:P_5\to P_4)/\dd P_6 .
+\]
+The cross ratio identifies $P_4$ with the span of symbols $\{x\}$
+modulo the signed action of the six transformations in
+Corollary~\ref{c:all}. A symbol fixed by an odd permutation vanishes.
+Choose one orientation of each surviving orbit as basis.
+The map $\{x\}\mapsto\delta x$ respects these signs and kills
+$\dd P_5$ by \eqref{eq:five}. Normalization of the first three
+points to $\infty,0,1$ also shows that $P_j(L)$ embeds in $P_j(F)$
+for subfields $L\subseteq F$ and $j\ge4$. In fact all remaining
+coordinates have to belong to $L$, independently of the normalization.
+Every possible stabilizer permutation can be tested there.
+
+For a cycle $z=\sum_{\nu} z_\nu$ in $P_5(F)$ take the summands to
+be individual lists with coefficients. Put them at the leaves of a
+finite tree whose internal vertices have degree three. For an edge
+$e$, take the boundary of the sum on either side of the cut.
+The two values differ by sign. Let $S_e$ be the set of nonconstant
+basis symbols in this boundary after cancellation. Let $m_e=|S_e|$
+and $w=\max_e m_e$.
+
+\begin{thm}\label{t:tree}
+Let $F$ be algebraically closed. The cycle $z$ is a sum of cycles
+over subfields of $F$ of transcendence degree over $k$ at most
+\begin{equation}\label{eq:tree}
+                 \max\{2,\lfloor 3w/5\rfloor\}.
+\end{equation}
+At an internal vertex with incident edges $e_1,e_2,e_3$, the bound
+on transcendence degree improves to
+$\lfloor\frac12\sum_j\lfloor 2m_{e_j}/5\rfloor\rfloor$.
+The number of terms in the resulting cycles may grow.
+\end{thm}
+\begin{proof}
+For each $e$ let $K_e$ be the algebraic closure inside $F$ of
+the field generated over $k$ by the arguments on $S_e$. It has
+transcendence degree at most $\lfloor2m_e/5\rfloor$ by
+Corollary~\ref{c:all}, since the constant arguments have zero image in
+$\bigwedge^2 V(F)$. Orient the cut and call its boundary $b_e$.
+There exists $a_e\in P_5(K_e)$ with $\dd a_e=b_e$.
+Indeed this finite identity already has a solution in $F$. Keep the
+entries of the finitely many lists and projectivities witnessing it,
+and invert the finitely many denominators, determinants and differences
+ensuring distinctness. The resulting nonzero finitely generated
+$K_e$-algebra has a $K_e$-point by the Nullstellensatz. Evaluation
+preserves the identity. For the opposite cut use $-a_e$.
+
+At a vertex $v$ take the sum of the $a_e$ with cuts oriented to
+select the branches away from $v$. Add $z_v$ if $v$ is a leaf.
+The result is a cycle, since the selected leaves together with $v$
+when applicable exhaust the original sum exactly once. Summing over
+the vertices cancels the corrections in pairs. A leaf needs only the
+algebraic closure of the field of the two normalized parameters of
+its list, which contains the incident $K_e$.
+
+At an internal vertex the three outgoing boundaries sum to zero.
+Every symbol in their union occurs in at least two of the three sets.
+Choose a transcendence basis from this union of arguments. Counting it
+on the three branches gives at least twice its size, and the part on
+each branch has size at most $\trdeg_k K_e$. This proves both estimates.
+The single-list case requires no cut.
+\end{proof}
+
+The proof also works in an algebraic closure of a general $F$. The
+characteristic-zero comparison described in \cite{comp}, using
+\cite[Proposition 10.5(v)]{krs}, identifies $D(F)$ with
+$K_4^{(2)}(F)_\QQ$. With this input restriction to an algebraic
+closure is injective by finite-extension transfer and continuity.
+In particular a first nonzero example in transcendence degree $d>2$
+over $k$ would require $w\ge\lceil5d/3\rceil$ in every such tree.
+The estimate gives no upper bound for $w$ independent of the cycle.
+It leaves open the degree-four vanishing problem, including the case
+of a field of transcendence degree one.
+
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mz} D. Mirandola and G. Z\'emor, \emph{Critical pairs for the
+Product Singleton Bound}, \href{https://arxiv.org/abs/1501.06419}{arXiv:1501.06419v2}, 2015.
+\bibitem{suslin} A. A. Suslin,
+\href{https://www.maths.dur.ac.uk/users/herbert.gangl/Suslin_K3_Bloch_group.pdf}{\emph{$K_3$ of a field and the Bloch group}},
+Proc. Steklov Inst. Math. \textbf{183} (1991), 217--239.
+\bibitem{web} \emph{Five rational directions and the exterior relation},
+companion research note, \texttt{roadmap/WEB-RIGIDITY.md}, 2026.
+\bibitem{comp} \href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/campaign6/Comparison.md}{\emph{What would a universal correction prove?}} Research note at revision \texttt{82de364c}, 2026.
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra, \emph{The Goncharov Lie coalgebra of a field}, \href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}, 2026.
+\end{thebibliography}
+\end{document}

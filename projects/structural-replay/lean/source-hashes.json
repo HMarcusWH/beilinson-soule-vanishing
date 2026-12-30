@@ -1,0 +1,18 @@
+{
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Operations.lean": "d412ed17af62f7a2631645e8ddfb704831b2a24aac791280a257c9fc7173c4e6",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Matrix.lean": "fb0680f6ea3484b7869dbb32c17b0466b8d8ff6d5525b1b1c54d7dcf39ff5228",
+  "OAI/NumberTheory/BirchSwinnertonDyer/Nesbitt.lean": "f8448d7a7f2e32b2ba89f57bcf9606d5864f8aadfeda15750a30e45bbaa66be3",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/PolyRep.lean": "82805e6b951629c58ab27a5176cbcccbba87fb14880f03ef3cefe3ae1a7ad8ab",
+  "OAI/NumberTheory/BirchSwinnertonDyer/exteriorPower/Exterior.lean": "bb45c9049f0e76e7a71840dc0195b69088f7298a16839a8ab40f2d135912d9a0",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/PolyRep/Lambda.lean": "f3969955962f34cdb3864107e9dd87492df0c7aeb442d2a4d9dac8aa045496b9",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Spectral/Functional.lean": "0752e77add10e5dcafe55e019e67de1f22b3019d7a813a31bc33636221879d4c",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat.lean": "fd0cf412999ba2cf73340aa9111ab468e77f1b54aff8d510c42f8cd77c09caa6",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Source.lean": "fd81aae2a7d14112ee33eebb1cae3f0e4b13623223b6877f14756171142ffe8b",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Slat.lean": "ed3e0931db4697ba3a7c2c3fe6fab26bced515ab8181080108c61f0583f28e9e",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Chains.lean": "cfb649cd804f87fa333e0f6c7f3445cb4d01368a9e02d5d7bc52850ef625f666",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Homology.lean": "a8332d322fa8312b8ac50e60fcf3c2bda7491e3dba9ee83f58f5ef23cfe6dea9",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Stable/Stable.lean": "fdf6cd5e6eab0a6896609dca6642775d0d6b4d87a081be5a368c7c58c8ce5cec",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Reduced.lean": "202d5784f19dc93918de0a8cb9edb6d44ceaa1f14a69d3b87fa2be3d30c88e12",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Level.lean": "0200085faf5e07e973f870e7e0110b27ac1af5a6844dd3c9a5be1ea95af77ffa",
+  "OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Stable/Model.lean": "45ef1ab364315d77b71d9304d53130bb49e7326a0e4ddcd89178ba6e63eef7e4"
+}

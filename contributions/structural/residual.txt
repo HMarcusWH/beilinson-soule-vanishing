@@ -1,0 +1,5 @@
+nonzero rational-function rows per deletion = [900, 900, 900, 900, 900, 900]
+nonzero rational-function rows per family = [3960, 2160]
+all deletions combined, nonzero rational-function rows = 5400
+nonzero signed endpoint rows after specialization = 0
+PASS  all 21600 factorized rational labels checked against independent endpoint formulas

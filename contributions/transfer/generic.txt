@@ -1,0 +1,7 @@
+Generic base: target, image, gap 21 18 3
+Generic extension: target, image, gap 32 30 2
+Old gap remaining 2
+Length, target, image, old 12-point residual 14 54 48 1
+Length, target, image, old 12-point residual 14 55 49 1
+Length, target, image, old 12-point residual 16 84 74 0
+Supplied lifts for all 32 basis vectors of the 12-label target.

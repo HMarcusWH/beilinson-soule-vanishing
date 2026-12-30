@@ -1,0 +1,7 @@
+determinants [(0, 25), (1, 120), (2, 60), (3, 5)] circuits [((0, 2, 2, 2, 2), 15), ((1, 1, 2, 2, 2), 10)]
+pentad 120 terms, both identities pass and wrong sign rejected
+square 108 terms, both identities pass and wrong sign rejected
+double deletion 30 labels and 1640 nonzero tensor entries
+orbit 63 labels, 1120 rows zero, volume rank 20
+degree 3 moment equalities 1800 factor 10 / 3
+degree 5 moment equalities 16800 factor 2 / 1

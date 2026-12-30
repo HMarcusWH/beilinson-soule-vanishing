@@ -1,0 +1,1510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Symplectic flags and the weight-two obstruction}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\hypersetup{pdftitle={Symplectic flags and the weight-two obstruction for function fields of curves}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+{\LARGE\bfseries\color{ink}Symplectic flags and the weight-two\\[2pt]
+obstruction for function fields of curves\par}
+\begin{abstract}
+Let $C$ be a smooth projective curve over an algebraically closed field $k$.
+We give a source surjecting onto the rational Adams
+weight-two quotient of $K_4(k(C))$ modulo constants. Its elements are
+finite sums of chambers with an additional line at an affine point.
+They satisfy three boundary equations and a homological lifting condition.
+The two projections at that point have fibres given by orbits on
+$\PP^5$ and $\PP^1$. One family of inputs suffices to realize arbitrarily
+many prescribed images using different lines. For an elliptic curve
+we eliminate the
+entire contribution of integral orthogonal splittings, including inputs
+which cancel only after passage to ordinary orbits. We also show that
+split inputs suffice to realize the full symmetric square of the
+unramified degree-two image. This distinguishes the product obstruction
+from the primitive question. We do not obtain general vanishing.
+\end{abstract}
+
+\section{The incidence theorem}\label{s:main}
+
+All homology and $K$-groups have rational coefficients. Groups are
+discrete. Fix a smooth connected projective pointed curve $(C,O)$ over
+an algebraically closed field $k$ of arbitrary characteristic. Put
+\[
+ A=k[C-O],\qquad F=k(C),\qquad
+ M_C=K_4^{(2)}(F)/\im K_4^{(2)}(k).
+\]
+Here the superscript denotes rational Adams weight. Fix any cofinite
+set $\cD$ of closed points of $C-O$. Let $G_m=\Sp_m(A)$, with $m$ the
+even matrix size. Denote by $H$ a standard hyperbolic plane. For $p\in
+\cD$ let $I=I_p$ be its ideal and put
+\[
+ N_m(p)=H^{m/2-1}\perp(Ae\oplus I f),\qquad \omega(e,f)=1.
+\]
+Write $P_m(p)$ for its group of symplectic automorphisms, $K_m(p)$ for
+the kernel on $N_m(p)^\sharp/N_m(p)$, and $B_m(p)=P_m(p)\cap G_m$.
+The sharp denotes the dual lattice under the alternating form. In this
+paper $K_m(p)$ with a \emph{point} argument always denotes a group of
+matrices. We omit the size subscript at size six. Stabilize by adding
+one plane in front.
+
+Let $X_m$ be the self-dual part of the affine building at $O$ in size
+$m$, with an equivariant subdivision having no inversions. It is
+contractible of dimension $m/2$. In particular $X=X_6$ has dimension
+three. For $L$ one of the above size-six groups put
+\[
+ Z(L)=H_3(L\qu X)=\ker\big(C_3(L\qu X)\longrightarrow C_2(L\qu X)\big).
+\]
+There are no boundaries to quotient out. For each $p$ use the natural
+maps
+\[
+ Z(G)\xleftarrow{\ a_p\ } Z(B(p))\xrightarrow{\ b_p\ } Z(P(p)).
+\]
+We work in the following space of finite simplicial chains
+\begin{equation}\label{eq:cycles}
+ \cZ=\left\{(c_p)\in\bigoplus_{p\in\cD}Z(B(p))\ \middle|\
+ b_p c_p=0\text{ for every }p,\quad \sum_p a_p c_p=0\right\}.
+\end{equation}
+The three tests are the ordinary chamber boundary, forgetting the
+completion, and forgetting the marked point and line. Section~\ref{s:graph}
+describes the last two maps on individual cells.
+
+Choose $h_p\in P_2(p)$ interchanging the two coordinate lines of the
+discriminant and extend it by the identity. Write $\Delta_p$ for the
+difference between conjugation by $h_p$ and the identity on $K(p)$,
+followed by inclusion into the indicated group. Let
+\begin{align}
+ W_p&=\ker\big(H_3(K_6(p))\longrightarrow H_3(K_8(p))\big),\nonumber\\
+ W&=\ker\left(\bigoplus_p W_p\xrightarrow{\sum\Delta_p}H_3(G)\right).
+ \label{eq:W}
+\end{align}
+The orbit map $H_3(B(p))\to Z(B(p))$ sends $\Delta_p z_p$ to a chain
+$c_p$. This gives $\lambda\colon W\to\cZ$. The same definition works on
+the larger kernel obtained by replacing $W_p$ by all of $H_3(K(p))$.
+The relation $b_pc_p=0$ holds because $h_p$ is internal to $P(p)$.
+
+\begin{thm}\label{t:surj}
+There is a surjection $\lambda(W)\twoheadrightarrow M_C$. It sends
+$\lambda(z)$ to the primitive weight-two component modulo constants
+of the cycle
+\begin{equation}\label{eq:prism}
+ v-\sum_p \mathsf P_{h_p}z_p,\qquad
+ \dd v=\sum_p\Delta_p z_p,
+\end{equation}
+where $z_p$ also denotes a bar representative, $v$ is a four-chain over
+$G$ and $\mathsf P_h$ is the conjugation prism. The map is well defined
+also on the image of the larger kernel.
+\end{thm}
+In particular we make no assertion
+that every element of $\cZ$ has the required lift. The proof uses
+a map from \emph{all} of $\cZ$ to a base change of $K$-theory.
+This extra functoriality is useful for imposing relations on
+$\lambda(W)$.
+
+In the elliptic case $C=E$ the integral splitting
+$N_6(p)=H^2\perp N_2(p)$ gives a map of incidence diagrams by block sum.
+On buildings use the product of the self-dual buildings at $O$.
+The two projections of $B_2(p)\qu X_2$ map one-cycles to zero in
+$G_2\qu X_2$ and $P_2(p)\qu X_2$ respectively
+(Lemma~\ref{l:trees}). Thus we have the subspace
+\begin{equation}\label{eq:split}
+ \cS=\sum_p\im\left[H_2(G_4\qu X_4)\otimes
+              H_1(B_2(p)\qu X_2)\longrightarrow\cZ\right].
+\end{equation}
+
+\begin{thm}\label{t:split}
+If $E/k$ is elliptic, the surjection of Theorem~\ref{t:surj} factors
+through
+\[
+ \lambda(W)/\big(\lambda(W)\cap\cS\big).
+\]
+In particular a component of $\lambda(z)$ coming from a subgroup
+preserving a nontrivial integral orthogonal splitting makes zero
+contribution modulo $\cS$. The same holds for a virtually preserved
+splitting. The conclusion about primitive images needs no lifting
+hypothesis on the individual split summands.
+\end{thm}
+
+Over $k=\kk$ the target is $K_4^{(2)}(F)$, and only the odd part for
+elliptic inversion is needed. In \S\ref{s:square} we construct enough
+actual lifts in the discarded subspace to account for the full symmetric
+square of the degree-two image. This rules out a stronger vanishing
+argument that drops primitive projection.
+
+The starting point is the elliptic two-completion construction in
+the project notes \cite{notes}. We supply a correction to the induction
+for joins, give a proof of descent using a separating function on an
+arbitrary curve, and account for nonzero constant $K_2$ in the
+stabilizer calculation. The passage to a single marked line and the
+split relation are distinct from descent of a Gram matrix.
+
+\section{Two projections and a homotopy pushout}\label{s:graph}
+
+\subsection{The lines}
+At $p$ use the basis $e,\pi f$ of the last plane of $N_m(p)$,
+where $\pi$ is a uniformizer. The only contribution to $N^\sharp/N$ is
+\[
+ (I^{-1}/A)e\oplus(A/I)f,
+\]
+with its perfect alternating pairing valued in $I^{-1}/A$.
+The action of $P_m(p)$ on this space is onto $\SL_2(k)$.
+Indeed upper and lower shears on the last plane with entries in
+$I^{-1}$ and $I$, respectively, realize both elementary root groups
+on reduction. The self-dual completions of $N$ between $N$ and
+$N^\sharp$ correspond to its discriminant lines. The two coordinate
+lines give $Ae\oplus Af$ and $I^{-1}e\oplus If$ as last planes.
+Every ordered pair of distinct lines is equivalent to this one.
+
+Fix the first completion. Its stabilizer in $P_m(p)$ is $B_m(p)$.
+In $G_m$ the same group preserves modulo $p$ the hyperplane defining
+$N$, or equivalently its perpendicular line. Reduction hits
+$\Sp_m(k)$ by constants. We obtain
+\begin{equation}\label{eq:fibres}
+ G_m/B_m(p)\simeq\PP^{m-1}(k),\qquad
+ P_m(p)/B_m(p)\simeq\PP^1(k).
+\end{equation}
+For an open chamber $\sigma$ of $X_m$, the fibre of the first quotient
+map on orbits over $G_m\sigma$ is
+$G_{m,\sigma}\qu\PP^{m-1}(k)$. To see this identify
+$B_m(p)\qu G_m/G_{m,\sigma}$ by inversion. The same calculation gives
+the second fibre with $P_{m,\sigma}$ and $\PP^1$. These are sets of
+orbits. In particular no average over all lines of the infinite field is
+involved. With compatible orientations each chamber contributes its
+coefficient once to each projection, even for a nontrivial stabilizer.
+
+\subsection{The graph}
+For now take size six. Use the star with central vertex $G$, outer
+vertices $P(p)$ and single edge $B(p)$ from the centre to each
+outer vertex. Maps are inclusions. Replace every group $L$ by $BL$
+and every edge by a cylinder on its classifying space. Denote the
+resulting homotopy colimit by $\mathcal Y^h$. It maps to $B\Sp_6(F)$
+using the given matrix representations. Because the building $X$
+is contractible, replacing $BL$ throughout by $X\hc L$ yields
+a naturally equivalent diagram. Passing to $L\qu X$ gives an
+ordinary space $\mathcal Y$ and the orbit map.
+
+For clarity, $X$ can be obtained by taking the fixed set of duality
+on the reduced general linear building. This is the space of
+self-dual norms up to the unique normalizing shift. It is contractible
+by geodesic contraction. For a finite subcomplex use finitely many
+apartments joining each simplex to a fixed base vertex. The geodesics
+agree on intersections and remain in the fixed set, giving the
+same acyclicity for cellular chains. Types in a stable simplex are
+paired by $i\mapsto-i$ modulo $m$, hence there are at most $m/2+1$
+type orbits. A symplectic apartment attains the dimension $m/2$.
+Use subdivisions by chains of faces. Each of the actions above is
+type preserving and stabilizers fix cells pointwise after subdivision.
+
+Every vertex space of $\mathcal Y$ has dimension at most three.
+The relative sequence with respect to the vertex spaces gives
+\begin{equation}\label{eq:pushout}
+ H_4(\mathcal Y)\simeq\cZ.
+\end{equation}
+Indeed a relative four-class is a family of top three-cycles
+on the edges, and its connecting map is the signed sum of the
+endpoint projections. Finite support makes the same proof work for an
+infinite star.
+
+To fix signs use the cone differential
+\[
+ d(v,(u_p),(w_p))=
+ \left(dv-\sum_p i_{G*}w_p,\ (du_p+i_{P*}w_p),\ (-dw_p)\right),
+\]
+where the $i$'s are edge inclusions and the $w_p$ have degree one
+less than the vertex chains. For an input of \eqref{eq:W} or its
+larger version, take $w_p=(\operatorname{Ad}h_p-1)z_p$ and
+$u_p=-\mathsf P_{h_p}z_p$. The matrices of $K(p)$ lie in $B(p)$,
+as do their conjugates. The prism identity is
+\[
+ d\mathsf P_h+\mathsf P_h d=(\operatorname{Ad}h)_*-1 .
+\]
+Thus these chains with $v$ give a class in $H_4(\mathcal Y^h)$.
+Its ordinary image under \eqref{eq:pushout} is $\lambda(z)$ by
+naturality of the relative sequence. Its matrix image is exactly
+\eqref{eq:prism}, since the map to the common matrix group is constant
+along each edge cylinder. In particular the difference of the two
+completions is now recorded by one edge chain.
+
+\section{An additive orbit map}\label{s:orbits}
+
+We give details about the target of the orbit map because some of the
+classes used below exist only at the level of ordinary orbits. Use
+rational spectra and write
+\[
+ R=K(k)_{\QQ},\qquad M=K(F)_{\QQ},\qquad D=M\otimes_R^{\mathbf L}H\QQ ,
+\]
+where the augmentation of $R$ is rank. We keep the full spectrum $D$
+until we restrict to images of group homology.
+
+\begin{lemma}\label{l:edge}
+The kernel of $K_4^{(2)}(F)\to\pi_4 D$ is precisely
+$\im K_4^{(2)}(k)$. If an element of $K_4(F)$ has zero image in
+$\pi_4D$, its weight-two projection also has zero image.
+\end{lemma}
+\begin{proof}
+Use the normalized two-sided bar construction. In simplicial degree
+$s$ and internal degree $l$ the first page is
+\[
+ \bigoplus_{\substack{a+\sum b_i=l\\a\ge0,\ b_i>0}}
+ K_a(F)\otimes K_{b_1}(k)\otimes\cdots\otimes K_{b_s}(k).
+\]
+Here and below ordinary tensor products of homology groups are over
+$\QQ$. The unit splits off the degeneracies and $l\ge s$, so convergence
+in fixed degree involves a finite filtration. Adams $\psi^2$ acts
+compatibly on the bar construction by the multiplicative construction
+of \cite[Construction B.15, Remark B.16]{em} on smooth opens over $k$
+and continuity. The action on a pure tensor has weight equal to the sum
+of its weights. We use the positive Adams weights for positive degrees
+of fields and the fact that weight one occurs only in degree one there
+\cite[IV, \S5]{weibel}.
+
+No differential leaves $(0,4)$. On page $s\ge1$ a source hitting it
+is a subquotient of bidegree $(s,5-s)$. Three positive slots cannot
+have weight two. Two require internal degree two, whereas $s\le2$
+and $5-s\ge3$. One positive slot requires $s=1$, $a=0$, $b_1=4$,
+and gives restriction from $k$ up to sign. This proves the kernel
+claim. Polynomial interpolation on the finitely many eigenvalues
+in degree four proves the second assertion without any splitting
+of $\pi_4D$.
+\end{proof}
+
+\begin{prop}\label{p:functor}
+Suppose $\Gamma$ acts on a contractible simplicial complex $Z$ without
+inversions. Let $\rho$ be a finite-dimensional representation over $F$
+for which the span over $k$ of each simplex stabilizer is finite
+dimensional. There is a natural map of rational spectra
+\[
+ \alpha_\rho\colon \Sigma^\infty_+(\Gamma\qu Z)_{\QQ}\longrightarrow D
+\]
+whose composite with the orbit map is induced by the representation
+followed by base change. It is additive in direct sums, and is natural
+under equivariant maps with compatible representations. These assertions
+hold also after realization of diagrams of such actions, including
+the star in \S\ref{s:graph}.
+\end{prop}
+\begin{proof}
+Use ordered simplices, for instance the simplicial set of flags of
+faces, including degeneracies. In each degree let $\mathcal G$ be
+the action groupoid on simplices and let $\mathcal A$ have the same
+objects, with morphisms the $k$-linear spans of the matrices of
+arrows in $\mathcal G$. Composition is matrix multiplication. Use its
+additive idempotent completion with split exact structure. The diagram
+\[
+ \Sigma^\infty_+B\mathcal G_{\QQ}
+       \longrightarrow KH(\mathcal A)_{\QQ}
+       \longrightarrow KH(F)_{\QQ}\simeq M
+\]
+comes from objects and isomorphisms, followed by the functor to
+$F$-spaces given by the matrices. The last arrow is $R$-linear by
+tensoring with finite-dimensional $k$-spaces, including in the
+polynomial simplex model of homotopy $K$-theory.
+
+In each orbit $\mathcal A$ is equivalent before completion to the
+one-object category of the stabilizer algebra. Its radical is nilpotent
+and the semisimple quotient is a product of matrix algebras over the
+algebraically closed field $k$. By nil-invariance and Morita invariance
+of $KH$ \cite[IV, \S12]{weibel}, this component contributes a finite
+sum of copies of $R$ as modules. Infinite sums follow by filtered
+unions. After base change to $H\QQ$, only homotopy in degree zero
+remains. Hence the map from the connective suspension spectrum factors
+naturally through its zeroth Postnikov section, the free rational
+spectrum in degree zero on the simplex orbits. Realization gives the
+stated map. The original composite is the matrix representation,
+whose map to rational $K$-theory is stabilization followed by primitive
+projection in positive degrees. Indeed group completion under direct
+sum induces the identity on rational homotopy and kills
+positive-degree Pontryagin products under the stable map to the
+spectrum.
+
+On equivariant maps keeping the matrices, the spans give functors
+by inclusion on the corresponding morphism spaces. A constant change
+of basis provides a natural isomorphism by conjugating the matrix
+categories. For a direct sum use the span of the block matrices and
+the two functors projecting to their diagonal blocks. The functor to
+$F$-spaces is the direct sum of the two resulting functors. Additivity
+of $K$-theory therefore gives the sum of the two maps after base
+change and truncation. All operations used here are natural in the
+diagram, so these identities hold before taking its homotopy colimit.
+For products or subdivisions one can use the order complexes of the
+cell posets. A projection sends a flag to a weak flag, as allowed by
+the degeneracies.
+\end{proof}
+
+The finite-dimensionality condition holds in our diagram. A stabilizer
+preserves the given lattice away from $O$ and an actual lattice at
+$O$, since its determinant is one. Equivalently its entries lie in
+fixed spaces of functions with bounded poles on the complete curve,
+which are finite dimensional. Apply Proposition~\ref{p:functor} to
+the star, then Lemma~\ref{l:edge}. This proves the well-defined part of
+Theorem~\ref{t:surj}, independent of the existence of lifts for other
+classes of $\cZ$. In particular the primitive weight-two quotient of
+$H_4(G_6)$ vanishes by dimension alone.
+
+\section{Removing integral splittings}\label{s:split}
+
+\begin{lemma}\label{l:trees}
+For an elliptic curve over $k$, both $G_2\qu X_2$ and
+$P_2(p)\qu X_2$ are trees.
+\end{lemma}
+\begin{proof}
+The first quotient agrees with the $\GL_2(A)$ quotient. Indeed every
+unit is constant and has a square root in $k$, and scalar matrices
+act trivially. Apply Takahashi's fundamental domain
+\cite[Theorem 4.1]{knudson}. The second group is the determinant-one
+automorphism group of $A\oplus I$. The class of $I$ in
+$\operatorname{Pic}(A)\simeq E(k)$ is twice a class $[J]$, since
+multiplication by two on $E$ is surjective on geometric points.
+By the Steinitz classification $A\oplus I\simeq J\oplus J$.
+A generic frame conjugates its determinant-one group to $\SL_2(A)$.
+This conjugation acts on the same rank-one building.
+\end{proof}
+
+Consider the star with one edge for $G_2,P_2(p),B_2(p)$ and write
+$Y_2(p)$ for its ordinary orbit realization. It has dimension at most
+two and
+\[
+ H_2(Y_2(p))\xrightarrow{\sim}H_1(B_2(p)\qu X_2)
+\]
+by the lemma and the same relative sequence as before. Cross this
+whole diagram with the single action of $G_4$ on $X_4$. There is an
+equivariant map by orthogonal direct sum to the size-six diagram.
+On the building it adds self-dual norms, taking the minimum on the
+two summands. In adapted apartments it is the standard inclusion
+of coordinate blocks. Subdivide by the induced faces if necessary.
+In detail, intersect product cells with inverse images of ambient
+cells in these apartments, use their face posets, and send a
+refined cell to the smallest old cell containing it. Those carriers
+are order preserving and give equivariant maps on subdivisions.
+The carrier realization is homotopic to the direct-sum map by
+straight segments inside the carriers. Each bounded product cell
+needs only finitely many cuts, by adapted apartments. The projections
+to the factors are treated by the same carriers and preserve
+the product description on homology.
+
+The image of
+$H_4((G_4\qu X_4)\times Y_2(p))$ in $\cZ$ is exactly the $p$-term
+of \eqref{eq:split} by Künneth and naturality of the edge map.
+By Proposition~\ref{p:functor}, its image in $\pi_4D$ is the sum
+of maps through the two projections to spaces of dimension at
+most two. Both maps vanish. This proves the claimed factorization
+in Theorem~\ref{t:split}. In particular it suffices to find split
+\emph{ordinary} cycles giving the desired sum, even if they admit no
+edge-by-edge lifts to group cycles.
+
+For the assertion about subgroups, suppose the action on $N_6(p)$
+preserves a nontrivial orthogonal direct sum over $A$. Pass to finite
+index by transfer to fix its summands. Their generic ranks are even,
+and their alternating determinants have nonnegative valuations. The
+discriminant length is two at $p$ and zero elsewhere. Consequently
+all but one summand are perfect, and exactly one has the full
+discriminant. A perfect alternating projective module over $A$ is
+standard. Its determinant is trivial by the Pfaffian, so it is free,
+and splitting off hyperbolic planes repeats the argument on the
+orthogonal complement. A summand having the given discriminant has
+a self-dual completion by a discriminant line. In that completion it
+is the inverse image of a hyperplane modulo $p$, equivalent by a
+constant symplectic matrix to a standard $N_j(p)$.
+
+One may put this splitting into standard position by an element
+of $K(p)$ itself. First use an isometry of $N_6(p)$, then correct
+its discriminant action on the singular summand by elementary
+shears. For the split subgroup in $B(p)$ the same argument
+applies after this change of coordinates, since the isometry can
+be chosen in $K(p)\subset B(p)$. Its top orbit class therefore
+factors through a product for one of
+\[
+    G_4\times B_2(p),\qquad G_2\times B_4(p).
+\]
+In the first case it belongs to the subspace just treated, and in
+the second it vanishes by the first tree in Lemma~\ref{l:trees}.
+This proves Theorem~\ref{t:split}.
+
+\begin{remark}
+A direct sum over $F$ can have nontrivial gluing of its two
+intersections with $N_6(p)$ at other points. The proof uses an
+integral orthogonal splitting. A rational splitting alone does not
+supply the two product diagrams.
+\end{remark}
+
+There is also a useful direct exclusion from the unsplit case.
+\begin{prop}\label{p:iso}
+For any $C$, a subgroup of $B(p)$ virtually preserving a nonzero
+totally isotropic $F$-subspace has zero top orbit image. This includes
+a virtually preserved degenerate subspace, by taking its radical.
+\end{prop}
+\begin{proof}
+Pass to finite index and write a Witt decomposition
+$U\oplus V\oplus U^\vee$ with $U$ invariant, of dimension $d>0$.
+The determinant on $U$ is constant, since the group preserves a
+full $A$-lattice there and its determinant line. Let $L(g)$ be
+the diagonal blocks of the upper triangular action in this
+decomposition. At $O$, take the standard vertex $v$ for a symplectic
+basis adapted to the decomposition and let
+$a_j=\operatorname{diag}(\pi^{-j}I_d,I_{6-2d},\pi^j I_d)$.
+Then $a_j^{-1}g a_j$ tends to $L(g)$. On the finite set of vertices
+in homogeneous bar representatives of a given cycle, one large
+$j$ gives $ga_jv=a_jL(g)v$ by openness of the vertex stabilizer.
+
+Use geodesic coning with basepoint $a_jv$ to compute the orbit map.
+The chain lies in a translate of the convex product of the
+fixed-determinant-norm building on $U$ with the self-dual building
+on $V$, using dual norms on $U^\vee$. The dimension is
+$(d-1)+(3-d)=2$. Convexity follows by choosing common splitting
+bases for pairs of norms on each factor and the corresponding dual
+bases. The finite chain meets finitely many cells and is cut out
+inside them by polyhedral conditions of dimension at most two.
+Thus its projection misses an interior point of each open
+three-cell and has every top cellular coefficient zero.
+\end{proof}
+
+\section{Frames, defective pairs and joins}\label{s:frames}
+
+We prove the geometric ingredients of surjectivity. In this section
+$M$ denotes the standard alternating module $A^m$ and
+$\mathcal X_m(A)$ its complex of good frames. A vertex is a
+unimodular vector up to multiplication by $k^\times$. A tuple
+is unimodular if it extends to a basis. This is equivalent to
+independence in every closed fibre, since the quotient is then
+projective of trivial determinant over a Dedekind domain.
+A simplex is a unimodular tuple with pairings in $k$ and every
+positive even principal Pfaffian nonzero. Chains are alternating
+and augmented. On the singular lattice $N_m(p)$ define
+$\mathcal X_m(p)$ by the same pairing conditions and independence
+off $p$, requiring at $p$ independence after passing to the
+nonsingular quotient of the fibre. This suffices for independence
+in every completion. The complex $\mathcal X_m$ is different from
+the building $X_m$.
+
+For a fixed unimodular outside tuple $S$ in a perfect module,
+let $t=m-|S|$. A defect is an inclusion-minimal bad subset for
+the pairing tests. Minimal defects are pairs or even sets with
+zero Pfaffian and all proper subsets good. Let $\mathcal X(S)$
+consist of the $T$ for which $S,T$ together are unimodular and
+all their defects are contained in $S$. Let $\mathcal U(S)$ on
+the same vertices retain only the unimodularity requirement on
+$S,T$. We use joins of oriented simplices, written with $\ast$.
+
+\begin{lemma}\label{l:joins}
+For $t\ge2$,
+$\widetilde H_i(\mathcal X(S))=0$ for $i\le\lceil t/2\rceil-2$.
+If $t=2r$, then $\widetilde H_{r-1}(\mathcal X(S))$ is spanned by
+\begin{equation}\label{eq:join}
+ ([v_1]-[b_1])\ast\cdots\ast([v_r]-[b_r]).
+\end{equation}
+For $j<r$, adjoining the first $j$ complete pairs to $S$ leaves
+a unimodular tuple. Each of the next two vertices separately is a
+vertex for this enlarged outside tuple. When starting with $S$
+empty, the first $r-1$ internal pairings may be taken nonconstant
+and the sublist of \emph{any} collection of the first $r-1$
+complete pairs may be required to have generically nonzero
+Pfaffian.
+\end{lemma}
+
+\begin{proof}
+Pairing with a unimodular list gives a split surjection to a free
+module. Allow all constant pairing lists against $S$ and add
+the $k$-span of finitely many generating sections of the kernel.
+Such a finite-dimensional parameter space evaluates onto each
+fibre. Pfaffian tests for a new vertex exclude finitely many
+proper linear subspaces of the constants, by expansion against an
+odd good subset. For a finite list of simplices of $\mathcal U(S)$
+of size at most $t-2$, dependence with any one of them and $S$
+has codimension at least two at each fixed point. Its incidence
+over a curve has projection with proper closure. Thus one vertex
+cones the list in $\mathcal U(S)$. The same dimension argument
+will be used with enlarged finite spaces of sections. All
+intersections of finitely many such nonempty open conditions
+are taken in an affine space over the infinite field $k$.
+
+For $t=2$ this gives nonemptiness. For $t=3$ it gives paths in
+$\mathcal U(S)$. If $x,y$ is an edge on such a path, prescribe
+constant pairings of $w$ with $S,x,y$. Choose $w$ with the
+required Pfaffians for $S,x,w$ and $S,y,w$, and with these two
+lists unimodular. Each independence failure has codimension two
+at a fixed point. Replacing the edge by the path through $w$
+proves connectedness.
+
+For $t\ge4$ cone an $i$-cycle in the indicated vanishing range
+in $\mathcal U(S)$. In each simplex mark the union of the parts
+outside $S$ of the defects meeting its moving vertices. A
+nonempty marked set has size at least two by the vertex tests.
+Take a largest marked set $\sigma$ of size $b$. Every term
+containing it has precisely that marked set, since all the
+defects witnessing the marks already lie in $S,\sigma$. Gather
+these terms as $\sigma\ast L$. The boundary of the cone has no
+face containing $\sigma$, hence $\dd L=0$. The link chain belongs
+to $\mathcal X(S,\sigma)$ and has degree $i+1-b$. Here
+$t-b\ge2$ and $i+1-b\le\lceil(t-b)/2\rceil-2$. Apply induction
+to write $L=\dd D'$ and subtract
+$(-1)^b\dd(\sigma\ast D')$. New terms have strictly smaller
+marked sets. Descending first in maximum size, then in number
+of terms of that size, proves the vanishing.
+
+For the generating claim the case $r=1$ is immediate. Cone an
+$(r-1)$-cycle in $\mathcal U(S)$, choosing the cone vertex $c$
+so that each pairing with an original vertex $v$ is nonconstant.
+Indeed variations in $S^\perp$ realize any value in $A$ against
+$v$, since $S,v$ is unimodular. For $r\ge3$ remove marked sets
+of size $b\ge3$ as above. Now $b\le r+1$, $2r-b\ge2$ and
+$r-b\le\lceil(2r-b)/2\rceil-2$. All remaining marked pairs are
+of the form $c,v$.
+
+\head{The missing case at $r=2$.}
+The preceding inequality $2r-b\ge2$ fails for $r=2,b=3$.
+Indeed a coned edge $[c,x,y]$ can have both $c,x$ and $c,y$
+defective. For each such triangle prescribe the pairings of a
+fresh vector $w$ against $S,c,x,y$ to be general constants.
+Require all three lists formed from $S,w$ and two of $c,x,y$
+to be unimodular. Each failure at a fixed point has codimension
+two. Require also that all defects involving $w$ be absent,
+by the finite Pfaffian tests for the three lists. Replace
+$[c,x,y]$ by
+\begin{equation}\label{eq:subdivide}
+        [w,x,y]-[w,c,y]+[w,c,x].
+\end{equation}
+The boundaries agree and the only possible marked sets are now
+$c,y$ and $c,x$. We are replacing a filling with another chain
+having the same boundary. No four-vector simplex on $c,x,y,w$
+is required. This corrects the small-size step of the join
+induction in \cite{notes}.
+
+For either size, gather a remaining pair as $[c,v]\ast L$
+where $L$ is a cycle of degree $r-2$ for the outside tuple
+$S,c,v$. Modulo boundaries of unmarked terms, the original
+cycle is the sum of $([v]-[c])\ast L$ with the indicated
+orientations. Apply induction to $L$. A boundary joined with
+this difference is again a boundary in the required complex.
+
+Finally, at each new pair require nonvanishing over $F$ of
+the Pfaffian on that pair and any subcollection of the earlier
+pairs. Its coefficient in the variable internal pairing is
+the previously nonzero Pfaffian of the subcollection, up to sign.
+Variations keeping the constants against the outside list fixed
+therefore allow all these finitely many further open conditions.
+The argument at $r=2$ retains the chosen $c,v$ as internal pair.
+\end{proof}
+
+\section{Interpolation over a separating function}\label{s:interpolate}
+
+Fix $m=2r$, $r\ge2$. Choose a nonconstant $t\in A$ with
+$F/k(t)$ separable. In positive characteristic a function with
+a sufficiently large pole order prime to the characteristic at
+$O$ exists by Riemann--Roch. The map $C-O\to\mathbb A^1$ is
+finite surjective. Write $R_0=k[t]$.
+
+\begin{prop}\label{p:interpolate}
+Every class in $\widetilde H_{r-1}(\mathcal X_{2r}(A))$ is a sum
+of classes of joins \eqref{eq:join} with full Gram matrix over
+$R_0$. Its Pfaffian is a nonconstant polynomial with simple roots
+off the branch values and the images of any prescribed finite
+set of affine points.
+\end{prop}
+\begin{proof}
+Begin with Lemma~\ref{l:joins}. Denote the first $r-1$ pairs
+by $S$, the last pair by $x,y$, and the Pfaffian of the full
+Gram matrix by $d$, also the determinant of the columns up to
+a fixed sign. Pairings across distinct pairs are nonzero constants.
+We arrange the following conditions before moving the first
+$r-1$ pairs.
+\begin{enumerate}
+\item Every $m-1$ columns are unimodular. The zeros of $d$ are
+simple in distinct unramified $t$-fibres, and $d$ is nonconstant.
+\item The function $q=\omega(x,y)$ separates the generic pair on
+each component of the curve of distinct ordered pairs in a common
+unramified $t$-fibre.
+\item For $i<r$, deleting $v_i,b_i$ leaves a list with generically
+nonzero Pfaffian. Deleting $v_i,x$ has the same property. Keep
+also the nonzero Pfaffians of all subcollections of the first
+$r-1$ pairs.
+\end{enumerate}
+
+Telescope $[x]-[y]$ through a fresh vertex $w$, imposing the
+conditions for $(S,x,w)$ and $(S,y,w)$ simultaneously, with
+$w$ last in either case. Consider the first list. Allow arbitrary
+constant pairings against $S$ and variations in $S^\perp$.
+Since $S,x$ is unimodular, the value $\omega(x,w)$ can be
+varied by every element of $A$ keeping the constants fixed.
+Use a finite-dimensional space that at each point spans the
+whole fibre of the module and whose variations of this pairing
+separate all distinct affine points and prescribe all first jets.
+For the latter conditions one may use $1$ and generators of $A$
+as a $k$-algebra, lifted by the split surjection. A closed
+immersion into affine space separates points and tangent vectors.
+
+The first independence tests have failure codimension two at a
+specified point. Transversal Pfaffian tests are proper exclusions
+on the constants. The full determinant varies by
+$\pm\pf(S)$ times the variation of the last pairing. Off the
+zeros of $\pf(S)$ and their full fibres, double vanishing at a
+point or vanishing at two distinct points of one fibre imposes
+two independent conditions over a curve. On the finitely many
+excluded fibres and branch fibres require nonvanishing directly,
+using surjectivity of evaluation and the independence of $S,x$.
+Nonconstancy is another proper exclusion. The off-diagonal
+fibre product over the unramified locus has finitely many
+components. On each, impose separation at one pair of points
+to give condition 2. In condition 3 the coefficient of the
+last pairing for the first deletion, and that of $\omega(b_i,w)$
+for the second, are up to sign the Pfaffian of the subcollection
+omitting pair $i$. They are generically nonzero. These are all
+nonempty open conditions.
+
+\head{One move.}
+For $i<r$ put $v=v_i,\ b=b_i$. Let $T$ be the old list minus
+$b$, and $U$ the old list minus $v$. Prescribe arbitrary constants
+$c$ for pairing a replacement $z$ with $T$, including $v$.
+Require $a=\omega(z,b)\in R_0$. The kernel of pairing against
+$T$ is free of rank one, with generator $u$ since its determinant
+is trivial. Pairing $u$ with a completing basis vector is a unit.
+Thus $\omega(u,b)$ is a unit times $d$. For fixed $c$, the
+entry $a$ is free in $A$ modulo a prescribed residue modulo $d$.
+By condition 1 interpolate these residues by a polynomial in
+$t$, linearly in $c$, and add
+\[
+           B(t)h(t),\qquad B(t)=\prod_{d(P)=0}(t-t(P)),
+\]
+with $\deg h$ sufficiently large. Solving back for $z$ is
+linear over $k$ in this finite-dimensional family.
+
+Off the roots of $B$ the new vector evaluates onto every fibre,
+since the old columns form a basis there and $c,a$ are free.
+At a root $P$ of $d$ the two hyperplanes $T,U$ coincide. The
+line orthogonal to this hyperplane lies inside it. The prescribed
+pairings against $T$ therefore permit $z$ outside $U$.
+At every other $P'$ of that fibre the pairings against $U$ are
+free. Indeed the expression for $b$ in the basis $T$ at $P$ has
+nonzero coefficient at $v$ by independence of $U$. The entry
+$a(P')=a(P)$ can therefore be varied by the constant against $v$
+independently of the $m-2$ common entries. It follows that
+$d'=\det(U,z)$ can be required nonzero throughout the exceptional
+fibres, up to an immaterial sign convention.
+
+Joining the edge $[v,z]$ to the other differences preserves the
+homology class. For each transversal of the other pairs the old
+list with $v$ is good. Pfaffian tests including $z$ are proper
+linear exclusions on $c$. Off the exceptional fibres, membership
+of $z$ in the span of that old $r$-tuple has codimension $r\ge2$.
+On the exceptional fibres the free list against $T$ already suffices
+since $r<2r-1$. The same dimension argument preserves unimodularity
+of every $m-1$ new columns off the exceptional fibres, and $d'\ne0$
+there supplies it on those fibres. Each required generic Pfaffian
+can be kept nonzero by reproducing the old vector at a suitable
+ordinary point.
+
+\head{Separating the next determinant.}
+Let $\rho$ be the vector of signed maximal Pfaffians for the
+odd list $U$. It spans the radical of its Gram matrix at every
+point, since the columns span a hyperplane in a perfect alternating
+space. The new determinant is the pairing of this coefficient
+vector with the new list against $U$, up to sign. By condition 3
+its coordinates at $b$ and $x$ are generically nonzero. Along
+each component of the off-diagonal fibre product the coefficient
+lines at the two points are generically distinct. Otherwise a
+common radical vector would be killed by the difference of the
+two Gram matrices. This difference is block diagonal, with
+an invertible last two-by-two block by condition 2, contradicting
+the coordinate at $x$. Both projections of any component are
+dominant since the off-diagonal locus is finite étale over
+the base open.
+
+As the list of pairings against $U$ is common to the two points
+and generically free, simultaneous vanishing imposes two
+conditions. Double vanishing at a single point also imposes
+two conditions away from finitely many points, by the nonzero
+coefficient at $b$ and free first jets of $a$ off the branch
+and interpolation fibres. Require $d'\ne0$ at the remaining
+finitely many exceptions, possible by the preceding evaluation
+argument. High-degree variations make $d'$ nonconstant.
+Thus condition 1 persists. The last pairing is unchanged.
+Repeat on the first $r-1$ pairs.
+
+\head{The final move.}
+Now replace $y$ with $z$, prescribing constant pairings against
+$S,y$ and interpolating $\omega(z,x)$ in $R_0$ as above. The
+full new Pfaffian is in $R_0$, linear in this last entry with
+generically nonzero coefficient $\pm\pf(S)$. At a zero of that
+coefficient the coefficient vector from $S,x$ is still nonzero,
+so its other entries suffice to avoid a zero. The exceptional
+fibre tests and the edge argument apply exactly as before.
+Elsewhere prescribe first jets on the $t$-line, requiring
+nonvanishing at the remaining finitely many forbidden values.
+A general high-degree choice gives the asserted polynomial.
+Here the distinct-fibre condition is no longer needed.
+\end{proof}
+
+A polynomial Gram matrix need not give polynomial vectors in the
+original lattice. We record precisely the discrepancy. Put
+\[
+ T_m(A)=\widetilde H_{r-1}(\mathcal X_m(A))_{G_m}.
+\]
+\begin{prop}\label{p:discrepancy}
+For even $r$, $T_m(A)$ is generated by the image of
+$T_m(R_0)$ and the differences of the two completion maps on
+$\widetilde H_{r-1}(\mathcal X_m(p))$ for $p\in\cD$.
+\end{prop}
+\begin{proof}
+Use the free $R_0$-lattice on the final columns with the specified
+Gram matrix. At each root the valuation of its Pfaffian is one.
+After splitting off perfect planes over the local ring, exactly
+one plane has pairing of valuation one, so the discriminant is
+two dimensional. Choose one line at each root to obtain a perfect
+overlattice over $R_0$. It is standard by splitting over the
+principal ideal domain. Extend it to $A$. At the unramified
+roots the discriminants split as a direct sum over individual
+affine points. Connect this completion to the actual completion
+by changing one line at a time.
+
+Two consecutive lattices meet in a lattice with a single
+two-dimensional discriminant at the changed point, hence a
+standard $N_m(p)$ as in \S\ref{s:split}. The ordered pair of
+completions is equivalent to the chosen coordinate pair by
+\S\ref{s:graph}. Every transversal has constant perfect Gram
+matrix when $r$ is even. For the application we take $r=2,4$,
+so the transversal remains independent in the nonsingular
+quotient at $p$ and gives a common cycle in $\mathcal X_m(p)$.
+Choices of perfect identifications change the result only by
+$G_m$. Telescoping proves the assertion for these even values
+and, by the same reasoning, for all even $r$.
+\end{proof}
+
+\section{Stabilizers, including the constant classes}\label{s:stabilizers}
+
+Write $\mathcal B_m(A)=\mathcal X_m(A)\hc G_m$ and
+$\mathcal B_m(p)=\mathcal X_m(p)\hc K_m(p)$. Use $k$ or $R_0$
+in the same notation as $A$. For uniformity let $J_m$ denote
+the acting group in the case at hand and put
+$U=H_1(k^\times)$. The following low-degree calculation is
+included to keep track of the use of constant terms.
+
+\begin{prop}\label{p:stabilizers}
+For $r=2,4$ and $m=2r$ the standard vertex gives
+\[
+ H_{r-1}(G_{m-2})\xrightarrow{\sim}H_{r-1}(\mathcal B_m(A)),
+ \qquad
+ H_{r-1}(K_{m-2}(p))\twoheadrightarrow H_{r-1}(\mathcal B_m(p)).
+\]
+In each perfect case the image of $H_r(\mathcal B_m(A))$ in
+$H_r(G_m)$ is generated by the smaller $G_{m-2}$, constants and
+positive-degree block products. The same image assertion holds
+for $(r,m)=(4,10)$ and $(2,6)$. Moreover $T_4(R_0)=T_8(R_0)=0$.
+\end{prop}
+
+Use the isotropy spectral sequence, with orientation coefficients,
+\begin{equation}\label{eq:isotropy}
+ E^1_{a,b}=\bigoplus_{[\sigma_a]}
+ H_b(\Stab(\sigma_a),\QQ_{\mathrm{or}})
+ \Longrightarrow H_{a+b}(\mathcal B_m),\qquad
+ d^s\colon(a,b)\mapsto(a-s,b+s-1).
+\end{equation}
+It is the double complex of the group resolution with ordinary
+simplicial chains. Take homology of the pointwise projective
+stabilizer first and then signed coinvariants under the finite
+permutation group. Ordered vector tuples are classified by their
+Gram matrices. An even tuple splits as a perfect summand, and for
+an odd tuple the last vector after orthogonal projection pairs
+onto $A$ by the fibre tests, so it admits a mate. Complements
+are standard as in \S\ref{s:split}. In the singular case the
+remaining summand is another $N_j(p)$ and allows correction of
+the discriminant action. The tuples and their permissible
+permutations are thus exactly those in a constant space of size
+$m$ in the perfect case, $m-2$ in the singular case. Pass to
+projective vertices by individual rescaling.
+
+\subsection{Vertices, edges and triangles}
+The vertex has Levi $k^\times\times J_{m-2}$ with a two-step
+unipotent radical. On the quotient of the radical and on its
+central parameter the torus acts by scaling and its square,
+respectively. In characteristic zero scaling by two kills the
+positive radical terms in Levi homology. Indeed their associated
+graded groups under the central-extension spectral sequence have
+eigenvalues powers of two greater than one, whereas a central Levi
+element acts trivially after taking Levi homology with coefficients.
+In characteristic $p>0$ these radicals are locally finite
+$p$-groups, hence rationally acyclic in positive degrees. This
+also follows by writing out the group law with the alternating
+pairing, which involves only the additive parameters and their
+pairwise products.
+
+The edge has this same Levi as pointwise stabilizer. Its swap
+inverts the torus and fixes the complement. The two faces differ
+by this inversion, so $d^1$ on the first column with index one
+is injective with image all odd exterior powers of $U$. Thus
+\begin{equation}\label{eq:edge}
+ E^2_{1,b}=0,\qquad
+ E^2_{0,b}=\bigoplus_{j\ {\rm even}}\bigwedge^j U\otimes H_{b-j}(J_{m-2}).
+\end{equation}
+There is one triangle orbit when triangles exist. Normalize its
+three cyclic pairings to one, possible over $k$. All permutations
+are realized in a standard four-space. The signed triangle term
+is zero for $b=0$, also for $b=1$ in the perfect sizes at least
+six and singular size eight, and for $b=2$ in perfect sizes at
+least eight. Here is the verification.
+
+Up to simultaneous signs, fixing a triangle amounts after
+splitting its first plane to fixing a radical vector in the
+complement. The Levi is $J_{m-4}$. It suffices to show that
+its inclusion induces the required homology isomorphisms since
+permutations on the four-space centralize it. In positive
+characteristic use the preceding acyclicity. In characteristic
+zero the unipotent radical is a central extension with additive
+centre parameter $A$ and additive quotient $W$, the complementary
+lattice of size $m-4$. The commutator is $2\omega$, onto in the
+cases considered, so the abelianization is $W$. In the perfect
+case $-I$ kills all Levi homology with this coefficient. For
+$W=N_4(p)$ only coinvariants are required. The sign on the
+standard plane kills that plane. A symplectic shear fixing its
+first basis vector changes its mate by any prescribed vector of
+the other summand, up to terms in the plane. It preserves the
+discriminant action, since all pairings of an integral vector
+with the dual lattice are integral. Thus the coinvariants vanish.
+
+For degree two only the perfect case remains. In the radical
+spectral sequence the transgression on $\bigwedge^2_{\QQ}W$ is
+the commutator. Its product with a central one-cycle surjects
+onto $\bigwedge^2_{\QQ}A$. The piece from $W\otimes A$ disappears
+under the sign. We check that
+$\ker(\omega\colon\bigwedge^2_{\QQ}W\to A)$ has zero coinvariants.
+Cross-plane terms are killed by a sign on one plane, same-line
+wedges by diagonal scaling. Put $D_i(a,b)=ae_i\wedge bf_i$.
+Shearing the $f_i$-line by $r e_i$ on
+$af_i\wedge bf_i$ gives the kernel relation
+\[
+ D_i(ra,b)-D_i(rb,a)=0
+\]
+after discarding same-line terms. For $r=1$ this gives
+symmetry in differences, and with $b=1$ it gives replacement
+of $D_i(r,a)$ by $D_i(ra,1)$. The kernel element
+$D_i(c,1)-D_j(c,1)$ is negated by interchanging two planes.
+The remaining coefficient is zero by the kernel condition.
+All relations used act on kernel elements. This proves the
+claimed homology comparison, since the Levi section protects
+the bottom row.
+
+The perfect size-four and singular sizes four and six complexes
+are connected. For the latter, join two vertices first through
+a further vector independent with each off $p$ and in the
+nonsingular quotient at $p$. At a moving point the bad locus
+has codimension $m-1$, and at the single point $p$ the quotient
+has dimension at least two. Each resulting pair has surjective
+pairing map to $A^2$ by the fibre tests. A vector pairing to one
+with both gives two good edges. Connectivity, \eqref{eq:edge}
+and the signed triangle calculation in degree zero give
+surjections $H_1(J_{m-2})\to H_1(J_m)$ in these sizes. For the
+perfect groups the maps are isomorphisms from $m=6$ onwards
+in the range used here, by Lemma~\ref{l:joins} and the same
+columns. When $m=4$, \eqref{eq:edge} already gives both vertex
+assertions of the proposition. In total degree two only column
+zero can contribute, giving the stated image also for $m=6$.
+
+\subsection{The third differential}
+Consider a perfect space of size $m=8,10$ and set $a=m-6$.
+Cross with one-cycles of $G_a$ using the constant six-space on
+the other block. This gives maps of spectral sequences
+\begin{equation}\label{eq:cross}
+ H_1(G_a)\otimes E^s_{i,j}(6,k)\longrightarrow E^s_{i,j+1}(m,A).
+\end{equation}
+At chain level shuffle the group chains, leaving the simplicial
+degree unchanged. A change by a boundary gives a filtered
+chain homotopy. The differentials commute up to the product sign.
+
+At $(i,j)=(3,0)$ the maps are onto on page one. Quadruple
+orbits come from constants. A quadruple spans a perfect four-space,
+and its pointwise projective stabilizer is a finite sign group
+times $G_{m-4}$. Permutations can be realized on the four-space,
+so the same signed orbits survive. On each, the map is
+$H_1(G_a)\to H_1(G_{m-4})$. Choose a subspace $V\subset H_1(G_a)$
+mapping isomorphically to this target. It maps isomorphically
+also to $H_1(G_{m-2})$. Surjectivity from $V$ persists to page
+three by the triangle and edge calculations, irrespective of
+incoming boundaries.
+
+The source of the resulting $d^3$ has target, before crossing,
+\[
+ E^3_{0,2}(6,k)=H_2(\Sp_4(k))\oplus\bigwedge^2 U .
+\]
+\emph{The first summand may be nonzero.} The vertex map on it
+to $H_2(\Sp_6(k))$ is injective by symplectic stability
+\cite[Theorem 1.1]{spstab}. Every $d^3$ image dies under this
+augmentation of the full vertex term, so projection onto
+$\bigwedge^2 U$ is injective on the image of $d^3$.
+For $(m,A)$ the target is
+\[
+ E^3_{0,3}(m,A)=H_3(G_{m-2})\oplus
+                 \big(\bigwedge^2 U\otimes H_1(G_{m-2})\big).
+\]
+The crossed map on the second summands, with $V$, is an
+isomorphism, and the crossed map on the first lands in the
+first. Hence $d^3$ in the target has image meeting the pure
+$H_3(G_{m-2})$ summand trivially. Moreover, every survivor at
+$(3,1)$ lifts to a $d^3$-cycle in
+$V\otimes E^3_{3,0}(6,k)$. No later differential leaves it,
+and none enters the source in row zero. Consequently all these
+survivors arise from actual block products on homotopy quotients.
+
+\subsection{Remaining columns and vertex maps}
+Constant tuples give the full orbit row. In the perfect case the
+comparison from the constant space of the same size has a
+retraction by evaluation at an affine point. In every later page
+there are no incoming differentials to row zero. The retraction
+therefore shows inductively that every row-zero survivor is still
+constant. In total degree four the only other surviving columns
+are $(3,1)$ and column zero by the previous calculation. After
+augmentation the latter gives smaller-group terms, products and
+constants by the vertex Levi. This proves the image assertion.
+
+For $m=8$ compare the constant six-space with either complex in
+total degree three. Its row zero agrees through column four.
+The $d^2$ target from $(3,0)$ vanishes, and its $d^3$ target
+$H_2(\Sp_4(k))\oplus\bigwedge^2 U$ injects into the corresponding
+vertex term. Indeed the constant $\Sp_4(k)$ in the complement
+has injective degree-two map by evaluation and field stability.
+For the singular lattice one can use reduction to the nonsingular
+four-dimensional quotient at $p$. The only other possible
+quotient before page three is zero by the triangle calculation.
+Thus every surviving $(3,0)$ class lifts from the constant
+six-space. Over a field this frame complex has zero reduced
+homology through degree three by a common generic cone. Its
+homotopy quotient in degree three is generated by the vertex
+$\Sp_4(k)$ by \cite[Theorem 1.1]{spstab}.
+
+In column zero the mixed term
+$\bigwedge^2 U\otimes H_1(J_6)$ also comes from the vertex
+$J_6$ without its torus. Lift the degree-one class from $J_2$
+and use the constant six-space on the other planes. The torus
+class maps in its homotopy quotient to a degree-two class
+coming from $\Sp_4(k)$ in the complement, by the same stability
+and connectivity. Hence their product is a vertex class of the
+required kind. This proves both surjections.
+
+In the perfect case injectivity on $H_3(G_6)$ follows as well.
+After the edge, a possible $d^2$ from $(2,2)$ is zero, the
+$d^3$ image just analyzed meets the pure term trivially, and
+any $d^4$ from $(4,0)$ is from constants. In the constant
+size-eight diagram the vertex $H_3(\Sp_6(k))$ injects after
+augmentation by field stability, and the preceding mixed-term
+argument makes this pure vertex term surject onto the full
+column-zero term before $d^4$. Thus that constant differential
+is zero.
+
+Finally the same vertex conclusions apply to $R_0=k[t]$.
+In the exact sequence from the two filtrations,
+\[
+ H_r(\mathcal B_m(R_0))\to H_r(\Sp_m(R_0))\to T_m(R_0)
+ \to H_{r-1}(\mathcal B_m(R_0))\to H_{r-1}(\Sp_m(R_0)),
+\]
+the first arrow is onto from constants, and the last is
+injective by the vertex result. Here we use homotopy invariance
+for symplectic groups over a polynomial ring in one variable
+\cite[Theorem 1.1]{wendt}, field stability, and the generic cone
+in the constant frame complex. This proves Proposition~\ref{p:stabilizers}.
+\hfill$\square$
+
+\section{Lifting the class and the product obstruction}\label{s:lifting}
+
+\subsection{The four-chain}
+By weight-two localization $K_4^{(2)}(A)\to K_4^{(2)}(F)$ is an
+isomorphism. The two support terms are sums over closed affine points
+in weight one and degrees four and three, zero by weight-one
+vanishing. Here we use the codimension-one Adams shift for a
+regular curve. Equivalently apply rational motivic localization
+\cite{bl,em}. By the rational Hurewicz identification with stable
+primitives, every such class lifts to $H_4(\GL_5(A))$.
+Indeed $A$ has stable rank at most two and has many units, since
+it contains an infinite field. Apply \cite[Theorem 3.12]{glstab}
+to the special linear groups and the relative homology spectral
+sequence of the two split determinant extensions with common
+quotient $A^\times$. For the step from $s-1$ to $s$ the relative
+terms for the special linear groups vanish through degree $s-2$,
+so the same holds for the general linear groups. This proves
+surjectivity from size five and stability from size six.
+No assumption on the unit action is needed.
+
+Hyperbolic doubling into $G_{10}$ sends this class after restriction
+to $F$ and projection to twice its weight-two part. Indeed the
+underlying representation is the sum with the dual, and the duality
+sign on weight $j$ is $(-1)^j$ \cite[Lemma 9.5]{krs}.
+By Lemma~\ref{l:joins}, $H_4(\mathcal B_{10}(A))$ surjects
+onto $H_4(G_{10})$. Proposition~\ref{p:stabilizers} then gives
+surjectivity from $H_4(G_8)$ to $M_C$, since constants vanish
+in the quotient and positive block products have zero primitive
+projection. The image of $H_4(\mathcal B_8(A))$ in $M_C$ is
+zero by the same argument and the dimension bound for $G_6$
+in \S\ref{s:orbits}.
+
+Here is the chain passage in detail. It will apply also with
+$r=2$ below. Put $m=2r$ and use chain complexes of homotopy
+quotients. Write $\epsilon\colon C_*(\mathcal B_m(A))\to C_*(G_m)$
+for augmentation in the simplex direction and $\epsilon_p$ for its
+singular analogue. The cone differential is
+$d(x,b)=(dx+\epsilon b,-db)$. Lemma~\ref{l:joins} gives
+\[
+ H_r(\operatorname{Cone}(\epsilon))=T_m(A)
+\]
+by taking augmented frame homology first. The first possible
+nonzero degree in that direction is $r$, leaving only group
+degree zero and the coinvariants. A simplicial $(r-1)$-cycle
+in group degree zero represents the corresponding cone class in the
+second coordinate.
+
+Let $x$ be an $r$-cycle in the group. By
+Propositions~\ref{p:discrepancy} and \ref{p:stabilizers} there
+are simplicial cycles $L_p$ in $\mathcal X_m(p)$ such that
+$(x,0)$ and $(0,\sum_p\Delta_p L_p)$ are homologous in the cone.
+Use the corresponding two completion maps on frames and on the
+group direction. Thus for some $b$ one has
+\[
+ db=\sum_p\Delta_p L_p,\qquad \epsilon b\sim x.
+\]
+We have $\epsilon_p L_p=0$ on chains. Use the singular vertex
+surjection to write $L_p=i_p z_p+du_p$ with $z_p$ cycles on
+$K_{m-2}(p)$ and $i_p$ the vertex map. In particular
+$\operatorname{stab}(z_p)=-d\epsilon_p u_p$.
+The chain $b'=b-\sum_p\Delta_p u_p$ has boundary
+$i\sum_p\Delta_p z_p$, since the chosen matrices on the last plane
+fix the distinguished vertex. By injectivity of the perfect
+vertex map on homology we can choose $v$ over $G_{m-2}$ with
+$dv=\sum_p\Delta_p z_p$. Thus $b'-iv$ is closed. Over $F$ we have
+\[
+ \Delta_p\epsilon_p u_p
+   =d\mathsf P_{h_p}\epsilon_p u_p-
+       \mathsf P_{h_p}\operatorname{stab}(z_p).
+\]
+The prism on the right is the stabilization of the smaller
+one. It follows that $x$ differs from
+$v-\sum_p\mathsf P_{h_p}z_p$ after stabilization only by a boundary
+and the image of a cycle of $\mathcal B_m(A)$.
+For $r=4$ the latter image has zero primitive projection in $M_C$.
+This proves surjectivity in Theorem~\ref{t:surj}.
+
+\subsection{The square carried by split cycles}\label{s:square}
+
+Let
+\[
+ U_C=\im\big(K_2(A)\to K_2(F)\big)\big/\im K_2(k).
+\]
+It embeds into $\pi_2D$. Indeed the degree-two edge of the
+bar construction has kernel generated by constant $K_2$ and
+products $K_1(F)K_1(k)$, since in total degree three the only
+possible incoming length is one. If a sum of symbols
+$\sum_i\{f_i,c_i\}$ with $c_i\in k^\times$ is unramified at
+every affine point, the tame symbols give
+$\sum_i\operatorname{ord}_P(f_i)\otimes c_i=0$ at each such
+point. The affine divisor map on $F^\times/k^\times$ is injective
+because $A^\times=k^\times$. Tensor over $\QQ$ after rationalization
+to see that this sum of symbols is constant. We used the
+Matsumoto presentation and localization \cite[III, \S6]{weibel}.
+
+The composite of $H_2(G_2)$ into $\pi_2D$ vanishes by dimension
+and Proposition~\ref{p:functor}. On the other hand $H_2(G_4)$
+surjects onto $U_C$. Repeat the stability and doubling argument
+in degree two from $\GL_3(A)$ to $G_6$, starting with a
+preimage in $K_2(A)$ and using that $K_2(F)$ is pure of weight
+two. Connectivity gives the lift to $\mathcal B_6(A)$.
+Use the image statement in Proposition~\ref{p:stabilizers} there
+and then in size four. In particular $H_2(\mathcal B_4(A))$ has
+zero image in $U_C$.
+
+Apply the preceding cone passage with $r=2$. Every element
+of $U_C$ is represented by a two-cycle
+\begin{equation}\label{eq:small}
+ v'-\sum_p \mathsf P_{h_p} z'_p,\quad
+ [z'_p]\in\ker\big(H_1(K_2(p))\to H_1(K_4(p))\big),\quad
+ dv'=\sum_p\Delta_p z'_p
+\end{equation}
+in $\Sp_2(F)$, with $v'$ a chain over $G_2$.
+
+\begin{thm}\label{t:square}
+The degree $(2,2)$ part of the homology diagonal followed by the
+degree-two representation map in each factor gives a surjection
+\[
+ \beta\colon\lambda(W)\longrightarrow
+ (U_C\otimes U_C)^{\mathfrak S_2}.
+\]
+It has a linear section with zero image in $M_C$. For elliptic
+$C$ the section can be taken in $\lambda(W)\cap\cS$.
+\end{thm}
+\begin{proof}
+First apply the diagonal to ordinary orbit homology of $\mathcal Y$
+and use $\alpha$ in both degree-two factors. Naturality computes
+the same expression on any group lift with values in
+$\pi_2D\otimes\pi_2D$. For $z$ in $W$, its prism cycle after
+stabilization comes from $H_4(G_8)$. Indeed choose four-chains
+$w_p$ over $K_8(p)$ with $dw_p=\operatorname{stab}(z_p)$.
+Then $\operatorname{stab}(v)-\sum_p\Delta_p w_p$ is a cycle over
+$G_8$ representing the same image over $F$ by the prism identity.
+Consequently both factors lie in $U_C$, and the result is symmetric
+by graded cocommutativity. This also proves independence of lifts.
+
+Lift $u\in U_C$ by a two-cycle $a$ on $G_4$ and $u'\in U_C$
+by \eqref{eq:small}. Take $z_p=a\times z'_p$ and
+$v=a\times v'$. Stabilization of $z_p$ bounds by the indicated
+size-four filling on the second block, so this is in $W$.
+On the star this is the external product of $a$ with the
+degree-two class of \eqref{eq:small}, by naturality of the
+group cross product. Its primitive image is zero and its
+diagonal gives
+$u\otimes u'+u'\otimes u$. Mixed products of degree-one classes
+in a degree-two component have zero primitive image. In the
+elliptic case the ordinary image is in \eqref{eq:split}.
+Choose linear lifts in both degree-two constructions, restrict
+the resulting tensor map to symmetric tensors and divide by two.
+\end{proof}
+
+For $C=E$ the involution $[-1]$ is odd on $M_E$ and $U_E$.
+Indeed the quotient has affine coordinate ring $k[t]$ and
+$A/k[t]$ is finite flat of degree two. Restricting the transfer
+back to the generic point gives $1+[-1]^*$, while the transfer
+of a class over $A$ is constant by homotopy invariance. Use
+localization in degree four as above. Shrink $\cD$ to an
+inversion-stable cofinite set and remove fixed points, choosing
+data on pairs compatibly. Thus the square is even and the
+primitive quotient is odd. Over $\kk$ the even positive
+$K$-groups of the constants vanish by the number-field
+calculation and continuity \cite{borel,weibel}.
+
+\section{Prescribing the completion lines}\label{s:prescribe}
+
+We sharpen the lift condition of Theorem~\ref{t:surj}. Fix
+coordinates on each discriminant space so the standard line is
+$\infty$ and the other coordinate line is $0$. The group
+$P(p)/K(p)=\SL_2(k)$ acts on $W_p$ by conjugation. This is
+well defined by inner invariance and compatible with stabilization.
+Its centre acts trivially, since $-I_6$ lifts the central sign.
+Thus we have an action of $\PGL_2(k)$, using that $k$ is
+algebraically closed.
+
+For $\ell\in\PP^1(k)$ choose $g_\ell$ carrying $\ell$ to $\infty$,
+lift it to $P(p)$, and define
+\[
+  E_{p,\ell}\colon W_p\longrightarrow H_3(B(p)),\qquad
+  z\longmapsto(\mathrm{incl})_* (g_\ell)_*z .
+\]
+Changing $g_\ell$ multiplies it on the left by an element of
+$B(p)$, so the definition is independent of choices. It satisfies
+\[
+ E_{p,\ell}(g z)=E_{p,g^{-1}\ell}(z),\qquad
+ \Delta_p=E_{p,0}-E_{p,\infty}
+\]
+as maps to edge homology. We also use $E_{p,r}=\sum_\ell
+a_\ell E_{p,\ell}$ for $r=\sum a_\ell[\ell]$ of finite support.
+Write $V_p=\im\Delta_p\subset H_3(B(p))$.
+
+\begin{thm}\label{t:independent}
+For every nonzero $r$ with $\sum a_\ell=0$ we have
+$\im E_{p,r}=V_p$. More strongly, let $\ell_0,\dots,\ell_n$
+be any distinct lines. The map
+\[
+ W_p\longrightarrow V_p^n,\qquad
+ z\longmapsto\big((E_{p,\ell_i}-E_{p,\ell_0})z\big)_{i=1}^n
+\]
+is onto. For each desired entry given by $\Delta_p z_i$ one
+can use at most $2^n-1$ translates of $z_i$ in the common input.
+\end{thm}
+
+The range assertion is related to irreducibility of the
+rank-one Steinberg representation \cite[Theorem A]{ps}. We give
+an explicit proof, including simultaneous prescription, to keep
+track of support and coefficients.
+
+\begin{proof}
+For a list $x_1,\ldots,x_d\in k$, $d\ge1$, choose
+$b_1,\ldots,b_d\in k$ with every nonempty subset sum nonzero.
+Successive choices must avoid only finitely many values. For
+$\varnothing\ne S\subset\{1,\ldots,d\}$ use the projectivity
+\[
+   \phi_S(t)=\sum_{j\in S} b_j(t-x_j).
+\]
+In the integral group ring of projectivities put
+\[
+   A_x=\sum_{\varnothing\ne S}(-1)^{|S|+1}\phi_S .
+\]
+It fixes $[\infty]$ and sends each $[x_i]$ to $[0]$ in the free
+module on the line. Indeed adding the empty term with its sign
+and value $[0]$ makes the sum zero by pairing subsets differing
+at $i$. The empty term is used only for evaluation and is no
+projectivity.
+
+Given $r$ as above, send a point of its support to infinity,
+and use the remaining support as the list $x$. Applying $A_x$
+gives a nonzero multiple of $[\infty]-[0]$. Conversely every
+degree-zero list is a combination of translates of
+$[0]-[\infty]$. Transfer each group-ring combination to the
+argument $z$ by the rule $\sum c_g g\mapsto\sum c_g g^{-1}$
+using equivariance. This proves equality of the ranges.
+
+For prescription at index $i>0$ choose coordinates with $\ell_i$
+at infinity. Use all the other $n$ lines as the finite list.
+After applying $A_x$, interchange $0,\infty$. The resulting
+combination $Q_i$ sends $\ell_i$ to $[0]$ and every other
+specified line to $[\infty]$, on the free module. Thus
+\[
+ Q_i([\ell_j]-[\ell_0])=\delta_{ij}([0]-[\infty]).
+\]
+Apply the inverted group-ring combination to $z_i$ and sum over
+$i$. The equality holds already in $H_3(B(p))$, before any
+condition at the central vertex.
+\end{proof}
+
+\begin{cor}\label{c:prescribe}
+Fix $n\ge1$ and any $n+1$ distinct lines at each point.
+For arbitrary $n$ elements of $M_C$ there is a \emph{single}
+finitely supported family $y_p\in W_p$ such that the $n$ sets
+of differences against the respective base lines satisfy the
+central vertex equation separately and give these elements.
+The support of $y$ lies in the union of the supports of any
+chosen original lifts.
+\end{cor}
+\begin{proof}
+Take lifts by Theorem~\ref{t:surj}. Match their complete edge
+classes at each point by Theorem~\ref{t:independent}. The central
+tests compare images in $H_3(G)$, so they persist. Passage to
+ordinary cycles and the map to $M_C$ also persist.
+\end{proof}
+
+Here is a version testing the survival of a single original
+family. Fix $z\in W$ with edge tuple $c=(\Delta_p z_p)_p$
+and image $m_z$. Use the \emph{same} list of $n+1$ lines in
+the chosen coordinates at each point. Form $n$ translates
+$Q_i^\vee z$ in the group-ring sense of the proof. In their
+linear span all $n$ simultaneous central tests hold. The
+resulting map to $M_C^n$ has image exactly
+$(\QQ m_z)^n$. Thus if $m_z\ne0$, its rank is $n$ for every $n$.
+One strict rank drop for this fixed family would suffice to
+kill $m_z$. The construction gives no such drop by itself.
+
+\begin{cor}\label{c:high}
+Let $g$ be a projectivity and let $\ell$ satisfy
+$(g-1)^a[\ell]\ne0$ for some $a\ge1$. Then
+\[
+ V_p=E_{p,\ell}\big((g^{-1}-1)^aW_p\big).
+\]
+For a line moved by a nonidentity involution this applies for
+every $a$. It also applies for an infinite-order translation
+in characteristic zero and any finite line.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{t:independent} to $(g-1)^a[\ell]$.
+For the involution use $(g-1)^2=-2(g-1)$. For the translation
+the orbit has no repetitions.
+\end{proof}
+
+\subsection{Cost and explicit checks}
+For generic $b_i$ the $2^d-1$ columns in $A_x$ are all needed
+\emph{within this particular set of columns} when the finite
+$x_i$ are distinct and their coefficients $a_i$ nonzero with
+$\sum a_i\ne0$. Indeed the nonzero linear forms
+$\sum_{j\in S}b_j(x_i-x_j)$ coincide only upon toggling $i$.
+The support of the form determines $S\setminus\{i\}$, and
+any one nonzero coefficient then determines $x_i$. Avoid the
+finitely many accidental equalities. The row at such a value
+forces opposite coefficients for the two columns in any
+dependence. The graph of nonempty subsets under toggles is
+connected. Its alternating coefficients are forced up to scale,
+and the row at zero fixes that scale since $\sum a_i\ne0$.
+This proves independence and uniqueness of the prescribed solution.
+
+In characteristic zero, for $x_i=i-1$ and $b_i=1$ the affine
+maps depend only on $|S|$ and the sum of indices. For each size
+$j$ there are $j(d-j)+1$ sums, giving only $d(d^2+5)/6$
+distinct maps. This exhibits the dependence of cost on the
+chosen coordinates.
+
+The accompanying exact replay uses $a_i=(-1)^{i+1}\binom di$.
+It constructs separated labels over $\QQ$ and over
+$\mathbb F_p(T)$ for $p=2,3,5$, and the compressed family over
+$\QQ$. Chain coefficients remain rational in every case.
+For separated labels, the row counts and ranks were identical
+in all four tests.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$d$ & 2&3&4&5&6&7\\
+\midrule
+Separated rows &3&10&29&76&187&442\\
+Separated columns and rank &3&7&15&31&63&127\\
+Compressed columns &3&7&14&25&41&63\\
+Compressed rank &3&7&13&21&31&43\\
+\bottomrule
+\end{tabular}
+\end{center}
+The compressed tests continue through $d=11$, with rank 111
+in 231 columns there. The 92 exact certificates from \cite{re2}
+include inconsistency after a column deletion in each separated
+example. The replay checks every certificate with the producer
+disabled and rejects a coefficient sign change. These tests are
+of the interpolation matrices, independent of the existence of
+a nonzero obstruction.
+
+\subsection{Formal scope}
+The associated Lean files formalize the transfer of prescribed
+rows under the stated group-action hypotheses, the common-input
+construction, the cone correction, the abstract edge and split
+arguments, the two-component differential test and the
+small-triangle boundary identity. The frame geometry, the
+building and spectrum comparisons and the identification with
+the field $K$-groups are paper arguments.
+
+\section{Scope of the reduction}
+
+The degree-four question $K_4^{(2)}(L)=0$ for every field $L$
+is equivalent to $M_C=0$ for every curve and algebraically closed
+base considered here. One direction is immediate. For the other,
+reduce by continuity to a finitely generated field and induct on
+its transcendence degree. The base case follows from the
+number-field and finite-field theorems. At a positive step pass
+to the algebraic closure of the subfield generated over the
+prime field by all but one element of a transcendence basis.
+The resulting compositum is a one-variable function field over
+a perfect algebraically closed field and admits a smooth
+projective model with a rational point. Its constants have
+zero weight-two group by induction and continuity. Restriction
+to this algebraic extension of the original field is injective
+over $\QQ$ by finite transfer and continuity, which proves
+the assertion.
+
+We have thus reduced that question to the map on liftable
+incidence cycles. For the elliptic case it suffices to kill
+its odd part modulo \eqref{eq:split}. The outstanding issue
+is to control the classes without the splittings or isotropic
+flags of \S\ref{s:split}. The fact that every individual
+incidence is a line in a finite-dimensional vector space does
+not supply such control on cycles. Higher degrees and other
+weights require further arguments.
+
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{borel}
+A. Borel, \emph{Stable real cohomology of arithmetic groups},
+\href{https://www.numdam.org/article/ASENS_1974_4_7_2_235_0.pdf}{Ann.
+Sci. École Norm. Sup. (4) 7 (1974), 235--272}.
+\bibitem{em}
+E. Elmanto and M. Morrow, \emph{Motivic cohomology of equicharacteristic
+schemes}, \href{https://arxiv.org/abs/2309.08463}{arXiv:2309.08463}.
+\bibitem{knudson}
+K. P. Knudson, \emph{On the $K$-theory of elliptic curves},
+\href{https://arxiv.org/abs/math/9809173}{arXiv:math/9809173}.
+\bibitem{krs}
+A. Kupers, D. Rudenko and I. Sierra, \emph{The Goncharov Lie coalgebra
+of a field}, \href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+\bibitem{bl}
+M. Levine, \emph{Bloch's higher Chow groups revisited},
+\href{https://www.esaga.uni-due.de/f/marc.levine/publ/HigherChowRevisit.pdf}{Astérisque 226 (1994), 235--320}.
+\bibitem{ps}
+A. Putman and A. Snowden, \emph{The Steinberg representation is
+irreducible}, \href{https://arxiv.org/abs/2107.00794}{arXiv:2107.00794}.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\bibitem{glstab}
+M. Schlichting, \emph{Euler class groups, and the homology of elementary
+and special linear groups},
+\href{https://arxiv.org/abs/1502.05424}{arXiv:1502.05424}.
+\bibitem{spstab}
+M. Schlichting, \emph{On the homology stability range for symplectic
+groups}, \href{https://arxiv.org/abs/2205.08021}{arXiv:2205.08021}.
+\bibitem{weibel}
+C. Weibel, \emph{The $K$-book. An introduction to algebraic $K$-theory},
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{Graduate
+Studies in Mathematics 145, AMS, 2013}.
+\bibitem{wendt}
+M. Wendt, \emph{On homology of linear groups over $k[t]$},
+\href{https://arxiv.org/abs/1011.5110}{arXiv:1011.5110}.
+\bibitem{notes}
+HMarcusWH, \emph{Beilinson--Soulé Encabulator},
+\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap}{research
+notes at revision 82de364c}, especially \texttt{FRAMES},
+\texttt{JOINS}, \texttt{PARITY}, \texttt{SYMPLECTIC},
+\texttt{ONE-POINT}, \texttt{FIRST-ORBIT} and \texttt{SQUARE}.
+\end{thebibliography}
+\end{document}

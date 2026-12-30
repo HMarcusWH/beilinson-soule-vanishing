@@ -1,0 +1,10 @@
+PASS  ordered endpoints grouped in 150 projective orbits up to permutation and inversion
+frames covered = 108000 , distinct oriented full columns = 13500
+number of columns per orbit = [(90, 150)]
+row multiplicities = [(1, 39060), (2, 720), (3, 14400), (6, 1440), (8, 4320), (16, 45), (24, 90), (32, 585), (48, 45), (80, 45), (96, 360), (288, 45)]
+truly private rows per column = [(2, 1440), (3, 12060)]
+sum of least private-row counts over classes = 300 , counts = [(2, 150)]
+forced zero by singleton elimination = 13500 remaining = 0
+contradicted nonzero class totals = 150
+first contradicted orbit = 0 required total = 8
+PASS  affine signed mixtures fail even after the sextuple frame expansion

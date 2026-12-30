@@ -1,0 +1,33 @@
+
+\begin{proof}[Proof of Theorem~\ref{thm:star}]
+All required tests for pair and triple equality, extra switches and stabilizers are finite by Section~\ref{sec:cube}. After avoiding the discriminants we may label the points on finite covers of the parameter space. The equalities are closed there. By Lemmas~\ref{lem:ind} and \ref{lem:orbits} the unwanted loci are proper, for all labellings. Removing their images gives a nonempty open in the original fibre parameters. This argument uses generic independence to prove finitely many inequalities. It makes no claim that independence in $E(k)\otimes\QQ$ itself is Zariski open.
+
+Fix a cycle on this support. Singleton switch blocks force the coefficients with at least two auxiliaries to vanish. At $P_A$, fix one auxiliary $Y_Q+[r_\ell]$. There are three triples containing it and two core rows. At the pair consisting of this auxiliary and one core, the only other possible contributions contain at least two auxiliaries. Thus the remaining two signed coefficients cancel. Orienting each of the three positions by its coefficient in $q_Q$ makes their values equal. The notation $q_Q$ uses the four root indices in increasing order and puts $Y_Q$ last. Its two positions in a shared block have opposite signs by double deletion, so the switch equations identify the common values at all four secondary pencils belonging to $Q$.
+
+Subtract the resulting multiple of $q_Q$ for each $Q$. This removes exactly the one-auxiliary positions. Each secondary core triple now vanishes by a core-pair equation. Each root triple then vanishes by its switch equation. The coefficients were forced by one-auxiliary positions disjoint for different $Q$, proving independence. Counting the lists and their triples gives the stated formulas.
+\end{proof}
+
+\paragraph{Coefficient signs.}
+If the omitted position in the ordered root quartet is $i$, the coefficient on the secondary core triple is $(-1)^{i+3}$ and the root contribution at the corresponding face is $(-1)^i$. With $w_Q$ the common oriented value, the coefficient of a given core triple is the sum of the $(-1)^{i+3}w_Q$ over extensions of its marked set. Each root coefficient is minus the sum of the secondary coefficients over markings. These are precisely the functions \texttt{leaf} and \texttt{parent} in the Lean formalization.
+
+\subsection{Finite specializations}
+Start with the four fibres in Section~\ref{sec:control}. For the fifth use $c=7$ and then $c=14$ for the sixth. The extra rows of reduced abscissas are
+\[
+  (83719172,448874677,467415334),\qquad
+  (249639928,258452289,491916966).
+\]
+A direct calculation tests the hypotheses of the incidence argument at these specializations. Each added pair splits over at most the quadratic extension of $\F_p$. For a point $u$ there, write $\sigma$ for Frobenius and retain
+\[
+                      (u+\sigma u,\ u-\sigma u).
+\]
+The second coordinate is stored on the quadratic twist. With $\iota^2=-1$ a point $(x,\iota y)$ corresponds to $(-x,y)$ on $y^2=x^3-x-1$. The group formulas are therefore in $\F_p$ on both components. Using just the first coordinate discards the difference of conjugate points. In an initial test it introduced spurious sign identifications. The two-component calculation uses the centered labels $3x-m$, then the universal linear forms on the six slots and $m$. No division in the finite point group is needed. This is a homomorphic image of the geometric comparison, so the absence of further matches in the image suffices. The resulting signed ranks are as follows.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Split pairs & Triples & Singleton blocks & $\rank(\dd,\pi)$ & $\dim\K(D(P,n))$\\\midrule
+4 &48&2164&1080&2083&81\\
+5 &198&22690&17550&22285&405\\
+6 &619&118820&103680&117605&1215\\\bottomrule
+\end{tabular}
+\end{center}
+Here a split pair has both members in $\F_p$. Each case has $\binom n3$ blocks of size $28$ and $6\cdot81\binom n4$ blocks of size two. The quartic ranks equal the last column. A sign error on one coordinate of the first column is rejected in each case.

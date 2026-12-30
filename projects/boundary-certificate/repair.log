@@ -1,0 +1,1 @@
+separate repair {'crossing': 4500, 'full': 5400, 'discrepancy': 5400, 'fibers': 495, 'beta': '3', 'parameters': [2, 3], 'blocks': 12318, 'ordered': 49272, 'maximum_labels': (15, 14), 'atoms': 719}

@@ -1,0 +1,11 @@
+PASS  determinant, product, trace, norm, elementary move, symbolic over QQ
+PASS  multiplicative telescoping with nonconstant denominator
+PASS  triangular prism, auxiliary reordering terms = 28
+PASS  elementary correction, original nonzero rows (full, nine) = 24 16
+PASS  reordering terms = 32 , repaired rows (endpoint, nine, six) = 0 0 24
+PASS  wrong sign rejected, swapping the two arguments negates Gamma
+PASS  dual obstruction for the first five columns disappears after enlargement
+PASS  deletion example, nonzero endpoint terms = 6 , naive full residual rows = 72
+PASS  move matrix shape = (108, 6) , rank = 6 , augmented rank = 6 , solution = [1, 1, 1, 1, 1, 1]
+PASS  ten-cut average kills the nine on the coherent cycle
+PASS  planted residual with nonzero endpoint stayed fixed, final nine and six both zero

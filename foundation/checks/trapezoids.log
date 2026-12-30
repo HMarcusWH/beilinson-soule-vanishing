@@ -1,0 +1,10 @@
+ext 402 409 ranks (182, 151) gap 0
+lift supports []
+basis 10 variables 65 rows 9 62 ranks (34, 9, 26, 31) gap 0
+ext 1444 1587 ranks (712, 585) gap 0
+lift supports [2, 9, 3, 2, 1]
+basis 35 variables 241 rows 50 180 ranks (114, 50, 96, 122) gap 5
+ext 3076 3524 ranks (1571, 1278) gap 0
+lift supports [2, 11, 11, 8, 1, 1]
+basis 84 variables 525 rows 147 360 ranks (232, 147, 215, 287) gap 6
+replay ok

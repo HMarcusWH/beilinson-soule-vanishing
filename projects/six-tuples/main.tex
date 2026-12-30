@@ -1,0 +1,900 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Six entries and fifteen symbols}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\mon}{\operatorname{mon}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={Six entries and fifteen symbols in rational weight two}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}Six entries and fifteen symbols\\[2pt]
+in rational weight two\par}
+\begin{abstract}
+Let $E$ be an infinite field. We give a complex for the rational
+Adams summands $K_{4+j}^{(2)}(E)$, $j\ge0$. Its chains are linear
+dependencies between sums of fifteen formal symbols. The symbols
+are the pairwise products of six entries with two symmetric
+constraints, in a homogeneous normalization. In degree four this
+gives a lifting criterion over one rational parameter. We prove
+relative lifting for four prescribed ratios on a tree. We then
+exhibit a restriction under which lifting fails even for four
+configurations, and a second obstruction to using separate
+coefficient fields. The general lifting criterion remains open.
+\end{abstract}
+
+\section{The complex}
+
+Throughout we use rational coefficients, including on $K$-groups.
+For $n\ge0$ let
+\[
+ R_n=E[t_0,\ldots,t_n]_{(t_0,\ldots,t_n)},\quad
+ S_n=R_n[T]/(T^2-T-\textstyle\sum_i t_i),\quad
+ \bar T=1-T .
+\]
+The bar fixes $R_n$. Write $L_n=\{w\in S_n^\times:w\bar w=1\}$.
+The two residues are at $T=0,1$ over the closed point.
+In simplicial degree $-1$ use $R_{-1}=E$, $S_{-1}=E\times E$
+and $L_{-1}=E^\times$ via the second projection. Faces set a
+coordinate $t_i$ to zero. Degeneracies replace a coordinate by
+the sum of two adjacent coordinates. Evaluation at $1$ defines the
+augmentation on $L_0$. An entry of $L_n$ is \emph{allowed} if
+its residue at $1$ differs from $1$. Thus $1-w$ is a unit.
+
+Let $A_n$ be the free rational space on allowed entries divided by
+$[w]+[w^{-1}]=0$. Consider ordered sextuples $x=(x_1,\ldots,x_6)$
+and a parameter $K$, all in $L_n$, subject to
+\begin{equation}\label{si:balance}
+ \prod_{i=1}^6 x_i=K^3,\qquad
+ \sum_{i=1}^6 x_i=K\sum_{i=1}^6 x_i^{-1},\qquad
+ p_{ij}=x_ix_j/K\text{ allowed for }i<j .
+\end{equation}
+We identify $(x,K)$ with $(h x,h^2K)$ for $h\in L_n$. One
+may put $x_1=1$ over every field. At the augmentation, if $E$
+is algebraically closed, one may instead put $K=1$. The last
+normalization is unnecessary in what follows.
+
+Let $B_n$ be the free rational space on these projective data.
+There are no permutation or inversion relations in $B_n$. Put
+\begin{equation}\label{si:G}
+ \Gamma_n:B_n\longrightarrow A_n,\qquad
+ \Gamma_n(x,K)=\sum_{i<j}[p_{ij}],\qquad Z_n=\ker\Gamma_n .
+\end{equation}
+We write $Z_E=Z_{-1}$, and similarly for $B,A$. A test for membership
+in $Z_n$ uses only equality of labels up to inversion, with the
+corresponding signs. A label equal to its inverse contributes zero.
+
+\begin{thm}\label{si:main}
+For every infinite field $E$ and $j\ge0$ there is a natural
+isomorphism
+\[
+  K_{4+j}^{(2)}(E)\ \simeq\
+  H_{j-1}(\cdots\longrightarrow Z_1\longrightarrow Z_0
+                                  \longrightarrow Z_E).
+\]
+Here $Z_E$ sits in degree $-1$ and the higher differentials are
+alternating face sums. In particular
+\begin{equation}\label{si:four}
+       K_4^{(2)}(E)\simeq Z_E/\ev Z_0 .
+\end{equation}
+\end{thm}
+
+In degree zero $S_0$ is the semilocal ring of rational functions
+regular at $0,1$. Thus \eqref{si:four} has a concrete interpretation.
+Given a relation in $Z_E$, lift it to a linear combination of
+configurations over $E(T)$ satisfying \eqref{si:balance} and
+$w(1-T)=w(T)^{-1}$ for every entry, including $K$. Its fifteen-term
+sums must cancel as rational functions. Only the resulting vector
+in $B_E$ is prescribed. In particular one may insert differences
+of configurations that coincide at $T=1$.
+
+The proof uses the two-point comparison in \cite{norm}. We establish
+the generation needed in each degree and give the passage from
+that comparison to \eqref{si:four}. Sections 5 and 6 distinguish
+some sufficient lifting conditions from restrictions that can
+prevent lifting.
+
+
+\section{Coordinates on pairs of projective configurations}
+
+Fix a level and suppress the subscript. For a unit of $S$ write
+$\eps u=u/\bar u$. Call $u$ \emph{good} if $u,1-u$ are units and
+its two residues differ. For such an argument write
+\[
+ \Lambda(u)=\lambda(\eps u,\eps(1-u)),\qquad
+ \lambda(s,t)=[t]-[s]-[t/s].
+\]
+The three labels are allowed. The five-term expression in ordinary
+free symbols is
+\begin{equation}\label{si:P}
+ P(u,v)=\{u\}-\{v\}+\{v/u\}
+ -\left\{\frac{v(1-u)}{u(1-v)}\right\}
+ +\left\{\frac{1-u}{1-v}\right\}.
+\end{equation}
+An ordered pair $(u,v)$ is good if $u,1-u,v,1-v,u-v$ are units
+and all five arguments are good. These are normalized ordered
+pentads $(\infty,0,1,u,v)$ on the projective line. At the augmentation
+they amount to an ordered pair of such pentads over $E$, with
+different cross ratios on every corresponding deletion.
+
+\begin{prop}\label{si:coord}
+At each level, including the augmentation, the projective data of
+\eqref{si:balance} are in natural bijection with good ordered pairs.
+Under this bijection
+\begin{equation}\label{si:fifteen}
+            \Gamma(x,K)=\Lambda P(u,v).
+\end{equation}
+\end{prop}
+\begin{proof}
+Use six slopes in three ordered pairs $(a,c),(b,d),(f,g)$,
+up to common scaling in $L$, defined by
+\[
+ (a,c,b,d,f,g)=
+ (\eps u,\eps(1-v),\eps(1-u),\eps v,1,\eps(u-v)).
+\]
+Write
+\begin{equation}\label{si:col}
+ J=(fg-bd)(a+c)+(ac-fg)(b+d)+(bd-ac)(f+g).
+\end{equation}
+The moving coordinates and their conjugates are recovered by
+\[
+ u_-=\frac{f-b}{a-b},\qquad v_-=\frac{f-c}{d-c},\qquad
+ u=\frac af u_-,\quad v=\frac df v_- .
+\]
+Indeed $u_-=\bar u$ and $v_-=\bar v$. Direct expansion gives
+\[
+ J=(a-b)(d-c)\big((a-g)u_--(d-g)v_-\big)=0.
+\]
+Use the following transformation
+\begin{equation}\label{si:change}
+ x=\left(a,c,\frac{acb}{fg},\frac{acd}{fg},
+                  \frac{bdf}{fg},\frac{bdg}{fg}\right),
+ \qquad K=\frac{acbd}{fg}.
+\end{equation}
+It gives the required product, and $\sum x_i-K\sum x_i^{-1}=J/(fg)$.
+Its inverse on the required product locus is
+\[
+ a=x_1,\quad c=x_2,\quad b=K/x_4,\quad d=K/x_3,\quad
+ f=x_1x_2x_5/K,\quad g=x_1x_2x_6/K .
+\]
+Both transformations respect scaling. For pairs of slopes
+$A=(a,c)$, $B=(b,d)$ and $F=(f,g)$, use $A/B$ for the four
+ratios of an entry of $A$ to an entry of $B$. The fifteen labels
+are precisely the following multiset
+\begin{equation}\label{si:edges}
+ A/B,\quad B/F,\quad F/A,\quad fg/(bd),\quad ac/(fg),\quad bd/(ac).
+\end{equation}
+In fact the first label within $x_1,x_2$ is $fg/(bd)$, the next
+two within-pair labels are $ac/(fg)$ and $bd/(ac)$, and the twelve
+others follow by division. The five triangles expand as
+\begin{align*}
+ \Lambda P(u,v)={}&\lambda(a/f,b/f)-\lambda(d/f,c/f)
+                 +\lambda(d/a,g/a)\\
+                 &-\lambda(bd/(ac),fg/(ac))+\lambda(b/c,g/c).
+\end{align*}
+Using $-[w]=[w^{-1}]$ yields \eqref{si:edges} term by term,
+before combining any equal labels. This also proves that the
+labels in the forward construction are allowed.
+
+Conversely, allowedness in \eqref{si:edges} means that slopes from
+different pairs have unit difference and the three pair products
+have pairwise unit differences. The expressions for $u_-,v_-$ are
+therefore defined, with both entries and both complements units.
+Since $J=0$ we have $(a-g)u_-=(d-g)v_-$. Equality of the residues
+of $u_-$ and $v_-$ at either point would imply equality of $a,d$
+there. Thus their difference is a unit. The relation gives
+$u-v=(g/f)(u_--v_-)$. Applying the bar to the formulas for
+$u_-,v_-$ gives $u,v$, respectively. The complement ratios are
+$b/f,c/f$. The five ratios of arguments to conjugates are
+\[
+        a/f,\quad d/f,\quad d/a,\quad bd/(ac),\quad b/c.
+\]
+All are allowed by \eqref{si:edges}, up to inversion. This proves
+goodness and the inverse assertion.
+\end{proof}
+
+\subsection*{A symmetric check}
+
+Write $P_x(t)=\prod_i(t-x_i)$ and $e_i=e_i(x)$ for the elementary
+symmetric functions. The product and trace conditions give
+$e_6=K^3$ and $e_5=K^2 e_1$. Comparing coefficients yields
+\begin{equation}\label{si:mirror}
+ \prod_i(K-tx_i)-K^3 P_x(t)=K^2t^2(K-t^2)(K e_2-e_4).
+\end{equation}
+Consequently, if $K\ne x_i^2$ in the fraction field, then
+\[
+       \prod_{j\ne i}(K-x_ix_j)=K^2x_i^2(K e_2-e_4).
+\]
+At level $-1$ use the second factor. The exceptional case
+$K=x_i^2$ requires no cancellation by a zero factor. There
+$\log x_i-\tfrac12\log K=0$ in the rationalized multiplicative
+group. These identities also make the full symmetry in the six
+entries visible.
+
+\section{Generation with all five arguments good}\label{si:gen}
+
+Here $n\ge0$. For an abelian multiplicative group write $\log$
+for its canonical map to the rationalization. Put
+\[
+ \ell[w]=\log w,\qquad
+ \delta[w]=\log\norm(1-w)\otimes\log w,\qquad
+ D_n=\ker\delta,\quad D_n^0=D_n\cap\ker\ell ,
+\]
+where $\norm z=z\bar z$. The two tensor factors are the rationalizations
+of $R_n^\times$ and $L_n$. We prove
+\begin{equation}\label{si:onto}
+          \im \Gamma_n=D_n^0,\qquad
+          \ell(D_n)=L_n\otimes\QQ .
+\end{equation}
+
+\begin{lemma}\label{si:tri}
+The kernel of $\ell$ on $A_n$ is spanned by the $\Lambda(u)$ for
+good $u$.
+\end{lemma}
+\begin{proof}
+Every such triangle has zero logarithm. Conversely, for $s,t,t/s$
+allowed take $u=s(1-t)/(s-t)$. Then $\bar u=u/s$ and
+$1-u=t(s-1)/(s-t)$, so $\Lambda(u)=\lambda(s,t)$. In the quotient
+by the triangles the function $F(w)$ given by the class of $[w]$
+satisfies $F(ab)=F(a)+F(b)$ whenever the three labels are allowed.
+
+This law extends uniquely to $L_n$. For $x\in L_n$ put
+$F'(x)=F(xa)-F(a)$ with $a,xa$ allowed. For two choices $a,b$
+choose $c$ with $c,xc,c/a,c/b$ allowed. Comparing $a$ and $c$
+using the ratio $c/a$ shows independence, and likewise for $b$.
+Such choices avoid finitely many residues and every nonzero
+residue $r$ occurs, for instance on $\eps(1-T+rT)$.
+Choosing $a,ya,xya$ allowed proves additivity for $xy$ by
+telescoping. The induced map on the rationalization is inverse
+to the quotient logarithm.
+\end{proof}
+
+Denote by $Q_n$ the ordinary free rational vector space on
+$\{u\}$ with $u,1-u$ units. The wedge is
+$\omega\{u\}=\log u\wedge\log(1-u)$. The map
+$(\norm,\eps)$ identifies the rationalized units of $S_n$ with
+the sum of the rationalized units of $R_n$ and the rationalization
+of $L_n$. Indeed multiplication back gives doubling in both
+orders. The minus part of the wedge square maps isomorphically
+to the mixed tensor product. For good $u$ its mixed projection is
+\begin{equation}\label{si:proj}
+ \delta\Lambda(u)=\log\norm u\otimes\log\eps(1-u)
+            -\log\norm(1-u)\otimes\log\eps u .
+\end{equation}
+This follows by expanding the norms of the three differences
+from $1$, with the common numerator $\norm(u-\bar u)$.
+The wedge vanishes on \eqref{si:P} by bilinear expansion. Thus
+\eqref{si:fifteen} already gives $\im\Gamma_n\subseteq D_n^0$.
+
+\begin{lemma}\label{si:ordinary}
+Every anti-invariant vector in $Q_n$ of zero wedge is a sum of
+five-term expressions \eqref{si:P}, allowing arbitrary admissible
+pairs with $u-v$ a unit.
+\end{lemma}
+\begin{proof}
+We recall why the argument of \cite[\S4]{norm} holds here.
+The rational Bloch--Wigner sequence for rings with many units
+\cite[Theorem 5.1]{mm} identifies the wedge kernel modulo the
+five-term relations as an image of the indecomposable $K_3$.
+Our rings are semilocal with infinite residue fields. They are
+smooth polynomial rings up to localization, by eliminating $t_n$.
+The rational indecomposable quotient injects into that of the
+fraction field. Indeed the Milnor part has a natural rational
+retraction from $K_3$, given by half the Hurewicz map followed by
+inverse stabilization and projection to
+$H_3(\GL_3)/\im H_3(\GL_2)$ with the Milnor identification
+\cite[\S1 and Corollary 2.2]{mm}. The factor two on products is
+computed in the ordinary-relations argument of \cite{norm}.
+Apply Gersten injectivity to the complementary summand
+\cite[V, Theorem 9.6]{weibel}.
+
+The fraction field is purely transcendental over $E$. Its rational
+indecomposable $K_3$ is the weight-two summand. Localization in
+one variable gives constancy of this summand since the residues
+would have weight one in degree two
+\cite{soule,krs}. Iterate in the variables. All constants are fixed
+by the involution, so the minus part of the wedge kernel modulo
+five terms is zero.
+\end{proof}
+
+\begin{lemma}\label{si:good}
+If a vector supported on good symbols is a sum as in
+Lemma~\ref{si:ordinary}, then its image under $\Lambda$ is a
+linear combination of $\Lambda P(u,v)$ with $(u,v)$ good.
+\end{lemma}
+\begin{proof}
+Let $C_i$ be the rational space on oriented $(i+1)$-tuples in
+$\PP^1(S_n)$ whose reductions are pairwise distinct at both
+points. Use the alternating deletion boundary. In $C'_i$ retain
+the tuples on which every four-entry cross ratio has different
+residues. This condition is independent of the order on the
+quadruple since the same invertible fractional linear change acts
+on both residues.
+
+Both augmented complexes are exact before taking coinvariants
+by $G=\PGL_2(S_n)$. To cone a finite cycle choose a new vertex
+with two fresh residual points. In the primed case fix the first
+point and avoid the finitely many second points giving equality
+on triples from the support. Each forbidden point is determined
+by an invertible fractional linear transformation. The two
+residues lift simultaneously by the Chinese remainder theorem,
+using finite coordinates. The usual alternating cone identity
+proves exactness.
+
+The quotient $C/C'$ is exact and zero in degrees at most two.
+Every higher term is projective over $\QQ[G]$. Indeed an ordered
+triple of distinct reductions is a projective frame over this
+semilocal ring. Representatives of its first two points form a
+basis and the third has unit coordinates. Its pointwise stabilizer
+is trivial. A setwise stabilizer thus embeds in a finite permutation
+group, and inducing its orientation character gives a projective
+module in characteristic zero. A bounded below exact complex
+of projectives is contractible by successive splitting from the
+lowest degree. Its coinvariant complex is therefore exact. The
+original inclusions split in each degree by the two invariant
+subsets of tuples, so taking coinvariants preserves this short
+exact sequence.
+
+Send $\{u\}$ to the orbit of $(\infty,0,1,u)$ in $(C_3)_G$.
+With this convention the boundary of the normalized pentad is
+the image of \eqref{si:P}. The first two deletions use the
+reciprocals of the fourth and fifth arguments, respectively.
+The function $\Lambda$ descends to $(C'_3)_G$ since replacing $u$
+by $1-u$ or $1/u$ changes its sign. These changes generate the
+permutation action on cross ratios with its orientation character.
+An ordinary filling of the given good chain projects to a cycle
+in the quotient. Lift a bounding chain from the quotient one
+degree higher and subtract its boundary. The result is a filling
+in $(C'_4)_G$. Applying $\Lambda$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{si:onto}]
+Take $y\in D_n^0$. Lemma~\ref{si:tri} gives a good preimage in
+$Q_n$. Apply the projector $(1-\mathrm{bar})/2$ to it. Its image
+remains $y$, since $\Lambda(\bar u)=-\Lambda(u)$. Its wedge now
+lies in the minus summand and has zero mixed projection by
+\eqref{si:proj}. The two preceding lemmas and
+Proposition~\ref{si:coord} give $y\in\im\Gamma_n$.
+
+If the residue of $w$ has square different from one, put
+\[
+            b(w)=[w]+[-w]-\tfrac12[w^2].
+\]
+The factorization of $1-w^2$ gives $\delta b(w)=0$, while
+$\ell b(w)=\log w$. Any $w$ is a product of two such units by
+avoiding finitely many residues. This proves surjectivity.
+\end{proof}
+
+\section{Proof of the presentation}
+
+We state explicitly the comparison used from \cite[\S\S2--3]{norm}.
+For $D_\bullet$ in nonnegative degrees one has
+\begin{equation}\label{si:input}
+ K_4^{(2)}(E)\simeq\ker(H_0D_\bullet\to A_E),\qquad
+ K_{4+j}^{(2)}(E)\simeq H_jD_\bullet\quad(j>0).
+\end{equation}
+There the simplicial realization of the two-point rings compares
+the minus part of $K$-theory with the field. In weight two all rows
+above degree two are constant by localization and Gersten
+injectivity. In degree two the Milnor presentation gives the
+cokernel of $\delta$. Two connecting maps yield \eqref{si:input}.
+The companion manuscript supplies this argument, including the
+Adams operations and the residue shift.
+
+\begin{proof}[Proof of Theorem~\ref{si:main}]
+The simplicial rationalizations of $L_\bullet$ have zero positive
+homology and $H_0=E^\times\otimes\QQ$. Indeed the additive rings
+$R_\bullet,S_\bullet$ fill all compatible boundaries over a given
+augmentation. For $R_n$ lift the faces successively, correcting by
+a multiple of the product of previously used coordinates. On each
+new face the residual error belongs to each earlier coordinate
+ideal, whose intersection is their product in the localized
+polynomial ring. The same holds for $S_n$ by freeness with basis
+$1,T$. Degree zero surjects to the augmentation. Units are
+detected at the augmentation. This gives the analogous assertion
+for the simplicial groups of units. Use the exact sequence
+\[
+  1\longrightarrow R_n^\times\longrightarrow S_n^\times
+                   \xrightarrow{\eps}L_n\longrightarrow1.
+\]
+For surjectivity take $s$ with residues $1,0$ and use the unit
+$s+w\bar s$, whose ratio to its conjugate is $w$. The sequence
+remains exact at the augmentation.
+
+By \eqref{si:onto} and the long exact sequence,
+$H_jD_\bullet^0\to H_jD_\bullet$ is an isomorphism for $j>0$
+and is injective for $j=0$. Every degree-zero class in the
+kernel of evaluation to $A_E$ has zero logarithm in
+$E^\times\otimes\QQ$, hence comes from $H_0D_\bullet^0$.
+Augment $D_\bullet^0$ by $\im\Gamma_E\subseteq A_E$. This
+augmentation is defined by evaluation because of \eqref{si:onto}.
+Its degree-zero homology is exactly the kernel in
+\eqref{si:input}.
+
+The augmented complex of $B$ is exact. In fact, by
+Proposition~\ref{si:coord} its underlying generating sets are
+pairs of elements of $S_n$ with tests solely on their two residues.
+Coordinatewise boundary filling gives a contractible simplicial
+set over each admissible augmentation value. Equivalently, one
+may choose cones recursively on the free generators, filling the
+prescribed faces by the same construction. Apply the homology
+sequence to
+\[
+     0\longrightarrow Z\longrightarrow B
+       \xrightarrow{\Gamma} D^0\longrightarrow0
+\]
+in degrees $\ge-1$. The connecting isomorphisms lower degree by
+one and prove the theorem.
+\end{proof}
+
+For clarity the map in degree four can be read in reverse. Given
+$z\in Z_E$, lift it to any $b\in B_0$. Then $\Gamma_0 b$ is a
+cycle for \eqref{si:input}. Changing $b$ changes the result by a
+boundary since $\ker(B_0\to B_E)=\dd B_1$. If the result vanishes
+in $H_0D_\bullet$, it vanishes in $H_0D_\bullet^0$. Write it as
+$\dd\Gamma_1 c$. Now $b-\dd c$ is a literal relation and evaluates
+to $z$. This explains the freedom to add terms cancelling only at
+the endpoint.
+
+\section{Relative lifting}
+
+For $s\in E^\times$ the function $\eps(1-T+sT)$ is an element
+of $L_0$ with endpoint $s$. These lifts can be prescribed on
+some edges simultaneously.
+
+\begin{prop}\label{si:tree}
+Fix a configuration over $E$. Use the six slope vertices in
+\eqref{si:edges}. Select oriented ratios from the twelve interpair
+ratios, whose unoriented edges form a forest on at most five of
+the vertices. Arbitrary lifts in $L_0$ of the selected ratios
+occur on a lift of the configuration. In particular four
+prescribed ratios on a tree of five vertices are permitted.
+\end{prop}
+\begin{proof}
+Permute pairs and interchange entries so that $g$ is unused.
+This changes \eqref{si:col} at most by a sign and may invert
+some of the selected ratios. Choose a root slope in each component,
+including isolated vertices among the first five. Lift it and
+propagate the prescribed ratios along the tree. Now $J=A+gB$
+where
+\[
+ B=f(a+c-b-d)+bd-ac,\qquad
+ A=ac(b+d)-bd(a+c)+f(bd-ac).
+\]
+The identity
+\[
+ B(bd-ac)-A(a+c-b-d)=(a-b)(a-d)(c-b)(c-d)
+\]
+shows that $B$ cannot vanish at the given configuration, since
+there $A+gB=0$. In the fraction field solve $g=-A/B$. This
+solution is regular and nonzero at $1$. Simultaneous inversion
+of all six slopes takes $J$ to $-J/(acbdfg)$. Hence the inverses of
+the endpoint values give an admissible solution at $0$, so $B$ is
+a unit there as well. Uniqueness gives $\bar g=g^{-1}$.
+All unit tests persist by their residues. Apply \eqref{si:change}.
+\end{proof}
+
+\begin{cor}\label{si:ordered}
+Consider a finite relation at the augmentation. Suppose its slopes
+are written as signed Laurent monomials in finitely many variables
+with specified values in $E^\times$. Suppose the required
+cancellations in \eqref{si:edges} hold identically as signed
+monomial identities, including the inversions of oppositely
+oriented labels. Allow redundant copies after clearing rational
+denominators. Give some variables arbitrary lifts. If the remaining
+variables and equations $J=0$ may be ordered so that each new
+equation, up to a Laurent monomial, has form $A+Bt=0$ in one new
+variable with $B$ nonzero at $1$, then the relation lifts.
+Here $A,B$ depend only on previous variables and every equation
+must be covered or be a consequence of those solved.
+\end{cor}
+\begin{proof}
+At each step the substituted Laurent expression changes under
+inversion of all variables by a signed monomial factor. As its
+two coefficients are nonzero at $1$, comparing the two exponents
+in the new variable shows that they are interchanged up to
+units at the inverse values. Thus the solution is regular and
+nonzero at both endpoints. Uniqueness gives the norm-one
+identity as in Proposition~\ref{si:tree}. All prescribed monomial
+cancellations then hold over $S_0$.
+\end{proof}
+
+The corollary covers a relation only after a common order of
+elimination has been proved. A forest for each separate
+configuration need not give such an order.
+
+\section{Obstructions with prescribed occurrences}
+
+The two permutations in \cite{paired} give a useful test of the
+distinction between lifting a relation and lifting all recorded
+coincidences on a representative. We give explicit formulas so
+that the tests can be read independently of that application.
+
+\subsection{The four configurations}
+
+Let $u,v$ be algebraically independent over a field $k$ and work in
+any field $E$ containing $k(u,v)$. Number the entries of
+$P=(\infty,0,1,u,v)$ from $0$ to $4$. For a permutation $h$
+write $Ph=(P_{h(0)},\ldots,P_{h(4)})$ and normalize each pentad
+by sending its first three entries to $\infty,0,1$. Use paired
+pentads
+\[
+           (Ph,Ph\pi),\qquad \pi=(1,3,4,0,2)
+\]
+where the displayed tuple lists images. We take four choices of
+$h$, listed as words in the same convention,
+\begin{equation}\label{si:fourh}
+               01234,\qquad01324,\qquad02134,\qquad12034 .
+\end{equation}
+For an ordered pair of normalized pentads with last coordinates
+$(u_0,v_0)$ and $(u_1,v_1)$ the slopes at the augmentation are
+\[
+ \left(\frac{u_1}{u_0},\frac{1-v_1}{1-v_0},
+       \frac{1-u_1}{1-u_0},\frac{v_1}{v_0},
+       1,\frac{u_1-v_1}{u_0-v_0}\right).
+\]
+In the test at hand set $x=u_0$, $y=1-u_0$, $t=v_0/u_0$,
+$z=(u_0-v_0)/u_0$. Multiplying all slopes by $u_0-v_0$ gives
+\begin{equation}\label{si:slopes}
+               (-t,\ x,\ x/y,\ -y,\ xz,\ -xt/z).
+\end{equation}
+These formulas follow by normalizing the second pentad by the
+map sending $0,u_0,v_0$ to $\infty,0,1$. All the required unit
+tests hold for the generic pair.
+
+We will use five formal variables $U,V,C,D,W$ specializing at
+the endpoint to $u,v,1-u,1-v,u-v$. All cross ratios and their
+complements are signed Laurent monomials in these variables, by
+writing differences of distinct points as determinants. The
+five ordered pairs of ratios and complements below use indices
+from zero
+\begin{equation}\label{si:pairs}
+ (X_i,Y_i)_{i=0}^4 =
+ \left(\left(\frac{UD}{VC},\frac{-W}{VC}\right),
+       \left(\frac DC,\frac{-W}C\right),
+       \left(\frac VU,\frac WU\right),(V,D),(U,C)\right).
+\end{equation}
+Define the fifteen \emph{single-face labels} in order by
+\begin{equation}\label{si:unary}
+             m_{3i+1}=X_i,\quad m_{3i+2}=1/Y_i,\quad
+             m_{3i+3}=-Y_i/X_i .
+\end{equation}
+A marked occurrence remembers its index and whether it is inverted.
+In every configuration of \eqref{si:fourh}, nine of the fifteen
+labels in \eqref{si:edges} are marked by this rule.
+
+\begin{thm}\label{si:rigid}
+There is no simultaneous lift of the four configurations
+\eqref{si:fourh} to degree zero assigning one common $L_0$ value
+to each single-face label, with inverse values at inverted
+occurrences. This holds even with unrestricted coefficients in $E$
+and unrestricted degrees of the rational functions.
+\end{thm}
+\begin{proof}
+For each partition of the six vertices into pairs, the product
+of the three edge labels is one by \eqref{si:balance}. In each
+of our four configurations the marked edges form two disjoint
+triangles with three edges matching their vertices. With vertices
+numbered from one the triangles are on $\{1,5,6\}$ and
+$\{2,3,4\}$, and the bridges are $12,35,46$.
+Any unmarked edge completes a matching with two marked edges.
+The four wholly marked matchings in each case are displayed here.
+A negative index means inversion of a label.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|rrrr}
+ h & \multicolumn{4}{c}{\text{indices of the three factors}}\\
+\hline
+01234 &(10,-13,-7)&(10,-2,5)&(-8,-15,5)&(-9,-14,-2)\\
+01324 &(7,13,-10)&(7,1,-4)&(-11,14,-4)&(-12,15,1)\\
+02134 &(-11,14,-4)&(-11,3,8)&(-5,15,8)&(-6,13,3)\\
+12034 &(12,-15,-1)&(12,6,-9)&(-2,-14,-9)&(-3,-13,6)
+\end{array}
+\]
+The table is obtained by substituting \eqref{si:slopes} into
+\eqref{si:edges}. For example the edges $12,34,56$ have labels
+$xt,1/x,1/t$. All listed products are the identity also in the
+formal monomials.
+
+Let $w_j$ be the common lifted values and set
+\[
+   U=w_{13},\quad C=1/w_{14},\quad V=w_{10},\quad
+   D=1/w_{11},\quad W=U/w_8 .
+\]
+Compare $w_j$ with the corresponding monomial $m_j$ evaluated
+on these choices. Write the errors $w_j/m_j$ additively as $e_j$.
+They have value one at $T=1$ in multiplicative notation. Their
+group has no nontrivial element of order two. In particular
+$e_8,e_{10},e_{11},e_{13},e_{14}$ are zero. Number the triples
+row by row from zero. Triples $0,6,9,11,5$ successively force
+$e_7,e_4,e_3,e_6,e_1$ to be zero. Triples $1,2,7,13$ give
+\[
+                e_5=e_{15}=e_{12}=e_9=e_2 .
+\]
+Triple $3$ gives $2e_2=0$, so all errors vanish. Each unmarked
+edge is determined by two marked edges in a matching. Thus every
+lifted label is given by the same formal monomial substitution.
+In particular the interpair ratios recover the slopes up to
+scale, since their graph is connected.
+
+Define
+\[
+ H(x,y)=1/x+1/y-1,\qquad \eta(x,y)=(x+y-1)H(x,y).
+\]
+It is important that $x,y$ are now formal variables. We have
+\[
+ \eta(y,x)=\eta(x,y)=\eta(1/x,-y/x),\qquad
+ J(-t,x,x/y,-y,xz,-xt/z)=x^2t(\eta(x,y)-\eta(t,z)).
+\]
+Write $\eta_i=\eta(X_i,Y_i)$. For the four rows,
+$(x,y)$ lies in the orbit of $(X_4,Y_4)$ under the two
+transformations above. The corresponding $(t,z)$ lie in the
+orbits for indices $2,3,1,0$, respectively. For instance in
+the second row $x=1/u$ and $t=v$ at the endpoint, and the
+formal pairs are $(1/U,-C/U)$ and $(V,D)$. Thus the first
+three equations $J=0$ imply
+$\eta_4=\eta_2=\eta_3=\eta_1$.
+
+Put $p=U+C-1$, $q=V+D-1$, $r=V+W-U$, and write
+$a,b,e,f$ for $H(X_i,Y_i)$ at $i=4,3,2,1$ respectively.
+The three equations read
+\[
+       pa=qb,\qquad Upa=re,\qquad Cpa=(q-p-r)f .
+\]
+Eliminating $q,r$ gives
+\[
+    p\Delta=0,\qquad
+    \Delta=(a-b)ef-(Uf+Ce)ab .
+\]
+At $T=1$ direct substitution gives
+\[
+  \Delta(1)=-\frac{(u-v-1)(u-v+1)(u+v-1)}{v(u-v)(v-1)}\ne0 .
+\]
+Hence $p=0$. Applying the involution gives $1/U+1/C-1=0$.
+Its value at $1$ is $(u^2-u+1)/(u(1-u))\ne0$, a contradiction.
+\end{proof}
+
+
+\subsection{Allowing different lifts on each occurrence}
+
+\begin{prop}\label{si:separate}
+Suppose $k$ is algebraically closed, $E$ is an algebraically closed
+field containing $k(u,v)$, and $u,v$ are algebraically
+independent over $k$. Even on the first configuration, the three
+labels $v,1/u,u/v$ cannot all be lifted by functions with coefficients
+algebraic over $k(v),k(u),k(u/v)$, respectively. This assertion
+does not impose equality with any occurrences on other configurations.
+\end{prop}
+\begin{proof}
+These three labels form a perfect matching, so their lifts have
+product one. The relative algebraic closures in $E$ of any two
+of the three fields meet in $k$. Indeed a common transcendental
+element would make both parameters algebraic over a field of
+transcendence degree one, contradicting pairwise independence.
+Every finite zero or pole of any one of the three lifts must be
+shared by another because their product is one. Such a point lies
+in both coefficient fields after algebraic closure, hence in $k$.
+Each lift therefore has form $c\,h(T)$ with $h\in k(T)^\times$
+and $c\in E^\times$. The norm-one condition gives
+$c^2=(h(T)h(1-T))^{-1}\in k$. It follows that $c\in k$, contrary
+to the prescribed values.
+\end{proof}
+
+Theorem~\ref{si:rigid} concerns the four recorded configurations
+and their marked coincidences. Proposition~\ref{si:separate}
+concerns coefficient fields on even a single configuration.
+Theorem~\ref{si:main} allows additional configurations, different
+lifts on different occurrences, and dependence on both variables.
+Neither obstruction yields a nonzero $K$-class.
+
+\section{Finite verification and scope}
+
+For a projective configuration cycle the formula of
+\cite[Theorem 1.1]{paired} pairs each pentad with a reordering by a
+four-cycle and by a product of disjoint cycles of lengths two and
+three. The cycle is first averaged with signs over all orderings.
+The two coefficients are $1,-2$ up to a common factor. Conjugate
+permutations give the same operators on this average. We use
+the image lists $(1,3,2,4,0)$ and $(1,3,4,0,2)$.
+A single pentad with its permutations need not be a cycle.
+
+The script checks the fifteen-term expansion for all $120$
+orderings in both cases over the monomials of \eqref{si:pairs}. Up to permutation of the fifteen labels and
+simultaneous inversion there are $15$ and $10$ lists, respectively.
+The $15$ single-face labels together with their negatives, squares
+and inverses and $60$ further labels up to inversion suffice for all
+of them. In this calculation signs outside a symbol and signs of
+its argument are kept separate. The counts concern this formal
+characteristic-zero table.
+
+As an additional check, introduce a formal multiplicative variable
+for each of the $75$ labels, interpreting negatives and squares
+by the corresponding signed powers. In the matching equations
+take the exponent matrix, ignoring fixed constants. The following
+ranks are over $\QQ$. The final column retains only the $60$
+coordinates beyond the single-face labels.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Relative permutation & Lists & Equations & Rank & Restricted rank\\
+\midrule
+Four-cycle &15&225&70&60\\
+Three-cycle and swap &10&150&70&60\\
+Combined &25&375&70&60\\
+Four rows of \eqref{si:fourh} &4&60&34&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses $39$ labels in all. Its restricted rank also
+follows directly by completing unmarked edges with two marked
+edges. The $16$ wholly marked equations have nine nonzero Smith
+factors equal to one and one equal to two. The possible error of
+order two is removed in the proof of Theorem~\ref{si:rigid}.
+
+The exact verifier of \cite{re2} checks $24$ certificates, including
+the ranks after the script's integer pivots for the first three
+rows, the full rank calculation for the last row, both Smith
+forms and fifteen rational solves. Each certificate must fail
+on the corresponding altered input.
+
+Lean checks $86$ statements on the coordinates, the partial product
+law, the abstract homological arguments and the obstructions.
+The $K$-theory comparison, the configuration resolutions and
+the geometric verification of the divisor hypotheses remain
+on paper. The remaining degree-four question is whether every
+element of $Z_E$ is in $\ev Z_0$. For higher degrees in weight
+two the issue is exactness at the successive terms $Z_n$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{norm}
+\emph{Norm-one symbols in weight two and a reduction to degree four},
+companion manuscript, 30 December 2026.
+\bibitem{paired}
+\emph{Paired configurations and two permutations in weight two},
+companion manuscript, 30 December 2026.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\bibitem{krs}
+A. Kupers, D. Rudenko and I. Sierra, \emph{The Goncharov Lie coalgebra
+of a field}, \href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+\bibitem{mm}
+B. Mirzaii and F. Y. Mokari, \emph{Bloch--Wigner theorem over rings
+with many units II},
+\href{https://arxiv.org/abs/1108.5452}{arXiv:1108.5452}.
+\bibitem{soule}
+C. Soulé, \emph{Opérations en $K$-théorie algébrique},
+Canad. J. Math. 37 (1985), 488--550.
+\bibitem{weibel}
+C. A. Weibel, \emph{The $K$-book. An introduction to algebraic $K$-theory},
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{Graduate
+Studies in Mathematics 145, AMS, 2013}.
+\end{thebibliography}
+\endgroup
+\end{document}

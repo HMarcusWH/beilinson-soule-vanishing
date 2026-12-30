@@ -1,0 +1,60 @@
+Initial files ['files.py', 'gluing.py', 'loop.py', 'pentads.csv', 'relators.py', 'solve.py', 'stress.py']
+Running solve.py
+original 192 pentads 480 rows 422 words. Support rule leaves 384 terms.
+zero-based core rows [16, 132, 260, 379] multiplicities {16: 24, 132: 24, 260: 24, 379: 24}
+additional isolated involutions 0
+ineligible old words [50, 161] pivots 36 unused eligible 0
+bridge relations 56 {4: 50, 2: 6}
+core residual sizes [80, 80, 80, 80]
+core words 1 lengths [8] boundary sizes [0] errors 0
+PASS all 480 row equations and 479 edge equations. Extra words 57
+PASS identical correction 1745ce4657e50c8fc19e34cd59528e1d2f63d4bae9823d0de13e616956636dd6
+Running obstruction.py
+PASS determinant expansion and alternation, 24 permutations
+PASS row 57 429930/385567 b(2,11) = 1, all signed counts zero
+PASS rows [1, 6, 11, 39] b(2,3) = 6, all signed counts sum to zero
+projected rows [1, 6, 11, 16, 20, 22, 26, 30, 34, 39, 43, 44, 47, 50, 53, 57, 61, 62, 64, 66, 68, 71, 74, 75] P ['1', '17229/2065', '-1044/2065', '5197/2065'] N ['1', '31971/48838', '14547/48838', '10111/48838']
+projected F0 1 ['-38806/52991', '-261248/373025', '-503912/722153', '-2101450/3020579'] cr 2093/1224 last row {48: -1, 57: -1, 69: -2}
+PASS 96 rows. ranks A, B, joined [36, 92, 92] lower bound 56
+PASS 97 rows. ranks A, B, joined [36, 93, 93] lower bound 57
+PASS split matrix 576 x 518 {2: 384, 3: 192} summed obstruction survives
+Running check_rank.py
+PASS independent modular lower bounds 92 and 93
+Running all_choices.py
+PASS local choices {('same', 3): 384, ('moved', 4): 96} core word (-4, -2, 1, 3, -1, -3, 4, 2) closed terms 4
+All 3^384 * 4^96 labelled gluings covered by the same four auxiliary maps and at most 481 extra words
+Running verify.py
+PASS direct point action. Verified 479 boundaries and 480 rows on 8226 triangle terms
+PASS omitting the last word leaves 320 nonzero terms on four rows
+PASS 56 added words. Scalar rank 92, projected rank 92 required 93
+PASS 57 added words. Scalar rank 92, projected rank 93 required 93
+PASS downstream chain equality with 16808 six-tuples and 20867 transported pentad terms
+Running variants.py
+offset 1
+original 192 pentads 480 rows 421 words. Support rule leaves 392 terms.
+zero-based core rows [11, 159, 248, 372] multiplicities {11: 24, 159: 24, 248: 24, 372: 24}
+additional isolated involutions 0
+ineligible old words [44, 53, 368] pivots 30 unused eligible 4
+bridge relations 62 {4: 52, 2: 10}
+core residual sizes [176, 176, 176, 176]
+core words 1 lengths [8] boundary sizes [0] errors 0
+PASS all 480 row equations and 484 edge equations. Extra words 63
+offset 2
+original 192 pentads 480 rows 433 words. Support rule leaves 384 terms.
+zero-based core rows [6, 148, 252, 376] multiplicities {6: 24, 148: 24, 252: 24, 376: 24}
+additional isolated involutions 0
+ineligible old words [49] pivots 44 unused eligible 4
+bridge relations 48 {4: 38, 2: 10}
+core residual sizes [20, 20, 20, 20]
+core words 1 lengths [8] boundary sizes [0] errors 0
+PASS all 480 row equations and 482 edge equations. Extra words 49
+offset 3
+original 192 pentads 480 rows 414 words. Support rule leaves 384 terms.
+zero-based core rows [1, 144, 256, 387] multiplicities {1: 24, 144: 24, 256: 24, 387: 24}
+additional isolated involutions 0
+ineligible old words [46, 47, 76, 263] pivots 21 unused eligible 5
+bridge relations 71 {4: 63, 2: 8}
+core residual sizes [12, 12, 12, 12]
+core words 1 lengths [8] boundary sizes [0] errors 0
+PASS all 480 row equations and 486 edge equations. Extra words 72
+PASS replay

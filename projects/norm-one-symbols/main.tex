@@ -1,0 +1,969 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Norm-one symbols in weight two}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\hypersetup{pdftitle={Norm-one symbols in weight two and a reduction to degree four}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+{\LARGE\bfseries\color{ink}Norm-one symbols in weight two\\[2pt]
+and a reduction to degree four\par}
+\begin{abstract}
+We give a presentation of rational $K_4^{(2)}$ of an infinite field
+using functions of one variable with $w(1-T)=w(T)^{-1}$.
+Every class has a representative in degrees at most four.
+For algebraically closed coefficients the relations before specialization
+have a basis computable by orders of vanishing. In the bounded presentation
+each basis relation involves at most five free orbits of zeros and poles
+under reflection. We prove that the subspace generated by distribution
+relations for squaring and Frobenius has injective specialization,
+and isolate a signed system controlling the remaining quartic terms.
+These results leave open the general injectivity statement that would
+give Beilinson--Soulé vanishing.
+\end{abstract}
+
+\section{The specialization problem}
+
+Throughout, $E$ is an infinite field, and all groups of symbols and
+$K$-groups have rational coefficients. Put $s=T(T-1)$ and define
+$S_0$ to be the semilocal ring of $E[T]$ at $0,1$. Define $S_1$ using
+$E[T,X]$ at $(0,0),(1,0)$. Write $\bar u$ for conjugation by
+$T\mapsto 1-T$, leaving $X$ fixed. The two maps from $S_1$ to $S_0$
+are substitution of $0,s$ for $X$. Both preserve both residual values.
+
+For either ring $S$ let $R$ be its fixed ring, $L$ the group of units
+of norm one, and $L^\circ$ the subset with $1-w$ invertible.
+Use $U(R)=R^\times\otimes\QQ$ and $\cast a\ec$ for the image of
+a unit in a rationalized multiplicative group, written additively.
+For the norm $\norm u=u\bar u$ set
+\begin{equation}\label{no:d}
+ A(S)=\QQ[L^\circ]\big/\big([w]+[w^{-1}]\big),\qquad
+ \delta[w]=\cast\norm(1-w)\ec\otimes\cast w\ec,\qquad
+ D(S)=\ker\delta ,
+\end{equation}
+where the target is $U(R)\otimes_\QQ (L\otimes\QQ)$. Since
+$\norm(1-w)=\norm(1-w^{-1})$, the map is well defined.
+Put $A_E=\QQ[E^\times\setminus\{1\}]/([x]+[x^{-1}])$.
+We also use $[1]=0$ in this last space. Define
+\[
+ \cH(E)=D(S_0)/\dd D(S_1),\qquad
+ \dd z=z|_{X=s}-z|_{X=0},\qquad
+ \ev[w]=[w(1)] .
+\]
+In particular $\ev$ records the sum at each label up to inversion.
+The degree of a function is the larger degree of its coprime numerator
+and denominator.
+
+\begin{thm}\label{no:main}
+There is a natural exact sequence
+\[
+  0\longrightarrow K_4^{(2)}(E)
+  \longrightarrow \cH(E)\xrightarrow{\ \ev\ } A_E .
+\]
+Every class of $\cH(E)$ has a representative in $D(S_0)$ with all labels
+of degree at most four. In characteristic different from two,
+each label of degree four used here has value $1$ at infinity.
+\end{thm}
+
+Write $\cH_{\le d}$ for the image of relations having labels of
+degree at most $d$. This filtration concerns representatives. The
+boundary used to identify two representatives has no degree constraint.
+
+\begin{thm}\label{no:small}
+Let $E$ be algebraically closed. The space $\cH(E)$ is generated by
+explicit relations, each involving at most five two-element orbits
+of $a\mapsto1-a$ in the union of the finite zero and pole sets
+of its labels. Each such relation has a distinguished label of degree
+at most four. Every other label in it has degree at most two.
+The coefficients are determined by integer orders and division by two.
+\end{thm}
+
+The bound of five applies separately to the generators. The sum
+representing a class in $\ker\ev$ can require many generators with
+cancellations between their specializations. Theorem~\ref{no:dist}
+settles this issue on the distribution subspace.
+Proposition~\ref{no:quart} describes the obstruction to reducing
+the uniform degree bound by one.
+
+It suffices to address the weight-two question over algebraically
+closed fields. Indeed restriction to an algebraic closure is injective
+on rational $K$-theory by the degree formula for finite extensions
+and continuity. This also accounts for finite base fields.
+No estimate on the transcendence degree is being imposed.
+
+\section{The two-point resolution}
+
+We give details of the comparison because the homology in question
+depends on keeping the two points in the same semilocal ring. The
+underlying resolution is the two-point construction in \cite{notes}.
+The norm-one presentation below uses its anti-invariant part.
+
+For $n\ge0$ put
+\[
+ R_n=E[x_0,\ldots,x_n]_{(x_0,\ldots,x_n)},\qquad
+ S_n=R_n[T]/(T^2-T-\textstyle\sum_i x_i).
+\]
+The extension is free of rank two and étale since the square of the
+derivative is $1+4\sum x_i$, a unit. The fixed ring is $R_n$,
+also in characteristic two. By eliminating $x_n$ and localizing we
+recover a polynomial ring semilocalized at two points, as in
+\S1 with $X=x_0$. Indeed the maximal ideals of the finite algebra
+lie over the closed point and are exactly the two stated ideals.
+The faces set one $x_i$ equal to zero and the degeneracies replace
+one coordinate by a sum of two. At level $-1$ the rings are $E$
+and $E\times E$, respectively. We use $H_j$ for homology of a
+simplicial rational vector space.
+
+\begin{lemma}\label{no:anti}
+For $j\ge1$ there is an isomorphism
+\[
+ H_j\big(K_2^\ml(S_\bullet)^-\big)\simeq K_{j+2}^{(2)}(E).
+\]
+The superscript minus denotes the $-1$ eigenspace of conjugation,
+independently of the characteristic of $E$.
+\end{lemma}
+
+\begin{proof}
+The augmented rings have fillers for all compatible boundaries,
+including a prescribed augmentation. In degree zero use the two
+residues. In positive degrees lift the faces successively.
+On the next face the error vanishes modulo each previously
+used coordinate, hence is divisible by their product. To see the
+ideal identity, localize at either maximal ideal. The coordinates
+are regular parameters, and any subsequence remains a regular
+sequence in any order. Successively reducing a product modulo
+the next parameter proves the intersection formula. Lifting a
+multiple of the product corrects the new face. This argument also
+applies at a one-dimensional face with a single previous
+coordinate. A matrix lifting invertible residual matrices is
+invertible, by the determinant criterion. Hence for every $r$ the
+augmentation on simplicial $\GL_r$ is a weak equivalence.
+
+Realize the classifying spaces of these matrix groups and take
+their disjoint union by rank. Group completion computes connective
+$K$-theory of the split exact categories of free modules. Realization
+commutes with finite products and group completion. Here projectives
+over $S_n$ are free, by constant rank and simultaneous lifting of
+bases at the two points. Over $E\times E$ the equal-rank objects
+are cofinal, by adjoining a projective complement. Thus the
+augmentation on realized $K$-theory is an isomorphism in positive
+degrees and has diagonal image in degree zero
+\cite[IV, \S\S3--4]{weibel}.
+
+Take weight two and the minus part of the realization spectral
+sequence. For compatible Adams operations on smooth algebras
+use \cite[Construction B.15 and Remark B.16]{em} and continuity
+for the localizations. The use of rational weight summands can
+also be made by taking generalized eigenspaces of $\psi^2$.
+The field weight bounds apply to every row by the semilocal
+Gersten injection \cite[V, Theorem 9.6]{weibel}. In each total
+degree only finitely many filtration quotients occur.
+
+Rows in vertical degrees $0,1$ have no weight two. For $r\ge3$
+the weight-two group of the rational function field in any finite
+number of variables over $E$ is constant. Indeed for one variable
+the residue terms have degree $r-1\ge2$ and weight one, hence
+vanish by the field weight bounds. Iterate the localization
+sequence with the residue shift in weight
+\cite[Théorème 4 and Corollaire 1]{soule},
+\cite[Example 10.8]{krs}. Gersten injectivity and the inclusion of
+the constants now give the same constancy for $S_n$. Conjugation
+acts trivially on these rows. The sole remaining row is degree
+two, where $K_2$ is Milnor $K_2$ by the symbol theorem for rings
+with many units \cite[\S1]{mm}. Products of units have weight
+two. The minus part of the positive-degree abutment is identified
+with a copy of the field group by the difference of the two
+projections. There are no differentials or extension issues.
+\end{proof}
+
+\section{Replacing a Steinberg relation by three labels}
+
+Fix a level, abbreviating $R_n,S_n$ to $R,S$. For a unit $u$ put
+$\eps u=u/\bar u$. The sequence
+\[
+  1\longrightarrow R^\times\longrightarrow S^\times
+        \xrightarrow{\eps} L\longrightarrow1
+\]
+is exact. Given $w\in L$, take $g=t+w\bar t$ for a lift $t$
+of the pair $(1,0)$. Both values of $g$ are nonzero and
+$g=w\bar g$. Thus there is no need to divide by two in the ring.
+On rationalized units $(\norm,\eps)$ identifies $U(S)$ with
+$U(R)\oplus (L\otimes\QQ)$ since the composite back by multiplication
+is doubling in either order. The minus part of $\bigwedge^2 U(S)$
+becomes the mixed tensor product in \eqref{no:d}.
+
+Call $u$ admissible if $u,1-u$ are units. Put
+\begin{equation}\label{no:Delta}
+ \Delta(u)=
+ \cast\norm u\ec\otimes\cast\eps(1-u)\ec-
+ \cast\norm(1-u)\ec\otimes\cast\eps u\ec .
+\end{equation}
+This is the image of the Steinberg wedge under the mixed projection.
+Call $u$ good if it is admissible and its two residues are different.
+For such $u$ write $a=\eps u$, $b=\eps(1-u)$ and set
+\begin{equation}\label{no:lambda}
+       \Lambda(u)=[b]-[a]-[b/a].
+\end{equation}
+The three labels are allowed since the differences of the two
+conjugates of $u,1-u,(1-u)/u$ are units.
+
+\begin{lemma}\label{no:span}
+The span of the $\Delta(u)$ is exactly $\im\delta$.
+For good $u$ we have $\delta\Lambda(u)=\Delta(u)$.
+\end{lemma}
+\begin{proof}
+Write $n=\norm(u-\bar u)$. Direct subtraction gives
+\[
+ \norm(1-a)=\frac{n}{\norm u},\qquad
+ \norm(1-b)=\frac{n}{\norm(1-u)},\qquad
+ \norm(1-b/a)=\frac{n}{\norm u\,\norm(1-u)} .
+\]
+Expanding the three tensors proves the formula. Conversely
+$\Delta(w)=-2\delta[w]$ for every label $w$.
+
+For an admissible pair $u,v$ with $u-v$ a unit, let
+\begin{equation}\label{no:five}
+ P(u,v)=\{u\}-\{v\}+\{v/u\}
+ -\left\{\frac{v(1-u)}{u(1-v)}\right\}
+ +\left\{\frac{1-u}{1-v}\right\},
+\end{equation}
+using braces in the ordinary free space of admissible symbols.
+The wedge $\{x\}\mapsto \cast x\ec\wedge\cast1-x\ec$
+kills this combination by bilinear expansion, hence so does $\Delta$.
+If $u$ has equal residual values, choose $v$ with two distinct
+residues avoiding $0,1$ and the common value. The last four
+arguments of \eqref{no:five} are good because each is obtained
+at both points by the same invertible fractional linear function
+of the residue of $v$. Subtracting these four terms with reversed
+signs gives a lift of $\Delta(u)$.
+\end{proof}
+
+Consequently, putting $M_n=U(R_n)\otimes(L_n\otimes\QQ)$ and
+$D_n=D(S_n)$, we have an exact sequence of simplicial spaces of
+rational vectors
+\begin{equation}\label{no:twoexact}
+0\longrightarrow D_\bullet\longrightarrow A_\bullet
+ \xrightarrow{\delta} M_\bullet\longrightarrow
+ K_2^\ml(S_\bullet)^-\longrightarrow0 .
+\end{equation}
+The choices in the proof of Lemma~\ref{no:span} do not enter
+the maps of this sequence.
+
+\begin{prop}\label{no:compare}
+The exact sequence of Theorem~\ref{no:main} holds. For $j\ge3$,
+$K_{j+2}^{(2)}(E)\simeq H_{j-2}(D_\bullet)$.
+\end{prop}
+\begin{proof}
+The matrix argument for rank one identifies the homotopy types
+of the simplicial units with their discrete augmentations. By the
+exact sequence for $\eps$, $L_\bullet$ has the homotopy type
+of $E^\times$, via the value at $1$. Its allowed subset is the
+union of the components away from $1$. Free rational chains and
+then the direct summand for inverse-odd symbols therefore give
+$H_0(A_\bullet)=A_E$ and zero higher homology. The Künneth
+formula gives zero higher homology for $M_\bullet$ as well.
+Break \eqref{no:twoexact} at $\im\delta$. Two connecting maps
+give
+\[
+ H_2(K_2^\ml(S_\bullet)^-)\simeq H_1(\im\delta)
+   \simeq\ker\big(H_0(D_\bullet)\longrightarrow A_E\big).
+\]
+The same argument in higher degrees proves the second claim,
+using Lemma~\ref{no:anti}.
+\end{proof}
+
+\section{Reducing all representatives to degree four}
+
+\subsection{The ordinary relations}
+
+Let $Q(S)$ be the rational vector space freely generated by the
+admissible $\{u\}$. In this subsection $S=S_0$. Conjugation of the
+arguments acts on this space. We use the following instance of the
+Bloch--Wigner sequence.
+
+\begin{lemma}\label{no:ordinary}
+An anti-invariant vector in $Q(S)$ with zero ordinary wedge is
+a finite linear combination of the $P(u,v)$ of \eqref{no:five}.
+\end{lemma}
+
+\begin{proof}
+The ring $S$ is semilocal with infinite residue fields. By
+\cite[Theorem 5.1]{mm}, the kernel of the ordinary wedge after
+imposing \eqref{no:five} is the image of
+$K_3^\Ind(S)=K_3(S)/\im K_3^\ml(S)$. The map is natural under
+the involution.
+
+We detail the injectivity used for this quotient. Over rings with
+many units the composite of the Hurewicz map with stabilization
+in reverse and passage to
+\[
+ H_3(\GL_3)/\im H_3(\GL_2)\ \simeq\ K_3^\ml
+\]
+is multiplication by two on products of three units, with the
+orientation of \cite[\S1 and Corollary 2.2]{mm}. Indeed the
+three diagonal vectors in the formula following Remark 2.3 there
+have exponents $(1,0,-1),(1,-1,0),(1,0,-1)$ for the three units.
+Expand the alternating class of commuting elements additively in
+each argument. Terms supported on at most two diagonal entries
+vanish in the quotient. The two remaining terms have coefficient
+$+1$ after permutation of the diagonal by conjugation. Dividing
+by two gives a natural rational retraction of the Milnor map.
+Thus the Gersten injection for $K_3$ implies injectivity on
+$K_3^\Ind$ into $E(T)$.
+
+For an infinite field, the top weight of $K_3$ is the Milnor
+part and weights below two vanish \cite[discussion preceding Lemma 9.5]{krs}. Hence $K_3^\Ind(E(T))$ is
+weight two, constant by the localization argument in
+Lemma~\ref{no:anti}. Its minus part is zero. Taking the minus
+summand of the surjection onto the ordinary wedge kernel proves
+the lemma.
+\end{proof}
+
+Define a map $G_0:Q(S)\to A(S)$ on good symbols by
+\eqref{no:lambda}. At any other admissible $u$, choose a $v$
+as in Lemma~\ref{no:span} once and set
+\[
+ G_0\{u\}=\Lambda(v)-\Lambda(v/u)
+ +\Lambda\left(\frac{v(1-u)}{u(1-v)}\right)
+ -\Lambda\left(\frac{1-u}{1-v}\right).
+\]
+Use the signed average over the six fractional linear maps
+permuting $\infty,0,1$ to define $G$. Then $\delta G=\Delta$,
+since the wedge is alternating under $x\mapsto1-x,1/x$.
+Moreover $G\{u\}=\Lambda(u)$ for good $u$ since these same
+transformations negate \eqref{no:lambda} modulo inversion.
+
+Put
+\begin{equation}\label{no:RB}
+   R(u,v)=G P(u,v),\qquad B(w)=[w]+\tfrac12G\{w\}.
+\end{equation}
+Both lie in $D(S)$. They generate it. Indeed define
+$i[w]=(\{w\}-\{w^{-1}\})/2$, which takes values in $Q(S)^-$.
+For $z\in D(S)$, the ordinary wedge of $i z$ has only a minus
+part, whose mixed projection is $-2\delta z=0$. Hence $i z$
+is a sum of five terms by Lemma~\ref{no:ordinary}. Applying $G$
+expresses $G i z$ by the $R(u,v)$. On the other hand
+$G i[w]=G\{w\}$, so $z+\tfrac12G i z$ is a sum of the $B(w)$.
+
+\subsection{Changing the functions without changing residues}
+
+Suppose $a,a'\in S_0$ have identical residues at both points.
+Then $a'-a=s q$ with $q\in S_0$, and $a+Xq\in S_1$ has
+the prescribed faces. All tests for admissibility and goodness
+use only residues and thus survive this operation. In particular
+one can interpolate $u,v$ simultaneously to their affine
+interpolants in $T$, preserving $u-v$ as a unit in the semilocal
+ring. For every bad argument in $P(u,v)$ interpolate each of its
+six chosen auxiliaries to an affine function with the same
+residues. Apply the corresponding four-term formulas upstairs.
+On each face the signed average still lifts $\Delta$, even when
+the new choices on the second face differ from those in the
+original definition of $G$. The resulting expression lies in
+$D(S_1)$ by the five-term identity. Consequently the two
+expressions agree in $\cH(E)$ and have exactly the same image
+in $A_E$. One may use separate auxiliary choices for separate
+occurrences in a sum, since the argument applies to each of
+the formulas before adding them.
+
+For $B(w)$ use $w=\eps g$ and interpolate the unit $g$ to its
+affine interpolant. Then $\eps g$ moves through norm-one units
+with the same residues. At the second face the new $w$ has degree
+at most one. If it is good then $G\{w\}=2[-w]-[w^2]$.
+In the remaining case its residue must be $-1\ne1$, the affine
+$g$ has opposite values at the two points, and the new $w$ is
+the constant $-1$. The auxiliary formulas on a constant with
+affine auxiliaries have labels of degree at most two.
+
+\subsection{Which four-point configurations can be bad?}
+
+Use the cross ratio sending the first three ordered points to
+$\infty,0,1$ and taking the resulting value of the fourth.
+Normalize the five points to $(\infty,0,1,u,v)$. They are
+pairwise distinct over each residue field. The alternating sum
+of $G$ on the five ordered four-point faces equals $R(u,v)$.
+In order of deletion the arguments are
+\[
+ \frac{u(1-v)}{v(1-u)},\quad\frac{1-v}{1-u},\quad
+ \frac vu,\quad v,\quad u.
+\]
+Use inversion on the first two. Thus any permutation of the five
+points multiplies the relation by its sign. All these projective
+changes of frame exist over $S_0$ because the required determinants
+are units.
+
+If two different faces are bad, their four-point sets share
+three points. The projective map between the residue lines matching
+these three points matches the fourth point in either face by
+equality of cross ratios. It matches all five. Thus there are
+zero, one or five bad faces. Whenever there is a bad face we can
+arrange it to be $(\infty,0,1,u)$, putting its equal residues in
+the position of $u$. After interpolation $u$ is constant. In the
+case of five bad faces both variables become constant.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{no:main}]
+After these changes the five arguments in \eqref{no:five} are
+fractions $P/Q$ with $P,Q,Q-P$ of degree at most two. If there
+is a bad face, all three degrees are at most one, and the
+auxiliaries for a bad face are applied to a constant. For a good
+argument the three ratios before taking $\eps$ can be written
+\[
+                 \frac P Q,\qquad
+                 \frac{Q-P}{Q},\qquad \frac{Q-P}{P}.
+\]
+Applying $\eps$ to a fraction $A/B$ gives
+$A\bar B/(\bar A B)$ and hence degree at most
+$\deg A+\deg B$. Only one label can need degree four, from
+$P=v(1-u), Q=u(1-v)$, since $Q-P=u-v$ has degree at most one.
+If degree four occurs, both polynomials are quadratic and there
+was no cancellation. The leading coefficients show that the
+value of the ratio at infinity is $1$. Together with the bound
+for $B(w)$ and Proposition~\ref{no:compare}, this proves the
+theorem.
+\end{proof}
+
+\section{A basis from orders of vanishing}\label{no:div}
+
+Assume $E$ algebraically closed. In odd characteristic or
+characteristic zero write $z=2T-1$. Then $\bar z=-z$ and the
+two points are $\pm1$. In characteristic two use $z=T$ and
+$\bar z=z+1$. Let $I$ contain one representative $a$ per free
+orbit of finite points other than the two distinguished points.
+We write $a^*$ for the conjugate point and put
+\[
+ v_a=\frac{z-a}{z-a^*},\qquad P_a=(z-a)(z-a^*).
+\]
+In the reflection case include $P_0=z^2$ in the list of $P$'s,
+and set $J=I\cup\{0\}$. In the shift case put $J=I$.
+
+Unique factorization gives $w=\eta\prod_{a\in I}v_a^{n_a}$
+for every norm-one unit, where $\eta^2=1$. Indeed the divisor is
+anti-invariant, so the orders at fixed points are zero.
+The vectors $e_a=\cast v_a\ec$ form a basis of $L_0\otimes\QQ$.
+The $P_b$ for $b\in J$ give a basis of $U(R_0)/U(E)$ since
+the invariant coordinate is $z^2$ or $z^2-z$.
+Write $\M$ for the composite of $\delta$ with this quotient
+on the first factor, regarded as a finite-support matrix on $J\times I$.
+For a label $w$ with orders $n_a$ its entries are
+\begin{equation}\label{no:ord}
+ \M[w]_{ba}=\ord_{P_b}(\norm(1-w))\,n_a .
+\end{equation}
+
+\begin{lemma}\label{no:tame}
+$\ker\M=D(S_0)$.
+\end{lemma}
+\begin{proof}
+Suppose $\M z'=0$. Write $\delta z'=\sum c_a\otimes e_a$
+with $c_a\in U(E)$. The map
+\[
+ U(R_0)\otimes(L_0\otimes\QQ)\longrightarrow K_2^\ml(E(z)),
+ \qquad \cast u\ec\otimes\cast w\ec\longmapsto\{u,w\}
+\]
+kills $\delta$, since both $1-w$ and $1-w^{-1}$ have zero
+symbol with $w$. The tame residue at $z=a$ reads off $c_a$
+up to the common sign convention. Thus every $c_a=0$.
+The reverse implication follows immediately.
+\end{proof}
+
+Denote matrix units by $E_{ba}$. Let $h_a$ be the label
+$[-v_a]$ in the reflection case and $[v_a]$ in the shift case.
+The following labels are a set of pivots, with one ordering of
+each pair $a,b$ chosen:
+\[
+ [v_a],\qquad [-v_a]\ \text{in the reflection case},\qquad
+ [v_av_b],\quad [v_a/v_b]\quad(a\ne b).
+\]
+All are admissible. For instance $a\mapsto v_a(1)$ is injective
+on the allowed points, and conjugation of the point inverts
+the value.
+
+\begin{prop}\label{no:section}
+The pivot span maps bijectively to the finite-support matrices.
+The inverse $s_{\M}$ has the formulas
+\begin{align*}
+ E_{aa}&\longmapsto -[v_a],&
+ E_{0a}&\longmapsto h_a-[v_a]\quad\text{when present},\\
+ E_{ba}&\longmapsto h_a-\tfrac12\big([v_a v_b]+[v_a/v_b]\big)
+       &&(a\ne b,\ a,b\in I).
+\end{align*}
+Consequently $D(S_0)$ has basis
+\[
+   C(w)=[w]-s_{\M}\M[w]
+\]
+on the remaining inverse pairs of labels, with the fixed symbols
+omitted.
+\end{prop}
+\begin{proof}
+In the reflection case the required norms are
+\[
+ \norm(1-v_a)=\frac{-4a^2}{P_a},\qquad
+ \norm(1+v_a)=\frac{4z^2}{P_a},\qquad
+ \norm(1-v_av_b)=\frac{-4z^2(a+b)^2}{P_a P_b}.
+\]
+Replacing $b$ by $-b$ inverts the second atom. In the shift
+case write $t_a=z-a$, so that $v_a=t_a/(t_a-1)$.
+The numerator of $1-v_a$ is $-1$, and the numerator of
+$1-v_av_b$ is $1+a+b$, also nonzero. The norms have the same
+nonfixed orders and no fixed row. In either case
+\[
+  \M[v_a v_b^{\pm1}]
+   =\M h_a\ \pm \M h_b-E_{ba}\mp E_{ab}.
+\]
+The two off-diagonal entries thus determine the two pair
+coefficients. The singletons determine the diagonal and any
+fixed row. This proves bijectivity, also on any finite subset
+of $I$. Subtracting the unique correction proves the basis
+claim by Lemma~\ref{no:tame}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{no:small}]
+Apply Proposition~\ref{no:section} to a representative from
+Theorem~\ref{no:main}. When summed, all the corrections vanish
+because $\M$ of the representative is zero. It suffices to count
+the free orbits of zeros and poles of $w$ and the additional
+free orbits of zeros of $1-w$. The first count is at most the
+degree $d$. Away from zeros and poles of $w$, a zero of $1-w$
+occurs together with its conjugate, with equal multiplicity.
+For $d\le3$ the second count is at most $\lfloor d/2\rfloor$.
+For $d=4$ the value at infinity is $1$, including for the shift
+where a constant of order dividing two is necessarily one.
+The numerator of $1-w$ therefore has degree at most three,
+so at most one new free orbit occurs. The inverse formulas
+use only these orbits, proving the bound.
+\end{proof}
+
+\head{An example with three orbits}
+In the reflection case take $w=-v_av_b$ with distinct orbits
+and $c^2=-ab$, assuming $w$ allowed. Then $c$ is in neither
+of the original orbits, and
+\begin{align*}
+ C(w)={}&[-v_av_b]-[v_av_b]
+             -[v_a]-[-v_a]-[v_b]-[-v_b]\\
+       &+[v_a v_c]+[v_a/v_c]+[v_b v_c]+[v_b/v_c].
+\end{align*}
+Indeed $1+v_av_b$ has numerator $2(z^2+ab)$.
+This illustrates the additional labels introduced by the
+correction even for a quadratic. A different choice $-c$ gives
+the same expression.
+
+\section{Distribution relations with arbitrary overlap}
+
+The next result handles a part of the specialization problem on
+unrestricted supports. For $w\in L_0$ with residual value
+$x=w(1)$ and $x^2\ne1$, put
+\[
+  b(w)=[w]+[-w]-\tfrac12[w^2].
+\]
+In characteristic $p>0$, for any label $w$ put
+$f(w)=[w^p]-p^2[w]$. In characteristic two $b=-f/2$.
+All these expressions belong to $D(S_0)$ by multiplicativity
+of the norm, the factorization of $1-w^2$, and the equality
+$1-w^p=(1-w)^p$ in characteristic $p$. Their classes in
+$\cH(E)$ depend only on $x$. To see this for two lifts write
+each as $\eps g_i$ and rescale $g_i$ by constants so that their
+residue pairs agree. Interpolate as in \S4. The same expressions
+then give relations in $D(S_1)$. Write the resulting classes as
+$b_x,f_x$. In particular $C(v_a^2)=-2b_{v_a(1)}$ in the reflection
+case, with the same formula in the shift case.
+
+\begin{thm}\label{no:dist}
+The specialization $\ev$ is injective on the subspace generated
+by all $b_x$ and, in positive characteristic, all $f_x$.
+\end{thm}
+
+\begin{proof}
+Identify $A_E$ with the inversion-odd part of the rational
+vector space on $E^\times$ via the projector $(1-\iota)/2$
+for $\iota(x)=x^{-1}$. On this subspace use $J$ for translation
+by $-1$, $Q$ for the pushforward by squaring and $P$ for the
+pushforward by $p$th power when applicable. Write $A=A_E$.
+The maps $x\mapsto f_x,b_x$ are odd under inversion. Extend
+$b$ by zero on $x^2=1$ and $f$ by zero at $1$. Thus they are
+linear maps from $A$ to $\cH(E)$. We have
+\begin{equation}\label{no:operators}
+  bJ=b,\qquad \ev b=I+J-\tfrac12 Q,\qquad
+  \ev f=P-p^2 I .
+\end{equation}
+The first equality uses $b(-w)=b(w)$. In particular if
+$x^2=-1$ then $b_x=b_{-x}=b_{x^{-1}}=-b_x$, which handles the
+order-four exception. We may restrict the argument of $b$ to
+$A^+=\ker(J-I)$. There $\ev b=2I-Q/2$, with codomain $A$.
+
+A pushforward on a free rational space has $\ell^1$ norm at
+most one, since combining coefficients cannot increase their
+total absolute value. Thus $Q$ has no eigenvector of eigenvalue
+$4$ and $P$ has none of eigenvalue $p^2$. This proves injectivity
+on either family separately, settling characteristic zero and
+characteristic two.
+
+Let now $p$ be odd. Put $D_p=P-p^2I$ and $T=I+J-Q/2$.
+All three operations $I,J,Q$ commute with $P$. There is an
+identity of classes
+\begin{equation}\label{no:commute}
+              bD_p=fT .
+\end{equation}
+Indeed use the same lift $w$ and the induced lifts $-w,w^2,w^p$
+in both expansions. At $x=-1$ or $1$ the odd projection is zero.
+
+We claim that $2I-Q/2$ is injective on $A/D_p A$.
+To prove this, decompose the free space by the equivalence
+classes for the relation generated by $x\sim x^{-1}$ and
+$x\sim x^p$. Both the odd projector and $D_p$ preserve the
+summands, so the quotient remains a direct sum over these
+classes. Torsion classes give zero in the quotient, since $P$
+has finite order there and $p^2>1$. On a nontorsion class the
+successive squares of a representative meet pairwise distinct
+classes. Otherwise, for some $m>n$ and $r,s\ge0$ one has
+$x^{2^mp^r}=x^{\pm 2^np^s}$, impossible by unique factorization.
+Consequently any finite set of nontorsion classes is mapped
+off itself by all sufficiently large powers of $Q$. An equation
+$Q u=4u$ in the quotient would then express $u$ on two disjoint
+supports, giving $u=0$.
+
+Finally suppose $\ev(bu+fv)=0$ with $u\in A^+$. The claim
+gives $u=D_p w$ for some $w$, which can be made $J$-even by
+averaging. By \eqref{no:commute} the class equals $f(Tw+v)$.
+The already proved injectivity on the Frobenius family finishes
+the proof.
+\end{proof}
+
+\begin{cor}\label{no:quad}
+In the shift case all relations supported on labels of degree
+at most two specialize injectively in $\cH(E)$. In the reflection
+case the same holds when the degree-two labels have value $1$
+at infinity.
+\end{cor}
+\begin{proof}
+Apart from the pivots, the only such labels are the squares of
+single atoms, up to inversion. Use Proposition~\ref{no:section}
+and Theorem~\ref{no:dist}.
+\end{proof}
+
+\section{The remaining quartic term}\label{no:frames}
+
+Work over an algebraically closed field. Denote the two residual
+normalized pentads by
+\[
+ (\infty,0,1,u,v),\qquad(\infty,0,1,U,V),
+\]
+in order at $T=0,1$. Assume that all four-point faces are good.
+Define four scalars and an auxiliary scalar by
+\begin{equation}\label{no:coords}
+ x=\frac Uu,\quad y=\frac{1-u}{1-U},\quad
+ c=\frac{1-V}{1-v},\quad d=\frac vV,\qquad
+ e=\frac{U-V}{u-v}.
+\end{equation}
+For $t\ne0$, let $\ell(t)=\eps(1+(t-1)T)$, so that
+$\ell(t)(1)=t$. It is uniquely determined among conjugate ratios
+of affine units by this one value. In particular
+$\ell(t^{-1})=\ell(t)^{-1}$. The functions
+$\ell(1)$ and $\ell(-1)$ are constants.
+
+Write $A_{\le3}$ for the subspace of labels of degree at most
+three. It is convenient to work in
+\[
+           V=A(S_0)/(A_{\le3}+\dd D(S_1)).
+\]
+The natural map $\cH(E)/\cH_{\le3}\to V$ is injective since
+$\dd D(S_1)\subset D(S_0)$. For the quadruple $t=(x,y,c,d)$
+let
+\[
+  W(t)=\ell(x)\ell(y)\ell(c)\ell(d),\qquad
+  F(t)=[W(t)]\quad\text{in } V .
+\]
+The value $xycd$ is different from $1$ by goodness of the
+face with argument $v(1-u)/(u(1-v))$.
+
+\begin{prop}\label{no:quart}
+The image of $\cH(E)/\cH_{\le3}$ in $V$ is spanned by the $F(t)$.
+They are symmetric in the four entries and change sign on
+inverting all four. Each one is zero when an entry is $1$ or
+$-1$, when two entries multiply to $1$, or when the multiset
+consists of two equal pairs. There are also the signed identities
+\begin{align}
+ F(x,y,c,d)&=-F(x^{-1},xy,cd,d^{-1}),\label{no:one}\\
+ F(x,y,c,d)&=-F(x^{-1},xy,e/x,xd).\label{no:two}
+\end{align}
+\end{prop}
+\begin{proof}
+After affine interpolation the only possible quartic in the five
+terms comes with coefficient $+1$ on the conjugate ratio of
+$v(1-u)/(u(1-v))$. That ratio is $W(t)^{-1}$. Thus the pentad
+represents $-F(t)$ in $V$. Bad pentads and the $B(w)$ already
+have representatives in degree at most two. Symmetry, simultaneous
+inversion and the drop in degree for a constant factor or a
+reciprocal pair follow from the product formula.
+
+For a square $W(t)=w^2$ of a product of two factors,
+$w(1)^2\ne1$. The class of $b(w)$ is represented by $b$ of an
+affine conjugate ratio and hence has degree at most two. In $V$
+the other two labels of $b(w)$ have degree at most two as well,
+forcing $[w^2]=0$. This proof includes the shift case.
+
+For \eqref{no:one}, exchange $\infty$ and $0$, then invert the
+coordinate. For \eqref{no:two}, exchange the third and fourth
+points and normalize, changing $(u,v)$ to $(1/u,v/u)$ and
+similarly at the second point. Direct substitution gives the
+displayed formulas. The sign is the sign of the permutation.
+Each change may be made over $S_0$ before affine interpolation,
+so the resulting identities hold modulo the indicated boundaries.
+\end{proof}
+
+\subsection{Finite tests and controls}
+
+We used two separate calculations. In the first, $E$ contains
+$\F_q$ and we retain the labels from \S\ref{no:div} of degrees
+one through four with zeros, poles and all finite zeros of
+$1-w$ rational over $\F_q$. In degree four require $w(\infty)=1$.
+Count up to inversion. Write $N$ for the count, $m$ for the
+rank of the pivot matrix, $r$ for the rank of the specialized
+corrected rows, and $d_2$ for the rank contributed by positive
+squares of single atoms. In the second calculation all four
+residual coordinates of the pentad lie in $\F_q$. This test does
+not impose the splitting restriction on $1-w$.
+
+\begin{center}
+\small
+\begin{tabular}{r rrrr rrrr}
+\toprule
+&\multicolumn{4}{c}{Divisor computation}&\multicolumn{4}{c}{Changes of frame}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$q$&$N$&$m$&$r$&$d_2$&Pentads&Quartics&Sites&Free\\
+\midrule
+4&3&1&1&1&2&2&1&1\\
+5&3&2&0&0&0&0&0&0\\
+7&14&6&2&1&80&20&4&1\\
+8&27&9&3&3&270&198&21&3\\
+11&94&20&4&2&2592&1172&79&0\\
+13&195&30&5&2&7040&3768&193&0\\
+16&460&49&7&7&22022&18950&756&1\\
+17&613&56&7&3&30240&19368&758&0\\
+19&984&72&8&4&53312&36140&1305&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pentad count uses all ordered normalized inputs with all faces
+good. The quartic count records the inputs for which the displayed
+product has degree four. A site is the four entries as a multiset up
+to simultaneous inversion. The last column is the dimension left
+by applying only the two frame changes, the degree drops and the
+symmetry and inversion rules. The two-pair rule is withheld in
+this column.
+
+\begin{prop}\label{no:test}
+For the fields in the table all the indicated quartic terms
+vanish in $V$ after adding the two-pair rule.
+\end{prop}
+\begin{proof}
+Here are details permitting verification with the accompanying
+\mcode{symbols.py}. For each ordered $(u,v,U,V)$ with the
+distinctness conditions at both points require $u\ne U$,
+$v\ne V$, $xd\ne1$, $cy\ne1$ and $xycd\ne1$. Form the site of
+\eqref{no:coords} and each site on the right of
+\eqref{no:one} and \eqref{no:two}. Represent a site by the
+lexicographically smaller sorted list among the tuple and its
+inverse, carrying its sign. Include also isolated sites.
+A zero neighbour kills its site. A nonzero neighbour gives a
+two-entry equation, or a zero or doubling equation at the same
+site. Traverse the signed graph maintaining the sign relative to
+one representative in each component. An inconsistent sign or an
+equation setting a variable to zero kills that component. Finally
+pin the sites consisting of two equal pairs to zero. The number
+of surviving components is zero for each field.
+
+The separate order calculation forms \eqref{no:ord} by polynomial
+division, verifies twice the inverse formulas of
+Proposition~\ref{no:section} integrally, and tests every corrected
+row. The two computations use rational ranks. For large independent
+submatrices the script repeats integer pivot elimination before
+sending the residual rank problem to \cite{re2}. The replay checks
+37 certificates, including the zero matrix in the order-five
+square test. Changing a sign or adding a spurious entry in the
+zero case must cause rejection.
+\end{proof}
+
+The finite table by itself gives no propagation to transcendental
+parameters. The last column refers only to the specified signed
+relations. It measures neither the dimension of $V$ nor that of
+a $K$-group.
+
+\section{What remains}
+
+For each of the distinguished labels allowed in
+Theorem~\ref{no:small}, compute the finite vector
+$\ev C(w)$ by Proposition~\ref{no:section}. In these terms
+the open statement in degree four and weight two is
+\begin{equation}\label{no:last}
+ \sum_i t_i\,\ev C(w_i)=0
+ \quad\Longrightarrow\quad
+ \sum_i t_i C(w_i)\in\dd D(S_1),\qquad t_i\in\QQ .
+\end{equation}
+Only finitely many $t_i$ may occur. The implication must hold
+over every algebraically closed field. The reduction to this
+form uses no comparison of a conjectural cycle complex with
+$K$-theory. It does use the established ordinary Bloch--Wigner
+sequence and the weight and localization theorems listed below.
+Even a uniform proof of the degree drop in \S\ref{no:frames}
+would leave the cubic and negative quadratic terms in
+\eqref{no:last}. Positive simplicial homology of $D_\bullet$
+and higher weights present further problems.
+
+The accompanying Lean files verify 87 statements including
+the projected five-term identity, abstract bounded generation
+with its comparison hypothesis explicit, the estimates on actual
+polynomial degrees, the inverse matrix identities and the
+coefficient test for a pushforward. The semilocal comparison,
+the construction of the geometric paths and the synthesis of
+the theorems are proofs on paper. The finite computations are
+independently replayable. No claim is made of an end-to-end
+formalization of the comparison or of \eqref{no:last}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{em}
+E. Elmanto and M. Morrow, \emph{Motivic cohomology of equicharacteristic
+schemes}, \href{https://arxiv.org/abs/2309.08463}{arXiv:2309.08463}.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\bibitem{notes}
+\emph{Local symbols} and \emph{Two rational points and the local test},
+companion research notes of 29 December 2026 in the source archive
+(\mcode{LOCAL-SYMBOLS} and \mcode{TWO-POINTS}), extending
+\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/82de364c52b31b5dee701f2e5e9312b6f3e7c33e}{the Beilinson--Soulé Encabulator project}.
+\bibitem{krs}
+A. Kupers, D. Rudenko and I. Sierra, \emph{The Goncharov Lie coalgebra
+of a field}, \href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+\bibitem{mm}
+B. Mirzaii and F. Y. Mokari, \emph{Bloch--Wigner theorem over rings
+with many units II},
+\href{https://arxiv.org/abs/1108.5452}{arXiv:1108.5452}.
+\bibitem{soule}
+C. Soulé, \emph{Opérations en $K$-théorie algébrique},
+Canad. J. Math. 37 (1985), 488--550.
+\bibitem{weibel}
+C. A. Weibel, \emph{The $K$-book. An introduction to algebraic $K$-theory},
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{Graduate
+Studies in Mathematics 145, AMS, 2013}.
+\end{thebibliography}
+\end{document}

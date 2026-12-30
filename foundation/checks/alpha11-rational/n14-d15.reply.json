@@ -1,0 +1,223 @@
+{
+  "conclusion": {
+    "d_rank": 1,
+    "dimension": 3,
+    "map_rank": 3,
+    "next_dimension": 1,
+    "page": 15,
+    "type": "filtered_lifts"
+  },
+  "delivery": {
+    "status": "inline"
+  },
+  "evidence": {
+    "format": "encabulator/solver-evidence-v1",
+    "goal_sha256": "b0446dfa411976b53bffb237dacc83993c0726068cfc48169470af1da4ccd34a",
+    "result": {
+      "conclusion": {
+        "d_rank": 1,
+        "dimension": 3,
+        "map_rank": 3,
+        "next_dimension": 1,
+        "page": 15,
+        "type": "filtered_lifts"
+      },
+      "proof": {
+        "comparison": {
+          "next": [
+            [
+              "1"
+            ]
+          ],
+          "page": [
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "homology": [
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "inverse": [
+          [
+            "1"
+          ]
+        ],
+        "source": {
+          "bidegrees": [
+            [
+              -16,
+              0
+            ],
+            [
+              -16,
+              0
+            ],
+            [
+              -1,
+              -14
+            ]
+          ],
+          "d": [
+            [
+              "0",
+              "0",
+              "-3"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "denominators": [
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "1"
+            ]
+          ],
+          "lifts": [
+            [
+              "-2",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "target": {
+          "bidegrees": [
+            [
+              -16,
+              0
+            ]
+          ],
+          "d": [
+            [
+              "0"
+            ]
+          ],
+          "denominators": [
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "-3"
+            ]
+          ],
+          "lifts": [
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        "transition": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "route": "filtered_lifts",
+      "scope": "finite_complex"
+    }
+  },
+  "goal_sha256": "b0446dfa411976b53bffb237dacc83993c0726068cfc48169470af1da4ccd34a",
+  "objective_met": true,
+  "objective_sha256": "0f1462e9a547a59ee8dfc09fd548a2ecaa16b564021cf382e903e0f10e7802c3",
+  "route": "filtered_lifts",
+  "scope": "finite_complex",
+  "status": "checked"
+}

@@ -1,0 +1,1 @@
+PASS  nine independent rectangles, exact elimination on every star-zero edge basis vector

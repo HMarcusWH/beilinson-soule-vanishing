@@ -1,0 +1,67 @@
+F2 d=1 orbits=4
+  pivots 0 residual 5 4
+q2-d1-walls 5 4 4 0
+  pivots 0 residual 13 4
+q2-d1-s0 13 4 4 0
+  pivots 0 residual 10 4
+q2-d1-s1 10 4 4 0
+top dimension 0
+F3 d=1 orbits=4
+  pivots 0 residual 5 4
+q3-d1-walls 5 4 4 0
+  pivots 0 residual 13 4
+q3-d1-s0 13 4 4 0
+  pivots 0 residual 10 4
+q3-d1-s1 10 4 4 0
+top dimension 0
+F5 d=1 orbits=4
+  pivots 0 residual 5 4
+q5-d1-walls 5 4 4 0
+  pivots 0 residual 13 4
+q5-d1-s0 13 4 4 0
+  pivots 0 residual 10 4
+q5-d1-s1 10 4 4 0
+top dimension 0
+F2 d=2 orbits=28
+  pivots 0 residual 27 28
+q2-d2-walls 27 28 24 4
+  pivots 0 residual 64 28
+q2-d2-s0 64 28 28 0
+  pivots 0 residual 50 28
+q2-d2-s1 50 28 28 0
+  pivots 0 residual 42 28
+q2-d2-s2 42 28 28 0
+top dimension 0
+F3 d=2 orbits=56
+  pivots 0 residual 52 56
+q3-d2-walls 52 56 47 9
+  pivots 0 residual 112 56
+q3-d2-s0 112 56 56 0
+  pivots 0 residual 90 56
+q3-d2-s1 90 56 56 0
+  pivots 0 residual 78 56
+q3-d2-s2 78 56 56 0
+top dimension 0
+F5 d=2 orbits=136
+  pivots 0 residual 120 136
+q5-d2-walls 120 136 111 25
+  pivots 0 residual 232 136
+q5-d2-s0 232 136 136 0
+  pivots 0 residual 194 136
+q5-d2-s1 194 136 136 0
+  pivots 0 residual 174 136
+q5-d2-s2 174 136 136 0
+top dimension 0
+F3 d=3 orbits=2160
+  pivots 1260 residual 141 900
+q3-d3-walls 1428 2160 1368 792
+  pivots 1260 residual 719 900
+q3-d3-s0 2052 2160 1617 543
+  pivots 1260 residual 503 900
+q3-d3-s1 1816 2160 1544 616
+  pivots 1260 residual 381 900
+q3-d3-s2 1688 2160 1502 658
+  pivots 1260 residual 317 900
+q3-d3-s3 1616 2160 1476 684
+top dimension 17607
+checked 26 certificates

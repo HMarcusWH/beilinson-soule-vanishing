@@ -1,0 +1,735 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{A cubic bound in weight two}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\mon}{\operatorname{mon}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={A cubic bound for norm-one representatives of rational K4 in weight two}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}A cubic bound for norm-one representatives\\[2pt]
+of rational $K_4$ in weight two\par}
+\begin{abstract}
+Let $E$ be algebraically closed, of arbitrary characteristic.
+We show that every rational class in $K_4^{(2)}(E)$ has a
+representative in the two-point norm-one presentation using
+functions of degree at most three. The starting point is a
+description by two permutations of five points. We choose a
+common pole on each of two finite covers so that all six
+degree-four expressions acquire multiplicative relations.
+Twenty-six changes of frame carry those relations to constant
+factors or reciprocal pairs. Six monomial valuations suffice
+to check every required open condition. We also obtain a bound
+of four conjugate pairs per corrected generator. Cancellation
+among the remaining cubic and quadratic generators is open.
+\end{abstract}
+
+\section{The bound}
+
+Use rational coefficients throughout. Put $s_0=T(T-1)$,
+$S_0=E[T]_{\{0,1\}}$ and
+$S_1=E[T,X]_{\{(0,0),(1,0)\}}$, using semilocalization at
+the indicated points. The bar denotes $T\mapsto 1-T$, $X\mapsto X$.
+On either ring $S$ write $\eps u=u/\bar u$, $\norm u=u\bar u$,
+and let $L$ be the norm-one group of units. Use
+\begin{gather*}
+ A(S)=\QQ\{[w]\mid w\in L,\ 1-w\in S^\times\}/([w]+[w^{-1}]),\\
+ D(S)=\ker\left(\delta:A(S)\to
+       ((S^{\rm bar})^\times\otimes\QQ)\otimes_\QQ(L\otimes\QQ)\right),
+ \qquad
+ \delta[w]=\cast \norm(1-w)\ec\otimes\cast w\ec .
+\end{gather*}
+Here $S^{\rm bar}$ is the fixed ring and angle brackets mean
+the rationalized multiplicative class. Put $\dd_X$ equal to
+restriction at $X=s_0$ minus restriction at $X=0$, and set
+\[
+ \cH(E)=D(S_0)/\dd_X D(S_1),\qquad
+ A_E=\QQ[E^\times\setminus\{1\}]/([x]+[x^{-1}]).
+\]
+We use the exact sequence of \cite[\S\S1--3]{norm}
+\begin{equation}\label{cu:sequence}
+ 0\longrightarrow K_4^{(2)}(E)\longrightarrow\cH(E)
+    \xrightarrow{\ \ev\ } A_E,\qquad \ev[w]=[w(1)] .
+\end{equation}
+Let $A_{\le j}\subset A(S_0)$ be spanned by labels of degree
+at most $j$ as rational functions in $T$, and $\cH_{\le j}$
+the image of $D(S_0)\cap A_{\le j}$ in $\cH(E)$.
+
+\begin{thm}\label{cu:main}
+For every algebraically closed field $E$ one has
+\[
+                        \ker\ev\ \subseteq\ \cH_{\le3}.
+\]
+\end{thm}
+
+The degree-four bound in \cite{norm} applies to all of
+$\cH(E)$. Here we use the specialization condition. The
+boundary used to change representatives may have larger degree.
+
+\begin{cor}\label{cu:four}
+Over $E$ as in the theorem the weight-two vanishing question
+in degree four is equivalent to injectivity of $\ev$ on
+$\cH_{\le3}$. Its kernel can be tested using finite
+combinations of corrected labels each supported on at most
+four free pairs of finite zero and pole locations under the
+bar involution. This test over all algebraically closed fields
+suffices for all fields.
+\end{cor}
+
+\begin{proof}
+The first assertion follows from \eqref{cu:sequence}.
+By the matrix section of \cite[\S5]{norm}, each distinguished
+label $[w]$ is corrected by degree-one and degree-two labels,
+using its finite free zero and pole orbits and the free orbits
+of zeros of $1-w$. The corrections add to zero on $D(S_0)$.
+A degree-$j$ function uses at most $j$ free pairs for the first
+set. The second uses at most $\lfloor j/2\rfloor$ further pairs
+since the bar sends $w$ to its inverse. For $j\le3$ the sum
+is at most four. The bound is per corrected label, and no
+bound on the number of such labels is asserted. Finally the
+finite-extension transfer identity followed by continuity gives
+injectivity on rational $K$-theory into an algebraic closure,
+and restriction commutes with the Adams operations.
+\end{proof}
+
+\section{The two inputs from paired configurations}
+
+We specify the part of \cite{paired} used here. Take two
+normalized ordered pentads
+\[
+ P=(\infty,0,1,u,v),\qquad P'=(\infty,0,1,U,W).
+\]
+Their entries on each line are pairwise distinct. A pair is
+called good if corresponding four-point cross ratios differ at
+all five deletions. The cross ratio takes the value of the
+fourth point in the frame taking the first three to $\infty,0,1$.
+
+The alternating map on paired pentads of \cite[\S3]{paired}
+takes values in $\cH(E)$. For a good pair it has the following
+formula. Choose lifts $a_0,b_0\in S_0$ with residues $(u,U)$
+and $(v,W)$ at $0,1$. For a good argument $g$ put
+\[
+    \Lambda(g)=[\eps(1-g)]-[\eps g]-[\eps(1-g)/\eps g].
+\]
+Then
+\begin{align}
+ R(P,P')={}&\Lambda(a_0)-\Lambda(b_0)+\Lambda(b_0/a_0)
+       \label{cu:R}\\[-2pt]
+ &-\Lambda\!\left(\frac{b_0(1-a_0)}{a_0(1-b_0)}\right)
+       +\Lambda\!\left(\frac{1-a_0}{1-b_0}\right).\notag
+\end{align}
+Indeed $\delta$ sends $\Lambda$ to the mixed projection of
+the Steinberg wedge, which kills this five-term combination.
+The relation is independent of the lifts in $\cH(E)$.
+For two choices the difference of the arguments is divisible
+by $s_0$. Interpolation by $X$ times the quotient connects
+the choices in $S_1$ with the same tests at the two points.
+
+\head{First input}
+Let $P\pi$ denote reordering by precomposition with $\pi$,
+followed by normalization. Index positions from zero. By
+\cite[Theorem 1.1 and \S4]{paired}, $\ker\ev$ is spanned by
+\begin{equation}\label{cu:key}
+ \frac14\sum_P n_P
+       \big(R(P,P\pi_4)-2R(P,P\pi_{23})\big),
+\end{equation}
+where $\pi_4$ is any four-cycle and $\pi_{23}$ any product
+of disjoint cycles of lengths two and three. The $n_P$ are
+coefficients of the signed average of a projective configuration
+cycle. Only finite sums occur. Reordering the inputs by any
+permutation multiplies the coefficients by its sign. This
+explains why conjugating either permutation in \eqref{cu:key}
+does not change the sum. One can require $P$ to belong
+to any given nonempty Zariski open of normalized pentads,
+including after each reordering. The open restriction uses
+the coning and stabilizer argument of \cite[\S2]{paired}.
+
+\head{Second input}
+Compute in
+\[
+     V=A(S_0)/(A_{\le3}+\dd_X D(S_1)).
+\]
+The kernel of $\cH(E)\to V$ is exactly $\cH_{\le3}$ because
+$\dd_X D(S_1)\subset D(S_0)$. Write
+\[
+ \ell(x)=\eps(1-T+xT),\quad
+ \FF(x,y,c,d)=[\ell(x)\ell(y)\ell(c)\ell(d)]\quad\text{in } V
+\]
+for nonzero entries with product different from one.
+Set $\FF$ equal to zero on tuples of product one by convention.
+The function is symmetric. A reciprocal pair, or an entry
+$1$ or $-1$, makes it zero, since
+$\ell(x^{-1})=\ell(x)^{-1}$ and $\ell(\pm1)$ are constants.
+For pairs $A=(a,c)$ and $B=(b,d)$ put
+$\Edge(A,B)=\FF(a,c,b^{-1},d^{-1})$. Use
+\begin{equation}\label{cu:coords}
+ a=\frac Uu,\quad c=\frac{1-W}{1-v},\quad
+ b=\frac{1-U}{1-u},\quad d=\frac Wv,\quad e=\frac{U-W}{u-v},
+ \qquad C=(1,e).
+\end{equation}
+For every $h\in E^\times$ and good pair,
+\begin{equation}\label{cu:pole}
+ \overline{R(P,P')}
+    =-\Edge(hA,hB)+\Edge(hA,hC)-\Edge(hB,hC)
+         \quad\text{in } V ,
+\end{equation}
+where on the left we mean the image in $V$ and $hA$ multiplies
+both entries by $h$. This formula is \cite[\S5]{paired}.
+To see it, take the lifts with common denominator $1-T+hT$
+and numerators $u(1-T)+hUT$ and $v(1-T)+hWT$.
+For four terms of \eqref{cu:R} the numerator, denominator and
+difference are affine. In the remaining term the difference
+of the two quadratic polynomials is
+$(1-T+hT)((u-v)(1-T)+h(U-W)T)$. The three conjugate
+ratios give exactly \eqref{cu:pole}. Their labels are
+admissible by goodness, independently of $h$.
+
+\section{How to certify a reduction}
+
+For an ordered quartet $X=(x,y,c,d)$ of nonzero entries put
+\[
+  D=(y-1)(cd-1)-d(c-1)(xy-1),\qquad
+  N=x(y-1)(cd-1)-(c-1)(xy-1).
+\]
+Use the change
+\begin{equation}\label{cu:T}
+    T_*(x,y,c,d)=(x^{-1},xy,cd,d^{-1}).
+\end{equation}
+
+\begin{lemma}\label{cu:propagate}
+If $D,N\ne0$, vanishing of $\FF(T_* X)$ implies vanishing
+of $\FF(X)$.
+\end{lemma}
+\begin{proof}
+If the original product is one, or a reciprocal pair or a
+constant factor occurs, the conclusion already holds. Otherwise
+reconstruct a pair of pentads by
+\[
+ u=\frac{y-1}{xy-1},\qquad U=xu,\qquad
+ W=\frac{c-1}{cd-1},\qquad v=dW .
+\]
+The two differences $u-v,U-W$ have numerators $D,N$ on
+the common denominator $(xy-1)(cd-1)$. The reconstructed
+coordinates avoid $0,1$. Goodness follows from
+$x,c,xd,yc,xycd\ne1$, by examining the five arguments in
+\eqref{cu:R}. Now \eqref{cu:pole} with $h=1$ gives $-\FF(X)$.
+Swap $\infty,0$ and invert the coordinate to renormalize.
+This odd permutation changes the sign of $R$ and replaces $X$
+by $T_*X$. The formula follows, including when a constant
+factor appears only on the transformed side.
+\end{proof}
+
+The lemma uses implication so it still applies if the input
+has already dropped in degree. In particular we need not prove
+that all intermediate tuples arise from pentads when a previous
+zero test has succeeded.
+
+\subsection{Two simultaneous integer calculations}
+
+For $m=(m_0,\ldots,m_3)\in\Z^4$ let $X^m=\prod X_j^{m_j}$.
+Under \eqref{cu:T} the exponent row $m$ and the tuple $w$
+of additive valuations change by
+\begin{align}
+  m&\longmapsto (m_1-m_0,m_1,m_2,m_2-m_3),\label{cu:mon}\\
+  w&\longmapsto (-w_0,w_0+w_1,w_2+w_3,-w_3).\label{cu:wt}
+\end{align}
+The transformed quartet raised to the new exponent equals
+$X^m$. Both matrices are integral involutions and preserve
+the pairing when applied together. At a reordering use the
+same reordering on entries, exponents and valuations.
+
+Suppose $X^m=1$. If we reach an exponent row with two entries
+$1$ and the rest zero, the corresponding pair is reciprocal.
+If $X^m=-1$ a single $1$ and three zeros give an entry $-1$.
+We check all uses of Lemma~\ref{cu:propagate} by expanding
+\begin{align}
+ D&=ycd-y+1-xycd+xyd-d,\label{cu:D}\\
+ N&=xycd-xcd-xyc+x+c-1.\label{cu:N}
+\end{align}
+A unique term of least valuation precludes cancellation
+even in characteristic two.
+
+\subsection{A guide to choosing the pole}
+
+We describe the integer calculation that led to the two covers.
+An exponent row for a signed monomial relation changes its sum
+to the negative of its sum modulo three under \eqref{cu:mon}.
+Thus a sum divisible by three cannot reach either terminal
+row by these moves. The pole permits us to arrange three
+relations at once avoiding this obstruction.
+
+Suppose $e=\eta a^\alpha c^\gamma b^\beta d^\delta$ with
+$\eta=\pm1$, and write $p=\alpha+\gamma$, $q=\beta+\delta$.
+Choose integers $i,j,n$ with $ip+jq=-n$ and $n>0$.
+Take $h^n=(a^\alpha c^\gamma)^i(b^\beta d^\delta)^j$.
+The following exponent rows give the indicated products on
+the three ordered quartets in \eqref{cu:pole}:
+\begin{center}
+\small
+\begin{tabular}{clc}
+\toprule
+Edge & Exponents & Product\\
+\midrule
+$AB$ & $(i\alpha,i\gamma,-j\beta,-j\delta)$ & $1$\\
+$AC$ & $((i-j)\alpha,(i-j)\gamma,n+(i-j)p+j,-j)$ & $\eta^j$\\
+$BC$ & $((j-i)\beta,(j-i)\delta,n+(j-i)q+i,-i)$ & $\eta^i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the second product is
+$h^{-n}(a^\alpha c^\gamma)^{i-j}e^j=\eta^j$.
+The other two follow by the same multiplication. Negating
+a row preserves its product in this table.
+
+We will use $(i,j,n)=(-1,-2,3)$ for the four-cycle, and
+$(-1,1,6)$ for the mixed permutation. The congruence test
+is only a guide. The proof uses explicit words and checks all
+their denominators.
+
+\section{Two finite covers of the parameter space}
+
+We give all permutations as lists of images, starting at zero.
+Choose
+\[
+        \pi_4=(1,3,2,4,0),\qquad \pi_{23}=(1,3,4,0,2)
+                    \quad\text{in list notation}.
+\]
+The cycles are $(0\,1\,3\,4)$ and $(0\,1\,3)(2\,4)$.
+The letters $s,t$ in this section denote independent parameters
+on the cover, unrelated to the coordinate $T$ in the semilocal
+ring. The restrictions that the original paired pentads be good
+are nonempty opens. For a moved deletion the two four-point
+sets have different marks. At the single fixed deletion of
+$\pi_4$ the four-cycle acts nontrivially on the cross ratio.
+
+\subsection{The four-cycle}
+
+The new frame sends $0,u,1$ to $\infty,0,1$. Its last
+coordinates are
+\[
+           U=\frac{u-v}{v(u-1)},\qquad W=\frac{-1}{u-1}.
+\]
+Consequently $ea=d^2$. Take
+\begin{equation}\label{cu:first}
+       u=s,\qquad v=s(1-t^3),\qquad h=v(s-1)t .
+\end{equation}
+This gives $h^3=a/d^4$. Substitution in \eqref{cu:coords} gives
+\begin{align*}
+     hA&=\left(t^4,-\frac{s v t}{v-1}\right),&
+     hB&=\left(-\frac{s(v-1)t}{s-1},-t\right),&
+     hC&=\left(v(s-1)t,t^{-2}\right).
+\end{align*}
+For example, the first entry $ha=(u-v)t/u=t^4$.
+All signs will be kept in the multiplicative identities.
+
+\subsection{The mixed permutation}
+
+The new frame now sends $0,u,v$ to $\infty,0,1$ and gives
+\[
+             U=-\frac v{u-v},\qquad W=\frac{v(u-1)}{u-v}.
+\]
+This time $ebd=-ac^3$. Take
+\begin{equation}\label{cu:second}
+             u=s^2,\qquad v=t^6,\qquad h=\frac{s^2-t^6}{st}.
+\end{equation}
+Then $h^6=1/(ac^3bd)$, and
+\begin{align*}
+       hA&=\left(-\frac{t^5}{s^3},\frac{s}{t}\right),&
+       hB&=\left(-\frac{s}{t(s^2-1)},\frac{s^2-1}{st}\right),\\
+       hC&=\left(\frac{s^2-t^6}{st},-\frac{s t^5}{s^2-t^6}\right).
+\end{align*}
+These covers apply also when their degrees are divisible by
+the characteristic. We do not use separability.
+
+\section{Six certificates}\label{cu:six}
+
+Here we give the full integer calculations in a form that
+can be checked without a proof assistant. On $E(s,t)$ let
+$\nu_{i,j}$ assign a nonzero polynomial the least $i m+j n$
+among the monomials $s^m t^n$ with nonzero coefficient.
+The initial forms of two nonzero polynomials have nonzero
+product in the polynomial ring, so these weights extend
+by subtraction to an additive valuation on rational functions.
+Negative weights are allowed.
+
+For each edge $I,J$ in the preceding section use the quartet
+given by the two entries of $hI$, followed by the inverses of
+the two entries of $hJ$. In the table, $m$ gives a monomial
+of product $\epsilon$, and $w$ is the valuation of the four
+entries for the specified weights of $s,t$.
+\begin{center}
+\small
+\begin{tabular}{clrrl}
+\toprule
+Edge & $m$ & $\epsilon$ & $(\nu s,\nu t)$ & $w$\\
+\midrule
+$AB_4$  & $(-1,0,0,-4)$ & $1$ & $(1,-2)$   & $(-8,-1,6,2)$\\
+$AC_4$  & $(-1,0,0,2)$  & $1$ & $(1,1)$    & $(4,3,-2,2)$\\
+$BC_4$  & $(0,2,0,-1)$  & $1$ & $(-1,-1)$  & $(-5,-1,6,-2)$\\
+$AB_{23}$ & $(-1,-3,1,1)$ & $1$ & $(-1,1)$ & $(8,-2,0,2)$\\
+$AC_{23}$ & $(-2,-6,-1,-1)$ & $-1$ & $(1,2)$ & $(7,-1,1,-9)$\\
+$BC_{23}$ & $(2,2,-1,-1)$ & $-1$ & $(-2,-1)$ & $(3,-1,3,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first three rows compute successively the orders of
+$s-1,v,v-1$. They are $(0,-5,-5),(0,1,0),(-1,-4,-4)$.
+For the last three rows the orders of $s^2-1,s^2-t^6$ are
+$(-2,-2),(0,2),(-4,-6)$. All the differences used here
+have summands of different orders. For the monomials,
+for instance, the $AC_{23}$ quartet is
+\[
+         \left(-t^5/s^3,\ s/t,\ st/(s^2-t^6),\
+                         -(s^2-t^6)/(s t^5)\right).
+\]
+Its first entry to the power $-2$ times the second to the
+power $-6$ is $t^{-4}$, and the product of the last two
+entries is $-t^{-4}$. This gives the indicated minus sign.
+
+For a word below, a block $ijkl$ means to read the current
+entries in that order, apply \eqref{cu:T}, then write them
+back to slots $i,j,k,l$ in order. Update $m,w$ by
+\eqref{cu:mon} and \eqref{cu:wt} in those same slots.
+The final column lists the positions of the ones in the final
+exponent row. All its other entries are zero.
+
+\begin{center}
+\small
+\begin{tabular}{clc}
+\toprule
+Edge & Word & Final slots\\
+\midrule
+$AB_4$ & \texttt{1203 1023 0213 1203 0123} & $1,3$\\
+$AC_4$ & \texttt{1023 0213 0321} & $1,3$\\
+$BC_4$ & \texttt{0321 0231 0123} & $1,3$\\
+$AB_{23}$ & \texttt{1023 0321 0231} & $1,2$\\
+$AC_{23}$ & \texttt{1023 1203 0231 1023 0321 1302 0123} & $2$\\
+$BC_{23}$ & \texttt{0123 0231 0321 0132 0312} & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To check both denominators, for each block read the current
+weights in its order as $(X,Y,Z,D')$. Before the update,
+the lists of the six term weights in \eqref{cu:D} and
+\eqref{cu:N} are
+\begin{align*}
+   &(Y+Z+D',Y,0,X+Y+Z+D',X+Y+D',D'),\\
+   &(X+Y+Z+D',X+Z+D',X+Y+Z,X,Z,0).
+\end{align*}
+Both minima are unique at every step. The following table
+gives their two positions, this time numbered from $1$ to $6$
+in the displayed lists.
+
+\begin{center}
+\small
+\begin{tabular}{clcl}
+\toprule
+Edge & Minima & Edge & Minima\\
+\midrule
+$AB_4$ & \texttt{45 51 44 56 25} & $AB_{23}$ & \texttt{34 26 54}\\
+$AC_4$ & \texttt{35 15 54} & $AC_{23}$ & \texttt{62 23 15 51 42 56 66}\\
+$BC_4$ & \texttt{54 15 54} & $BC_{23}$ & \texttt{26 34 66 54 35}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, $AB_4$ first uses $1203$ with weights
+$(-1,6,-8,2)$. The two lists are
+$(0,6,0,-1,7,2)$ and $(-1,-7,-3,-1,-8,0)$,
+giving $45$. This procedure checks all $52$ nonvanishing
+tests over every characteristic.
+
+
+
+\section{Specialization and conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{cu:main}]
+The weight calculation shows that, for each cover separately,
+every $D,N$ in its three words is a nonzero rational function
+of $s,t$ over $E$. Require all of them to be defined and
+nonzero. Also require the starting pentads to be good and
+the indicated unit entries to be defined and nonzero.
+These are finitely many conditions defining a nonempty
+open on each irreducible cover. All monomial identities
+continue to hold throughout these opens.
+
+On each point of the open, the last quartets have either a
+reciprocal pair or an entry $-1$. Apply
+Lemma~\ref{cu:propagate} backwards, using symmetry for the
+reorderings. All three initial edge values are zero for that
+point. This proves that the image of the corresponding $R$ in
+$V$ is zero by \eqref{cu:pole}. If in characteristic two a
+reciprocal pair is encountered before the last step, that
+already proves vanishing there. The implication in the lemma
+requires no reconstruction at such a step.
+
+Over the $(u,v)$-plane with $u\ne0$, the first map
+\eqref{cu:first} is finite, given by adjoining a root of
+$t^3=1-v/u$. The second map \eqref{cu:second} is finite
+by its two monic equations. Both maps are dominant.
+Restrict to the open of normalized pentads. A proper closed
+subset on either irreducible cover has dimension at most one.
+Its image is closed under the finite map and still has
+dimension at most one. After removing the two images we have
+one nonempty open on which both calculations apply. Every
+$E$-point there lifts, since $E$ is algebraically closed.
+Intersecting with the finitely many reorderings preserves
+nonemptiness.
+
+This argument specializes a finite list of unit identities
+and nonzero tests. We have used no specialization homomorphism
+on a quotient of symbols. Apply \eqref{cu:key} on the common
+open. Every term is zero in $V$, so every class in the
+kernel of \eqref{cu:sequence} belongs to $\cH_{\le3}$.
+\end{proof}
+
+\section{A family of monomial relations}\label{cu:general}
+
+The six words above prove more than an argument at a generic
+point of a hypersurface would give for those two covers. It
+is nevertheless useful to record the general principle behind
+the search.
+
+\begin{prop}\label{cu:all}
+Let $m\in\Z^4$ have relatively prime entries and let
+$\epsilon\in\{1,-1\}$. If $\sum m_i$ is nonzero modulo three,
+then $\FF$ vanishes on a nonempty Zariski open of
+$X^m=\epsilon$ in the four-dimensional torus. The endpoints
+of product one use the zero convention of \S2.
+\end{prop}
+\begin{proof}
+The following operations on the quartet have words in
+permutations and \eqref{cu:T}. For distinct $i,j$ we may
+replace $x_i$ by $(x_ix_j)^{-1}$ and keep the other three
+entries. Indeed apply $T_*$ with these two entries first,
+exchange the two resulting entries and apply $T_*$ again.
+Composing two such operations multiplies $x_i$ by $x_j/x_k$
+for $k$ distinct from $i,j$. To multiply by $x_j^3$, first
+multiply by $x_j/x_k$, reflect $x_k$ to $(x_kx_j)^{-1}$,
+multiply the first entry again by the current $x_j/x_k$,
+and restore $x_k$.
+
+On exponent rows the reflection changes $(m_i,m_j)$ to
+$(-m_i,m_j-m_i)$. A ratio operation adds $m_i$ to one of
+$m_j,m_k$ and subtracts it from the other. The cube operation
+allows addition or subtraction of $3m_i$ to another entry.
+All preserve the sum modulo three. If the least nonzero
+absolute entry is $a>1$, some other entry is not divisible by
+$a$ by primitivity. Use ratio operations with a third index
+to replace that entry by a nonzero remainder of absolute value
+less than $a$. The vector remains primitive since each operation
+is unimodular. Repeating gives an entry of absolute value one.
+
+Negate the whole relation if necessary to arrange sum one
+modulo three. A reflection makes the selected entry positive
+if needed. With this $1$ fixed, ratio operations move the
+remaining sum to one other slot. That sum is divisible by
+three, so cube operations remove it. The terminal quartet
+has a constant entry and its symbol vanishes.
+
+It remains to justify the word on an open set. A primitive
+exponent defines an irreducible torus translate, since a
+unimodular change of monomial coordinates makes the equation
+one coordinate equal to $\epsilon$. Every prefix of the word
+is a torus automorphism. Neither $D$ nor $N$ vanishes
+identically on any such translate. In the Laurent ring $D$
+is primitive linear in $x$ with leading coefficient $yd(1-c)$.
+At $c=1$ the constant term becomes $(y-1)(d-1)$.
+Likewise $N$ is primitive linear in $d$ with leading
+coefficient $xc(y-1)$, and at $y=1$ its constant term is
+$-(x-1)(c-1)$. Both are irreducible by Gauss's lemma.
+Each has six terms, so neither is associated to a binomial.
+The finitely many nonzero tests thus give a common nonempty
+open. Apply Lemma~\ref{cu:propagate} backwards.
+\end{proof}
+
+A two-parameter image inside a three-dimensional torus
+translate might lie entirely in the exceptional set. This
+is why the calculation in \S\ref{cu:six} checks six explicit
+orders on the covers themselves.
+
+\section{The lower-degree question}
+
+Let $s_\M$ be the section of the matrix of orders $\M$ in
+\cite[\S5]{norm}. Write $C(w)=[w]-s_\M\M[w]$.
+By Corollary~\ref{cu:four}, it remains to prove
+\[
+  \sum_i c_i\,\ev C(w_i)=0
+  \quad\Longrightarrow\quad
+  \sum_i c_i\, C(w_i)\in\dd_X D(S_1),\qquad \deg(w_i)\le3.
+\]
+Only the individual degrees are bounded. The previously
+established distribution relations do not cover every such
+sum. In characteristic different from two, even the
+negative products of two distinct linear factors require
+additional analysis. There is also no inference here to
+higher homological degrees or to higher weights.
+
+\subsection{Verification}
+
+The accompanying archive includes the two preceding papers,
+the source of this article, a Lean project, and the script
+\mcode{routes.py}. The script multiplies fractions of integer
+polynomials to check \S4, then checks the exponent and order
+calculations of \S5. For each of the six paths it uses
+\cite{re2} for one Smith computation and two exact solves.
+With a separate formal generator per path vertex, each signed
+edge kills the sum of its adjacent generators. The initial
+generator lies in their span once the terminal row is added.
+With that row removed it does not. These are checks on the
+path matrices. The justification for the terminal row and
+the applicability of the edges are supplied by the
+monomial and unique-minimum tests.
+
+The Lean project checks 67 statements. They include the
+noncancellation test over an arbitrary field, the explicit
+coordinate substitutions, the transport of monomials and
+orders, and all six words. Its two open-set statements
+use an abstract filter of valid specializations. The
+existence of the valuations on the two rational function
+fields, the geometric construction of that filter, the
+frame law in the symbol quotient and the comparison with
+algebraic $K$-theory are proved on paper. In particular the
+formal statements retain their hypotheses on evaluation and
+the symbol map.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{norm}
+\emph{Norm-one symbols in weight two and a reduction to degree four},
+companion manuscript, 30 December 2026.
+\bibitem{paired}
+\emph{Paired configurations and two permutations in weight two},
+companion manuscript, 30 December 2026.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}\endgroup
+\end{document}

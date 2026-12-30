@@ -1,0 +1,57 @@
+{
+  "assumptions": [],
+  "conclusion": {
+    "basis": [
+      "orientation*L7",
+      "orientation*L11",
+      "orientation*L13",
+      "orientation*L14",
+      "orientation*L19",
+      "orientation*L21",
+      "orientation*L22",
+      "orientation*L25",
+      "orientation*L26",
+      "orientation*L28"
+    ],
+    "decision": {
+      "separator": {
+        "modulus": "0",
+        "obstruction": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "status": "obstructed"
+    },
+    "predicate": "common_tensor_exists",
+    "ring": "Q",
+    "source_sha256": "bdc7291e6925ae5abe418c430c5b3254dd528752a2953318aafd01d734da2f4b",
+    "system_sha256": "fd922939e584ae3df3b98105519610130078fed07c7b6f63dffa1ca0df09007c"
+  },
+  "formal": true,
+  "format": "encabulator/composition-check-v1",
+  "objective_met": false,
+  "proof_sha256": "73b0fd5447af4dcbd9d7e1ffc7eef875385d21293daf7228afd66e3c29707da8",
+  "request_sha256": "c69b0b763d5ae335b4712d19ad6f87e3a0cdf64449fb711ef504dc9387f04392",
+  "rule": "joint_tensor_lift_v1",
+  "scope": "graded_cyclic_presentations",
+  "status": "verified"
+}

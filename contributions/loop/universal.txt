@@ -1,0 +1,2 @@
+PASS  3600 individual formal bracket words, 15 edge identities, 45 face symbols and 60 further symbols
+PASS  4 of 10 cuts and 12 of 60 triangular prisms annihilate the signed direction

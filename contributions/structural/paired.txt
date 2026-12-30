@@ -1,0 +1,8 @@
+deletion 0 nonzero signed endpoint rows in combined pentad = 45
+deletion 1 nonzero signed endpoint rows in combined pentad = 45
+deletion 2 nonzero signed endpoint rows in combined pentad = 45
+deletion 3 nonzero signed endpoint rows in combined pentad = 45
+deletion 4 nonzero signed endpoint rows in combined pentad = 45
+deletion 5 nonzero signed endpoint rows in combined pentad = 45
+nonzero endpoint rows separately = [360, 360]
+PASS  two permutations, 1440 ordered terms, 21600 occurrences, combined endpoint Gamma = 0

@@ -1,0 +1,54 @@
+ 0 python -X utf8 -IB tests/audit_claims.py
+ 0 python -X utf8 -IB tests/test_workspace.py
+ 0 python -X utf8 -IB tests/test_roadmap.py
+ 0 python -X utf8 -IB tests/test_links.py
+ 0 python -X utf8 -B verify.py --enumerate
+ 0 python -X utf8 -B tests/test_plan.py
+ 0 git diff --exit-code
+ 0 python -X utf8 -IB tests/audit_evidence.py --engine ../RE2-archive --python-only --require-recheck
+ 0 python -X utf8 -IB tests/test_evidence.py ../RE2-archive
+ 0 python -X utf8 -IB roadmap/stable_flags.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/panel_orbits.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/two_punctures.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/double_boundaries.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/anchor_pairs.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/puncture_transfer.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/active_cubes.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/matrix_loops.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/translated_boxes.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/four_patterns.py --full --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/flag_cut.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/low_commutators.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/quartic_fibres.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/short_nerve.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/flag_incidence.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/mixed_quartics.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/high_traces.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/uniform_generation.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/picard_flags.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/bounded_relations.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/trace_fibres.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/determinant_symbols.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/projective_symbols.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/pole_descent.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/plucker_reduction.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/pole_window.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/terminal_differential.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/column_pool.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/shared_faces.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/rank_two.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/star_kernel.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/odd_star.py --full --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/paired_stars.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/determinant_links.py --full --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/strict_grids.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/grid_blocks.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/terminal_grids.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/terminal_flags.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/flag_transfers.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/translated_gluing.py --full --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/source_factorization.py --full --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/source_torus.py --engine ../RE2-archive
+ 0 python -X utf8 -IB roadmap/common_source.py --engine ../RE2-archive
+ 0 git diff --exit-code
+ 0 git diff --cached --check

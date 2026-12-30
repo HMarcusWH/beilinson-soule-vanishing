@@ -1,0 +1,33 @@
+✔ [1678/1681] Built Research.IncidenceCone (15s)
+✔ [1680/1684] Built Research.IncidenceStar (16s)
+✔ [1681/1684] Built Research.IncidenceLines (14s)
+✔ [1682/1684] Built Research.IncidencePrescribe (9.7s)
+ℹ [1683/1684] Built StarAudit (10s)
+info: StarAudit.lean:8:0: 'BeilinsonSoule.Frames.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:9:0: 'BeilinsonSoule.Frames.vertex_zero' depends on axioms: [propext]
+info: StarAudit.lean:10:0: 'BeilinsonSoule.Frames.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:11:0: 'BeilinsonSoule.Frames.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:12:0: 'BeilinsonSoule.Frames.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:13:0: 'BeilinsonSoule.Star.mem_cycles' depends on axioms: [propext, Quot.sound]
+info: StarAudit.lean:14:0: 'BeilinsonSoule.Star.top_ker' depends on axioms: [propext, Quot.sound]
+info: StarAudit.lean:15:0: 'BeilinsonSoule.Star.marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:16:0: 'BeilinsonSoule.Star.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:17:0: 'BeilinsonSoule.Star.through_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:18:0: 'BeilinsonSoule.Star.product_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:19:0: 'BeilinsonSoule.Star.mixed_detects' depends on axioms: [propext, Quot.sound]
+info: StarAudit.lean:20:0: 'BeilinsonSoule.Star.crossed' depends on axioms: [propext, Quot.sound]
+info: StarAudit.lean:21:0: 'BeilinsonSoule.Star.remove_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:22:0: 'BeilinsonSoule.Star.onto_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:23:0: 'BeilinsonSoule.Star.replace_triangle' depends on axioms: [propext]
+info: StarAudit.lean:24:0: 'BeilinsonSoule.Star.two_links' depends on axioms: [propext]
+info: StarAudit.lean:25:0: 'BeilinsonSoule.Lines.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:26:0: 'BeilinsonSoule.Lines.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:27:0: 'BeilinsonSoule.Lines.good_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:28:0: 'BeilinsonSoule.Lines.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:29:0: 'BeilinsonSoule.Lines.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:30:0: 'BeilinsonSoule.Lines.row_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:31:0: 'BeilinsonSoule.Lines.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:32:0: 'BeilinsonSoule.Lines.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:33:0: 'BeilinsonSoule.Lines.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StarAudit.lean:34:0: 'BeilinsonSoule.Lines.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1684 jobs).

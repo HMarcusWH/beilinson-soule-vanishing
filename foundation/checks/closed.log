@@ -1,0 +1,5 @@
+ordered flags 2160 tested axes 12960
+profile [((0, ('axis', 'pair')), 45), ((243, ()), 120), ((324, ()), 180), ((567, ()), 180), ((972, ('sum',)), 15)]
+ranks [496, 511, 521]
+rows 1140 terms 198
+rejected reversed sign

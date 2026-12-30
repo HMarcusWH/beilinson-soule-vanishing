@@ -1,0 +1,921 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Paired configurations in weight two}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\flip}{\mathsf s}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={Paired configurations and two permutations in weight two}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}Paired configurations and two permutations\\[2pt]
+in weight two\par}
+\begin{abstract}
+Let $E$ be an infinite field. We construct a surjection from
+the fourth homology of projective configurations onto rational
+$K_4^{(2)}(E)$ by using two copies of the projective line and
+norm-one symbols. Its value is computed by pairing each input
+with a single fixed configuration. We give another formula using
+a four-cycle and a product of a three-cycle with a transposition.
+A third contribution is shown to cancel before specialization.
+In the quotient by representatives of degree at most three,
+varying a common pole gives a relation on three pairs of points
+interchanged by a single involution. We give a residue obstruction
+to using two-term changes of frame alone on the generic tuple.
+The vanishing of the resulting map remains open.
+\end{abstract}
+
+\section{Configurations and the main formula}
+
+All vector spaces, homology and $K$-groups have rational coefficients.
+Let $G=\PGL_2(E)$. For $r\ge1$ let $P_n^r$ be generated by
+ordered $(n+1)$-tuples in $(\PP^1(E))^r$, pairwise distinct
+in each coordinate, modulo the action of $G^r$ and the rule
+that permuting the marks multiplies the generator by the
+sign. The differential deletes from position zero onwards,
+starting with positive sign. Use $P=P^1$.
+
+Write $C=(\infty,0,1,u,v)$ for a normalized pentad. Thus $u,v$
+are distinct elements of $E\setminus\{0,1\}$. Given a cycle
+$z\in P_4$, choose its signed average in the ordered coinvariants,
+\[
+                 \wt z=\sum_C n_C C .
+\]
+This is a canonical linear section. In particular
+$n_{C\pi}=\sgn(\pi)n_C$, where $C\pi$ is reordered by
+precomposition with $\pi$ and normalized again. For a fixed pentad
+$Q$ and a permutation $\pi$, use the following chains in $P_4^2$:
+\[
+    L_Q z=\sum_C n_C (C,Q),\qquad
+    L_\pi z=\sum_C n_C (C,C\pi).
+\]
+Here $(C,Q)$ pairs corresponding marks in order. Denote by
+$\pi_2,\pi_4,\pi_{23}$ the permutations $(3\,4)$, $(1\,2\,3\,4)$,
+$(0\,1\,2)(3\,4)$ of the five indices $0,\ldots,4$.
+
+\begin{thm}\label{pent:main}
+There is a map $R:P^2_4\to\cH(E)$ to the symbol space of
+\S\ref{pent:symbols}. It vanishes on boundaries, on pairs
+agreeing on any four marks up to projectivity, and changes sign
+under interchange of the two copies. It sends cycles to the
+subspace $K_4^{(2)}(E)\subset\cH(E)$. For every $Q$ the formula
+\[
+        J([z])=R(L_Q z)
+\]
+defines the same surjection $H_4(P)\twoheadrightarrow K_4^{(2)}(E)$.
+One may represent all classes by cycles in any fixed nonempty
+Zariski open of normalized pentads, including all reorderings.
+On the open specified in \S\ref{pent:match} one has
+\begin{equation}\label{pent:formula}
+           4 J([z])=R(L_{\pi_4}z)-2 R(L_{\pi_{23}}z).
+\end{equation}
+The right side is evaluated on chains. Neither matching is
+required to give a cycle separately.
+\end{thm}
+
+In coordinates, the two second factors in \eqref{pent:formula}
+have fourth and fifth entries
+\[
+ \left(\frac{v-1}{u-1},\frac{-1}{u-1}\right),\qquad
+ \left(1-\frac1v,1-\frac1u\right).
+\]
+For the first, the new normalization sends $1,u$ to $0,1$
+and fixes infinity. For the second it is $x\mapsto (x-1)/x$.
+This leaves a uniform identity in two variables to prove on
+balanced sums, with no auxiliary pentad to choose. The statement
+is equally applicable to $\kk(X)$ for an elliptic curve $X$ and
+to fields of higher transcendence degree.
+
+\section{Separating the two factors}
+
+\begin{prop}\label{pent:split}
+For $r\ge1$ the coordinate projections give an isomorphism
+\[
+           H_4(P^r)\ \simeq\ H_4(P)^{\oplus r}.
+\]
+\end{prop}
+\begin{proof}
+Use first the alternating complex $C^r$ before coinvariants.
+It is an augmented resolution of $\QQ$. Every finite cycle cones
+to a vertex avoiding each of its finitely many coordinates.
+Tensoring a free right resolution with $C^r$ gives
+\[
+ E^1_{p,q}=H_q(G^r,C^r_p)\quad\Longrightarrow\quad
+                      H_{p+q}(G^r,\QQ).
+\]
+We give the stabilizer calculation, extending the single-factor
+argument in \cite[\S4]{comp}. The bottom row is $P^r$. For $q>0$,
+only columns $0,1$ can contribute. Indeed the action of a setwise
+stabilizer on at least three marks is faithful and hence the
+stabilizer is finite. We use induced modules with the orientation
+character of the marks.
+
+Let $T=E^\times$ be the diagonal torus and $B$ a point stabilizer
+in $G$. In column zero the inclusion $T^r\to B^r$ induces an
+isomorphism on rational homology. In positive characteristic the
+additive kernel is locally finite. In characteristic zero its
+positive rational homology in degree $j$ is an exterior power
+on which simultaneous scaling by $2$ acts by $2^j$. This central
+element of $T^r$ acts trivially on homology with those coefficients
+by the inner action identity. Thus the positive rows in the
+extension spectral sequence vanish in either case.
+
+The stabilizer of an unordered pair of vertices is
+$T^r\rtimes C_2$, with one simultaneous inversion. On
+$H_q(T^r)$ the involution acts by $(-1)^q$, and the orientation
+adds one minus sign. Thus column one on the positive rows is
+$H_q(T^r)$ for odd $q$ and zero otherwise. For odd $q$ the
+differential to column zero is an isomorphism, since the maps on
+$T^r$ differ by inversion and their signed sum gives $\pm2$.
+
+Consequently $E^2_{4,0}$ has no possible incoming differential and
+the outgoing targets $(2,1),(1,2),(0,3)$ are zero. The only other
+possible graded part in degree four is the image of the column
+zero edge map. We have proved, naturally under projection,
+\begin{equation}\label{pent:edge}
+ H_4(P^r)\cong
+ H_4(G^r)\big/\im\big(H_4(T^r)\to H_4(G^r)\big).
+\end{equation}
+This argument uses the image of the edge map, so no injectivity
+of torus homology is needed.
+
+In the one-factor calculation $P_1=P_2=0$ by transitivity on
+ordered pairs and triples. The same spectral sequence gives
+$H_1(G)=0$ and surjectivity $H_2(T)\to H_2(G)$. In degree four,
+the rational Künneth decomposition of $H_4(G^r)$ consists of
+the individual fourth groups and the pairwise products
+$H_2(G)\otimes H_2(G)$. Every such product comes from $T^r$.
+On a single factor the image from $T^r$ is exactly the image
+from $T$. This proves the proposition.
+\end{proof}
+
+\begin{lemma}\label{pent:open}
+A prescribed nonempty Zariski open of normalized pentads can
+be required on every ordered five-element face without changing
+fourth homology, provided the shorter tuples are restricted as
+in the proof.
+\end{lemma}
+\begin{proof}
+Pull the open back to the variety of ordered distinct marks and
+intersect over all permutations. For a tuple of length less than
+five, require that a generic extension by the remaining marks
+lies in this open. For longer tuples impose the condition on
+each subset of size five. These are nonempty invariant open
+conditions. On a shorter tuple the condition says that some
+defining nonvanishing test in the missing variables is not
+identically zero. It is enough to start with a nonempty
+principal open in normalized coordinates. The tests for lengths
+at most three are automatic by transitivity.
+
+The conditions pass to subtuples. Given finitely many allowed
+tuples, one common extra vertex can be adjoined to each of
+them. Indeed each new test involves a shorter subtuple that is
+already generically extendible, so the possible choices contain
+a nonempty open in the line. Their finite intersection has an
+$E$-point. Hence the augmented restricted complex is still
+acyclic by coning. Its first two stabilizer columns and their maps
+are unchanged. Formula \eqref{pent:edge} on the restricted and
+unrestricted complexes proves the assertion by naturality.
+\end{proof}
+
+\begin{lemma}\label{pent:balanced}
+For each position $i$, the ordered four-mark sum
+$\sum n_C\dd_i C$ vanishes modulo $G$. In particular the
+coefficient sum of $\wt z$ is zero, and $L_Q z$ is a cycle
+with projection classes $([z],0)$.
+\end{lemma}
+\begin{proof}
+Let $\Alt_j$ denote the signed average over $j$ marks in the
+ordered coinvariants applied to an alternating class.
+By grouping the $5!$ permutations according to the omitted mark,
+\[
+   \dd_i\Alt_5(z)=\frac{(-1)^i}{5}\Alt_4(\dd z).
+\]
+The sign is obtained by moving the omitted mark from its old
+position $j$ to $i$, contributing $(-1)^{i+j}$, and then
+permuting the four surviving marks. This gives the first
+claim. Apply the functional constant one for the coefficient
+sum. Pairing each ordered deletion with $\dd_iQ$ respects
+the first projective action, so the paired boundary vanishes
+one slot at a time. The projection assertions follow.
+\end{proof}
+
+Thus $[L_Q z]$ depends only on $[z]$ and is independent of $Q$
+by Proposition~\ref{pent:split}. For the same reason an odd
+map out of $H_4(P^2)$ is determined by its values on these
+classes. Its value at a pair $(a,b)$ of projection classes
+is its value at $(a-b,0)$.
+
+\section{The map on paired chains}\label{pent:symbols}
+
+We recall the precise inputs from the companion paper \cite{norm},
+included with this article. Let $s=T(T-1)$, and let $S_0$ and $S_1$
+be the semilocalizations of $E[T]$ at $0,1$ and of $E[T,X]$ at
+$(0,0),(1,0)$ respectively. Conjugation $\sigma$ sends $T$ to
+$1-T$ and fixes $X$. Write $\eps g=g/\bar g$ and $\norm g=g\bar g$.
+On $S=S_0,S_1$ use the norm-one group $L$ of units and set
+\begin{gather*}
+  A(S)=\QQ\{[w]\mid w\in L,\ 1-w\in S^\times\}/([w]+[w^{-1}]),
+\quad D(S)=\ker\delta,\\
+ \delta[w]=\cast\norm(1-w)\ec\otimes\cast w\ec .
+\end{gather*}
+Angle brackets denote passage to rationalized multiplicative
+groups. The factors are the units of the fixed ring and $L$,
+respectively. Let $\dd_X$ be restriction at $X=s$ minus restriction
+at $X=0$, and put
+\[
+   \cH(E)=D(S_0)/\dd_X D(S_1),\qquad
+   A_E=\QQ[E^\times\setminus\{1\}]/([x]+[x^{-1}]).
+\]
+The two-point comparison \cite[\S\S1--3]{norm} gives
+\begin{equation}\label{pent:compare}
+ 0\longrightarrow K_4^{(2)}(E)\longrightarrow\cH(E)
+ \xrightarrow{\ \ev\ } A_E,\qquad \ev[w]=[w(1)] .
+\end{equation}
+In particular the test for the kernel keeps the coefficient of
+each individual label modulo inversion.
+
+Let $Q(S)$ be freely generated by $\{a\}$ for $a,1-a$ units.
+For $a,b$ admissible with $a-b$ a unit put
+\begin{equation}\label{pent:five}
+ P(a,b)=\{a\}-\{b\}+\{b/a\}
+       -\left\{\frac{b(1-a)}{a(1-b)}\right\}
+       +\left\{\frac{1-a}{1-b}\right\}.
+\end{equation}
+Here $P(a,b)$ denotes a five-term vector, as distinct from the
+chain complex $P$. The second input is that in $Q(S_0)$ an
+anti-invariant vector of zero ordinary wedge is a sum of
+\eqref{pent:five}, by \cite[\S4]{norm}. This uses the
+Bloch--Wigner sequence of \cite{mm} and constancy of the
+weight-two part of $K_3$ on the affine line.
+
+\subsection{An equivariant choice}
+
+Call an admissible argument good if its two residues are different.
+Define on good arguments
+\[
+ \Lambda(a)=[B]-[A]-[B/A],\qquad A=\eps a,\quad B=\eps(1-a).
+\]
+Its $\delta$ is the mixed projection
+\[
+ \Delta(a)=\cast\norm a\ec\otimes\cast\eps(1-a)\ec
+   -\cast\norm(1-a)\ec\otimes\cast\eps a\ec
+\]
+of the Steinberg wedge. This follows by using the common
+numerator $\norm(a-\bar a)$ in the three norms of the differences
+from one. The map $\Delta$ kills \eqref{pent:five}.
+
+For each possible common residue of a bad argument $a$, choose
+one affine $b(T)$ whose two distinct values avoid $0,1$ and
+that residue. Use exactly this choice for all arguments with
+that residue and on both rings. For a bad $a$ define $G_0\{a\}$
+by solving \eqref{pent:five} for its first term and applying
+$\Lambda$ to the other four terms. Each is good as the
+corresponding fractional linear maps at the two points agree
+and are invertible. Use $G_0=\Lambda$ on good arguments.
+Average with sign over the six transformations permuting
+$\infty,0,1$, obtaining $G_1$, and take
+\[
+            G_*=\tfrac12(G_1-G_1\sigma).
+\]
+The involution acts here on the \emph{input}. The formulas for
+$\Lambda$ and $\Delta$ are alternating under the six transformations
+and odd under conjugation. Hence $\delta G_*=\Delta$, $G_*$ agrees
+with $\Lambda$ on good arguments and kills constants. Using a
+choice indexed only by the common residue makes $G_*$ commute
+with both faces of $S_1$.
+
+\subsection{Three checks for the construction}
+
+Take a pair $(C,C')$ of pentads. Independently normalize them,
+and lift the fourth and fifth coordinates to $a,b\in S_0$ with
+these residues in order at $T=0,1$. Define
+\begin{equation}\label{pent:R}
+             R(C,C')=\text{class of }G_* P(a,b)\in\cH(E).
+\end{equation}
+
+\head{Independence and symmetry}
+Since $\Delta P=0$ the expression lies in $D(S_0)$.
+Two lifts with the same residues differ by a multiple $s q$ of
+$s$. Replacing a lift $a$ by $a+Xq$ in $S_1$ connects the
+two choices, and both coordinates can be treated together.
+Admissibility and distinctness are residual tests. Thus the
+two representatives differ by a $\dd_X$ boundary.
+Conjugating the lifts negates the result.
+
+\head{Boundary}
+The cross ratio $\crr$ takes the value of the fourth point
+after the first three have been moved to $\infty,0,1$.
+For $(\infty,0,1,a,b)$ the five successive cross ratios are
+\[
+    \frac{a(1-b)}{b(1-a)},\quad \frac{1-b}{1-a},\quad
+    b/a,\quad b,\quad a.
+\]
+Using inversion in the first two, the signed sum of $G_*$
+of these arguments is \eqref{pent:R}. Hence $R$ alternates
+under simultaneous relabeling. For two ordered six-point sets,
+normalize and lift all six points at once. All resulting
+cross ratios exist over $S_0$, since the determinants used in
+normalization are units. In the double boundary every pair of
+deletions occurs with both signs. Therefore $R\dd=0$.
+Moreover the value of $\ev G_*\{a\}$ depends only on the two
+residues of $a$, by the same choice of auxiliaries. It is an
+alternating function of paired four-mark configurations.
+Thus $\ev R$ is a coboundary and $R$ sends cycles to the
+kernel in \eqref{pent:compare}.
+
+\head{Agreement along a face}
+If two different faces match by projectivities, the matching
+projectivities agree on the common triple, hence agree on the
+entire pentad. Constant lifts give zero. In case just one face
+matches, arrange it in the first four positions and take $a$
+constant. Put $x=\eps b$, $y=\eps(1-b)$ and $z'=\eps(a-b)$.
+Writing $\lambda(x,y)=[y]-[x]-[y/x]$, the remaining four terms are
+\[
+  -\lambda(x,y)+\lambda(x,z')
+  -\lambda(x/y,z'/y)+\lambda(y^{-1},z'/y)=0 .
+\]
+This follows by canceling inverse symbols in $A(S_0)$, before
+any boundary is taken.
+
+\subsection{Surjectivity}
+
+Define $i:A(S_0)\to Q(S_0)$ by
+$i[w]=(\{w\}-\{w^{-1}\})/2$. For a label $w$ the expression
+\[
+           [w]+\tfrac12 G_* i[w]
+\]
+belongs to $D(S_0)$, since $\Delta(w)=-2\delta[w]$. Its class
+$b_x$ depends only on $x=w(1)$. Indeed write $w=\eps g$ using
+$g=t+w\bar t$ for a lift $t$ of $(1,0)$. This is a unit with
+$g=w\bar g$. Lifts of the same $x$ may be rescaled by constants
+so their $g$'s have identical residues. Interpolate $g$ as
+above and apply the formula with $\eps g$ upstairs.
+This class changes sign under $x\mapsto x^{-1}$. In particular
+it is zero at $-1$ when $-1\ne1$. If $x^2\ne1$, then
+\begin{equation}\label{pent:b}
+     b_x=\text{class of }\ [w]+[-w]-\tfrac12[w^2],
+\end{equation}
+since $\eps w=w^2$ and $\eps(1-w)=-w$.
+
+Let $\zeta\in D(S_0)$ represent an element of $\ker\ev$. The
+ordinary wedge of $i\zeta$ is anti-invariant. Its mixed projection
+is $-2\delta\zeta=0$ and this projection is injective on the
+anti-invariant summand by splitting the rationalized units via
+$(\norm,\eps)$. The second input above yields
+\[
+                  i\zeta=\sum_j c_j P(a_j,b_j).
+\]
+Use the residual pentads of these pairs to form $W\in P_4^2$
+with coefficients $c_j$. We check that it is an actual cycle.
+There is a map $Q(S_0)\to P_3^2$ sending an argument to the
+paired four-mark configuration with its two residual cross ratios.
+It sends $P(a_j,b_j)$ to the paired boundary, by the two inversions
+in the list of cross ratios. It sends $i[w]$ to
+\[
+ \tfrac12\big((x^{-1},x)-(x,x^{-1})\big)
+\]
+in cross-ratio notation. This expression depends linearly on
+$[x]\in A_E$, so $\ev\zeta=0$ implies $\dd W=0$. The paired
+boundary has been retained throughout this argument.
+
+The sum of the $b_x$ attached to $\zeta$, with its coefficients,
+is zero for the same reason. Consequently the class of $\zeta$
+equals $-\frac12 R(W)$. This proves surjectivity from paired
+homology. Proposition~\ref{pent:split}, Lemma~\ref{pent:balanced}
+and oddness under interchange prove surjectivity from a single
+factor with any fixed $Q$.
+
+\section{Matching an input to its permutations}\label{pent:match}
+
+For this section assume that all five deletions are good for
+the three permutations in the introduction, also after
+permuting the input. This is a nonempty open condition.
+If the omitted indices differ the two ratios involve different
+four-point sets and varying a mark in the difference separates
+the ratios. At a fixed index the restriction to four marks is
+odd, so acts nontrivially on the cross ratio. All these assertions
+hold also in characteristics two and three for the rational
+functions. Lemma~\ref{pent:open} allows us to use this open.
+
+\subsection{The signed boundary count}
+
+Use $(v,f(u))$ for the paired four-mark configuration with the
+indicated two cross ratios and put
+\[
+        K_f=\sum_C n_C(v,f(u))\ \in P_3^2 .
+\]
+Here $f$ is in the six-element anharmonic group $\sn_3$.
+The value depends only on the conjugacy class of $f$. Indeed,
+permute the first three marks by an element inducing $h$.
+Reindexing the input contributes its sign and simultaneous
+permutation in $P_3^2$ contributes the same sign. The result
+replaces $f$ by $hfh^{-1}$. Write $K_1$ for the identity
+and $K_3$ for either three-cycle.
+
+For odd $\pi$, a fixed index $i$ contributes zero to
+$\dd L_\pi z$, since both surviving ratios are functions of
+one ordered deletion of $C$. Use Lemma~\ref{pent:balanced}.
+For a moved index, change numbering to arrange $i=3$,
+$\pi i=4$. Here is the sign check. For a reordering $\rho$
+with $\rho(3)=i$ and $\rho(4)=\pi i$, deletion gives a
+permutation of the four survivors of sign
+$(-1)^{3+i}\sgn\rho$. Reindexing $\wt z$ by $\rho$ also
+contributes $\sgn\rho$, so with the deletion sign $(-1)^i$
+the net sign is $-1$. The permutation becomes
+$\rho^{-1}\pi\rho$. In this numbering the first surviving
+tuple has ratio $v$. The other uses the marks $0,1,2,3$ and
+has ratio $f(u)$, with $f$ induced by the
+restriction of $\rho^{-1}\pi\rho(3\,4)$ to those marks. In fact
+$(3\,4)$ carries the list $(0,1,2,3)$ to the ordered positions
+surviving the deletion, and $\rho^{-1}\pi\rho$ carries these
+positions to the indices of the second factor. The resulting
+permutation fixes $4$. It is conjugate by $(3\,4)$ to
+$(3\,4)\rho^{-1}\pi\rho$, which fixes $3$. Thus one may use
+the cycle type of $(i\,\pi i)\pi$ with its fixed index $i$ removed.
+This is an even permutation of four points. Its image in
+$\sn_4/V_4$ is the identity if its square is the identity
+and is a three-cycle otherwise.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Permutation & Fixed & Identity & Three-cycle & Boundary\\
+\midrule
+$\pi_2$ & 3 & 2 & 0 & $-2K_1$\\
+$\pi_4$ & 1 & 0 & 4 & $-4K_3$\\
+$\pi_{23}$ & 0 & 3 & 2 & $-3K_1-2K_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, deleting in the three-cycle in the last row
+leaves two transpositions. Deleting in its two-cycle leaves
+a three-cycle. Hence
+\begin{equation}\label{pent:mix}
+       W_z=3 L_{\pi_2}z+L_{\pi_4}z-2 L_{\pi_{23}}z
+\end{equation}
+is a cycle. The two coefficient equations, with sum of
+coefficients fixed at two, uniquely give $(3,1,-2)$. This is
+uniqueness in the formal count, without any assumption of
+independence of $K_1,K_3$ for a given field. Projection sends
+$W_z$ to $(2z,-2z)$, so that $R(W_z)=4J([z])$.
+
+\subsection{The transposition cancels}
+
+For $C=(\infty,0,1,u,v)$ and its swap of $u,v$, choose affine
+lifts $a,b$ with $b=\bar a$. Put $x=\eps a$, $y=\eps(1-a)$.
+The last three arguments in \eqref{pent:five} are the norm-one
+units $x^{-1},y/x,y$ in order. The first two terms contribute
+$2\Lambda(a)$. Using \eqref{pent:b} on the last three gives
+\[
+ R(C,C\pi_2)=
+     2\big(b_{y(1)}+b_{x(1)^{-1}}-b_{(y/x)(1)}\big).
+\]
+Indeed, the residual symbols after subtracting these three
+distribution terms are
+$2([y]-[x]-[y/x]-[x^{-1}]+[y/x]-[y])=0$.
+The values $(1-v)/(1-u),u/v,u(1-v)/(v(1-u))$
+are individually functions of single ordered deletions.
+Upon summation each term therefore vanishes separately by
+Lemma~\ref{pent:balanced}. This proves \eqref{pent:formula}
+and completes the proof of Theorem~\ref{pent:main}.
+
+\section{An involution and the three-pair identity}\label{pent:pole}
+
+The preceding formulas hold in the full group. Here we retain
+only the highest degree in the presentation of \cite{norm}. Set
+\[
+ V=A(S_0)/(A_{\le3}+\dd_X D(S_1)),\;
+ \ell(t)=\eps(1-T+tT),\quad
+ \FF(x,y,c,d)=[\ell(x)\ell(y)\ell(c)\ell(d)]\in V,
+\]
+where $A_{\le3}$ is the span of labels of rational function
+degree at most three. Require nonzero entries with product
+different from one. The map from $\cH(E)$ to $V$ has kernel
+precisely the classes having a representative of degree at most
+three. For two unordered pairs $A=(a,c)$ and $B=(b,d)$ put
+\[
+                 \Edge(A,B)=\FF(a,c,1/b,1/d).
+\]
+This notation requires $ac\ne bd$. The function $\FF$ is
+symmetric and changes sign under simultaneous inversion.
+Consequently $\Edge$ is alternating in the pairs. It is zero
+if either pair has product one, if there is an entry $1$ or
+$-1$, or if the two pairs have a common entry. These follow
+from $\ell(t^{-1})=\ell(t)^{-1}$ and the degree bound.
+
+Consider $(\infty,0,1,u,v)$ and $(\infty,0,1,U,W)$
+with all five paired faces good. Use the three pairs
+\begin{equation}\label{pent:pairs}
+ A=\left(\frac Uu,\frac{1-W}{1-v}\right),\quad
+ B=\left(\frac{1-U}{1-u},\frac Wv\right),\quad
+ C=(1,e),\qquad e=\frac{U-W}{u-v}.
+\end{equation}
+All entries are nonzero and the three products are pairwise
+different. To check the latter assertion set $q=v(1-u)/(u(1-v))$
+and $q'=W(1-U)/(U(1-W))$. Then the ratios of the products of
+$B,C$ to that of $A$ are $q'/q,(1-q')/(1-q)$, respectively.
+
+\begin{prop}\label{pent:three}
+For every $h\in E^\times$,
+\begin{equation}\label{pent:triangle}
+       \Edge(A,B)=
+       \Edge(hA,hB)-\Edge(hA,hC)+\Edge(hB,hC).
+\end{equation}
+The three pairs $A,B,C$ are interchanged internally by a
+single projectivity whose square is the identity. If $E$ is algebraically
+closed one can in particular take $h^2 e=1$, in which case
+$\Edge(A,B)=\Edge(hA,hB)$. Taking $h^2 ac=1$ gives
+$\Edge(A,B)=\Edge(hB,hC)$.
+\end{prop}
+
+\begin{proof}
+Use common denominator $D=1-T+hT$, and numerators
+$P=u(1-T)+hUT$ and $Q=v(1-T)+hWT$.
+For the arguments $P/D,Q/D,Q/P,(D-P)/(D-Q)$ every
+numerator, denominator and difference is affine. All their
+labels have degree at most two. The remaining argument is
+\[
+        q_T=\frac{Q(D-P)}{P(D-Q)},\qquad
+        1-q_T=\frac{D(P-Q)}{P(D-Q)} .
+\]
+For a pair $I=(i,j)$ write $p(I)=\ell(i)\ell(j)$.
+By taking the ratios of the two residual values on each
+affine factor we obtain
+\[
+      \eps q_T=\frac{p(hB)}{p(hA)},\qquad
+      \eps(1-q_T)=\frac{p(hC)}{p(hA)} .
+\]
+As $q_T$ occurs with sign minus, the pentad image in $V$ is
+the negative of the right side of \eqref{pent:triangle}.
+At $h=1$ the edges involving $C$ vanish. The independence
+in \eqref{pent:R} proves the identity.
+
+Write
+\[
+  p=bd-ac,\qquad q_0=ac(b+d)-bd(a+c),\qquad r=b+d-a-c.
+\]
+The graph $rzw-p(z+w)=q_0$ gives the transformation
+$z\mapsto (pz+q_0)/(rz-p)$ with
+$p^2+q_0r=(a-b)(a-d)(c-b)(c-d)\ne0$.
+Indeed $a=b$ or $c=d$ would contradict a moving coordinate,
+and $a=d$ or $c=b$ would contradict goodness of its ratio
+or complementary ratio. The graph contains $(a,c)$ and $(b,d)$.
+The identities
+\[
+        (a-b)u=1-b,\qquad(d-c)v=1-c,\qquad
+                   (u-v)e=au-dv
+\]
+give $(r-p)e=p+q_0$ by clearing the first two denominators.
+Thus it contains $(1,e)$ as well. Since $p\ne0$, its matrix
+is nonscalar except possibly in characteristic two when
+$r=q_0=0$. In that case the projectivity is the identity.
+This exceptional case occurs only if $a=c,b=d,e=1$.
+The scaling consequences follow by deleting the terms
+involving a pair of product one.
+\end{proof}
+
+\section{What two-term changes can prove}
+
+Use coordinates $(x,y,c,d)$ for the argument of $\FF$,
+so in this section $A=(x,c)$, $B=(1/y,1/d)$.
+For independent coordinates one recovers
+\[
+  u=\frac{y-1}{xy-1},\qquad U=xu,\qquad
+  W=\frac{c-1}{cd-1},\qquad v=dW .
+\]
+Put
+\[
+  D_0=(y-1)(cd-1),\qquad N_0=(c-1)(xy-1),\qquad
+  e=\frac{xD_0-N_0}{D_0-dN_0}.
+\]
+The following transformations negate $\FF$ by the two
+transpositions of the projective frame in \cite[\S7]{norm}:
+\begin{align}
+  T(x,y,c,d)&=(x^{-1},xy,cd,d^{-1}),\label{pent:T}\\
+  S(x,y,c,d)&=(x^{-1},xy,e/x,xd).\label{pent:S}
+\end{align}
+For clarity, these are respectively the swaps of positions
+$0,1$ and $2,3$. Both maps are birational, since they are
+a change of normalization followed by the same reconstruction.
+We take simultaneous inversion with sign minus and arbitrary
+coordinate permutations with sign plus.
+
+\begin{prop}\label{pent:cube}
+On algebraically independent coordinates, the single-coordinate
+changes
+\[
+ x\mapsto -x,\qquad x\mapsto (xy)^{-1},\qquad
+ x\mapsto xy/c,\qquad x\mapsto xy^3
+\]
+preserve $\FF$, with the other entries fixed.
+The same calculations hold when every intermediate use of a
+frame or of \eqref{pent:triangle} has good input.
+\end{prop}
+\begin{proof}
+Set $h=-1$ in \eqref{pent:triangle}. The pair $hC$ has a constant
+factor $\ell(-1)$ and its edges vanish. Thus simultaneous
+negation of all four entries preserves $\FF$.
+Compare the $T$-images of $(x,y,c,d)$ and $(-x,y,c,-d)$.
+They differ by this simultaneous negation, so any two signs may
+be changed. The $T$-images before and after negating just $x$
+differ by two signs, which proves the first assertion.
+
+Starting at $(x,y,c,d)$, apply $T$, swap the first two entries
+and apply $T$ again. The result is $((xy)^{-1},y,c,d)$.
+Using this reflection first with $y$ and then with $c$ multiplies
+$x$ by $y/c$. Now replace $c$ by $(cy)^{-1}$, multiply the new
+first entry by $y/(cy)^{-1}$ and restore $c$. The net multiplier
+is $y^3$. All these steps are birational, so intermediate generic
+tuples are again generic.
+\end{proof}
+
+\begin{prop}\label{pent:limit}
+Start with four independent indeterminates over $\QQ$, or over
+$\F_2$, and use the signed transformations
+\eqref{pent:T}, \eqref{pent:S}, simultaneous inversion, all
+permutations and any coordinate sign changes with sign plus.
+No word with total sign minus returns to the starting tuple.
+No word reaches a tuple having a constant entry, a reciprocal
+pair or two equal pairs.
+\end{prop}
+\begin{proof}
+For the sign assertion work in the localization of the integral
+polynomial ring at the kernel of evaluation in $\F_4$ at
+$(\omega,\omega,\omega,\omega)$, where $\omega$ is a primitive
+third root of unity. Over $\F_2$ use the same evaluation on
+the polynomial ring in that characteristic. At a diagonal
+residue $z=\omega$ or $\omega^{-1}$ we have
+$D_0=N_0=(z-1)(z^2-1)\ne0$ and $D_0-zN_0\ne0$.
+Hence $e=-1=1$ there. Both $T$ and $S$ take this residue to
+the diagonal residue $z^{-1}=z^2$. Simultaneous inversion does
+likewise. Permutation and coordinate sign changes preserve it.
+All denominators stay units in this localization by induction.
+The endpoint of a word therefore records its sign. The last
+assertion follows separately from birationality, which preserves
+algebraic independence. In particular a diagonal \emph{residue}
+does not imply a repeated entry in the function field.
+\end{proof}
+
+Equivalently, on this generic orbit the free space on the tuples
+modulo the indicated signed two-term identifications has
+dimension one. Assigning to each tuple the sign of a path from
+the initial point is a well-defined nonzero functional.
+This conclusion is specific to the indicated moves. The
+three-term right side of \eqref{pent:triangle}, specializations
+where the entries are dependent, and the full boundary group
+are outside its scope.
+
+\section{Exact tests and the scope of the reduction}
+
+\subsection{Deletion and orientation}
+
+The accompanying \mcode{matchings.py} checks the count in
+\S\ref{pent:match} on all $120$ permutations and all five
+positions. As a separate consistency check, use all $120^2$
+ordered pairs of injections from four positions into five.
+Of these $2880$ omit the same mark. On the others put the first
+list in the order $(0,1,2,4)$ by a common reordering and a
+renaming of the input, with the second list omitting $4$.
+Record the product of the signs of those two operations and
+the action of the second list on the three partitions into
+two pairs. The counts for identity, transposition and three-cycle
+on the partitions are respectively $1920,5760,3840$.
+The script checks the sign under generators of both permutation
+groups and invariance under the Klein group on either list
+separately. The matrix of formal odd boundaries has rank two.
+Adjoining the first projection raises it to three. Using all
+conjugacy classes gives rank three on the three types of moving
+faces and rank four on adding the difference of the projections.
+
+\subsection{The common pole}
+
+For the finite computations take $E$ algebraically closed
+containing the field $\F_q$ and allow entries of $\FF$ in
+$\F_q^\times$. List all admissible multisets of four entries
+of product different from one, removing constant factors
+and reciprocal pairs. Use one site per simultaneous inverse
+pair, with opposite signs for its two members. This includes
+sites that no good pentad over $\F_q$ produces in affine
+coordinates. For all good normalized pairs of pentads form
+the frame rows from \eqref{pent:T} and \eqref{pent:S}, and
+the pole rows from \eqref{pent:triangle} with
+$h\in\F_q^\times$. Let $r_T,r_H,r_U$ be the individual
+and combined ranks. For $r_+$ include also the rows setting
+a site of two equal pairs to zero. This last rule follows
+from \eqref{pent:b} applied to a product of two affine labels.
+The class $b_x$ is represented in degree at most two by using
+$\ell(x)$ in that formula, forcing the square of the product
+to vanish in $V$.
+
+\begin{center}
+\small
+\begin{tabular}{r rrr rrrr}
+\toprule
+$q$ & Sites & Affine sites & Pole tests & $r_T$ & $r_H$ & $r_U$ & $r_+$\\
+\midrule
+4 & 1 & 1 & 6 & 0 & 0 & 0 & 1\\
+5 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+7 & 7 & 4 & 480 & 3 & 4 & 5 & 6\\
+8 & 27 & 21 & 1890 & 18 & 25 & 25 & 27\\
+11 & 84 & 79 & 25920 & 79 & 84 & 84 & 84\\
+13 & 202 & 193 & 84480 & 193 & 202 & 202 & 202\\
+16 & 768 & 756 & 330330 & 755 & 768 & 768 & 768\\
+17 & 771 & 758 & 483840 & 758 & 771 & 771 & 771\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The missing row at seven}
+The extra equation $\FF(2,2,2,3)=0$ completes the seven-site
+system. It is a single pole relation over $\F_{49}$.
+Write $i^2=-1$ over $\F_7$. Take
+\[
+  (u,v,U,W)=(2+3i,\,4+5i,\,6+3i,\,4+i),\qquad h=i.
+\]
+Substitution gives the four entries of $\Edge(A,B)$
+as $(-2i,2i,-2i,3i)$ up to reordering. The scaled entries
+for $\Edge(hA,hB)$ are $(2,2,2,3)$. The other two edges
+have the reciprocal pair $(-i,i)$.
+Since $(-2i)(3i)=6=-1$ and $(2i)(3i)=1$ in this field,
+the unscaled edge also has a reciprocal pair. This proves
+the extra equation. In particular every site in the table
+has zero image in $V$.
+
+\head{Verification}
+The matrix computations are over $\QQ$. The script selects
+independent input rows by integer elimination, using division
+by common integer factors. Larger independent matrices are
+reduced by recording one rank per nonzero pivot before
+submitting the residual problem to \cite{re2}. The checks
+include all four orientation ranks, the ranks in the table
+when positive, the extra row and its effect on the combined
+rank at seven. All 31 certificates are checked again by the
+Python verifier. A changed sign must cause rejection.
+
+\subsection{The remaining question}
+
+By Theorem~\ref{pent:main}, vanishing in degree four and weight
+two over $E$ is equivalent to the vanishing in $\cH(E)$ of
+\[
+    \sum_C n_C \big(R(C,C\pi_4)-2R(C,C\pi_{23})\big)
+\]
+for every alternating balanced sum on the indicated open.
+Here balanced means the ordered deletions vanish separately.
+Conversely such a sum projects to a cycle and is its signed
+average. The formula requires cancellation in the full group.
+Even a proof of degree reduction for all quartics would leave
+the lower-degree problem. The higher weights require additional
+arguments.
+
+The accompanying Lean project contains 83 named results on
+the coefficient and projection arguments, ordered deletion,
+the three matchings, the transposition, common denominators,
+the projective involution, the residue calculation and the
+shear identities. The spectral sequences, the comparison
+\eqref{pent:compare} and the passage from geometric configurations
+to those linear hypotheses are mathematical arguments on paper.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{comp}
+HMarcusWH, \emph{What would a universal correction prove?},
+20 December 2026,
+\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/campaign6/Comparison.md}{project note on the configuration complex}.
+\bibitem{norm}
+\emph{Norm-one symbols in weight two and a reduction to degree four},
+companion manuscript, 30 December 2026, included in the replay
+archive.
+\bibitem{mm}
+B. Mirzaii and F. Y. Mokari, \emph{Bloch--Wigner theorem over rings
+with many units II},
+\href{https://arxiv.org/abs/1108.5452}{arXiv:1108.5452}.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}
+\end{document}

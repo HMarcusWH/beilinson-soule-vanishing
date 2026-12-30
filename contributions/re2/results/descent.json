@@ -1,0 +1,125 @@
+[
+  {
+    "model": "cube",
+    "stages": [
+      {
+        "variables": 5,
+        "old": 32,
+        "six_lists": 32,
+        "new": 160,
+        "abs_norm": 160,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 4,
+        "old": 160,
+        "six_lists": 160,
+        "new": 640,
+        "abs_norm": 640,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 3,
+        "old": 640,
+        "six_lists": 640,
+        "new": 1920,
+        "abs_norm": 1920,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 2,
+        "old": 1920,
+        "six_lists": 1920,
+        "new": 3840,
+        "abs_norm": 3840,
+        "new_boundary": 0,
+        "comparison": true
+      }
+    ]
+  },
+  {
+    "model": "torus",
+    "stages": [
+      {
+        "variables": 5,
+        "old": 1944,
+        "six_lists": 1944,
+        "new": 9720,
+        "abs_norm": 9720,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 4,
+        "old": 9720,
+        "six_lists": 9720,
+        "new": 38880,
+        "abs_norm": 38880,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 3,
+        "old": 38880,
+        "six_lists": 38880,
+        "new": 116640,
+        "abs_norm": 116640,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 2,
+        "old": 116640,
+        "six_lists": 116640,
+        "new": 233280,
+        "abs_norm": 233280,
+        "new_boundary": 0,
+        "comparison": true
+      }
+    ]
+  },
+  {
+    "model": "cut",
+    "stages": [
+      {
+        "variables": 5,
+        "old": 3886,
+        "six_lists": 3886,
+        "new": 19430,
+        "abs_norm": 19430,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 4,
+        "old": 19430,
+        "six_lists": 19430,
+        "new": 77720,
+        "abs_norm": 77720,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 3,
+        "old": 77720,
+        "six_lists": 77720,
+        "new": 233160,
+        "abs_norm": 233160,
+        "new_boundary": 0,
+        "comparison": true
+      },
+      {
+        "variables": 2,
+        "old": 233160,
+        "six_lists": 233160,
+        "new": 466320,
+        "abs_norm": 466320,
+        "new_boundary": 0,
+        "comparison": true
+      }
+    ]
+  }
+]

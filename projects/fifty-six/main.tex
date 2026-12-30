@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Compressing relations in projective configuration complexes}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\mon}{\operatorname{mon}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={Fifty-six relations suffice}}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\ch}{\mathsf Z}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\act}[1]{\overline{#1}}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}Fifty-six relations suffice\par}
+\medskip
+\noindent{\large Compressing an exact lift in a projective configuration complex\par}
+\begin{abstract}
+Consider the problem of correcting a flow of triangles by adjoining relations among a prescribed list of projectivities. For a configuration of 192 pentads an invariant gives a lower bound of 56 new relations. A stronger bound of 57 holds if the projected operators admit a specified common left factor. We attain 56 without that restriction, keeping every generator and every old relation. The construction uses the two eigenspaces of each of nine involutions to absorb an additional relation. A finite identity in a group ring certifies the required simultaneous change of columns. We also give an obstruction at row width three with pairwise distinct generators. All numerical claims concern specified finite data. The question for arbitrary projective cycles remains open.
+\end{abstract}
+
+\section{The optimization problem}
+\label{sec:problem}
+Let $G=\PGL_2(\QQ)$ and put $\cc_j=\bigwedge^j\QQ[\PP^1(\QQ)]$. We index by the number of entries. The differential $d$ deletes one entry at a time with signs starting at $+$. Write $\ch_j=\ker(d\vert_{\cc_j})$. Left multiplication by a point in the exterior algebra defines $p_u$. It satisfies $dp_u+p_ud=1$. The action of $G$ commutes with $d$.
+
+Take a finite list $g_1,\dots,g_m$ in $G$. On lists of chains put
+\[
+  \Delta F=\sum_i(g_i-1)F_i.
+\]
+Let $S$ be the free group on these slots. We write $\act{w}$ for the value in $G$ of $w\in S$. In the free right $\QQ[G]$-module on $m$ basis elements define the Fox column by
+\begin{equation}\label{eq:fox}
+ \D(s_i)=e_i,\qquad
+ \D(uv)=\D(u)\act v+\D(v),\qquad
+ \D(s_i^{-1})=-e_i g_i^{-1}.
+\end{equation}
+This convention gives $\Delta\D(w)=\act w-1$. Products are ordinary matrix products with the rightmost factor acting first. In the input files a signed list gives letters in order of application, hence its word is obtained by reading the list backwards. A negative letter signifies an inverse. Slots in signed lists start at one. Array positions, including indices of new columns, start at zero.
+
+For a list $R$ of words evaluating to the identity, let $D$ be the matrix of columns $\D(r)$, $r\in R$. Its entries act on chains by the left action. Our data are
+\begin{equation}\label{eq:input}
+ C\in\cc_5,\qquad F\in\cc_4^m,\qquad T\in\cc_3^R,
+ \qquad dC=\Delta F,\quad DT=dF .
+\end{equation}
+Append true relation words to $R$ and extend $T$ by zeros, writing $D^+,T^+$ for the result. We ask for the smallest number of appended words for which a rational chain vector $Q$ satisfies
+\begin{equation}\label{eq:q}
+ dQ=dT^+,\qquad D^+Q=0.
+\end{equation}
+Equivalently, $V=T^+-Q$ has closed entries and $D^+V=dF$. We charge one per appended word regardless of length. Counting individual letters gives a very different cost.
+
+\begin{thm}\label{thm:main}
+For the offset-zero input of the higher-incidence replay \cite{fixture}, with its 480 generator slots and 422 initial relation words, the minimum is 56. This remains the minimum if new generators with zero target rows are permitted and the original block is retained.
+\end{thm}
+
+The exact input is specified in Section~\ref{sec:input}. The lower bound is the one in \cite{fixture}. The new part of the proof is an unrestricted upper bound. Only nine of the 56 short columns of that replay have to change. In particular the 57-column solution from which we start is much cheaper if word length matters.
+
+\begin{prop}\label{prop:scope}
+For any input \eqref{eq:input}, success implies that $C$ bounds after taking coinvariants by the group generated by the slots. Conversely, if $C$ bounds there, a finite extension succeeds.
+\end{prop}
+\begin{proof}
+Given $V$, choose $U=p_u V$ entrywise, so $dU=V$. Then $B=p_v(F-D^+U)$ satisfies $dB=F-D^+U$, hence
+\[
+ C=d\,p_w(C-\Delta B)+\Delta B.
+\]
+Conversely write $C=dL+\Delta B$. This form follows by expanding every difference $ab-1=(a-1)b+(b-1)$ and using the inverse rule. Then $F-dB$ lies in $\ker\Delta$. Lift each oriented quadruple to its alternating sum over the 24 orders divided by 24. This is an equivariant section of the exterior quotient. In each slot draw an arc from an ordered quadruple to its translate, reversing arcs of negative weight. The resulting finite rational circulation splits into directed circuits by repeatedly subtracting the minimum weight along a circuit. Each step deletes at least one arc. A returning word fixes an ordered quadruple, hence fixes three distinct points and is a relation. Formula \eqref{eq:fox} assigns the arc coefficients with their signs to the appropriate slots. Project back to obtain $F-dB=D'U$ for the circuit columns. Append these columns and use $dU$ on them and zero on all previous columns.
+\end{proof}
+Thus a universal extension argument that assumes a filling would assume its own conclusion. The construction below starts from a verified relation solution on one input. It optimizes that solution and does not establish a general filling theorem.
+
+\section{A lower bound that survives enlargement}
+\label{sec:val}
+For a finite set of primes $E$, let $\nu(t)=(v_p(t))_{p\in E}$ on $\QQ^\times$. For distinct projective points $t=(t_0,t_1,t_2,t_3)$, write $[ij]$ for the determinant of their chosen homogeneous lifts and set
+\[
+ x=\frac{[02][13]}{[03][12]},\qquad b(t)=\nu(x)\wedge\nu(1-x).
+\]
+Since $\nu(-1)=0$, unordered pairs have well-defined determinant valuations $u_{ij}=\nu([ij])$ for each choice of lifts. The two-by-two determinant identity gives
+\begin{equation}\label{eq:b}
+ b=(u_{02}+u_{13}-u_{03}-u_{12})
+ \wedge(u_{01}+u_{23}-u_{03}-u_{12}).
+\end{equation}
+The three adjacent swaps negate this expression. Adding $a_i+a_j+c$ to each $u_{ij}$ leaves it unchanged. It therefore defines an invariant on $\cc_4$. Also $b\,d=0$ on $\cc_5$. To see this, expand \eqref{eq:b}. Terms with opposite edges do not occur. A wedge of adjacent edges involves just three vertices, and its coefficient occurs twice in the boundary with opposite signs. Equivalently one can check the coefficient of $u_{01}\wedge u_{02}$ on $01234$ and use alternation. These are polynomial identities in ten independent edge values.
+
+For $z\in\ch_3$ let $\beta(z)=b(p_u z)$. Any two primitives differ by a closed four-chain, hence by a boundary in the raw complex. This proves independence of $u$, invariance under $G$, and $\beta(dF_i)=b(F_i)$. Augmenting a group-ring coefficient means summing its rational coefficients. For any chosen rows let $A$ be the augmentation of the old matrix on these rows and $B$ the matrix with rows $b(F_i)$ in prime-pair coordinates. Invariance sends $D^+V=dF$ to a scalar system, so every extension by $k$ columns satisfies
+\begin{equation}\label{eq:bound}
+ k\ge\rank[\,A\mid B\,]-\rank A.
+\end{equation}
+There is no bound on the allowed support of a solution in this argument.
+
+\subsection{The input and the calculation}\label{sec:input}
+Read the oriented pentads of \mcode{pentads.csv} in file order. Delete positions from first to last. Group the resulting four-tuples by the unordered cross-ratio orbit, retaining order of first appearance. Each group consists of two occurrences $(u,m)$ and $(v,n)$, with the boundary signs included. For group $i$ starting at zero take $F_i=-m[u]$. In lexicographic order of index permutations of $v$, list the nonidentity projectivities carrying $u$ to a permutation of $v$ of sign $-m/n$. Keep the entry of index $i$ modulo the list length, starting at zero. This gives the first identity in \eqref{eq:input}.
+
+For $dF$ perform the circulation construction of Proposition~\ref{prop:scope} on ordered triples with the six-term alternating section. We use the circuit choices of \cite{fixture}. All 422 words and their triangle coefficients are the first 422 entries of \mcode{R} and \mcode{T} in \mcode{stress.json}. These arrays fix the input even without the extraction algorithm. The script \mcode{compare\_input.py} independently compares the arrays with the original extraction from 11,520 arcs in 4,836 circuits. The stand-alone checker reconstructs the face pairs and verifies both equalities in \eqref{eq:input} without using the later part of the arrays.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity on the original instance & Value\\
+\midrule
+Pentads, paired faces, initial words & $192,\ 480,\ 422$\\
+Rows with four distinct nonzero column--translate entries & $96$\\
+Primes used for valuations & $p\le 503$\\
+$\rank A$ on those rows & $36$\\
+$\rank B$ and $\rank[\,A\mid B\,]$ & $92,\ 92$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below the computational parts of the proof are supplied as finite exact checks. The routine \mcode{matrix\_data} in \mcode{check56.py} computes the three ranks by rational elimination. In each row it removes the least remaining coordinate using a unit pivot there or records a new pivot. Each removal strictly increases the least coordinate until the row vanishes or contributes a pivot. Equation \eqref{eq:bound} gives $k\ge 56$. Adjoining zero-target generator rows cannot invalidate the restriction to the original rows.
+
+\subsection{The restriction on the earlier optimum}
+We recall why a value of 57 was obtained in \cite[\S6]{fixture}. There is a row sum $\pi$ for which $\pi\,dF=(P-N)dF_*$ and $P^{-1}N$ is nontrivial unipotent in $G$. Then $P-N$ is injective on finite triangle chains. Indeed a nonzero invariant finite support would give a periodic unordered triple. Some positive power would fix all its points and thus be the identity, which contradicts the unipotent power formula in characteristic zero.
+
+If every column $A_j$ satisfies $\pi A_j=(P-N)M_j$ with $M_j\in\QQ[G]$, one may cancel $P-N$ before applying $\beta$. The resulting extra row has entries $\varepsilon(M_j)$ and target $b(F_*)$, where $\varepsilon$ denotes augmentation. In the supplied replay this leaves the rank of the old scalar matrix at 36 and raises the joint rank to 93. This excludes every solution on 56 new columns with that factorization. The original 56 short additions have zero projection. The construction below replaces nine of them by words in the same generators. The verified upper bound together with the projected obstruction implies that at least one of the new projections fails the factorization.
+
+\section{Absorbing a relation with involutions}
+\label{sec:merge}
+The following lemma applies to any group, any left rational module of chains with equivariant differential, and any finite list of generators. In this section lower-case symbols in group-ring formulas denote group elements, or words with the indicated values. A word spelling is needed when forming a Fox derivative.
+
+\begin{lemma}\label{lem:compress}
+Suppose part of a closed-coefficient solution consists of
+\[
+  \sum_{j\in J}\D(B_j)V_j+\D(r)W .
+\]
+Here $B_j,r$ are relation words. Suppose the chosen words $K_j,h_j$ have values denoted by the same symbols, with
+\[
+ K_j^2=1,\quad \D(B_j)K_j=\D(B_j),\quad K_j V_j=V_j,
+ \qquad k_j=h_j^{-1}K_j h_j.
+\]
+Assume we have a finite identity with rational $c_\alpha$, relation words $r_\alpha$, and positive words $v_\alpha$ in the $k_j$ of the form
+\begin{equation}\label{eq:identity}
+  \D(r)=\sum_\alpha c_\alpha\D(r_\alpha)(\act{v_\alpha}-1).
+\end{equation}
+Then one can replace this part by $|J|$ relation words in the same generators with closed coefficients. All other columns and coefficients may be kept.
+\end{lemma}
+
+\begin{proof}
+For each occurrence of $k_j$ in $v_\alpha$ write $p$ for the prefix strictly before it, in ordinary product order. The prefix telescope gives
+\[
+ \act{v_\alpha}-1=-\sum_{j}\sum_{p\ \mathrm{at}\ j}\act p(1-k_j).
+\]
+Thus $\D(r)=\sum_j d_j(1-k_j)$ with
+\[
+ d_j=-\sum_\alpha c_\alpha
+          \sum_{p\ \mathrm{at}\ j\ \mathrm{in}\ v_\alpha}\D(r_\alpha)\act p.
+\]
+Choose $n>0$ clearing all denominators and form genuine words
+\[
+ \Gamma_j=\prod_{\alpha}\ \prod_{p\ \mathrm{at}\ j\ \mathrm{in}\ v_\alpha}
+      p^{-1}r_\alpha^{-n c_\alpha}p,\qquad P_j=h_j\Gamma_jh_j^{-1}.
+\]
+Each factor evaluates to the identity. By \eqref{eq:fox}, the column of a conjugate $p^{-1}sp$ of a relation $s$ is $\D(s)\act p$, and columns of products of relations add. Hence $\D(\Gamma_j)=nd_j$.
+
+Replace $B_j$ by the single word
+\begin{equation}\label{eq:newword}
+ B'_j=B_j^{2n}P_jK_j^{-1}P_j^{-1}K_j.
+\end{equation}
+This is a relation with
+\[
+ \D(B'_j)=2n\D(B_j)+nd_jh_j^{-1}(1-K_j).
+\]
+The two summands act on complementary eigenspaces. Use the closed coefficient
+\begin{equation}\label{eq:newcoeff}
+ V'_j=\frac{1}{2n}\big(V_j+(1-K_j)h_jW\big).
+\end{equation}
+Because $(1-K_j)^2=2(1-K_j)$, multiplying gives
+\[
+ \D(B'_j)V'_j=\D(B_j)V_j+d_j(1-k_j)W.
+\]
+Sum over $j$ and apply \eqref{eq:identity}. All products are finite.
+\end{proof}
+
+\begin{remark}
+One can always replace a closed $V_j$ by $(1+K_j)V_j/2$ if $\D(B_j)K_j=\D(B_j)$. The example already has the fixedness required in the lemma. If $B_j$ is a square of a word representing an involution $K_j$, its column has right factor $1+K_j$, as required.
+\end{remark}
+
+\subsection{The precise algebraic obstruction}
+Let $H$ be the group generated by the slots, $L=\langle k_j:j\in J\rangle$, and
+\[
+  Z=\ker\big(\QQ[H]^m\xrightarrow{\Delta}\QQ[H]\big).
+\]
+Condition \eqref{eq:identity} is equivalent to the class of $\D(r)$ vanishing in the right coinvariants $Z_L$. Indeed $Z$ is the cycle space of the graph with arrows $x\to g_i x$ for $x\in H$. Every finite rational circulation is a finite linear combination of words returning to the starting vertex. Paths from the identity to that vertex and back make these into based loops without changing the chain. Consequently the derivatives of relation words span $Z$ over $\QQ$. By the definition of coinvariants the required kernel is spanned by $z(\ell-1)$ for $z\in Z$ and $\ell\in L$. Each $\ell$ admits a positive spelling in the involutions. This proves both implications.
+
+There is also a homological sufficient condition. If $L=H$ and $H_2(H,\QQ)=0$, then every relation with zero exponent vector satisfies \eqref{eq:identity}. In fact the two short exact sequences obtained from
+\[
+ 0\longrightarrow Z\longrightarrow\QQ[H]^m
+ \xrightarrow{\Delta}\QQ[H]\xrightarrow{\varepsilon}\QQ\longrightarrow 0
+\]
+give an exact sequence
+\[
+ 0\longrightarrow H_2(H,\QQ)\longrightarrow Z_H
+  \longrightarrow \QQ^m\longrightarrow H_1(H,\QQ)\longrightarrow0.
+\]
+Here the two middle free modules of the first display have no higher group homology. The map to $\QQ^m$ is augmentation of the entries. A zero exponent vector is therefore sufficient under the stated hypotheses. We will verify \eqref{eq:identity} directly, without imposing either of those hypotheses on our group.
+
+\section{An exact certificate on the 480 slots}\label{sec:proof}
+\subsection{The initial solution}
+Use the 57 added words and the correction in \mcode{solution.json} from \cite{fixture}. The checker evaluates each of the 479 words as a product of rational projectivities and calculates its Fox column. Subtract the correction from $T$ padded by 57 zeros. The resulting coefficients are closed and give $dF$ on all 480 slots. The 57 additions comprise six words of length two, fifty of length four, and the final chronological list
+\[
+  (-380,-261,133,17,-133,-17,380,261).
+\]
+For the last list, move its first three letters to the end and call the resulting word $r$. If $a$ is the product in application order of those first three letters, then $\D(r)a$ is the old column. Indeed the old word is $ba$ and the new one $ab$, with $ba$ evaluating to $1$, so $ab=a(ba)a^{-1}$ as words. We use $W=a V_{\mathrm{last}}$.
+
+Among the first 56 additions choose, in order, the positions
+\begin{equation}\label{eq:J}
+  11,\ 12,\ 3,\ 4,\ 13,\ 52,\ 42,\ 47,\ 53 .
+\end{equation}
+Each selected chronological list is $(a,-b,a,-b)$ with $a,b$ positive. The corresponding ordinary word is $B_j=K_j^2$ with $K_j=s_b^{-1}s_a$, where $s_i$ denotes slot $i$. These have involutive half-word values. The checks include $\D(B_j)K_j=\D(B_j)$ and $K_j V_j=V_j$ for each of the nine positions.
+
+\subsection{Verifying the identity}
+There are two finite tables of word constructions in \mcode{programs.json}. Each entry names a letter, a product of earlier entries, an inverse, or a nonnegative integral power. The first table uses the 480 original letters. Its nine outputs $h_j$ give $k_j=h_j^{-1}K_jh_j$. The second table uses the nine $k_j$ as its letters. Its outputs are values of 390 named symbols. We now specify the check that permits these symbols to be used in a proof about the original slots.
+
+Let $E'$ be the new alphabet of symbols. A symbol of type \mcode{s} is assigned a single original letter. Other symbols are assigned the words supplied by the second table, with each $k_j$ expanded in the original letters. Denote the substitution by $\sigma$. Independently, every symbol, including those of type \mcode{s}, has a spelling in the second table. For each symbol both choices have identical group value. Apart from original letters these values are
+\[
+  \begin{pmatrix}1&t\\0&1\end{pmatrix},\qquad
+  \begin{pmatrix}1&0\\t&1\end{pmatrix},\qquad
+  \begin{pmatrix}-1&0\\0&1\end{pmatrix},\qquad
+  \begin{pmatrix}4&0\\0&1\end{pmatrix}.
+\]
+The check uses integer projective representatives with coprime entries and first nonzero entry positive. For large powers of a matrix $A$ the code requires $(\Tr A)^2=4\det A$ and $\Tr A\ne0$, then uses
+\[
+ A^e\sim (1-e)(\Tr A)I+2e A.
+\]
+This follows by writing $2A/\Tr A=I+N$ with $N^2=0$. All remaining powers use repeated squaring.
+
+In the free module on $E'$ first compute the Fox columns $\D'$ with respect to the symbol values. All words in \mcode{changes.json} are in ordinary product order. The target $r'$ uses only symbols of type \mcode{s} and spells precisely $r$ under $\sigma$. For each indicated cycle $u_\alpha$, shift $v_\alpha$ and coefficient $c_\alpha$ the checker adds
+\[
+ (n c_\alpha)\big(\D'(u_\alpha)\act{v_\alpha}
+             -\D'(u_\alpha)\big)
+\]
+to a sparse integer table indexed by a symbol and a normalized projectivity. It checks every cycle has value $1$, and that the table after subtraction of $n\D'(r')$ is identically zero. This equality is tested before any action on triangles or augmentation.
+
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Part of the certificate & Count & Part of the certificate & Count\\
+\midrule
+Old-slot program entries & 412 & Involution program entries & 1,024\\
+Symbols & 390 & Cycle words & 2,880\\
+Shifts & 4,337 & Weighted differences & 8,505\\
+Common denominator $n$ & 19,140 & Changed words & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Define a right-linear map on basis vectors by $e_i\mapsto\D(\sigma(i))$. By induction using \eqref{eq:fox}, this sends $\D'(w)$ to $\D(\sigma(w))$ for every word. Applying it to the checked identity and dividing by $n$ gives \eqref{eq:identity}. For the shifts we use the second spelling even for symbols of type \mcode{s}. Only their group values occur on the right, so this is legitimate. Inverses can be spelled by reversing the order of involutions. In the cycles we use the actual inverse of each substituted word for a negative letter. This distinction is essential for their Fox columns.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:compress} applied at \eqref{eq:J} removes the rotated last word while retaining every original column and the other 47 new columns. Thus there are $422+56=478$ relation words in the result. The checker recomputes \eqref{eq:newcoeff} exactly, tests closedness, and compares $T^+-V'$ with \mcode{correction56.json}. The 478 boundary equations and 480 transport rows follow from these checks, the verified group-ring identity and the lemma. The lower bound in Section~\ref{sec:val} is attained.
+\end{proof}
+
+\subsection{Access to the words}
+The program \mcode{decode.py} produces any prescribed segment of the chronological spelling of \eqref{eq:newword}. For a block in the alphabet of the $k_j$, store its old-letter length, the number $a$ of occurrences of $k_j$ and the sum $b$ of the old-letter lengths of their strict prefixes. If the preceding text has length $p$ and the powered cycle has length $l$, this block contributes $a(l+2p)+2b$ letters to $\Gamma_j$. For $t$ repetitions of a block of length $L$, the new pair is
+\[
+  (ta,\ tb+aL\,t(t-1)/2).
+\]
+Thus one can locate a letter by a quadratic inequality and recursion in the finite program. The lengths of the nine changed words have between 2,504 and 3,625 decimal digits. The construction proves finiteness without requiring their expansion. The reader who needs an explicit short list can use the 57-word solution.
+
+\section{How to find a certificate}
+\label{sec:search}
+We record the search method because \eqref{eq:identity} is a practical test with no prescribed bound on the supporting words. Only the finite equality in Section~\ref{sec:proof} is needed for the theorem.
+
+\head{Finding spellings.}
+For a rational $a$ let $U(a)$ and $L(a)$ denote the upper and lower unipotent matrices. In the coordinate $1/(x-1151)$ the two paths with chronological spellings $(3,1,-10)$ and $(10,34)$ have a commutator that is a translation with parameter
+\[
+ t=\frac{82079712976790551}{542806307118778979054400}.
+\]
+Conjugating a translation by an affine map of slope $a/b$ multiplies its parameter by $a/b$. If $pa+qb=1$, powers of the two translations therefore give a translation with parameter $t/b$. The inverse slope handles $a$. The path search in \mcode{programs.py} selects seven slopes that supply the required denominators. An inversion obtained from the first slot converts these into a second family of unipotents.
+
+For the first six half-words of \eqref{eq:J} choose conjugations sending their values to maps $x\mapsto c+r/(x-c)$, with $c$ either $0$ or $1$. Two such maps with the same center multiply to a dilation. Commutators of dilations about distinct centers are translations. Two of these translations have relatively prime numerators after the chosen rescaling. Integer powers give $U(1)$ and the slope procedure gives the required upper translations. Conjugation supplies the lower ones. The last three involutions allow a determinant of negative square class represented by $-1$. Elementary row reduction now gives the prescribed spellings. The forward construction checks the arithmetic, and the independent checker compares every output with the required matrix.
+
+\head{Finding differences.}
+The role of $H_2$ in Section~\ref{sec:merge} suggests using central extensions. Calculations of $H_2$ for localized integer groups, in particular Hutchinson \cite[Theorem 6.12]{hut}, motivated the search. No classification of the subgroup generated by our slots is needed. In a quotient where relations commute with conjugating words, exchanging a relation with a translate costs a difference of the form on the right of \eqref{eq:identity}. Keeping track of these differences permits a symbolic calculation and an independent check.
+
+The generator \mcode{central.py} uses the reflection $\tau=\operatorname{diag}(-1,1)$, the unipotents and the products
+\[
+ W(t)=U(t)L(-1/t)U(t),\qquad H(t)=W(t)W(1)^{-1}.
+\]
+For example, the commutator $U(t/2)\tau U(-t/2)\tau^{-1}$ gives $U(t)$ in the projective group. The generator tracks the discrepancy between chosen lifts of $H(a)H(b)$ and $H(ab)$. Its reduction uses the primes $2,3,11,13,23,29,233$ and nineteen explicit pairs $(x,1-x)$. This produces the table \mcode{changes.json}. The verification does not require the reduction to terminate on other inputs or the selected central identities to generate all possible ones.
+
+\section{An independent obstruction in width three}
+\label{sec:small}
+A different question asks whether $DdT=0$ alone permits \eqref{eq:q} without adding columns. The obstruction of Section~\ref{sec:val} already occurs with few slots. We give explicit data and a splitting that keeps the generator values distinct.
+
+\begin{prop}
+There is an instance of \eqref{eq:input} with fifteen distinct nonidentity projectivities and eleven relation words in which each row has three nonzero column--translate entries. No correction exists for those words. One extra word suffices.
+\end{prop}
+\begin{proof}
+Begin with $X=(\infty,0,1,3,17,59)$ and $C=d[X]$. Use the digits $0,\ldots,5$ for the positions in $X$. For each of the five lists
+\[
+  0123,\quad 0134,\quad 0142,\quad 2314,\quad 2340
+\]
+take $F_i=(-1)^i[abcd]$ in the indicated order, starting at $i=0$. Let its generator interchange $a,b$ and $c,d$. Such a projectivity exists by the double transposition symmetry of the cross-ratio. It fixes $F_i$, so $\Delta F=0=dC$. Take the chronological relations
+\[
+ (1,2,3,-1,-2,-3),\quad (1,4,5,-1,-4,-5),
+ \quad (2,2),\ (3,3),\ (4,4),\ (5,5).
+\]
+Use $-[012]$ and $-[230]$ on the first two, then $(-1)^{i-1}[acd]$ on the square corresponding to $F_i$ for $1\le i\le4$. Direct multiplication and \eqref{eq:fox} verify $DT=dF$. The first row has zero augmentation, whereas the $(2,3)$ coordinate of $b(F_0)$ is $-1$ since $x=3$. This is impossible for a closed-coefficient solution. Appending $(1,1)$ suffices by putting $dF_i/2$ on the corresponding square for each generator and zero on both longer words.
+
+Each of the five rows has four occurrences. Select two in each row, as specified by the expanded words in \mcode{trivalent.json}. For the generator $g$ of row $i$ introduce $h=U(151+100i)$ and $b=hg$. In the selected occurrences replace $g$ by the ordinary product $h^{-1}b$, replacing an inverse by its inverse. The value of every word is unchanged. For each such split add the relation $g^{-1}h^{-1}b$, whose column is $e_b-e_hg-e_g$. If the selected part in row $g$ contributed $z$, substitution moves this part to rows $b,h$ as $z,-gz$. Putting $-z$ on the added relation restores row $g$ and zeros both new rows. This works also for closed coefficients since $d$ commutes with the action.
+
+The values of the fifteen generators are distinct, as direct comparison confirms. All fifteen rows now have three entries. Adding rows $g$ and $b$ after augmentation restores the original obstruction for the first $g$. The solution with the extra square passes through the same substitution, proving sufficiency. The data in \mcode{obstruction.json} and \mcode{trivalent.json} include the actual corrections and a raw identity $C=dL+\Delta B$ after that one extension. The splitting produces a presentation with additional slots. The claim that the original ordered circuits arise directly from the five given tetrahedra pertains to the five-slot example.
+\end{proof}
+
+\newpage
+\section{Verification and scope}
+\label{sec:verification}
+The companion folder contains the exact input, two word programs, all rational coefficients, a checker and negative controls. The main test can be run without regenerating the large words. From the directory containing the paper run
+\begin{quote}\small\ttfamily
+python -IB check56.py\\
+python -B controls.py\\
+python -IB decode.py
+\end{quote}
+The checker uses only the Python standard library. The controls change a conjugator, a spelling, a cycle, a rational coefficient and a triangle coefficient in separate tests. They also check a 93-column alternative with a short explicit filling. Independent rank and linear-system checks in the RE2 replay have fifteen certificates with altered-input tests. They do not check the group-ring equality. Its separate verification is in \mcode{verify\_changes}.
+
+For a separate reproducibility check, run \mcode{central.py} and then \mcode{programs.py}. With the archived certificate files present, the two generators compare their outputs byte for byte with those files. In the decoder, the options \mcode{--word 11 --start -16 --count 16} return the last sixteen letters of the twelfth new relation. The decoder tests include a complete comparison with two small substitutions for which the full words are available.
+
+The Lean project contains 29 named statements. \mcode{FaceValue} checks the polynomial formulas including the five-term identity. \mcode{FaceDescent} handles the descent of a functional under explicit exactness hypotheses. \mcode{PrefixWords} proves the prefix telescope and word rules. \mcode{BridgeMerge} and \mcode{MergeCertificate} prove the linear algebra of Lemma~\ref{lem:compress}, including preservation of closedness, with the factorization data as hypotheses. The exact numerical certificate, the projective geometry and the comparison with algebraic $K$-theory have not been formalized in these modules.
+
+The minimum counts additional relations for one fixed extraction. It gives no uniform bound on the support, the size of a correction, or the number of relations needed by an arbitrary cycle. In particular the general Beilinson--Soul\'e vanishing conjecture is open here.
+
+\begin{thebibliography}{9}
+\bibitem{fixture}
+\emph{Higher incidence in projective Fox matrices}, research note of 30 December 2026.
+The supplied \mcode{BS-Higher-Incidence} replay gives the original matrix, the valuation bound, the short 57-relation solution and the projected obstruction.
+\bibitem{hut}
+K.~Hutchinson,
+\emph{The second homology of $\SL_2$ of $S$-integers},
+\href{https://arxiv.org/abs/1412.0953}{arXiv:1412.0953}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+rational patterns 72
+{'p': 7, 'positions': 4, 'rectangles': 11, 'trades': 7, 'triples': 120, 'kernel': 48, 'cost': 16}
+{'p': 7, 'positions': 6, 'rectangles': 11, 'trades': 7, 'triples': 300, 'kernel': 139, 'cost': 16}
+{'p': 11, 'positions': 4, 'rectangles': 55, 'trades': 47, 'triples': 432, 'kernel': 278, 'cost': 16}

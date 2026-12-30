@@ -1,0 +1,9 @@
+automatic support 48 0 30
+free 30 75 words (29, 9) direct (155, 48) short (33, 6)
+automatic support 48 0 30
+relation 30 75 words (29, 9) direct (155, 48) short (33, 6)
+rewritten edge [('left', (45, 9)), ('right', (45, 9)), ('far', (45, 9)), ('halves', (45, 10)), ('signed', (45, 10))]
+all permutations 226 120 rank 78
+all permutations 346 120 rank 119
+all permutations 376 120 rank 120
+26 certificates, each including a negative control

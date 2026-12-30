@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Signed words and finite rank}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\st}{\operatorname{str}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rr}{\operatorname{rk}}
+\newcommand{\sym}{\widehat\otimes}
+\hypersetup{pdftitle={Signed words and the rank of a filling}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries REPRESENTATIONS AND HOMOLOGY \hfill 29 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Signed words and the rank of a filling\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With machine-checked sections}
+\end{center}
+
+
+\begin{abstract}
+We consider functions on words in involutions which change sign when the first letter moves to the end. A filling adds one letter, preserves all old values and vanishes on words missing any old letter. For each rank $R$ we give a necessary and sufficient test using only words of length at most $2R$. Over an algebraically closed field of characteristic zero the minimum rank for a virtual trace input equals four times a minimum sum of squares of representation dimensions. For a single scalar on two letters we give a terminating algorithm for this minimum. It grows logarithmically in the order of the square of the scalar. We also construct length-preserving representatives for the power operations on homology. We explain which uniform bounds would imply rational Beilinson--Soul\'e vanishing under a representation comparison. These bounds remain open.
+\end{abstract}
+
+\section{The filling problem}
+
+Fix a finite alphabet $I$ of size $N\ge2$ and a field $F$ of characteristic zero. The free monoid of words in $I$ includes the empty word $1$. Write juxtaposition for concatenation. Call $f:I^*\to F$ \emph{signed} if
+\begin{equation}\label{w:law}
+                  f(iw)=-f(wi), \qquad f(uiiv)=f(uv)
+\end{equation}
+for every letter $i$ and all words $u,v,w$. In particular $f$ vanishes on odd words by repeated rotation. Also $f(1)=f(ii)=-f(ii)$, so $f(1)=0$. We call $f$ \emph{full} if it vanishes on every word missing an element of $I$.
+
+Let $X$ be a new letter. Given a full signed $f$, a \emph{filling} is a signed $B$ of finite Hankel rank on $I\sqcup\{X\}$ satisfying
+\begin{equation}\label{w:fill}
+            B|_{I^*}=f,\qquad
+            B(w)=0\quad\text{if some }i\in I\text{ is absent from }w .
+\end{equation}
+Write $R(f)$ for the least rank of such a $B$, taking $+\infty$ when none exists. The zero function has $R(0)=0$.
+
+These conditions express a homological question. On $s+1$ ordered labels take the space of finite-rank signed functions, with faces given by omitting one label and degeneracies by identifying two consecutive labels. Pullback by any relabelling preserves the laws and finite rank. This is a simplicial vector space, denoted $\calT^-$. Full functions are exactly its Moore cycles in positive degrees. With $X$ placed first, \eqref{w:fill} asks for a Moore primitive. The Moore normalization theorem identifies this homology with that of alternating deletion. The same description applies to the signed character subspace of Section~\ref{w:trace}.
+
+Our first aim is to distinguish three questions. Can the identities be solved on finite sets of words? Is there a single solution of finite rank? Does the required rank stay bounded in a specified family? We give explicit differences between these questions even for an alphabet of size two. In the last section we describe the family arising in the vanishing problem for fields. The two-letter calculation concerns a different degree.
+
+\section{A finite completion theorem}\label{w:completion}
+
+For any word function $g$ set
+\[
+  H(g)=(g(uv))_{u,v\in I^*},\qquad
+  H_j(g)=(g(uv))_{|u|,|v|\le j}.
+\]
+The rank of $H(g)$ is the dimension of its column span, equivalently the supremum of the ranks of its finite submatrices. We recall the elementary part of the realization theorem for noncommutative series \cite{cp,fl}. A linear realization consists of a finite-dimensional state space $V$, vectors $b\in V$, $\lambda\in V^\vee$ and endomorphisms $D_i$ with $g(w)=\lambda D_w b$. The product $D_w$ uses the indicated word order.
+\begin{lemma}\label{w:min}
+The minimum dimension of a realization is the Hankel rank. If this rank is $d>0$, then $\rr H_{d-1}(g)=d$. A series with a realization of positive dimension $a$ vanishes if all its values through length $a-1$ vanish.
+\end{lemma}
+\begin{proof}
+A realization factors $H(g)$ through its state space. In the other direction take the span of $c_v:u\mapsto g(uv)$ and define $D_i c_v=c_{iv}$. This respects relations since evaluation at $u$ after the operation is evaluation at $ui$ before it. Take $b=c_1$ and let $\lambda$ read the value at $1$.
+
+For arbitrary $a$ the vectors $D_w b$ with $|w|<a$ span all reachable vectors. An equality between successive spans makes the smaller invariant under every letter, and if $b\ne0$ the first span already has dimension one. This proves the zero test. The dual argument applies to the rows $\lambda D_w$. In the column realization all vectors are reachable and these rows separate them. The rank assertion follows.
+\end{proof}
+
+For $R\ge d>0$ and $f$ of rank $d$, consider the following finite system on the enlarged alphabet.
+\begin{enumerate}
+\item Choose one scalar $h(w)$ for every word with $|w|\le 2R$. Prescribe its value by \eqref{w:fill} when $w$ misses any letter, including $X$. The prescriptions agree on overlaps by fullness.
+\item Impose \eqref{w:law} when both words in the identity have length at most $2R$.
+\item Set all minors of order $R+1$ of $H_R(h)$ equal to zero.
+\end{enumerate}
+\begin{thm}\label{w:test}
+The system has a solution if and only if $R(f)\le R$. One need not specify an invertible submatrix in advance.
+\end{thm}
+\begin{proof}
+A filling restricts to a solution. In the converse direction take the least $j$ in $[d,R]$ with $\rr H_j(h)\le j$. It exists by the minor condition. If $j=d$ use the old submatrix and Lemma~\ref{w:min}. Otherwise use minimality. In either case
+\[
+                   j\le\rr H_{j-1}(h)\le\rr H_j(h)\le j .
+\]
+Factor $h(uv)=\lambda_u b_v$ through dimension $j$ for $|u|,|v|\le j$. The rows and columns of length less than $j$ separately have full rank. Set $D_i b_v=b_{iv}$ for short $v$. Because
+\[
+                        \lambda_u b_{iv}=h(uiv)=\lambda_{ui}b_v
+                       \qquad (|u|,|v|<j),
+\]
+the short rows show that all relations are respected. Then the short columns imply $\lambda_uD_i=\lambda_{ui}$. Splitting into two words of length at most $j$ shows that $B(w)=\lambda_1D_w b_1$ agrees with $h$ through length $2j$.
+
+For rotation compare the series $w\mapsto B(iw)$ and $w\mapsto-B(wi)$ by a direct sum of dimension $2j$. For cancellation $D_i^2-I$ pairs to zero between all short rows and columns. For the old restriction compare in dimension $d+j$ and for each omission in dimension $j$. Lemma~\ref{w:min} applies in every case. We have used agreement only through length $2j$, and assert no agreement with an arbitrary later part of the supplied sample.
+\end{proof}
+
+
+\subsection{The cost of forgetting rank}
+
+If the rank restriction is removed there is always a solution. In the free product
+\[
+                          \Gamma_I=\mathop{*}_{i\in I} C_2
+\]
+a signed function is constant on conjugation by even words and negated on conjugation by odd words. Use the same rule to extend $f$ to the conjugates of $\Gamma_I$ in $\Gamma_{I\sqcup\{X\}}$, and set it to zero elsewhere. This is well-defined. An element outside the old subgroup conjugates it to a subgroup meeting it only in the identity, by reduced normal form in a free product. The common value at the identity is zero. Conjugation by a single letter gives the rotation law. Equivalently, cyclically reduce the word, with a sign change for each equal pair cancelled at the two ends. If the reduced core contains $X$ return zero, and otherwise apply $f$ with the accumulated sign. This description shows that the omission conditions hold.
+
+\begin{prop}\label{w:orbit}
+Suppose a series $g$ of rank at most $r$ satisfies $g(upqv)=g(uv)$ for all $u,v$ and some words $p,q$. For every $v$ with $g(v)\ne0$ there is an $i$ with $1\le i\le r$ and $g(p^iv)\ne0$.
+\end{prop}
+\begin{proof}
+The submatrix of $H(g)$ on rows $p^i$ and columns $q^jv$ for $0\le i,j\le r$ has constant diagonal $g(v)$. If all the stated values vanish it is triangular and invertible.
+\end{proof}
+For $f\ne0$, choose a cyclically reduced old word $v$ with $f(v)\ne0$ and an old letter $y$ different from its first letter. The extension just given vanishes on $(Xy)^iv$ for every $i>0$ since these words are cyclically reduced. Take $p=Xy$, $q=yX$. The proposition shows that this extension has infinite rank. Thus consistency on arbitrarily long windows, even with one common choice of values, does not enforce the rank condition.
+
+\section{Signed traces and minimum rank}\label{w:trace}
+
+Assume now that $F$ is algebraically closed. The even subgroup $P\le\Gamma_I$ is free on the consecutive pairs of letters in an ordering of $I$. Indeed one can identify $P$ with the group of loops at vertex zero in the graph on two vertices connected by the $N$ labels, using each letter in the unique direction allowed by the starting vertex. The inverse direction undoes a step with the same label. The consecutive pairs form a free basis by changing generators from the loops using a fixed first edge. We write $\iota$ for conjugation by an odd letter. Its action on isomorphism classes of $P$-modules is independent of the letter.
+
+For a finite-dimensional simple $P$-module $D$ write $f_D$ for the difference between the characters of $D$ and $\iota D$ on $P$, extended by zero on odd words. Choose one $D$ from each two-element orbit and discard the fixed points. Let $\calX^-$ denote the span of the $f_D$. The collection is a basis. For every finite family of inequivalent simple modules the group algebra surjects onto the product of their matrix algebras. This follows by density on each simple and the Chinese remainder theorem on the distinct maximal two-sided kernels. In particular their characters are independent. In the signed basis, restriction to a subalphabet uses the signed multiplicities of composition factors. We will also use the rational and integral spans of this basis.
+
+\begin{thm}\label{w:cost}
+For $h=\sum c_D f_D$ in $\calX^-$,
+\begin{equation}\label{w:rank}
+                  \rr H(h)=4\sum_{c_D\ne0}(\dim D)^2 .
+\end{equation}
+For $f$ in the same space the minimum filling rank is four times the minimum of the sum of squares in \eqref{w:rank} over signed trace fillings. If $f$ has rational coordinates, the same minimum is attained with rational coordinates whenever it is finite.
+\end{thm}
+
+\begin{proof}
+Induce each $D$ in the support of $h$ to $\Gamma_I$, marking the two cosets by signs $+,-$. Write $e_D=\dim D$. The image of the even algebra on the sum of these representations is $\prod_D(M_{e_D}\oplus M_{e_D})$ in diagonal blocks by the preceding density argument. Right multiplication by an odd generator gives all the off-diagonal blocks. Thus the image of the group algebra is $\prod_D M_{2e_D}$. The functional is the sum of the signed block traces weighted by the $c_D$. Pairing by multiplication and then applying this functional is nondegenerate, as follows by testing individual matrix units. Its matrix pulled back to words is precisely $H(h)$. This proves \eqref{w:rank}.
+
+Consider a general finite-rank signed function $B$ on an alphabet with at least one letter. Extend to the group algebra by linearity and form
+\[
+      A=F[\Gamma]\big/\{y:B(xy)=0\text{ for every }x\in F[\Gamma]\}.
+\]
+The denominator is a two-sided ideal since one may rotate a homogeneous word with the sign given by its parity. It is graded by parity because $B$ vanishes on odd words. Thus $\dim A=\rr H(B)$, and the two pieces $A_0,A_1$ have equal dimensions by multiplication by an odd letter. We can assume $B\ne0$. Let $\ell$ denote the functional on $A$.
+
+We construct a projection $\mathcal P$ commuting with every restriction. On an even word $w$, write
+\[
+    B(w^m)=\sum_\lambda p_\lambda(m)\lambda^m\quad(m=1,2,\ldots),
+               \qquad
+    (\mathcal PB)(w)=\sum_\lambda p_\lambda(0)\lambda ,
+\]
+where the $p_\lambda$ are polynomials and the distinct scalars $\lambda$ are nonzero. On odd words give it value zero. Existence follows by Jordan decomposition in the regular representation of $A_0$, since every word is invertible. For uniqueness apply sufficiently large powers of the shift minus each unwanted scalar. These annihilate the other summands and preserve the degree and nonvanishing of a nonzero polynomial at the retained scalar. The formula is therefore linear, natural under restriction and compatible with the conjugation signs. On characters the polynomials are constant.
+
+For completeness we check where this projection lands. Let $S\subset A_0$ be a semisimple subalgebra lifting $A_0/\rad A_0$ and $\pi:A_0\to S$ the quotient followed by the section. Such a section can be obtained by lifting the diagonal matrix units successively, projecting to the generalized eigenvalue one in each complementary corner. The radical is nilpotent, so these orthogonal idempotents sum to one. In each block lift the units joining a diagonal position $i$ to the first in the two opposite corners. Normalize their product in the first corner to the identity, possible modulo a nilpotent ideal. Their product in corner $i$ is then an idempotent equal to its identity modulo that ideal, hence the identity there. Products through position one give all the matrix units.
+
+For $b$ the image of $w$, the formula for $\mathcal P$ evaluates $\ell(b_{\rm ss})$ on the semisimple part of $b$. If $e_\lambda$ are its spectral idempotents, the sum $\sum e_\lambda\pi(e_\lambda)$ is the identity modulo the radical and intertwines the two systems. Hence $b_{\rm ss}$ is conjugate to $\pi(b_{\rm ss})$. The restriction of $\ell$ to $A_0$ is a trace. On $S$ it is a linear combination of matrix traces. The nilpotent part maps to a nilpotent, so $\ell(b_{\rm ss})=\ell(\pi(b))$. Consequently $\mathcal PB$ is a combination of the characters of the simple $A_0$-modules. It is signed by naturality. Its nonzero signed pairs already use $2\sum e_D^2$ dimensions in $S$. By \eqref{w:rank},
+\[
+                       \rr H(\mathcal PB)\le 2\dim A_0=\rr H(B).
+\]
+The projection preserves the prescribed faces of any filling of a signed trace. Finally on a fixed finite support the face equations are a rational matrix system by composition multiplicities. Consistency over $F$ implies consistency over $\QQ$, proving the last assertion.
+\end{proof}
+
+\subsection{Integral obstructions}
+For an integral signed $f$, let $t(f)$ be the least $t>0$ for which $tf$ admits an integral signed trace filling, with value $+\infty$ when no such $t$ exists. This order concerns the single distinguished face and zero values on all other faces, in the indicated lattice.
+\begin{prop}\label{w:t}
+If $R(f)<\infty$ then
+\[
+                         t(f)\le (N+1)^{R(f)/8}.
+\]
+\end{prop}
+\begin{proof}
+Use an optimal signed support in Theorem~\ref{w:cost}. Its columns in the stacked face map are independent, since otherwise one could eliminate one of them. In each restriction of a simple of dimension $e$ the sum of the absolute signed multiplicities is at most $e$. Thus each stacked column has Euclidean norm at most $\sqrt{N+1}\,e$. Choose a nonsingular maximal square minor. Cramer's rule supplies an integral solution after multiplying by the absolute determinant, so $t(f)$ divides it. Hadamard bounds it by the product of the column norms. Use $e\le (\sqrt{N+1})^{e^2-1}$ for $N\ge2$ by induction from $e=1$, and apply \eqref{w:rank}.
+\end{proof}
+
+
+\section{Two old letters}\label{w:scalar}
+\subsection{Scalar replacement}
+
+Write $[a]$ for the signed pair of the scalar two-arrow list $(1,a)$, $a\in F^\times$. Then $[a^{-1}]=-[a]$, $[1]=[-1]=0$. Use the three face coordinates in the order
+\[
+   (1,x,y)\longmapsto ([x],[y],[y/x]).
+\]
+Here $X$ is the third label, so that the original pair occurs first in the displayed vector. The order of the faces in this vector plays no role in the single-face conditions.
+
+\begin{prop}\label{w:replace} A triple of matrices of dimension $e>0$ has exactly the same three signed face coordinates as a sum of $3e-2$ scalar triples. In particular this costs at most $e^2$ scalar triples.
+
+\end{prop}
+\begin{proof} The three spectra with multiplicity give lists $x_i,y_i,z_i$ with $\prod x_i z_i=\prod y_i$ by determinants. There is no requirement that the matrices be simultaneously diagonalizable. Write the multiplicative group additively for this calculation, so the gap of a row is $x-y+z$ and the sum of all gaps is zero. For a single row this gives a genuine scalar triple. For two rows $r,s$ define
+\[
+   U=x_r+z_r,\qquad V=y_r-x_s,\qquad W=y_s-z_s.
+\]
+Replace them by three zero-gap rows and one residual row,
+\[
+   (x_r,U,z_r),\qquad (x_s,y_r,V),\qquad (W,y_s,z_s),
+                 \qquad (-W,-U,-V).
+\]
+All three signed marginals are unchanged. The last row has the sum of the two old gaps. Repeat on the shortened list consisting of the residual row and the untouched rows, recording the three zero-gap rows each time. This gives $3(e-1)+1$ rows. The difference $e^2-(3e-2)$ is $(e-1)(e-2)\ge0$. \end{proof}
+
+The construction works with arbitrary coefficients held fixed through each replacement. Consequently the minimum of \eqref{w:rank} for three prescribed two-letter marginals is exactly four times the smallest scalar support giving the marginals. One inequality follows by replacing every block. The other follows since scalar triples are already valid representations. Repeated outputs can be collected and zero coefficients removed. This observation applies to a minimum over arbitrary representatives in $\mathcal T^-$ by Theorem~\ref{w:cost}.
+
+\subsection{An order obstruction and a finite search}
+
+Suppose $a\ne\pm 1$. For the input $[a]$ put $t=\operatorname{ord}(a^2)$, with $t=\infty$ allowed.
+
+\begin{thm}\label{w:algorithm} We have $t([a])=t$. The minimum rank $R(a):=R([a])$ is infinite for $t=\infty$. Otherwise
+\[
+   8\log_3 t \le R(a)\le 24\lfloor\log_2 t\rfloor.
+\]
+In the finite case $R(a)$ is computable by a terminating search of scalar triples in finite groups of roots of unity, including a proof of minimality against arbitrary finite-rank signed coefficients.
+
+\end{thm}
+\begin{proof}[Proof of the bounds] Send $[x]$ to $x$ in $F^\times/\{\pm1\}$, using multiplicative notation for the receiving group. This is well-defined on the signed lattice. On every triple the alternating combination of its three coordinates has value one, by the determinant equation. Hence a lift of $s[a]$ forces $a^s=\pm1$.
+
+Writing $(x,y)$ for the scalar triple $(1,x,y)$, the sum
+\[
+   (u,uv)-(uv,uv)-(v^{-1},1)
+\]
+has face vector $([u]+[v]-[uv],0,0)$. Maintain an integral lift of $j[a]-[a^j]$. Start with $j=1$ and the empty lift. To double $j$, double the coefficients and use the displayed sum at $(u,v)=(a^j,a^j)$. To add one, use it at $(a^j,a)$. The binary expansion of $t$ takes at most $2\lfloor\log_2 t\rfloor$ steps. The endpoint $[a^t]$ is zero. This proves the claimed order and the upper bound after division by $t$. The lower bound is Proposition~\ref{w:t}. In particular all these nonzero inputs have rank four and the null ones have unbounded minimum filling rank.
+
+\end{proof}
+\begin{proof}[Proof of termination and completeness] Let $k$ be a candidate scalar support size and suppose it is minimal. Use independent columns $C$ in the three signed marginals and write $Cw=b$, where $b$ is the first coordinate in the old face with label $a$, choosing its orientation positively. Select a nonsingular $k$-row minor $D$ with $\delta=|\det D|$. Its rows include the target row, since otherwise $Dw=0$. We have
+\begin{equation}\label{w:eq6}t\mid\delta,\qquad
+                   1\le\delta\le\lfloor3^{k/2}\rfloor.\end{equation}
+The second bound uses at most three unit entries per column.
+
+We can make every label a $2\delta$-th root of unity, preserving the target and the signed combination. Here are the details of this specialization. Work additively in $G=F^\times$. Attach to every row its oriented eigenvalue, with its sign reversed in the middle face, so that the three entries on each scalar column sum to zero after including self-inverse entries. The result is a homomorphism $\lambda:\mathbb Z^{\mathrm{rows}}\to G$ with
+\[
+   \lambda(b)=a,\qquad \lambda(C_j)=\epsilon_j,
+                       \qquad 2\epsilon_j=0.
+\]
+The $\epsilon_j$ account for the self-inverse terms suppressed from the signed rows. Let $p$ project onto the selected rows. It is injective on the rational span of the columns, which contains $b$. Thus on the subgroup generated by $p(b)$ and the $p(C_j)$ the very same assignments are consistent. Extend to $\mathbb Z^k$ by divisibility of $G$. Concretely diagonalize the inclusion of that subgroup by Smith form and take the required roots. Every $\delta$ times a coordinate vector belongs to the subgroup spanned by the $p(C_j)$, by the adjugate formula. Hence every resulting value is killed by $2\delta$. Pull back along $p$, undo the middle sign and leave every suppressed self-inverse term unchanged. The full triple relation holds on each column. Relabelling preserves the signed marginals even if new labels coincide or become self-inverse.
+
+For each $k$ up to the binary bound test all $\delta$ in \eqref{w:eq6}, and solve the rational column systems on $\mu_{2\delta}$ with at most $k$ columns. Every such solution is genuine. The preceding argument guarantees that the first successful $k$ is optimal. \end{proof}
+
+\subsection{Small exact values}
+
+Take $a$ primitive of order $m$. In this table $(x,y;c)$ denotes coefficient $c/t$ on the triple $(1,a^x,a^y)$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$m$ & $t$ & $R(a)$ & Nonzero coefficients\\
+\midrule
+3 & 3 & 12 & $(1,0;2),(1,2;1),(0,1;1)$\\
+4 & 2 & 8 & $(1,0;1),(1,2;1)$\\
+5 & 5 & 16 & $(1,0;2),(1,2;2),(0,2;-1),(1,3;1)$\\
+6 & 3 & 12 & $(1,0;1),(1,4;1),(1,2;1)$\\
+7 & 7 & 20 & $(1,0;4),(1,2;3),(0,2;-1),(3,5;1),(3,2;-1)$\\
+8 & 4 & 16 & $(1,0;2),(1,2;2),(0,2;-1),(4,2;-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $k=1,2,3$ the maximal absolute determinants with entries in $[-1,1]$ are $1,2,4$. A maximum is attained on sign matrices by multilinearity. Normalize the first row and column and enumerate the at most sixteen possibilities. This proves minimality through $m=6$. At $m=7$ only $k=4,\delta=7$ remains to be excluded by \eqref{w:eq6}. In $\mu_{14}$ the eighth power sends everything into $\mu_7$ and fixes $a$. At $m=8$ only $k=3,\delta=4$ remains, already on $\mu_8$. Thus testing scalar supports in $\mu_m$ itself through the indicated sizes finishes both exclusions. The accompanying program performs these finite tests.
+
+\section{A length-preserving Adams operation}\label{w:power}
+
+We return to any number of labels. A typical generator of $\calX^-$ comes from invertible matrices $g_i$ on a common space. Use the odd involutions
+\[
+   S_i=\begin{pmatrix}0&g_i\\g_i^{-1}&0\end{pmatrix},
+  \qquad f(w)=\operatorname{str} S_w=\operatorname{tr}(\Gamma S_w)
+\]
+where $\Gamma$ assigns the two summands signs $+,-$. The restrictions to the two even blocks are exchanged by an odd letter. Conversely any representation of the even subgroup can be realized on the first block by choosing the $g_i$ successively to give the prescribed consecutive ratios.
+
+\subsection{A prism for signed words}
+
+For an integer $r\ge1$ and a word $w$ of length $2m$, color its positions independently by $1,\ldots,r$. Let $\pi_\kappa$ read the colors in order, preserving the original order within each color. Define
+\begin{equation}\label{w:eq1}Q_r f(w)=r^{-m}\sum_{\kappa}
+                   \operatorname{sgn}(\pi_\kappa)\,
+                           f(\pi_\kappa w).\end{equation}
+Give value zero on odd words. The two successive sorts in $Q_rQ_s$ are the sort by an ordered pair of colors with the second sort primary. Signs multiply and the two normalizations give $(rs)^{-m}$. Thus $Q_rQ_s=Q_{rs}$ and $Q_1=1$.
+
+\begin{thm}\label{w:sh1} On both $\mathcal T^-$ and $\calX^-$, \eqref{w:eq1} is a chain map homotopic to the power operation $\Psi^r f(w)=f(w^r)$. For a cycle vanishing upon every deletion, one can pass from one operation to the other by changing the rule at one label at a time, staying among such cycles.
+
+\end{thm}
+\begin{proof} Use the finite-dimensional graded quotient of the word algebra constructed in the proof of Theorem~\ref{w:cost}. Denote its generators also by $S_i$. Its functional $\ell$ is zero on odd elements and satisfies
+$\ell(ab)=(-1)^{|a||b|}\ell(ba)$ on homogeneous inputs. In the virtual trace case one can work separately on each matrix representation with $\ell$ its supertrace.
+
+Use the graded tensor product of $r$ copies. Generators $S_{ij}$ in distinct slots anticommute. Set
+\[
+   L_i=r^{-1/2}\sum_{j=1}^r S_{ij},\qquad
+       P_i=\eta\prod_{j=1}^r S_{ij},\qquad
+                        \eta^2=(-1)^{\binom r2}.
+\]
+Multiply in increasing order of slots. Both operators square to one. Define
+\[
+   \ell_r(a_1\widehat\otimes\cdots\widehat\otimes a_r)
+                             =\ell(a_1\cdots a_r).
+\]
+Let $\sigma$ rotate the first slot to the last with the sign from moving its homogeneous factor through the others. Then
+\[
+   \ell_r(uv)=(-1)^{|u||v|}\ell_r(v\sigma(u)).
+\]
+For $u$ supported at slot $j>1$ this follows by counting the factors before slot $j$ on the left and after slot $j-1$ on the right. At $j=1$ use the signed trace identity for $\ell$. These cases generate the tensor algebra and consecutive moves give the displayed formula.
+
+We have $\sigma(L_i)=L_i$ and $\sigma(P_i)=(-1)^{r-1}P_i$. In any nonzero evaluation of a homogeneous word the total original parity is even. For $L_i$ the crossing sign is $-1$. For $P_i$ it is $(-1)^r$ and the extra rotation contributes $(-1)^{r-1}$. Thus in both cases moving the letter from the front to the end negates the value, including even $r$. Mixed assignments of the two rules to individual labels obey both signed laws. They are representative functions by the finite-dimensional realization. Expanding their products expresses each value as a linear combination of values of $f$ itself. This proves independence of the realization. No expansion can introduce a missing label.
+
+For the trace subspace one more check is needed. On the graded tensor power of the representation space let $C$ be the signed cyclic permutation that sends the first slot to the last. Then
+\[
+   \ell_r(u)=\operatorname{tr}(T u),
+                          \qquad T=\Gamma_{\rm tot} C.
+\]
+This contraction can be checked on homogeneous matrix units. The column index in each slot must equal the row index in the next, cyclically. The tensor and cyclic permutation signs cancel the parity signs of all but the first row index, leaving precisely the supertrace of the product. Conjugation by $T$ negates both $L_i$ and $P_i$. The operator $T$ has finite order, and $T^2$ commutes with every mixed letter. On each eigenspace of $T^2$ rescale $T$ by a square root of the eigenvalue to obtain an involution. Its positive and negative spaces are interchanged by every mixed letter. The readout is therefore a linear combination of actual signed traces, also for mixed assignments.
+
+The all-$L$ rule gives \eqref{w:eq1} by collecting slots, including the sign of the stable sort. For the all-$P$ rule the sign of collecting the slots of two consecutive letters is $(-1)^{\binom r2}$, cancelled by $\eta^2$. Pair all letters. The result on an even word is $f(w^r)$. On an odd word both sides are zero, since moving a whole odd copy around $w^r$ negates the value.
+
+Number the labels starting with zero. For the $i$th summand of the prism use $L$ through $i$, insert a second copy of $i$ using $P$, and use $P$ thereafter. Multiply by $(-1)^i$. On deleting either copy the two terms telescope as $i$ varies. The other deletions cancel with the prism after deletion of the corresponding original label. This gives
+\[
+   \partial H+H\partial=\Psi^r-Q_r.
+\]
+If the input vanishes on all proper restrictions, the extra deletions vanish separately. The same duplication argument works with any fixed choices on the other labels. \end{proof}
+
+The identity is over $F$. The result on rational virtual trace homology can be used after scalar extension, which detects rational linear relations. No claim is made that every individual mixed trace has rational coefficients in the signed basis.
+
+\subsection{A degree bound from singleton blocks}
+
+\begin{thm}\label{w:sh2} On a fixed even word of length $2m>0$ the expression $r^m Q_r f(w)$ is a polynomial in $r$ of degree at most
+\[
+   \min(2m,m+\lfloor N/2\rfloor).
+\]
+Consequently the finite word windows admit simultaneous weight projections for all $Q_r$. The maximum Laurent exponent is at most $\lfloor N/2\rfloor$.
+
+\end{thm}
+\begin{proof} Choose the $k$ occupied colors, then choose their positive block lengths with total $2m$. The choice of occupied colors contributes $\binom rk$. For given lengths the remaining terms are permutations of the original positions that increase within each block. Group them by the output word. If $2k-2m>N$, there are more than $N$ singleton blocks. Two of their output letters agree. For this output interchange the two singleton preimages. It preserves the ordering constraints, fixes the output and reverses the sign. Thus the whole coefficient vanishes. This proves the bound, with zero constant coefficient at every positive length.
+
+On a finite window write $Q_r=\sum_j r^j E_j$ as a finite Laurent polynomial. Comparing coefficients in the two variables of $Q_rQ_s=Q_{rs}$ gives $E_i E_j=0$ for $i\ne j$ and $E_j^2=E_j$. The sum of the $E_j$ is the identity by $Q_1=1$. The argument uses the infinitude of the positive integers in $F$. \end{proof}
+
+There are two limitations. First, the bound is an upper bound and the weights with $N=n+1,\ n\ge2q$ satisfy it. Second, allowing all lengths at once gives no proof that an individual projection preserves finite rank. Even compatible system-wide solutions to the face equations can have infinite rank, as in Proposition~\ref{w:orbit} and its application.
+
+
+\subsection{Clifford systems and weight two}
+
+Use a symmetric scalar matrix $B$. Suppose a signed function satisfies
+\begin{equation}\label{w:eq2}f(uijv)+f(ujiv)=B_{ij} f(uv)\end{equation}
+for every pair of labels, and that at most $2q$ letters span the others in the following sense. There are a set $Z$ of at most $2q$ labels and coefficients $p_{ia}$ such that
+\begin{equation}\label{w:eq3}f(uiv)=\sum_{a\in Z}p_{ia} f(uav)\end{equation}
+in every context. Finally assume all values below length $2q$ vanish.
+
+\begin{thm}\label{w:sh3} Under these hypotheses $Q_r f=r^q f$ for every $r\ge1$.
+
+\end{thm}
+\begin{proof} The function $Q_r f$ satisfies \eqref{w:eq2} with the same $B$. In the two sums, assignments putting the adjacent positions in different slots cancel in pairs by interchanging their colors. Assignments to the same slot give adjacent positions in the sorted word, and removing both does not affect the sign. Summing over the common slot gives $r$ choices, just compensating for the extra factor $r^{-1}$. Equation \eqref{w:eq3} transfers by linearity. On words of length $2q$, \eqref{w:eq2} and the shorter vanishing imply alternation, so every sign in \eqref{w:eq1} cancels with the sign of the permutation of the word. The answer is $r^{2q-q}f(w)$. The shorter values remain zero. For longer words argue by induction in the length. The difference $Q_r f-r^q f$ is alternating at the new length by \eqref{w:eq2}. Expand in the spanning letters by \eqref{w:eq3}. Every resulting word has a repetition and hence zero value. \end{proof}
+
+For example take the generator matrices of a Clifford algebra on a nondegenerate space of dimension $2q$ and an even graded trace with the signed rotation law. Choose an orthogonal basis. Below length $2q$ every basis word misses a basis element. In even length that missing invertible odd element commutes with the word by anticommutation, so conjugation by it both preserves and negates the value. Odd lengths already vanish. This gives the short-length hypothesis.
+
+For arbitrary $g_i\in\mathrm{SL}_2(F)$ take the odd matrices of this section. The adjugate on $2$-by-$2$ matrices is linear. Polarizing the identity $g\operatorname{adj}(g)=\det(g)I$ gives
+\[
+   S_i S_j+ S_j S_i
+                    =\operatorname{tr}(g_i g_j^{-1})I .
+\]
+Each generator lies in the span of at most four of them. The trace difference at length two is zero because the two traces are equal, by the same polarized determinant identity or invariance of trace under inversion in $\mathrm{SL}_2$. The value at zero is zero. Thus Theorem~\ref{w:sh3} applies with $q=2$ and no genericity hypothesis.
+
+\begin{cor} For every cycle given by a virtual sum of such lists the power operation $\Psi^r$ acts on its cycle class by $r^2$. The coefficient $4$ for the two-copy sum rule is an equality on every word. To get the power operation itself one uses the prism.\end{cor}
+ This calculation alone cannot bound the cycle. In particular it leaves the weight-two equation at five labels open.
+
+
+\section{Uniform costs and the field problem}\label{w:field}
+
+In this section the fields may have positive characteristic. For a field $K$ take finite-dimensional representations of the even subgroup $P$ over its algebraic closure. Use the Grothendieck group for exact sequences with \emph{rational coefficients}, and take its negative eigenspace for $\iota$. Its basis consists of the differences $[D]-[\iota D]$ for two-element orbits of simples. In particular we keep all integer composition multiplicities, even when divisible by the field characteristic. We do not pass to ordinary traces in positive characteristic.
+
+The cost of a finite rational combination of these basis elements is the sum of the squares of the dimensions of the simple representatives with nonzero coefficients. For a cycle vanishing upon all deletions use the filling condition of \eqref{w:fill} in this simplicial space. Measure a filling by its cost. In characteristic zero Theorem~\ref{w:cost} identifies the least cost with a quarter of the minimum Hankel rank. In general we work directly with the lists of arrows on the two-vertex graph. Their equivalence with representations of $P$ follows by making one arrow the identity by a change of bases at the two vertices.
+
+\subsection{The inputs}
+Fix integers $q\ge2,\ n\ge2q,\ e,M\ge1$. There are $N=n+1$ arrows in each input $Y$. They are invertible $e$-by-$e$ matrices. Call $Y$ admissible if on every proper face the group of loop matrices has order at most $M$. Set $L=M!$ and choose $c_k\in\QQ$ by the nonsingular system
+\[
+          \sum_{k=1}^n c_k k^i=[i=q]\qquad (1\le i\le n).
+\]
+Here the bracket on the right is the indicator. Use the input
+\begin{equation}\label{w:project}
+       f_Y=\tfrac12(1-\iota)\sum_{k=1}^n c_k
+                           (\psi^{Lk}[Y]-e[\mathbf1]).
+\end{equation}
+The powers use the Newton polynomials in exterior powers. Every proper restriction is zero. To see this in every characteristic, record on each word the sum of the formal eigenvalue symbols with multiplicities in $\Z[K'^\times]$, where $K'$ is the algebraic closure. The symbols multiply under tensor products and their elementary symmetric sums give exterior powers. Newton identities raise the eigenvalues to the indicated power. Each eigenvalue on a proper restriction has order dividing $L$.
+
+These evaluations jointly detect rational classes. Indeed clear denominators in a putative dependence among distinct simples. In characteristic $p$, first divide the integral coefficients by their common power of $p$, possible since the receiving group is torsion-free. Passing from the symbols to their values in $K'$ now gives a trace relation with some coefficient nonzero. Density on the product of matrix algebras gives a contradiction by testing a single diagonal matrix unit. This proves the claimed vanishing on faces.
+
+\begin{lemma}\label{w:pointwise}
+For an individual list $Y$ over a finite field the input \eqref{w:project} always has a filling.
+\end{lemma}
+\begin{proof}
+Before taking the vertex sign consider the rational representation ring of the finite joint image of the tuple and its interchange. The eigenvalue test embeds this ring into a product of group algebras of finite groups of roots of unity over $\QQ$. Thus it is reduced and finite-dimensional. For the class $f=f_Y$ there is $u$ in this ring with $f=f^2u$, by decomposition into fields. Both $f$ and $fu$ vanish on every proper face. Add the letter $X$, pulling the first factor back by sending it to the first label and the second by sending it to the second label. Multiply. On omitting $X$ the result is $f$. On omitting any old label at least one factor restricts to a proper face and vanishes. Take the negative projection of the product to obtain the required filling. Its cost may depend on the entire finite joint group.
+\end{proof}
+
+\subsection{Uniformity}
+\begin{thm}\label{w:uniform}
+For a fixed quadruple of parameters $n,q,e,M$ the following conditions are equivalent.
+\begin{enumerate}
+\item Every admissible $Y$ over every algebraically closed field has a filling of \eqref{w:project}.
+\item There is one upper bound on the cost of fillings over all those fields and inputs.
+\item There is one upper bound on the cost for every admissible $Y$ defined over any finite field, allowing output matrices over the algebraic closure.
+\end{enumerate}
+The same equivalence holds with characteristic fixed to a prime $p$, using just the finite fields of that characteristic. In characteristic zero use $\overline{\QQ}$ in place of finite fields in the third condition.
+\end{thm}
+
+\begin{proof}
+The argument is akin to Beke's use of uniform filling inequalities for a bar complex with finite coefficients \cite{be}. Here the bound is on simple representations, and the external coefficients are rational. We explain why the latter still lead to formulas in the language of rings.
+
+For each cap $s$ the test for an admissible tuple has a first-order description with just its entries free. To express admissibility require on each face a set of at most $M$ matrices containing the generators and identity and closed under multiplication and inverses. First clear denominators in \eqref{w:project}. Newton identities, exterior powers, tensor products and direct sums write the result as a difference of actual lists of bounded sizes. All dimensions are bounded in terms of the fixed parameters alone.
+
+Enumerate the possible positive dimensions of the supporting simples with sum of squares at most $s$. Simplicity is a first-order condition by testing invariant subspaces in every smaller positive dimension. On each restriction and on the input enumerate the possible dimensions of the composition factors. A flag, its adapted basis and the quotient matrices express this by polynomial conditions. One may normalize by the first available arrow to work on the loop group. Isomorphism uses an invertible intertwiner. Thus one can specify the exact coincidence pattern among the factors and their interchanges. For each of the finitely many patterns the filling equations are a fixed rational matrix problem, obtained by expanding the signed pairs as differences. Solve these equations over $\QQ$ \emph{before} forming the formula, keeping the soluble patterns. There are no variables ranging over rational numbers in the resulting test $E_s$.
+
+These tests increase with $s$. If there is no uniform bound, the theory of algebraically closed fields with indeterminates for an admissible tuple and all $\neg E_s$ is finitely satisfiable. Compactness supplies a tuple over an algebraically closed field with no finite filling, proving the first implication. The second implication is immediate. Conversely a fixed cap successful on the finite-field inputs succeeds over each $\overline{\mathbb F}_p$, since every finite list of entries there lies in a finite subfield. Completeness in each characteristic and the transfer principle for algebraically closed fields give the same universal sentence in all characteristics. In particular a failure in characteristic zero transfers to every sufficiently large prime. The fixed-characteristic variants use completeness separately.
+\end{proof}
+
+Quantifier elimination gives a decision method for a proposed cap in a fixed characteristic. For varying characteristic one may first carry out elimination over characteristic zero, keeping the finitely many primes excluded by the calculation, and then treat each exceptional prime. Equivalently one can enumerate formal proofs of the universal sentence in the theory of algebraically closed fields, while in parallel checking for failure in each separate characteristic using the decision procedure. One of these searches terminates. This does not decide the existential question over all caps.
+
+\subsection{Relation to vanishing}
+The following application uses the comparison arguments in the companion manuscripts \cite{trace,single}. We name the inputs explicitly so that the scope of the reduction is visible.
+\begin{enumerate}
+\item In the range $n\ge 2q$ and assuming vanishing at all lower positive weights in the characteristics under consideration, the primitive weight-$q$ group of the stable general linear group maps isomorphically to the corresponding weight in the homology of the exact representation complex. This is the edge comparison of \cite{trace}, combined with the rational description of algebraic $K$-theory by primitives.
+\item Every rational bar cycle in positive degree has a nonzero multiple represented, up to transfer and modulo the subcomplex of finite subgroups, by one simplex finite on all proper faces \cite{single}. For a matrix group, passing to block permutations realizes this transfer after taking the primitive projection. In the converse direction a simplex finite on all faces represents a bar class relatively. Finite subgroup chains have zero positive rational homology by averaging and the same assertion on their intersections.
+\end{enumerate}
+To pass from the relative to the absolute representation complex, its finite-image subcomplex has zero positive homology by the argument of Lemma~\ref{w:pointwise} on any Moore cycle. The same holds before projecting to the vertex sign. The sign projection loses no positive homology. Indeed use the block involutions $S_i$ of Section~\ref{w:power} on the doubled system and prepend the identity as new first arrow. Omitting that arrow gives $[D]+[\iota D]$. The construction is exact and commutes with the old deletions. The remaining terms therefore vanish on a Moore cycle, showing that $1+\iota$ acts as zero.
+
+On the stable image the Adams powers have weights $1,\ldots,n$ and act by the corresponding powers of the integer. Thus \eqref{w:project} extracts $L^q$ times the weight-$q$ component of the simplex class. The face size and the dimension in the second comparison are finite, so allowing all $e,M$ includes every required input. Finally rational restriction to an algebraic closure is injective by finite transfer and continuity. Subject to the two comparisons and lower weights, the statement
+\[
+                      K_n^{(q)}(K)_\QQ=0
+                      \qquad\text{for all fields } K
+\]
+is therefore equivalent to the third condition in Theorem~\ref{w:uniform} for every $e,M$. In weight two the lower-weight hypothesis is automatic. In characteristic zero one may use the finite system of Theorem~\ref{w:test} with $R=4s$, enlarging $s$ to accommodate a fixed rank bound on the inputs. Such a bound follows from the bounded sizes of the two actual lists used to express \eqref{w:project} after clearing denominators.
+
+Lemma~\ref{w:pointwise} only gives pointwise existence. The remaining problem is uniformity as the finite ground field varies. The scalar example tests exactly this distinction between the cost of a solution and the size of the original cycles, in degree one outside the range of the conjecture.
+
+
+\section{Formal statements and finite checks}
+
+The accompanying Lean project uses Lean 4.35.0 and the Mathlib revision in its manifest. Table~\ref{w:lean} gives representative declarations in the namespace \texttt{BeilinsonSoule}.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assertion & Declaration\\
+\midrule
+Realization and minimum dimension & \texttt{Hankel.realizes}, \texttt{Hankel.minimal}\\
+First rank equality and extension & \texttt{Hankel.flat}, \texttt{Hankel.full}\\
+Equivalence of the finite test & \texttt{Hankel.finite\_test}\\
+Return along a cancellable word & \texttt{Hankel.reaches}, \texttt{Hankel.cone}\\
+Scalar replacement & \texttt{Spectra.replace\_nonempty}, \texttt{Spectra.scalar}\\
+Mixed operations with two slots & \texttt{Unshuffle.output}, \texttt{Unshuffle.finite}\\
+Single changes on full cycles & \texttt{Unshuffle.one}, \texttt{Unshuffle.prism}\\
+Singleton cancellation for all block counts & \texttt{Blocks.vanishes}, \texttt{Blocks.truncated}\\
+Two-slot Clifford identity & \texttt{Unshuffle.clifford}\\
+All determinant-one lists of size two & \texttt{Spin.weight}\\
+\bottomrule
+\end{tabular}
+\caption{Selected formal statements. The exported text records each hypothesis.}
+\label{w:lean}
+\end{table}
+
+The rank cap in Lean is expressed by factoring the matrix through a space of dimension at most $R$. The finite sample is a total function of which only values through length $2R$ are read. Theorem~\ref{w:test} is formalized with the positive ranks written as successors. Proposition~\ref{w:replace} is proved for lists in any abelian group satisfying the sum constraint, with simultaneous equality for arbitrary odd tests on the three coordinates. The two-slot prism is a sequence of adjacent-face moves with signed finite-rank witnesses. The representation-theoretic projection, the determinant and specialization arguments, the general tensor construction, the compactness argument and the comparison with motivic groups are paper arguments.
+
+The program \texttt{hankel\_lifts.py} checks the binary lifts for orders 3 through 1,024. It enumerates the small scalar supports of Section~\ref{w:scalar} using rational elimination from \cite{re2}. For each displayed optimum it constructs a nonzero Hankel minor of the indicated size by reducing a primitive root of unity to an element of exactly that order modulo $65\,521$. It checks the modular rank and the ordinary rank of the lifted residue matrix. The modular calculation, with denominators invertible, proves nonvanishing in characteristic zero. In addition the signed integral solver in \cite{re2} checks failure at scale one and a witness at scale $t$ for $m=3,4,5,6$. A separate replay verifies each certificate and rejects a change of orientation. These certificates concern the specified finite supports.
+
+The program \texttt{unshuffle.py} tests mixed rules in 26,240 cases and records 714 failures under an incorrect sign. It also checks the weight identity on 36 nonzero determinant-one examples. In the full alternating window with five labels through length eight, the 39 dimensions split with multiplicities $6,9,17,5,2$ at exponents $-2,-1,0,1,2$ respectively. The count concerns a finite window.
+
+\head{Sources for the construction.}
+The two-sided choice of a frame, moving a letter across a cut and distinguishing separation from the calculation on each quotient were suggested by the modules \texttt{FrameRelations}, \texttt{CyclicCutIndependence} and \texttt{Exponent.Adams} in \cite{gln}. The companion source audit gives the precise files and the differences in hypotheses. No declaration of that project is imported into the formalizations here.
+
+\begin{thebibliography}{9}
+\bibitem{be} T. Beke,
+\href{https://arxiv.org/abs/math/0403426}{Isoperimetric inequalities and the Friedlander--Milnor conjecture},
+\emph{J. reine angew. Math.} \textbf{587} (2005), 27--47.
+\bibitem{cp} J. W. Carlyle and A. Paz,
+\href{https://www.sciencedirect.com/science/article/pii/S0022000071800053}{Realizations by stochastic finite automata},
+\emph{J. Comput. System Sci.} \textbf{5} (1971), 26--40.
+\bibitem{fl} M. Fliess, Matrices de Hankel,
+\emph{J. Math. Pures Appl.} (9) \textbf{53} (1974), 197--222.
+\bibitem{gln} \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\emph{constantterm/gln}}, Lean source tree, revision \texttt{9924a353}.
+\bibitem{single} \emph{One relative simplex for an arbitrary rational group cycle},
+companion manuscript and Lean project, 2026.
+\bibitem{trace} \emph{Semisimple detection and a rational function test for Beilinson--Soul\'e vanishing},
+companion manuscript, 2026.
+\bibitem{re2} \emph{Riemann-Encabulator-2},
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/33286cb36dc2f90e27dacb76e0f907ab80747d94}{release 2.0.0-alpha.11, revision 33286cb3}, 2026.
+\end{thebibliography}
+\end{document}

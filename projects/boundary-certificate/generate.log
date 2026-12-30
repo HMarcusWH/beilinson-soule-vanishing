@@ -1,0 +1,7 @@
+anchor triples 1200 120
+tetrahedra 10650 1086
+blocks 3600 96 1680 19498
+expanded {'high': 1911960, 'low': 33120, 'plus': 1209600, 'minus': 2339760, 'total': 5494440}
+checks {'seconds': 3034, 'orbits': 988, 'checks': 4515}
+raw payload SHA256 8a7ef133b743015e9f149bff71892b372896546347859ddf802831fec5b80322
+archive bytes 5795176

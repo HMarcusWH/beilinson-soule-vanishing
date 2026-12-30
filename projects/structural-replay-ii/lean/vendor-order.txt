@@ -1,0 +1,16 @@
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Operations
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Matrix
+OAI.NumberTheory.BirchSwinnertonDyer.Nesbitt
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.PolyRep
+OAI.NumberTheory.BirchSwinnertonDyer.exteriorPower.Exterior
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.PolyRep.Lambda
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Spectral.Functional
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Source
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Slat
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Chains
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Homology
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Stable.Stable
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Reduced
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Slat.Level
+OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.RegImage.Stable.Model

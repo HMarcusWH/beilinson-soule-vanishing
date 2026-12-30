@@ -1,0 +1,6 @@
+parameter 0 pencil ranks 3 3 22 ranks of powers 3 1 0
+parameter 1 pencil ranks 3 3 22 ranks of powers 3 1 0
+parameter 1/2 pencil ranks 5 5 24 ranks of powers 4 2 0
+parameter 2 pencil ranks 5 5 24 ranks of powers 4 2 0
+parameter -1 pencil ranks 5 5 24 ranks of powers 4 2 0
+PASS exact sequences, splittings and three rank jumps

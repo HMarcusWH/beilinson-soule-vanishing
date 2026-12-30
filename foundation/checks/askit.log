@@ -1,0 +1,12 @@
+PASS replay.py
+PASS checks/check_moves.py
+PASS checks/check_incidence.py
+RE2 accepted 20 distinct layer rank certificates.
+PASS checks/check_rees.py
+PASS checks/check_division.py
+PASS checks/check_trace.py
+PASS checks/check_cells.py
+PASS checks/check_routes.py
+PASS checks/check_reductions.py
+PASS checks/check_trace_bridge.py
+PASS checks/check_elliptic.py

@@ -1,0 +1,9 @@
+PASS  found 4 repeated moves, face pair counts [(0, 384), (1, 24), (2, 24), (3, 24), (4, 24)]
+PASS  one component, 12 distinct nonidentity based loop maps, translation and moving infinity
+PASS  ordered triple arcs 192 , circuits 24 , recovered words [(-4, -3, 1, 3, -1, 2, 4, -2)]
+PASS  quadruple boundaries [8, 8, 8, 8] , transported triangle edge counts [0]
+PASS  full actual chain identity, 192 input pentads, 424 six-point terms, 124 transported pentad terms
+Stress 6 pentads, row lengths [(2, 15)] nonclosed triangle coefficients 11 remaining triangle entries 0
+PASS  nonzero edge defect corrected by averaging on its own support
+Stress 192 pentads, row lengths [(2, 384), (4, 96)] nonclosed triangle coefficients 386 remaining triangle entries 384
+PASS  alternate choices fail the support average, all failed rows have four terms

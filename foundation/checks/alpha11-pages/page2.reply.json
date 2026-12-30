@@ -1,0 +1,240 @@
+{
+  "conclusion": {
+    "arity": 3,
+    "checked": true,
+    "degree": 2,
+    "product_at": 2,
+    "type": "bounded_barratt_eccles",
+    "unrestricted": false
+  },
+  "delivery": {
+    "status": "inline"
+  },
+  "evidence": {
+    "format": "encabulator/solver-evidence-v1",
+    "goal_sha256": "41f89ba485b955f5cb54e5dd530447e56905426782ca07472b0d2eee59a3a86d",
+    "result": {
+      "conclusion": {
+        "arity": 3,
+        "checked": true,
+        "degree": 2,
+        "product_at": 2,
+        "type": "bounded_barratt_eccles",
+        "unrestricted": false
+      },
+      "proof": {
+        "cells": 193,
+        "composition_checks": 3072,
+        "differential_checks": 12000,
+        "page_product": {
+          "binary": [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "page": {
+            "bidegrees": [
+              [
+                -4,
+                0
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -2,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "d": [
+              [
+                "0",
+                "0",
+                "2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "denominators": [
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            "lifts": [
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          }
+        },
+        "positive_arity_orbits": 35,
+        "unit": "identity"
+      },
+      "route": "bounded_barratt_eccles",
+      "scope": "bounded_action"
+    }
+  },
+  "goal_sha256": "41f89ba485b955f5cb54e5dd530447e56905426782ca07472b0d2eee59a3a86d",
+  "objective_met": true,
+  "objective_sha256": "9e024defd857c266f5c53567fe4e502c3903d506d5a126e5bfabc71fc701eb3c",
+  "route": "bounded_barratt_eccles",
+  "scope": "bounded_action",
+  "status": "checked"
+}

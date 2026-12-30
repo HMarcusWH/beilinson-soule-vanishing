@@ -1,0 +1,8 @@
+degree 1 sheets 1 max torsor 1 formal 1 volume 2
+degree 2 sheets 3 max torsor 3 formal 4 volume -6
+comparison 2 10 16 12 8 changed sign separated
+degree 3 sheets 12 max torsor 12 formal 17 volume 24
+comparison 3 379 403 27 18 changed sign separated
+degree 4 sheets 60 max torsor 60 formal 86 volume -120
+degree 5 sheets 360 max torsor 360 formal 517 volume 720
+degree 6 sheets 2520 max torsor 2520 formal 3620 volume -5040

@@ -1,0 +1,537 @@
+theorem BeilinsonSoule.Pencils.stay_0.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.466970471._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.466970471._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.466970471._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V),
+  Eq (BeilinsonSoule.Pencils.stay H J (OfNat.ofNat 0)) J :=
+  _
+
+theorem BeilinsonSoule.Pencils.stay_succ.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.366144579._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.366144579._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.366144579._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) (r : Nat),
+  Eq (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1)))
+    (Min.min J (Submodule.comap H (BeilinsonSoule.Pencils.stay H J r))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.stay_in.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.656892885._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.656892885._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.656892885._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) (r : Nat),
+  LE.le (BeilinsonSoule.Pencils.stay H J r) J :=
+  _
+
+theorem BeilinsonSoule.Pencils.stay_mono.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.3252207294._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.3252207294._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.3252207294._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) (r : Nat),
+  LE.le (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1))) (BeilinsonSoule.Pencils.stay H J r) :=
+  _
+
+theorem BeilinsonSoule.Pencils.stay_test.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.1457503079._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.1457503079._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.1457503079._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) (r : Nat) (x : V),
+  Iff (Membership.mem (BeilinsonSoule.Pencils.stay H J r) x)
+    (forall (i : Nat), LE.le i r → Membership.mem J (Nat.iterate (DFunLike.coe H) i x)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.stay_persists.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.3487622587._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.3487622587._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.3487622587._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) {r : Nat},
+  Eq (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1))) (BeilinsonSoule.Pencils.stay H J r) → Eq
+    (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 2)))
+    (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.invariant_stay.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.2436276484._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.2436276484._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.2436276484._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) {r : Nat},
+  Eq (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1))) (BeilinsonSoule.Pencils.stay H J r) →
+  (forall {x : V},
+  Membership.mem (BeilinsonSoule.Pencils.stay H J r) x → Membership.mem (BeilinsonSoule.Pencils.stay H J r)
+    (DFunLike.coe H x)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.orbit_inside.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.2669382526._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.2669382526._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.2669382526._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (S : Submodule F V) {x : V},
+  Membership.mem S x → (forall (y : V), Membership.mem S y → Membership.mem S (DFunLike.coe H y)) → (forall (i :
+      Nat),
+  Membership.mem S (Nat.iterate (DFunLike.coe H) i x)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.strict_drop.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.1751212610._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.1751212610._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.1751212610._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) [inst._@.Research.PencilDepth.1751212610._hygCtx._hyg.26 : FiniteDimensional F V] (r : Nat),
+  Ne (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1))) (BeilinsonSoule.Pencils.stay H J r) → LE.le
+    (HAdd.hAdd
+      (Module.finrank F
+        (Subtype (fun (x : V) => Membership.mem (BeilinsonSoule.Pencils.stay H J (HAdd.hAdd r (OfNat.ofNat 1))) x)))
+      (HAdd.hAdd r (OfNat.ofNat 1))) (Module.finrank F (Subtype (fun (x : V) => Membership.mem J x))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.stationary.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.2174706394._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.2174706394._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.2174706394._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) [inst._@.Research.PencilDepth.2174706394._hygCtx._hyg.26 : FiniteDimensional F V],
+  Eq
+    (BeilinsonSoule.Pencils.stay H J
+      (HAdd.hAdd (Module.finrank F (Subtype (fun (x : V) => Membership.mem J x))) (OfNat.ofNat 1)))
+    (BeilinsonSoule.Pencils.stay H J (Module.finrank F (Subtype (fun (x : V) => Membership.mem J x)))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.bounded_test.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilDepth.1326582284._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilDepth.1326582284._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilDepth.1326582284._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V)
+    (J : Submodule F V) [inst._@.Research.PencilDepth.1326582284._hygCtx._hyg.26 : FiniteDimensional F V] (x : V),
+  Iff
+    (forall (i : Nat),
+    LE.le i (Module.finrank F (Subtype (fun (x : V) => Membership.mem J x))) → Membership.mem J
+      (Nat.iterate (DFunLike.coe H) i x)) (forall (i : Nat), Membership.mem J (Nat.iterate (DFunLike.coe H) i x)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.resolvents_independent.{u_1 u_2 u_3} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilResolvent.2785999239._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilResolvent.2785999239._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilResolvent.2785999239._hygCtx._hyg.10 : Module F V] {ι : Type u_3}
+    (H : LinearMap (RingHom.id F) V V) (x : V) {a : ι → F} {w : ι → V},
+  Function.Injective a → (forall (i : ι), Eq (DFunLike.coe H (w i)) (HAdd.hAdd x (HSMul.hSMul (a i) (w i)))) → Not
+      (Membership.mem (Submodule.span F (Set.range w)) x) →
+  LinearIndependent F w :=
+  _
+
+theorem BeilinsonSoule.Pencils.resolvent_span_invariant.{u_1 u_2 u_3} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilResolvent.2704982653._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilResolvent.2704982653._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilResolvent.2704982653._hygCtx._hyg.10 : Module F V] {ι : Type u_3}
+    (H : LinearMap (RingHom.id F) V V) (x : V) {a : ι → F} {w : ι → V},
+  (forall (i : ι), Eq (DFunLike.coe H (w i)) (HAdd.hAdd x (HSMul.hSMul (a i) (w i)))) → Membership.mem
+      (Submodule.span F (Set.range w)) x →
+  (forall (z : V),
+  Membership.mem (Submodule.span F (Set.range w)) z → Membership.mem (Submodule.span F (Set.range w))
+    (DFunLike.coe H z)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.resolvent_span.{u_1 u_2 u_3} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilResolvent.1935590285._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilResolvent.1935590285._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilResolvent.1935590285._hygCtx._hyg.10 : Module F V] {ι : Type u_3}
+    (H : LinearMap (RingHom.id F) V V) (x : V) {a : ι → F} {w : ι → V}
+    [inst._@.Research.PencilResolvent.1935590285._hygCtx._hyg.31 : Fintype ι] (J : Submodule F V)
+    [inst._@.Research.PencilResolvent.1935590285._hygCtx._hyg.37 :
+      FiniteDimensional F (Subtype (fun (x : V) => Membership.mem J x))],
+  Function.Injective a → (forall (i : ι), Eq (DFunLike.coe H (w i)) (HAdd.hAdd x (HSMul.hSMul (a i) (w i)))) →
+  (forall (i : ι), Membership.mem J (w i)) → LT.lt (Module.finrank F (Subtype (fun (x : V) => Membership.mem J x)))
+      (Fintype.card ι) →
+  Membership.mem (Submodule.span F (Set.range w)) x :=
+  _
+
+theorem BeilinsonSoule.Pencils.graph_apply.{u_1 u_2 u_3} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.819120222._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.819120222._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.819120222._hygCtx._hyg.10 : Module F V] {K : Type u_3}
+    [inst._@.Research.PencilBlocks.819120222._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.819120222._hygCtx._hyg.19 : Module F K] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (k : K) (u : V),
+  Eq (DFunLike.coe (BeilinsonSoule.Pencils.graphPart H L) (Prod.mk k u))
+    (HAdd.hAdd (DFunLike.coe L k) (DFunLike.coe H u)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.left_apply.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.259432217._hygCtx._hyg.26 : Module F Q] (k : K) (u : V),
+  Eq (DFunLike.coe BeilinsonSoule.Pencils.M₀ (Prod.mk k u)) (Prod.mk u (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.right_apply.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.2559589747._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (k : K) (u : V),
+  Eq (DFunLike.coe (BeilinsonSoule.Pencils.M₁ H L D) (Prod.mk k u))
+    (Prod.mk (HAdd.hAdd (DFunLike.coe L k) (DFunLike.coe H u))
+      (DFunLike.coe D (HAdd.hAdd (DFunLike.coe L k) (DFunLike.coe H u)))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.aff_zero.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.3156781280._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q),
+  Eq (BeilinsonSoule.Pencils.aff H L D (OfNat.ofNat 0)) BeilinsonSoule.Pencils.M₀ :=
+  _
+
+theorem BeilinsonSoule.Pencils.aff_one.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.1677906772._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q),
+  Eq (BeilinsonSoule.Pencils.aff H L D (OfNat.ofNat 1)) (BeilinsonSoule.Pencils.M₁ H L D) :=
+  _
+
+theorem BeilinsonSoule.Pencils.pencil_apply.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.3836543761._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (k : K) (u : V),
+  Eq (DFunLike.coe (BeilinsonSoule.Pencils.pencil H L D a) (Prod.mk k u))
+    (Prod.mk (HSub.hSub (HAdd.hAdd (DFunLike.coe L k) (DFunLike.coe H u)) (HSMul.hSMul a u))
+      (DFunLike.coe D (HAdd.hAdd (DFunLike.coe L k) (DFunLike.coe H u)))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.shift_apply.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.2374760162._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.2374760162._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.2374760162._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V) (a : F)
+    (u : V),
+  Eq (DFunLike.coe (BeilinsonSoule.Pencils.shift H a) u) (HSub.hSub (DFunLike.coe H u) (HSMul.hSMul a u)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.pencil_eq.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.1357983124._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F),
+  Eq (BeilinsonSoule.Pencils.pencil H L D a)
+    (HSub.hSub (BeilinsonSoule.Pencils.M₁ H L D) (HSMul.hSMul a BeilinsonSoule.Pencils.M₀)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.aff_eq.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.4080319645._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (t : F),
+  Ne t (OfNat.ofNat 0) → Eq (BeilinsonSoule.Pencils.aff H L D t)
+    (HSMul.hSMul t (BeilinsonSoule.Pencils.pencil H L D (HSub.hSub (OfNat.ofNat 1) (Inv.inv t)))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.pencil_ker.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilBlocks.1555308899._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F),
+  Ne a (OfNat.ofNat 0) → (forall (k : K) (w : V),
+  Iff (Membership.mem (LinearMap.ker (BeilinsonSoule.Pencils.pencil H L D a)) (Prod.mk k (Neg.neg w)))
+    (And (Eq (DFunLike.coe H w) (HAdd.hAdd (DFunLike.coe L k) (HSMul.hSMul a w)))
+      (Membership.mem (LinearMap.ker D) w))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.covers_shift.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilFinite.2020483882._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F),
+  Ne a (OfNat.ofNat 0) → Iff (BeilinsonSoule.Pencils.Covers H L D a)
+    (forall (k : K),
+    Exists
+      (fun (w : V) =>
+      And (Membership.mem (LinearMap.ker D) w)
+        (Eq (DFunLike.coe H w) (HAdd.hAdd (DFunLike.coe L k) (HSMul.hSMul a w))))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.tested_of_invariant.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilFinite.1313517232._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (S : Submodule F V),
+  LE.le S (LinearMap.ker D) → (forall (y : V), Membership.mem S y → Membership.mem S (DFunLike.coe H y)) →
+  (forall (k : K), Membership.mem S (DFunLike.coe L k)) → BeilinsonSoule.Pencils.Tested H L D :=
+  _
+
+theorem BeilinsonSoule.Pencils.inverse_inside.{u_1 u_2} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.565403514._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.565403514._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.565403514._hygCtx._hyg.10 : Module F V] (H : LinearMap (RingHom.id F) V V) (a : F),
+  Function.Injective (DFunLike.coe (BeilinsonSoule.Pencils.shift H a)) → (forall (S : Submodule F V)
+    [inst._@.Research.PencilFinite.565403514._hygCtx._hyg.68 :
+      FiniteDimensional F (Subtype (fun (x : V) => Membership.mem S x))],
+  (forall (y : V), Membership.mem S y → Membership.mem S (DFunLike.coe H y)) → (forall {x : V},
+  Membership.mem S x → Exists
+    (fun (w : V) => And (Membership.mem S w) (Eq (DFunLike.coe H w) (HAdd.hAdd x (HSMul.hSMul a w)))))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.tested_iff_invariant.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q)
+    [inst._@.Research.PencilFinite.407067446._hygCtx._hyg.57 : FiniteDimensional F V],
+  Iff (BeilinsonSoule.Pencils.Tested H L D)
+    (Exists
+      (fun (S : Submodule F V) =>
+      And (LE.le S (LinearMap.ker D))
+        (And (forall (y : V), Membership.mem S y → Membership.mem S (DFunLike.coe H y))
+          (forall (k : K), Membership.mem S (DFunLike.coe L k))))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.tested_covers.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q)
+    [inst._@.Research.PencilFinite.4192032529._hygCtx._hyg.57 : FiniteDimensional F V],
+  BeilinsonSoule.Pencils.Tested H L D → (forall (a : F),
+  Ne a (OfNat.ofNat 0) → Function.Injective (DFunLike.coe (BeilinsonSoule.Pencils.shift H a)) →
+  BeilinsonSoule.Pencils.Covers H L D a) :=
+  _
+
+theorem BeilinsonSoule.Pencils.tested_of_samples.{u_1 u_2 u_3 u_4 u_5} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q)
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.57 : FiniteDimensional F V] {ι : Type u_5}
+    [inst._@.Research.PencilFinite.3842590857._hygCtx._hyg.62 : Fintype ι] (a : ι → F),
+  Function.Injective a → (forall (i : ι), Ne (a i) (OfNat.ofNat 0)) → LT.lt
+      (Module.finrank F (Subtype (fun (x : V) => Membership.mem (LinearMap.ker D) x))) (Fintype.card ι) →
+  (forall (i : ι), BeilinsonSoule.Pencils.Covers H L D (a i)) → BeilinsonSoule.Pencils.Tested H L D :=
+  _
+
+theorem BeilinsonSoule.Pencils.sample_test.{u_1 u_2 u_3 u_4 u_5} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q)
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.57 : FiniteDimensional F V] {ι : Type u_5}
+    [inst._@.Research.PencilFinite.4202879911._hygCtx._hyg.62 : Fintype ι] (a : ι → F),
+  Function.Injective a → (forall (i : ι), Ne (a i) (OfNat.ofNat 0)) → LT.lt
+      (Module.finrank F (Subtype (fun (x : V) => Membership.mem (LinearMap.ker D) x))) (Fintype.card ι) →
+  (forall (i : ι), Function.Injective (DFunLike.coe (BeilinsonSoule.Pencils.shift H (a i)))) → Iff
+    (BeilinsonSoule.Pencils.Tested H L D) (forall (i : ι), BeilinsonSoule.Pencils.Covers H L D (a i)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.response_apply.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.3674155255._hygCtx._hyg.26 : Module F Q] (L : LinearMap (RingHom.id F) K V)
+    (D : LinearMap (RingHom.id F) V Q) (e : LinearEquiv (RingHom.id F) V V) (k : K),
+  Eq (DFunLike.coe (BeilinsonSoule.Pencils.response L D e) k)
+    (DFunLike.coe D (DFunLike.coe (LinearEquiv.symm e) (DFunLike.coe L k))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.solve_shift.{u_1 u_2 u_3} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.3655281681._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.3655281681._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.3655281681._hygCtx._hyg.10 : Module F V] {K : Type u_3}
+    [inst._@.Research.PencilRank.3655281681._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.3655281681._hygCtx._hyg.19 : Module F K] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (a : F) (e : LinearEquiv (RingHom.id F) V V),
+  Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → (forall (k : K) (w : V),
+  Iff (Eq (DFunLike.coe H w) (HAdd.hAdd (DFunLike.coe L k) (HSMul.hSMul a w)))
+    (Eq w (DFunLike.coe (LinearEquiv.symm e) (DFunLike.coe L k)))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.response_ker.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.2879425997._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V),
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → (forall (k : K)
+    (u : V),
+  Iff (Membership.mem (LinearMap.ker (BeilinsonSoule.Pencils.pencil H L D a)) (Prod.mk k u))
+    (And (Membership.mem (LinearMap.ker (BeilinsonSoule.Pencils.response L D e)) k)
+      (Eq u (Neg.neg (DFunLike.coe (LinearEquiv.symm e) (DFunLike.coe L k)))))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.takeK_eq.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.2228046711._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V),
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → Eq
+    (LinearMap.range (BeilinsonSoule.Pencils.takeK H L D a)) (LinearMap.ker (BeilinsonSoule.Pencils.response L D e)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.takeK_inj.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.2183813629._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V),
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → Function.Injective
+    (DFunLike.coe (BeilinsonSoule.Pencils.takeK H L D a)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.response_nullity.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.3648874362._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V),
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → Eq
+    (Module.finrank F
+      (Subtype (fun (x : Prod K V) => Membership.mem (LinearMap.ker (BeilinsonSoule.Pencils.pencil H L D a)) x)))
+    (Module.finrank F
+      (Subtype (fun (x : K) => Membership.mem (LinearMap.ker (BeilinsonSoule.Pencils.response L D e)) x))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.response_zero.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.2453690743._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V),
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → Iff
+    (BeilinsonSoule.Pencils.Covers H L D a) (Eq (BeilinsonSoule.Pencils.response L D e) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Pencils.rank_increment.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.17849266._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V)
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.67 : FiniteDimensional F V]
+    [inst._@.Research.PencilRank.17849266._hygCtx._hyg.71 : FiniteDimensional F K],
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → Eq
+    (Module.finrank F
+      (Subtype (fun (x : Prod V Q) => Membership.mem (LinearMap.range (BeilinsonSoule.Pencils.pencil H L D a)) x)))
+    (HAdd.hAdd (Module.finrank F V)
+      (Module.finrank F
+        (Subtype (fun (x : Q) => Membership.mem (LinearMap.range (BeilinsonSoule.Pencils.response L D e)) x)))) :=
+  _
+
+theorem BeilinsonSoule.Pencils.sample_rank.{u_1 u_2 u_3 u_4} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q) (a : F) (e : LinearEquiv (RingHom.id F) V V)
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.67 : FiniteDimensional F V]
+    [inst._@.Research.PencilRank.2521482387._hygCtx._hyg.71 : FiniteDimensional F K],
+  Ne a (OfNat.ofNat 0) → Eq (LinearEquiv.toLinearMap e) (BeilinsonSoule.Pencils.shift H a) → Iff
+    (Eq
+      (Module.finrank F
+        (Subtype (fun (x : Prod V Q) => Membership.mem (LinearMap.range (BeilinsonSoule.Pencils.pencil H L D a)) x)))
+      (Module.finrank F V)) (BeilinsonSoule.Pencils.Covers H L D a) :=
+  _
+
+theorem BeilinsonSoule.Pencils.finite_rank_test.{u_1 u_2 u_3 u_4 u_5} :
+  forall {F : Type u_1} {V : Type u_2} [inst._@.Research.PencilRank.548330470._hygCtx._hyg.4 : Field F]
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.10 : Module F V] {K : Type u_3} {Q : Type u_4}
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.16 : AddCommGroup K]
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.19 : Module F K]
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.23 : AddCommGroup Q]
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.26 : Module F Q] (H : LinearMap (RingHom.id F) V V)
+    (L : LinearMap (RingHom.id F) K V) (D : LinearMap (RingHom.id F) V Q)
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.67 : FiniteDimensional F V]
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.71 : FiniteDimensional F K] {ι : Type u_5}
+    [inst._@.Research.PencilRank.548330470._hygCtx._hyg.76 : Fintype ι] (u : ι → F),
+  Function.Injective u → (forall (i : ι), Ne (u i) (OfNat.ofNat 0)) → LT.lt
+      (Module.finrank F (Subtype (fun (x : V) => Membership.mem (LinearMap.ker D) x))) (Fintype.card ι) →
+  (forall (i : ι), Function.Injective (DFunLike.coe (BeilinsonSoule.Pencils.shift H (u i)))) → Iff
+    (BeilinsonSoule.Pencils.Tested H L D)
+    (forall (i : ι),
+    Eq
+      (Module.finrank F
+        (Subtype
+          (fun (x : Prod V Q) => Membership.mem (LinearMap.range (BeilinsonSoule.Pencils.pencil H L D (u i))) x)))
+      (Module.finrank F V)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

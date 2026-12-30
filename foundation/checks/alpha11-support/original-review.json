@@ -1,0 +1,1 @@
+{"assumptions":[],"checker_sha256":"35c48612cb797e4e2a7263267983fd4cabb8b7273d1cd9ae0963f1b87f40b1e6","claim":{"primal":[[10,"1"],[20,"1"],[140,"1"],[435,"1"],[477,"1"],[843,"1"]],"status":"optimal","type":"lp","value":"0"},"rule":"linear_program"}

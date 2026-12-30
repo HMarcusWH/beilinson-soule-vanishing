@@ -1,0 +1,6 @@
+held input rows 450 private 300 distinct 50 retained 20 variables 11
+held formal True objective True expanded [('primal', 31)]
+changed tensor order rejected changed request, scope, checker or selected plan
+omitted input rows 450 private 300 distinct 50 retained 20 variables 10
+omitted formal True objective False expanded [('dual', 6)]
+changed tensor order rejected changed request, scope, checker or selected plan

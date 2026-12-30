@@ -1,0 +1,37 @@
+{
+  "assumptions": [],
+  "conclusion": {
+    "basis": [
+      "split_0",
+      "split_1",
+      "split_2",
+      "split_3",
+      "split_4",
+      "split_5"
+    ],
+    "decision": {
+      "denominator": "1",
+      "numerators": [
+        "1",
+        "1",
+        "1",
+        "-1",
+        "-1",
+        "-1"
+      ],
+      "status": "certified"
+    },
+    "predicate": "class_equality",
+    "ring": "Z",
+    "source_sha256": "2d435c226d797dbadd76acde079de4887dc81a3a5093f8e968981bbdb62d877b",
+    "system_sha256": "8bb2d2d95b6d25b482d86e81b7e2b1e525e0b8e66c05c84d9497167e14abf76c"
+  },
+  "formal": true,
+  "format": "encabulator/composition-check-v1",
+  "objective_met": true,
+  "proof_sha256": "e57ef9f9955145245bd5f1451fc9eb42d96fcc07ba6b3e9530fe06c4aefd21b6",
+  "request_sha256": "0c690eea0487feb2d2799902451433c6437f1336875157a0ff6f82ca59ef7451",
+  "rule": "k0_comparison_v1",
+  "scope": "split_rational_presentation",
+  "status": "verified"
+}

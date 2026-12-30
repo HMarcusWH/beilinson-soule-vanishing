@@ -1,0 +1,432 @@
+{
+  "format": "encabulator/composition-request-v1",
+  "limits": {
+    "construct_work": 10000000,
+    "max_attempts": 32,
+    "max_bits": 4096,
+    "max_depth": 16,
+    "max_nodes": 16,
+    "max_request_bytes": 262144,
+    "max_result_bytes": 524288,
+    "replay_work": 100000
+  },
+  "objective": {
+    "allowed_assumptions": [],
+    "formal": true,
+    "predicate": "common_tensor_exists",
+    "quantifiers": [
+      "one_tensor",
+      "all_panels"
+    ],
+    "required_rule": "joint_tensor_lift_v1",
+    "scope": "graded_cyclic_presentations"
+  },
+  "objects": {
+    "problem": {
+      "factors": null,
+      "kind": "joint_tensor_lift",
+      "left": [
+        {
+          "degree": 1,
+          "id": "orientation",
+          "order": "0"
+        }
+      ],
+      "panels": [
+        {
+          "coefficients": [
+            "1",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq0",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "-2",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq1",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "2",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq2",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq3",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq4",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq5",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq6",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq7",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-2",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq8",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "id": "eq9",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "id": "eq10",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq11",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq12",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "id": "eq13",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "eq14",
+          "modulus": "0",
+          "order": "LR",
+          "rhs": "8"
+        },
+        {
+          "coefficients": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1"
+          ],
+          "id": "eq15",
+          "modulus": "0",
+          "order": "RL",
+          "rhs": "0"
+        }
+      ],
+      "right": [
+        {
+          "degree": 1,
+          "id": "v0",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v1",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v2",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v3",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v4",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v5",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v11",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v13",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v16",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v17",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v18",
+          "order": "0"
+        },
+        {
+          "degree": 1,
+          "id": "v20",
+          "order": "0"
+        }
+      ],
+      "ring": "Z"
+    }
+  },
+  "policy": {
+    "allow_experimental": false,
+    "allowed_operations": [
+      "joint_tensor_system_v1",
+      "simultaneous_response_v1",
+      "joint_tensor_decision_v1"
+    ],
+    "version": 2
+  },
+  "subject": "problem"
+}

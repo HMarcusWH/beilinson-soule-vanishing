@@ -1,0 +1,17 @@
+{
+  "assumptions": [],
+  "conclusion": {
+    "compression": false,
+    "convergence": null,
+    "obstruction": "infinite_inverse",
+    "status": "obstructed"
+  },
+  "formal": false,
+  "format": "encabulator/composition-check-v1",
+  "objective_met": false,
+  "proof_sha256": "330c27213867175b0d79d657023928df7357229deda5ff7196dd4ef5cfebb750",
+  "request_sha256": "2ab8c5387f43c51c93e1bdc8d16c32a0cc6c7b43b7dffd056566c0f73948ed78",
+  "rule": "causal_complex_v1",
+  "scope": "causal_integral_cochains",
+  "status": "verified"
+}

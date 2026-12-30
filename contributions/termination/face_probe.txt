@@ -1,0 +1,3 @@
+PASS  same cross ratio, identical transported decoration, difference = 0
+residual rows after changing only the face representative = 39780
+one nonzero specialized row and coefficient (common scale 120/20): -427028/197401 -6

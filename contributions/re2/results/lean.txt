@@ -1,0 +1,6 @@
+'RE2Brief.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.replaceOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.allGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.attach' does not depend on any axioms
+'RE2Brief.translateGate' depends on axioms: [propext, Classical.choice, Quot.sound]

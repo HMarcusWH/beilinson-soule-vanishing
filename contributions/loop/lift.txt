@@ -1,0 +1,5 @@
+PASS  decoded a signed summand from the first six-tuple and verified norm, balance and all residues
+PASS  affine transposition residual rows before repair = 540
+PASS  transposition repair pairs = 360 , exact residual rows after repair = 0
+PASS  ordered repair endpoint zero and common baseline returned exactly
+PASS  first six-tuple full relative baseline closed, 12240 four-cut blocks

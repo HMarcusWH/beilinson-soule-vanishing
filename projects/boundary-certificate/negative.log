@@ -1,0 +1,5 @@
+input with transpositions, signed orbits 360
+high 1911960 raw ordered face residual 5 remaining endpoint entries 76321
+rejected sign change inside the first family
+rejected altered original endpoint
+verified crossing correction and rejected reversed block {'crossing': 4500, 'full': 5400, 'discrepancy': 5400, 'fibers': 495, 'beta': '3', 'parameters': [2, 3], 'blocks': 12318, 'ordered': 49272, 'maximum_labels': (15, 14), 'atoms': 719}

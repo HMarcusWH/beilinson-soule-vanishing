@@ -1,0 +1,1 @@
+{"data":{"relation":{"generators":[["1","1","0"],["0","0","1"]],"source":1,"target":2}},"evidence":{"format":"encabulator/shtuka-v1","input_sha256":"7401175033e7c3ffa12ded58d8d0b716b0d0ca7e2a469701a722ea9afbe61ce8","operation":"relation_converse","result":{"generators":[["1","0","1"],["0","1","0"]],"source":2,"target":1}},"operation":"relation_converse"}

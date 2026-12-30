@@ -1,0 +1,9 @@
+Base and separator verified 31 30
+Checked extension -3 (71, 69, 1)
+Checked extension 4 (59, 57, 1)
+Checked extension 5 (54, 52, 0)
+Checked extension -5 (55, 54, 0)
+Checked extension 5/2 (56, 55, 0)
+Checked extension -5/2 (52, 51, 0)
+Checked extension 3/2 (69, 68, 1)
+Checked extension 6 (54, 52, 1)

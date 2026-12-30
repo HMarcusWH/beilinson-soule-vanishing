@@ -1,0 +1,35 @@
+spaced-02 3 3 3 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+spaced-03 10 7 7 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+spaced-04 29 15 15 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+spaced-05 76 31 31 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+spaced-06 187 63 63 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+spaced-07 442 127 127 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod2-02 3 3 3 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod2-03 10 7 7 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod2-04 29 15 15 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod2-05 76 31 31 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod2-06 187 63 63 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod2-07 442 127 127 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod3-02 3 3 3 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod3-03 10 7 7 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod3-04 29 15 15 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod3-05 76 31 31 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod3-06 187 63 63 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod3-07 442 127 127 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod5-02 3 3 3 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod5-03 10 7 7 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod5-04 29 15 15 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod5-05 76 31 31 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod5-06 187 63 63 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+mod5-07 442 127 127 {'verdict': 'solution'} {'verdict': 'inconsistent'}
+packed-02 3 3 3 {'verdict': 'solution'} -
+packed-03 7 7 7 {'verdict': 'solution'} -
+packed-04 13 14 13 {'verdict': 'solution'} -
+packed-05 21 25 21 {'verdict': 'solution'} -
+packed-06 31 41 31 {'verdict': 'solution'} -
+packed-07 43 63 43 {'verdict': 'solution'} -
+packed-08 57 92 57 {'verdict': 'solution'} -
+packed-09 73 129 73 {'verdict': 'solution'} -
+packed-10 91 175 91 {'verdict': 'solution'} -
+packed-11 111 231 111 {'verdict': 'solution'} -
+complete solve 92

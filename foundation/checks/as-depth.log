@@ -1,0 +1,3 @@
+three orders [5, 5, 2] attained [5, 5, 2] valuations [(1, -1), (1, 1), (0, 0)] det 61917364224 terms 4 rejected 3 branches 3
+opposite orders [7, 2] attained [7, 2] valuations [(1, 1), (0, 0)] det 4782969 terms 4 rejected 2 branches 2
+high orders [6, 6] attained [6, 6] valuations [(1, 0), (0, 0)] det 68719476736 terms 4 rejected 2 branches 2

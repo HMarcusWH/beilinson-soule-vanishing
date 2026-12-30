@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Rational homology of cubic inertia}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={The normal derivative and the first two homology groups of cubic inertia}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC GEOMETRY AND GROUP HOMOLOGY \hfill 30 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries The normal derivative and the first two\\[4pt]
+homology groups of cubic inertia\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad Lean and exact arithmetic supplements}
+\end{center}
+\begin{abstract}
+Let $E$ be a smooth plane cubic over $\overline{\QQ}$. We identify the image of the divisor of the normal derivative on the pointwise inertia group with the cube of the integral augmentation ideal of $E(\overline{\QQ})$. This divisor gives the entire rational abelianization. Our proof integrates a scalar equation obtained by comparing three birational changes between planes. In degree two we prove generation of rational homology by commuting pairs preserving a common pencil of lines. This gives a signed vanishing in degree two after adjoining translations and inversion on the curve. We describe a related complex in degree three and identify a restriction on geometric realizations of its extra relations.
+\end{abstract}
+
+\head{Conventions.}
+Let $k=\overline{\QQ}$. Fix an origin on the abstract curve $E$. Use
+\[
+   T=E(k),\qquad R=\QQ[T],\qquad
+   J=\ker(\epsilon:R\longrightarrow\QQ).
+\]
+Here $\epsilon$ denotes augmentation. Write $[x]$ for a basis element, $\Delta_x=[x]-[0]$ and $\sigma_p(x)=p-x$. On $R$, $\sigma_p$ acts linearly by this permutation of the basis. In particular $\sigma_0$ is a ring automorphism and $\sigma_p=[p]\sigma_0$ as operators. All chains have finite support. Group homology uses discrete groups with rational coefficients unless otherwise indicated.
+
+Consider the following groupoid. Its objects are plane embeddings by complete degree-three line bundles with the identification of the cubic with $E$ retained. Allow ordinary quadratic transformations at three distinct noncollinear points of the current cubic, and target projectivities. Transport the identification along each step. The group $I$ of loops at our base plane consists of maps inducing the identity on the abstract curve. We also consider the group $H$ allowing a return up to a translation or a translated inversion of $E$. Its sign character $\chi$ is the sign of that affine action. All statements through Section~6 are independent of allowing such returns.
+
+The description by ordinary changes agrees with the pointwise inertia group in the Cremona group of the plane. Indeed Pan's generation theorem, in the form recalled in \cite[Section~3.2 and Theorem~3.2.1]{bpv}, gives generation of the complex decomposition group by quadratic changes and allows proper base points. It applies after embedding $k$ in $\mathbb C$. For a given map over $k$ the existence of a factorization of that fixed length with proper base points descends to $k$. One can specify the three ordered base points at each step, the matrices of projective frames and the resulting triples of quadrics. Invertibility, incidence with the cubic and equality of the final rational map to the given one are finitely many polynomial equations and inequations over $k$. Equality uses the cross products of homogeneous polynomials and a nonzero coordinate. A nonempty constructible set so obtained has a $k$-point. Since every intermediate quadratic element preserves the cubic as a set, its restriction induces the required transport of the identification. The computations below can alternatively be read directly for the groupoid just defined. For the cubic generators and finite-order elements see \cite{blanc}.
+
+For $g\in I$, the map of normal lines at the generic point of the cubic is multiplication by a rational function $a_g$. Put $D(g)=\operatorname{div}(a_g)$. This homomorphism is equivariant for conjugation by $H$ and permutation of labels on the right.
+
+\head{Theorem 1.} There is an isomorphism
+\[
+                D_*:H_1(I;\mathbb Q)\ \xrightarrow{\sim}\ J^3.       \tag{1}
+\]
+It is equivariant for conjugation by $H$ with its permutation action on the points of the cubic on the right. Every additive rational character of $I$ is obtained by pairing $D$ with a function $T\to\mathbb Q$, with no regularity assumption. Two such functions give the same character precisely when their difference is a sum of a constant, an additive function and a diagonal value of a symmetric biadditive function.
+
+This is for the group generated by the specified changes of plane. We need no generation theorem about a larger group. In particular (1) does not identify the abelianization of the subgroup fixing a projection centre.
+
+\section{Coordinates that keep two rulings}
+
+Use one plane for each sum $m\in T$, with a fixed identification of its cubic with $E$. Plane embeddings with the same sum agree up to a unique projectivity respecting the identification, by completeness and the existence of a projective frame on the cubic. Take the groupoid of changes respecting the identifications. It contains every generating path of an element of $I$, by transporting the identification along the path. Write $p$ for the degree-two system of sum $p$. In plane $m$ its ruling is projection from $m-p$, with target identified with the pencil of effective divisors in that system by restriction to $E$.
+
+For $p\ne q$ there is exactly one change
+\[
+                   t_{pq}^{m,n}:m\longrightarrow n                  \tag{2}
+\]
+preserving those two projections, and it is symmetric in $p,q$. Indeed the two pencils together give birational coordinates on the product of their bases by intersecting two lines. For $m\ne n$ and three distinct points
+\[
+                          m-p,\quad m-q,\quad p+q-n
+\]
+use the ordinary quadratic change there. The points are noncollinear as their sum is $2m-n$. The new embedding has sum $n$. The first two pencils are preserved, by the formula for a common ruling. The general case follows by using an intermediate sum $\ell$ outside the finite set excluded for both steps. Uniqueness gives
+\[
+               t_{pq}^{n,r}t_{pq}^{m,n}=t_{pq}^{m,r}.
+\]
+Every allowed quadratic step arises this way. In particular these changes connect the whole groupoid.
+
+Use the divisor of the normal bundle map even between different planes. It is additive under composition since the identifications on the curve are fixed. The displacement of (2) is
+\[
+ d_{pq}^{m,n}=[n-p]-[m-p]+[n-q]-[m-q]+[p+q-m]-[p+q-n].              \tag{3}
+\]
+The three inverse base points are the positive terms of the formula. For example the line through the last two source marks meets the cubic a third time at $m-(m-q)-(p+q-n)=n-p$. On the blowup of a smooth point of the cubic the blowdown has coordinates $(t,w)\mapsto (t,tw)$ with $w=0$ on the strict curve. Thus its normal map has a simple zero at the centre. Take the quotient of the two normal maps on the common resolution. This proves (3) for ordinary changes and hence for all changes by cancellation at $\ell$.
+
+A loop at $m$ preserving $p$ belongs to the pointwise ruling stabilizer $B_p^m$. At the base plane write simply $B_p$. All $B_p^m$ can be transported to $B_p$ using (2) with any auxiliary $q\ne p$. The induced map on the abelianization of the base loop group is independent of the chosen transport, by inner conjugation.
+
+The images of the $B_p$ generate the rational abelianization. To see this, fix a pair $a,b$ of distinct labels. Compare each step from $m$ to $n$ with $t_{ab}^{m,n}$. If the pairs have a common label their difference is a loop preserving that label. For disjoint pairs insert a pair meeting both, using one label from each. The differences are again loops preserving a label. On the whole path the steps for the fixed pair telescope, and only conjugates of the differences remain. In fact the $B_p$ normally generate already over the integers.
+
+\section{A relation on a triangle}
+
+We first compute the image with integer coefficients. Let $J_{\mathbb Z}$ be the augmentation ideal of $\mathbb Z[T]$. For any $p$,
+\[
+ D(I)=J_{\mathbb Z}^3,\qquad
+ D(B_p)=(1-\sigma_p)J_{\mathbb Z}^2
+                 =(J_{\mathbb Z}^3)^{\sigma_p=-1}.                    \tag{3a}
+\]
+
+For $v=[n]-[m]$ formula (3) gives
+\[
+        d_{pq}^{m,n}-d_{pr}^{m,n}
+                    =(1-\sigma_p)(([-q]-[-r])v).
+\]
+The differences on the right, with $p$ fixed, generate $(1-\sigma_p)J_{\mathbb Z}^2$. Indeed for $t\ne0$ take $-r$ and $-q=-r+t$ avoiding $-p$. Then $[-q]-[-r]=[-r]\Delta_t$ and multiplication by $[-r]$ preserves the set of all $v$. Each difference is the displacement of a loop in a ruling stabilizer of sum $p$. Conjugate back using (2).
+
+The sum of these subgroups over $p$ is $J_{\mathbb Z}^3$. For one containment, inversion acts by $-1$ on $J_{\mathbb Z}/J_{\mathbb Z}^2$ since $\Delta_t+\Delta_{-t}=-\Delta_t\Delta_{-t}$. Hence $\sigma_p$ acts by $+1$ on $J_{\mathbb Z}^2/J_{\mathbb Z}^3$. For the reverse inclusion subtract the maps $1-\sigma_0$ and $1-\sigma_p$ on $J_{\mathbb Z}^2$. In the order $(1-\sigma_0)-(1-\sigma_p)$ the difference is $\Delta_p\sigma_0$. These images generate the third power. The comparison of each step with a fixed pair in Section~1 uses exactly these differences and no others. This proves the first equality of (3a).
+
+On the split generic fibre an element of $B_p$ is multiplication by a ratio $a\in k(E)^\times$ of norm one, $k=\overline{\mathbb Q}$. Indeed it fixes the two conjugate points on the fibre. The normal multiplier is that ratio or its inverse, by the transverse vertical direction. If its divisor is zero the ratio is constant, hence $1$ or $-1$. The action on the generic fibre is faithful. This proves that $B_p$ is abelian, its displacement is odd under $\sigma_p$, and the kernel has order at most two.
+
+To finish (3a), write any odd $z\in J_{\mathbb Z}^3$ as $(1-\sigma_p)b$ with $b\in\mathbb Z[T]$ by choosing one representative of each two-element orbit in its support. Pick $u$ with $2u=p$ and subtract $(\deg b)[u]$ from $b$ without changing $z$. Its degree is now zero. Let $t$ be its sum in $T$. Then $2t=0$ since $z$ has sum zero. Subtract $[u+t]-[u]$ from $b$. Both terms are fixed and the sum of $b$ is now zero as well. This gives $b\in J_{\mathbb Z}^2$, using $J_{\mathbb Z}/J_{\mathbb Z}^2=T$ via $\Delta_t\mapsto t$, whose inverse is additive by multiplication of basis elements. This completes the proof of (3a).
+
+After rationalization $D$ thus identifies $(B_p)_{\mathbb Q}$ with $(1-\sigma_p)J^2$. Put $V=H_1(I;\mathbb Q)$. For $w\in J^2$ let $a_p(w)\in V$ be the image of the unique rational lift in $B_p$ of $(1-\sigma_p)w$.
+
+For distinct $p,q,r$ compare the three changes indexed by $pq,pr,qr$. The three successive comparisons form a telescoping loop of loops. Their images in $V$ give
+\[
+ a_p(([-q]-[-r])v)+a_q(([-r]-[-p])v)+a_r(([-p]-[-q])v)=0.            \tag{4}
+\]
+Here loops are taken at the common source using inverse changes. The same relation for a repeated label follows by cancellation. The $v$ span $J$, so (4) holds throughout that ideal.
+
+In particular
+\[
+        F(x,y,z)=(a_{-x}-a_0)(\Delta_y\Delta_z)                      \tag{5}
+\]
+is symmetric in all three entries. The interchange of the last two is immediate. The interchange of the first two follows by setting $p=-x,q=-y,r=0$ in (4). In the last two entries $F$ is a normalized symmetric two-cocycle since
+\[
+   \Delta_y\Delta_z+\Delta_{y+z}\Delta_t
+          =\Delta_y\Delta_{z+t}+\Delta_z\Delta_t .
+\]
+A second condition is especially useful,
+\[
+                  a_{y+z}(\Delta_y\Delta_z)=0,                       \tag{6}
+\]
+because $\sigma_{y+z}$ exchanges the two positive terms and exchanges the two negative terms of the product. We will use only (4) at $r=0$ and (6).
+
+\section{Integrating a third difference}
+
+The following proof works for every abelian group $T$, including groups with torsion. For a function $f$ of one variable write
+\[
+                         \partial f(x,y)=f(x)+f(y)-f(x+y).
+\]
+
+\head{Lemma 2.} Suppose $F:T^3\to\mathbb Q$ is symmetric and for fixed first argument is a normalized two-cocycle in the other arguments. There is a function $h:T\to\mathbb Q$, $h(0)=0$, with
+\[
+ F(x,y,z)=h(x)+h(y)+h(z)-h(x+y)-h(x+z)-h(y+z)+h(x+y+z).             \tag{7}
+\]
+
+For each $x$ choose a function $f_x$ with $\partial f_x=F(x,\cdot,\cdot)$. Such a primitive exists by splitting the abelian extension defined by a symmetric two-cocycle, since $\mathbb Q$ is divisible. More explicitly give $\mathbb Q\times T$ the addition
+\[
+               (r,y)+(s,z)=(r+s+F(x,y,z),y+z).
+\]
+Extend the identity on the subgroup $\mathbb Q$ to a homomorphism to $\mathbb Q$ and take $f_x(y)$ to be its value at $(0,y)$.
+
+Use a single linear projection $P$ from all rational functions on $T$ onto the additive functions. Put $e_x(t)=f_x(t)-f_t(x)$. We claim that
+\[
+          e_x+e_y-e_{x+y}= f_x+f_y-f_{x+y}-F(x,y,\cdot)              \tag{8}
+\]
+is additive. Equality follows from the chosen primitives. Applying $\partial$ to the right gives zero by
+\[
+  F(x,z,t)+F(y,z,t)-F(x+y,z,t)
+                 = F(x,y,z)+F(x,y,t)-F(x,y,z+t).
+\]
+Indeed by the two-cocycle identity with $t$ fixed, the left side equals $F(x,z,t)-F(x,y+z,t)+F(x,y,t)$. Now use the identity with $x$ fixed.
+
+Consequently $g(x,y)=f_x(y)-(Pe_x)(y)$ has difference $F$ in either variable. In the first variable use (8), and in the second use additivity of $Pe_x$. The symmetric part $b(x,y)=(g(x,y)+g(y,x))/2$ retains both identities. In particular $b(x,0)=0$. Equating its two differences gives
+\[
+                     b(x,y)+b(x+y,z)=b(x,y+z)+b(y,z).
+\]
+Split once more to get $\partial h=b$. Normalization gives $h(0)=0$ and substitution proves (7).
+
+\section{Proof of Theorem 1}
+
+Take any linear functional $\ell:V\to\mathbb Q$ and apply Lemma 2 to $\ell F$ in (5). By (6),
+\[
+       \ell a_p(\Delta_y\Delta_z)
+              =\ell F(-p,y,z)-\ell F(-y-z,y,z).
+\]
+Inserting (7) gives the following formula, with $W$ the linear functional on $R$ defined on basis elements by $W([t])=-h(-t)$,
+\[
+            \ell a_p(\Delta_y\Delta_z)
+                       =W((1-\sigma_p)\Delta_y\Delta_z).              \tag{9}
+\]
+Indeed the right side is
+\[
+ -h(-y-z)+h(-y)+h(-z)-h(0)+h(y+z-p)-h(y-p)-h(z-p)+h(-p).
+\]
+The products span $J^2$. By Sections~1--2 the $a_p(J^2)$ span $V$, so $\ell=W D_*$ everywhere. Linear functionals separate points, proving injectivity of (1). Surjectivity follows from (3a). Equivariance follows from the normal multiplier under change of coordinates.
+
+For the last assertion of Theorem 1 let $w$ be the difference of two functions. Its pairing with $J^3$ is zero precisely when the right side of (7) vanishes with $h=w-w(0)$, since products of three augmentation differences span $J^3$. Thus $\partial h$ is symmetric and additive in each argument. The function $t\mapsto-\partial h(t,t)/2$ has the same difference as $h$, so the remainder is additive. The converse follows by direct substitution.
+
+In particular the proof uses only three changes at a time to obtain all the rational linear relations. The high degree of possible composites has no effect on the count of comparisons for (4). The result concerns ordinary rational characters. It asserts no boundedness, geometric regularity or vanishing in higher homology.
+
+\section{Two deletions}
+
+The next computation advances the calculation by one degree. For each $p$ take the ruling of sum $p$ on the base plane.
+
+\head{Theorem 3.} Addition of the maps from the ruling stabilizers gives a surjection
+\[
+          \bigoplus_{p\in T}\bigwedge\nolimits^2 (1-\sigma_p)J^2
+                         \ \longrightarrow\ H_2(I;\mathbb Q).         \tag{10}
+\]
+In particular this homology is spanned by commuting pairs preserving a common ruling. We do not assert independence of these pairs.
+
+Here and below exterior powers are over $\mathbb Q$. Keep two copies of the group ring apart. The first is for plane sums, with elements $[m]$, and the second is the vector space $W$ with basis $u_p$ for the ruling labels. Write $U=\ker(\epsilon:W\to\mathbb Q)$, where $\epsilon(u_p)=1$. Set
+\[
+         C_j(M)=M\otimes\bigwedge\nolimits^j W,\qquad M=R,J .
+\]
+For brevity put $c=[m]\otimes u_{p_1}\wedge\cdots\wedge u_{p_j}$ and $p=\sum p_i$. There are two deletions $d,e$ and an involution $\kappa$,
+\[
+ \begin{split}
+ dc&=\sum_i(-1)^{i-1}[m]\otimes u_{\widehat{i}},\\
+ ec&=\sum_i(-1)^{i-1}[m-p_i]\otimes u_{\widehat{i}},\\
+ \kappa c&=[p-m]\otimes u_{p_1}\wedge\cdots\wedge u_{p_j}.
+ \end{split}                                                        \tag{11}
+\]
+The hat means the remaining wedge in its original order. Thus $d^2=e^2=de+ed=0$, $d\kappa=\kappa e$ and $e\kappa=\kappa d$. These maps preserve the system with $M=J$. For $d$ we have a contracting homotopy $s$ given by wedging $u_0$ on the left. Also $es+se=1$. The kernel of $d$ in degree $j$ is $M\otimes\bigwedge^j U$. On that kernel the differential $e$ is Koszul contraction by the map $u_p-u_0\mapsto[-p]-[0]$.
+
+\head{Lemma 4.} For any abelian group $T$, in every degree the reduction map
+\[
+ H_j\left(R\otimes\bigwedge\nolimits^\bullet U,e\right)
+                    \ \longrightarrow\ \bigwedge\nolimits^j U         \tag{12}
+\]
+given by augmentation on $R$ is injective.
+
+\head{Proof.} Each finite input is supported on a finitely generated subgroup. Its being a cycle of augmentation zero is unchanged on that subgroup. There it is enough to prove the result for $T=\mathbb Z^b\oplus A$ with $A$ finite. Split $R$ by the idempotent averaging $A$. On the complementary summand the ideal generated by the entries of the contraction is the whole ring, since $1-|A|^{-1}\sum_{a\in A}[a]$ belongs to that ideal. Wedging a vector whose contraction is one on that summand gives a homotopy.
+
+The first summand is a Laurent polynomial ring. Choose among the vectors $u_p-u_0$ the $b$ corresponding to a basis of the free group. Their contraction entries are $t_i-1$ in the Laurent coordinates $t_i=[-p_i]$. Every other entry belongs to their ideal. Subtract from each remaining vector a finite combination of these $b$ vectors over the Laurent ring, making its contraction zero. This change, and its reduction at $t_i=1$, are invertible even with infinitely many remaining vectors. The first $b$ entries form a regular sequence, since each successive quotient simply sets one variable equal to one. The Koszul complex on these entries resolves $\mathbb Q$, as also follows by tensoring the one-variable resolutions over $\mathbb Q$. The full homology is the exterior algebra on the remaining vectors after reduction. Its inclusion into the full reduced exterior algebra is injective. This proves (12).
+
+\head{Lemma 5.} Let $j\ge1$ and $c\in C_j(J)$ with $edc=0$. Then
+\[
+       (1+\kappa)c\in dC_{j+1}(J)+eC_{j+1}(J).                       \tag{13}
+\]
+
+\head{Proof.} We have $dc\in J\otimes\bigwedge^{j-1} U$, and it is an $e$-cycle. By Lemma 4, $dc=ew$ for $w\in R\otimes\bigwedge^j U$. Thus $c\equiv sew$ modulo $dC_{j+1}(J)$ by contraction with $s$. This congruence uses $ew=dc$ in $C_{j-1}(J)$, even though $w$ is allowed to have nonzero augmentation. Apply $\kappa$, working now modulo the sum on the right of (13). Since $\kappa s=s\kappa$ and $dw=0$,
+\[
+ \begin{split}
+    \kappa sew&=sd\kappa w=\kappa w-ds\kappa w\\
+              &=es\kappa w-ds\kappa w\\
+              &\equiv esw-dsw=-sew .
+ \end{split}
+\]
+The second line uses $e\kappa w=\kappa dw=0$. The congruence holds since $\kappa w-w\in C_j(J)$. The two error spaces are exchanged by $\kappa$, proving (13).
+
+\section{The connecting homomorphism}
+
+\head{The ruling graph.}
+We recall the needed part of the resolution from \cite[Sections~2--3]{planes}. A model is an allowed map from the base to a plane, up to target projectivity. A vertex of the graph is a rational projection to a line, obtained by projecting from a point of the cubic in a model. Identify projections up to projectivity of the target line. Join two distinct projections when one model displays both. There is only one edge for a given unordered pair of vertices. The graph is connected, since every plane contributes a complete graph and adjacent models share three vertices.
+
+Write $Z$ for the direct sum of the one-cycle spaces of the plane graphs, $F_1$ for the oriented edge space of the entire graph, and $F_0$ for its vertex space. Put $A_R=\ker(F_0\to\QQ)$. Let $S$ be generated by directed elementary changes with their three shared projections ordered, alternating for that order and with reversal of the change negating the generator. The map to $Z$ is the boundary of the triangle at the first plane minus its boundary at the second. There is an exact sequence
+\[
+       S\longrightarrow Z\longrightarrow F_1\longrightarrow A_R
+                                           \longrightarrow0.          \tag{R}
+\]
+All three terms before $A_R$ are projective $I$-modules. A plane stabilizer is trivial since a projectivity fixing the cubic pointwise is the identity. An edge stabilizer fixes both projections since their sums differ, and they give birational coordinates. A switch stabilizer cannot exchange the two planes since their sums differ. This gives the asserted projectivity by induction from stabilizers.
+
+\head{Verification of exactness.}
+For clarity we include the descent used for (R). Resolve the finitely many models under consideration by a common blowup $B$ of the base plane. All blowups may be made on successive strict cubics. Indeed, follow paths to each model. Add the three required blowups whenever missing, do them first at the current plane, and switch the three exceptional curves with the opposite sides. The remaining blowups continue along the strict cubic. At one underlying point blowups along that curve form a chain, and the chains at distinct points commute. Enlarge $B$ to include the finitely many marks of the input.
+
+At each plane present on $B$ write $h$ for the line class, $e_i$ for the total exceptional classes. The class $h$ determines its plane by completeness. Order all such classes by intersection with one ample divisor, followed lexicographically by all coordinates in a fixed integral basis. Denote this additive vector by $L$. Every initial segment of the line classes is finite, by $h^2=1$ and negative definiteness on the perpendicular space to the ample divisor. Write $D_0=L(h)$ and $v_i=L(e_i)$. A nonzero effective class has positive weight. Predecessors in a chain have larger weights since successive differences are effective.
+
+At a distinct lower plane write $h'=a h-\sum b_i e_i$. Then $a\ge2$, $b_i\ge0$, $\sum b_i=3(a-1)$ and $\sum b_i^2=a^2-1$ by nefness, intersection with the cubic and the square. A common projection from a proper point $x$ gives $a-b_x=1$ by intersecting $h-e_x$ with $h'$. Hence outside $x$ there are $2(a-1)$ ones and the remaining coefficients are zero. Two common projections at $x,y$ force $a=2$ and $h'=2h-e_x-e_y-e_j$ for some $j$, possibly infinitely near.
+
+Choose a heaviest proper mark $c$ of the current plane on $B$. Each edge $x,y$ also present below and avoiding $c$ then satisfies $v_x+v_y+v_c>D_0$, since $v_c\ge v_j$. No line contains the three marks by effectivity. The corresponding change descends. For a finite element of the kernel at $Z$, take the highest nonzero component. Each edge there occurs below. Cone its cycle at $c$ and use the descending changes for the resulting triangles. This removes that component and introduces only lower ones. Finite descent proves exactness at $Z$.
+
+For exactness at $F_1$ we need the following connectivity statement. If the projection at $x\ne c$ occurs below, then the projections at $x,c$ appear together below. Indeed the $2(a-1)$ weights outside $x$ with coefficient one have sum greater than $(a-1)(D_0-v_x)$. Some pair has sum greater than $D_0-v_x$. Replace one member by $c$, retaining the other member $j\ne c$. Then $v_x+v_c+v_j>D_0$. Replace $j$ by a predecessor if necessary so that it is either a third proper point or the first infinitely near point over $x$ or $c$.
+
+In the latter case use both projections to $Q=\PP^1\times\PP^1$. The blowup of $x,c$ is the blowup of $Q$ at a point $r$ by contraction of their joining line. The cubic becomes a smooth $(2,2)$ curve, since the contracted line meets the strict cubic with intersection one. The point $j$ is off that line by the weight inequality. It gives a different point $r'$ on the curve in $Q$. The surface $B$ already blows up $r'$. Blow it up first and contract the two fibres through it. The resulting plane is present on $B$, has line class $2h-e_x-e_c-e_j$, and retains both projections with proper marks. It belongs to the allowed orbit by passing through an intermediate point $r''$ on the $(2,2)$ curve avoiding both coordinate fibres through $r$ and through $r'$. Two such points with neither coordinate in common yield planes related by an ordinary quadratic change. This proves the connectivity assertion, including the case of infinitely near centres.
+
+Take any cycle in the graph and assign each edge to one witnessing plane. At a highest plane all vertices of the boundary of its assigned edges with nonzero coefficients appear below. Connect them to $c$ using the lower edges just constructed. The boundary has total coefficient zero, so a signed sum of these lower edges has that boundary. Subtract it in the current plane and record the closed remainder in $Z$. Assign the subtracted edges to the lower planes. This terminates by the same height argument. Connectivity finishes the verification of (R).
+
+\head{Passing to homology.}
+Use (R) to compute $H_1(I;A_R)$. This requires exactness only at $F_1$ and $Z$, as verified above. All vertices over a given sum $p$ are equivalent by (2). The orbits of ordered edges are all ordered pairs of distinct ruling sums, by the same two projections. The plane orbits are indexed by $m$. The one-cycle space of the complete graph at a plane is $\bigwedge^2 U$, spanned by triangles.
+
+After taking coinvariants, the map to the edges forgets the plane by augmentation on $R$. Its kernel is $J\otimes\bigwedge^2 U=dC_3(J)$. The relations from switches are exactly the image of $d(1-\kappa)$ on $C_3(R)$. Indeed at one plane the three different ruling labels specify the three marks. Collinearity means the two plane sums are equal, and contributes zero. The order of the three labels supplies the alternating sign, and interchanging the ends replaces $m$ by $p+q+r-m$. Moreover $(1-\kappa)C_3(R)=(1-\kappa)C_3(J)$ since the image lies in $C_3(J)$ and $1-\kappa$ is twice the identity there on its negative subspace. This proves
+\[
+             H_1(I;A_R)=dC_3(J)/d(1-\kappa)C_3(J).                    \tag{14}
+\]
+
+The augmentation sequence on the vertices gives
+\[
+ \bigoplus_p H_2(B_p)\longrightarrow H_2(I)
+     \longrightarrow H_1(I;A_R)
+       \xrightarrow{\gamma}\bigoplus_p H_1(B_p)
+         \longrightarrow H_1(I)\longrightarrow 0 .                   \tag{15}
+\]
+For the zero at the end one can use Section~1. The preceding terms use induction from the vertex stabilizers. Identify each $H_1(B_p)$ by displacement as in Section~2. Up to a global orientation sign the map $\gamma$ on the representative $dc$ of (14) is
+\[
+                          (1-\kappa)edc.                              \tag{16}
+\]
+The result lies in $C_1(R)$, with the coefficient at $u_p$ read as an element of $(1-\sigma_p)J^2$.
+
+Here is a verification using edges. Take the difference of the same triangle on planes $n,m$ with coefficient $v=[n]-[m]$. Choose representatives of those planes by paths $P_n,P_m$ out of the base. The change in $I$ carrying the oriented edge at $m$ with labels $p,q$ to the edge at $n$ is
+\[
+                       P_n^{-1}t_{pq}^{m,n}P_m .
+\]
+Indeed the action on models is by precomposition with inverse maps. To compute (15), take these three arrows, with signs, in the degree-one bar chains on edges. Their group boundary is the difference of the two triangles. Their endpoint boundary is therefore a cycle of arrows on vertices. This is the map induced by inclusion of the augmentation kernel in the vertex module, up to the single choice of sign of the lift. Equivalently, lift through the projective edge module and apply the endpoint map to the lifted bar chain.
+
+At vertex $p$ the two arrows have the same endpoints and opposite signs. The induction isomorphism reads their difference as the loop comparing $t_{pq}^{m,n}$ and $t_{pr}^{m,n}$, transported back to the base. Thus its displacement with the edge oriented from $p$ to $q$ is
+\[
+                (1-\sigma_p)(([-r]-[-q])v)
+\]
+by (3). This is exactly the coefficient of $u_p$ in (16) with $c=v\otimes u_p\wedge u_q\wedge u_r$. The other two coefficients follow by cycling the labels. These elements span (14), proving the claim.
+
+\head{Proof of Theorem 3.} Suppose $\gamma(dc)=0$. Replace $c$ by $(c+\kappa c)/2$, which leaves the class of $dc$ in (14) unchanged. Then $edc$ is odd for $\kappa$ by (11), so (16) implies $edc=0$. Lemma 5 shows $c\in dC_4(J)+eC_4(J)$. The first summand disappears upon applying $d$. For $a\in C_4(J)$ the class of $d e a$ in (14) equals the class of $d\kappa e a=d d\kappa a=0$. Hence $\gamma$ is injective. Exactness in (15) and $H_2(B_p;\mathbb Q)=\bigwedge^2(B_p)_{\mathbb Q}$ prove (10).
+
+This method gives the exact sequence
+\[
+  C_3(R)^-\xrightarrow{d}J\otimes\bigwedge^2 U
+    \xrightarrow{(1-\kappa)e}\bigoplus_p (1-\sigma_p)J^2
+       \xrightarrow{\ \sum\ }J^3\longrightarrow0                    \tag{17}
+\]
+at its last three terms. Here the superscript on $C_3$ refers to $\kappa$. The right exactness can also be proved directly by (4)--(9). For that purpose use the cokernel of the middle arrow in place of $V$ and run the same functional argument.
+
+\section{After translations and inversion}
+
+Take the full unpointed group $H$ and sign $\chi$ as above. Write $V_T=T\otimes\mathbb Q$.
+
+\head{Corollary 6.} There is an exact sequence and a vanishing
+\[
+ \begin{split}
+   0\longrightarrow\operatorname{Sym}^3 V_T
+        \longrightarrow H_1(H;\chi)\longrightarrow V_T\longrightarrow 0,\\
+                        H_2(H;\chi)=0 .
+ \end{split}                                                         \tag{18}
+\]
+
+To justify the parity used in this calculation, for all $i\ge0$, $s\ge1$ the following map is injective,
+\[
+     H_i(T;J^s)\longrightarrow H_i(T;J^s/J^{s+1})
+            =\bigwedge\nolimits^i V_T\otimes\operatorname{Sym}^s V_T. \tag{19}
+\]
+Therefore inversion acts on its source by $(-1)^{i+s}$. Here $T$ acts on the coefficients by ordinary translation. To prove (19), pass first to a finitely generated group as in Lemma 4, using filtered colimits of bar complexes. The finite factor may be averaged out, leaving $R_0=\mathbb Q[t_1^{\pm1},\ldots,t_b^{\pm1}]$ with ideal $\mathfrak m$ generated by $x_i=t_i-1$. The successive quotients are symmetric powers of the vector space of degree-one terms by the usual polynomial expansion, canonically via products of $[p]-1$. This identification is functorial and so passes to the colimit.
+
+Resolve the constants by the Koszul complex on the $x_i$. The complex after reduction to $\mathfrak m^s/\mathfrak m^{s+1}$ has zero differential. A class mapping to zero is thus represented by a cycle with all coefficients in $\mathfrak m^{s+1}$. Clear Laurent denominators using one monomial in $t_i$. This gives a polynomial cycle, in the $x_i$, in degrees at least $s+1$. Separate the degrees. Each homogeneous part bounds by polynomial Koszul exactness in positive homological degrees, and in degree zero because the polynomial has no constant term. The differential increases coefficient degree by one, so one may take primitives in degrees at least $s$. Divide by the monomial used in clearing denominators. This proves injectivity.
+
+Now $H/I$ is $T\rtimes\{1,-1\}$. Every translation and reflected translation is realized by making a change to the required embedding sum and identifying the plane by a projectivity. Put $Q=H/I$. Compute $H_i(Q;-)$ by taking $T$-homology and then coinvariants by the order-two group. The terms of total degree two on the second page for $I\to H\to Q$ with sign coefficients are all zero.
+
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace The term $(2,0)$ vanishes since inversion acts evenly on $\bigwedge^2 V_T$ before twisting.
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace The term $(1,1)$ vanishes by (1) and (19) with $i=1,\ s=3$.
+\par\smallskip\noindent\textcolor{teal}{$\bullet$}\enspace For $(0,2)$ use (10). The involution $\sigma_p$ on $T$ acts by $-1$ on the $p$ summand before taking the exterior square. The map in (10) is compatible with this involution on that summand. Indeed any transported ruling with the same sum is conjugate by $I$ to the chosen one. The action on its first homology is determined by displacement. Hence each exterior square dies after twisting and taking coinvariants.
+
+This proves the second line of (18). For total degree one the only possible incoming differential comes from $(2,0)$, already zero. The term $(0,1)$ is $J^3/J^4$ with the sign twist cancelling the inversion on it. The term $(1,0)$ is $V_T$ for the same reason. This proves the first line.
+
+The calculation is unpointed. In particular (18) leaves open the relative third-degree image in the pointed test of \cite{planes}.
+
+\section{An enlarged set of five-label relations}
+
+There is a useful exact description one step further. In the space $C_5(R)^+$ for $\kappa$ let $P$ denote the span of the individual fixed basis vectors
+\[
+            [M]\otimes u_{p_1}\wedge\cdots\wedge u_{p_5},
+                           \qquad 2M=\sum_i p_i .                     \tag{20}
+\]
+A fixed basis vector is stronger than an invariant linear combination. Then
+\[
+ \frac{\ker(d:C_3(R)^-\to C_2(R))}{deP}
+                         \simeq \frac{deC_5(R)^+}{deP}.              \tag{21}
+\]
+The left side is the centre-free switch homology for $I$. Indeed the five plane sums for (20) are $M-p_i$. The contribution on deleting $p_i,p_j$ for $i<j$ is the difference of these two ends with sign $(-1)^{i+j-1}$, exactly $de$ in (11). Conversely for any distinct labels as in (20), take the plane of sum $M-p_5$ displaying the other four. Those four marks are distinct. A collinear triple would make two of the five plane sums equal. Thus the corresponding formal pentad exists.
+
+For the proof take $z$ in the numerator on the left. It satisfies $dz=ez=0$ and has augmentation zero because it is odd. Lemma 4 gives $z=ew$ with $dw=0$. Hence $w=dsw$ and $z=-desw$. Since $\kappa de=-de\kappa$, the same result is obtained by taking the invariant part of $-sw$. The converse follows directly from (11). This proves (21), and the same argument works with exterior degree three replaced by any positive degree.
+
+Thus every such cycle is spanned by pentads and the images under $de$ of the pairs
+\[
+        ([M]+[\textstyle\sum_i p_i-M])\otimes
+                                      u_{p_1}\wedge\cdots\wedge u_{p_5}. \tag{22}
+\]
+These extra columns are algebraic relations in an enlarged system. They do not automatically come from a single surface. The obstruction in (21) cannot be set equal to zero on the basis of the enlarged spanning result.
+
+\section{A restriction on matching the extra columns}
+
+A centre on a plane is good if it is off the cubic. It gives a pencil of lines. At a mark $m-p$ the line to the centre cuts a residual pair of sum $p$ on the curve. Along a quadratic step with good centres related by the transformation, the three common projections preserve these pairs. There is a direct obstruction to assigning one centre to every vertex in the most immediate interpretation of (22). Write $M'=\sum_i p_i-M$ and assume $M\ne M'$ and all ten plane sums $M-p_i,M'-p_i$ distinct. The graph has five left planes $L_i$ of sums $M-p_i$ and five right planes $R_i$ of sums $M'-p_i$. Join $L_i$ to $R_j$ when $i\ne j$. Each such edge has the three other labels. Pairing opposite ends in the expansion of $de$ gives precisely this graph. For instance the pair of omissions $i,j$ gives, up to the overall sign,
+\[
+ ([M-p_i]-[M'-p_j])+([M'-p_i]-[M-p_j]).
+\]
+
+\head{Proposition 7.} A choice of good centres compatible along every edge of this graph is impossible. In particular it is insufficient to lift (22) by choosing the ten centres independently at the start.
+
+For a fixed label $p_\ell$, the eight planes displaying it form a connected graph on deleting the two vertices of index $\ell$. Indeed two left vertices there have a common right neighbour and each right vertex has a left neighbour. Each edge in this subgraph preserves the residual pair of sum $p_\ell$ at its centre. Thus this pair is the same at all eight planes. For any one index $i$ there are then the same four residual pairs on $L_i$ and $R_i$. They occupy distinct fibres. For a pair of different labels among them, take an edge retaining both at a given vertex. The quadratic change is a local isomorphism at a good centre with good image, so the two marks cannot lie on one line through that centre. This also shows that the residual pairs are disjoint. The four pairs have a unique completing pencil as can be seen as follows. A triple of disjoint residual pairs with different sums that is completed on two distinct planes has sum of its three labels equal to the sum of the two plane parameters by the determinant calculation in \cite[Section~1]{quintic}. Applying this to each triple of the four pairs would make all four labels equal. For a fixed parameter two of the fibres determine the pencil. In particular $M-p_i=M'-p_i$, a contradiction.
+
+This obstruction assumes a particular pairing of the ends. It does not exclude cancellation involving other lists or a change of lift. The following formula gives information already on the square $L_1,R_2,L_3,R_4,L_1$. Its holonomy preserves the ruling of sum $p_5$ and has displacement
+\[
+          (1-\sigma_{p_5})([x]+[y]-[u]-[v]),                         \tag{23}
+\]
+where
+\[
+ \begin{split}
+ x&=M-p_1-p_2,\qquad y=M-p_3-p_4,\\
+ u&=M-p_1-p_4,\qquad v=M-p_3-p_2 .
+ \end{split}
+\]
+Indeed at the step $L_i\to R_j$ subtract the three source labels $M-p_i-p_k$ from the three target labels $M'-p_j-p_k$ for $k\ne i,j$. Take steps $12,32,34,14$ with signs $+,-,+,-$. The terms with $k=5$ cancel pairwise. The positive and negative source-plane differences give the four terms in (23), and the target-plane differences give their negative reflections. Since $x+y=u+v=p_5+M-M'$, the square measures the failure of this pair sum to be $p_5$.
+
+\section{Exact arithmetic and formal scope}
+
+The finite calculation uses the abelian groups in the table. These are checks on (11), (17), and (21) as algebraic complexes. They are not computations of a birational group over a finite field. The first map in (17) is built by ordering the two ends of each switch. For $J\otimes\bigwedge^2 U$ use differences from zero in each factor. In the $p$ summand of the next term use the pairs $x<p-x$ for a fixed order, since $J^2=J$ for a finite group over $\mathbb Q$. Keep full integer matrices for both deletions.
+
+\begin{center}
+\small\begin{tabular}{lrrrrr}
+\toprule
+Group & Switches & Rank of $d$ & Dimension of cycles & Rank of $deP$ & Gap \\
+\midrule
+$C_5$ & 20 & 18 & 2 & 1 & 1 \\
+$C_6$ & 50 & 40 & 10 & 6 & 4 \\
+$C_7$ & 105 & 75 & 30 & 21 & 9 \\
+$C_8$ & 196 & 126 & 70 & 52 & 18 \\
+$C_4\times C_2$ & 196 & 126 & 70 & 51 & 19 \\
+$C_2^3$ & 196 & 126 & 70 & 49 & 21 \\
+$C_9$ & 336 & 196 & 140 & 110 & 30 \\
+$C_3^2$ & 336 & 196 & 140 & 110 & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two right-hand gaps of (17) are zero in all eight groups. At the switches all eight gaps disappear on allowing (22). Every composition is checked over the integers. Thirty comparisons have direct gap certificates. For the last two comparisons at $C_3^2$ the two ranks are certified separately to limit the size of the reply. The checker has the native producer disabled. The input of each certificate has a signed entry changed for a rejection test.
+
+\head{Formal scope.}
+The modules \smref{RulingDifferences} and \smref{RulingKoszul} in the accompanying Lean project have distinct scopes. The first proves Lemma~2 and the equivalence between a scalar presentation (9) and the two-cocycle, triangle and fixed-pair conditions. It reuses \smref{SixCocycle} to integrate symmetric two-cocycles. The second proves the operator identities yielding (13), the kernel calculation for (16), and the enlarged spanning result given the lifting implication of (12). The operators on the direct sum of exterior degrees are parameters. The groupoid calculation, Koszul reduction (12), geometry and homology identifications are on paper.
+
+\head{Reproduction.}
+The file \smref{roadmap/pure\_deletion.py} constructs the coefficient matrices over the integers. The evidence in \smref{checks/pure-cases} can be replayed independently using the adapter in \cite{re2}. Run the script with the engine checkout as \smref{--engine}, the evidence directory as \smref{--out} and the flag \smref{--replay}. The sign checks do not require a computer algebra package or contact with a remote service. The accompanying file \smref{roadmap/INERTIA.md} records the commands, group conventions and the exact scope of the calculation.
+
+\clearpage\head{The pointed problem.}
+The motivating problem asks for a vanishing in weight two for an elliptic function field. In the formulation of \cite{planes}, it involves a map from signed \emph{third} homology for a group required to fix an off-curve centre. Theorem~3 concerns degree two of $I$, which has no such condition. In particular it cannot be substituted for a vanishing of the relative image in that formulation. Proposition~7 illustrates the extra geometric constraint on a proposed lift.
+
+\begin{thebibliography}{9}
+\bibitem{blanc} J. Blanc, \href{https://arxiv.org/abs/math/0703804}{On the inertia group of elliptic curves in the Cremona group of the plane}, \emph{Michigan Math. J.} \textbf{56} (2008), \href{https://doi.org/10.1307/mmj/1224783516}{doi:10.1307/mmj/1224783516}.
+\bibitem{bpv} J. Blanc, I. Pan and T. Vust, \href{https://arxiv.org/abs/0804.0933}{On birational transformations of pairs in the complex plane}, \emph{Geom. Dedicata} \textbf{139} (2009), 57--73.
+\bibitem{planes} \emph{Plane models and a resolution by rulings for marked elliptic pencils}, companion research manuscript, 2026.
+\bibitem{quintic} \shortref{QUINTIC.md}{\emph{Plane quintics and compatible markings of four fibres}}, research note at revision \texttt{82de364c}, 2026.
+\bibitem{re2} \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{Riemann-Encabulator-2}, version 2.0.0-alpha.12, revision \texttt{9f10857a}.
+\end{thebibliography}
+\end{document}

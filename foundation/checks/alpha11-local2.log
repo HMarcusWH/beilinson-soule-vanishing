@@ -1,0 +1,12 @@
+parameters 2 depth 2 power 3 terms 4
+parameters 3 depth 2 power 4 terms 15
+elliptic g = -5*T**7/(16*X**9 - 48*X**7 + 48*X**6 + 48*X**5 - 96*X**4 + 32*X**3 + 48*X**2 - 48*X + 16) + 21*T**5/(16*X**6 - 32*X**4 + 32*X**3 + 16*X**2 - 32*X + 16) - 35*T**3/(16*X**3 - 16*X + 16) + 35*T/16
+parameters 3 depth 4 power 10 terms 66
+parameters 4 depth 3 power 9 terms 220
+parameters 5 depth 3 power 11 terms 1365
+parameters 6 depth 2 power 7 terms 792
+all root lifts and product identities verified
+completion {'assumptions': [], 'conclusion': {'delay': 0, 'formal_scope': 'source_strong', 'head_free': 0, 'source_sha256': 'e7dc780e64304263cafbee562381979bcd55fd2b3dec2f190d488997bf369d2f', 'status': 'certified', 'strong_convergence': True, 'target': 'colimit', 'torsion': []}, 'formal': True, 'format': 'encabulator/composition-check-v1', 'objective_met': True, 'proof_sha256': '6b8bd9dcb0f7a0b79593be40aa08b7e34aeeed51ec96324613b83ae7baecd723', 'request_sha256': 'be3363671e39dd63ea344818368903dcf413468d682c2e0e251775e3e183efc
+completion reassembly rejected
+direct_sum {'assumptions': [], 'conclusion': {'compression': False, 'convergence': None, 'obstruction': 'infinite_inverse', 'status': 'obstructed'}, 'formal': False, 'format': 'encabulator/composition-check-v1', 'objective_met': False, 'proof_sha256': '330c27213867175b0d79d657023928df7357229deda5ff7196dd4ef5cfebb750', 'request_sha256': '2ab8c5387f43c51c93e1bdc8d16c32a0cc6c7b43b7dffd056566c0f73948ed78', 'rule': 'causal_complex_v1', 'scope': 'causal_integral_cochains', 'status': 'verified'}
+direct_sum reassembly rejected

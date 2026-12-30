@@ -1,0 +1,2 @@
+PASS  18 ordered terms, 270 labels, zero endpoint and full sum, prescribed vertex transfers
+PASS  18 ordered terms, 270 labels, zero endpoint and full sum, prescribed vertex transfers

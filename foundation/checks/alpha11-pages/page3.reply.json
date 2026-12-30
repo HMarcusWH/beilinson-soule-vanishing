@@ -1,0 +1,88 @@
+{
+  "conclusion": {
+    "arity": 4,
+    "checked": true,
+    "degree": 1,
+    "product_at": 3,
+    "type": "bounded_barratt_eccles",
+    "unrestricted": false
+  },
+  "delivery": {
+    "status": "inline"
+  },
+  "evidence": {
+    "format": "encabulator/solver-evidence-v1",
+    "goal_sha256": "353c8bc4e34fc967b34a0c262ce3ef9f69176cd29034374dc2466dc046c3f2e4",
+    "result": {
+      "conclusion": {
+        "arity": 4,
+        "checked": true,
+        "degree": 1,
+        "product_at": 3,
+        "type": "bounded_barratt_eccles",
+        "unrestricted": false
+      },
+      "proof": {
+        "cells": 617,
+        "composition_checks": 109056,
+        "differential_checks": 149824,
+        "page_product": {
+          "binary": [],
+          "page": {
+            "bidegrees": [],
+            "d": [],
+            "denominators": [
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "2"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            "lifts": []
+          }
+        },
+        "positive_arity_orbits": 33,
+        "unit": "identity"
+      },
+      "route": "bounded_barratt_eccles",
+      "scope": "bounded_action"
+    }
+  },
+  "goal_sha256": "353c8bc4e34fc967b34a0c262ce3ef9f69176cd29034374dc2466dc046c3f2e4",
+  "objective_met": true,
+  "objective_sha256": "9e024defd857c266f5c53567fe4e502c3903d506d5a126e5bfabc71fc701eb3c",
+  "route": "bounded_barratt_eccles",
+  "scope": "bounded_action",
+  "status": "checked"
+}

@@ -1,0 +1,6 @@
+PASS  ordered endpoint nonzero rows (full, cross, prism) = (0, 0, 360)
+PASS  affine nonzero full rows = 5400
+PASS  five times N(1-J)b checked against its complete oriented word vector
+PASS  residue = 3 , relative four-cut blocks = 12240 , baseline closes exactly
+PASS  distinct auxiliary residue tests = 495 , max baseline support = 566
+PASS  split certificate under the four-cut identity: no remaining full, nine or six rows

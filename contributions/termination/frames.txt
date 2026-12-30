@@ -1,0 +1,1 @@
+PASS  verified 11520 box templates and 1121 distinct point IDs

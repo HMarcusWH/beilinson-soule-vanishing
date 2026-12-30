@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Simultaneous lifts in projective configurations}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Simultaneous lifts in projective configurations}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY \hfill 30 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Simultaneous lifts in projective\\[3pt]
+configurations\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With proofs in Lean and exact certificates}
+\end{center}
+
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\suppc}{\operatorname{col}}
+\newcommand{\cD}{\mathcal D}
+\begin{abstract}
+We study rational chains of triples on a projective line which are
+closed, cancel in affine coinvariants and change sign under inversion.
+A precise comparison with five-point cycles holds over every field.
+For a family of finite supports with $n$ independent parameters we
+calculate the obstruction on the support and give two explicit
+enlargements. The first map on obstructions is zero from dimension
+$2n$ to dimension $10n$. The second kills all $10n$ directions.
+Both conclusions hold on nonempty open sets of specializations.
+A separate argument shows that any permutation-invariant space of
+linear relations on words of width $d$ is generated on at most $2d$
+names, with no new names in the generators. The comparison and the
+bound have Lean proofs. The dimension formulas use exact finite
+linear algebra. No assertion of vanishing on arbitrary supports is made.
+\end{abstract}
+
+\section{The lifting problem}
+
+Let $F$ be a field and set $X=\PP^1(F)$.
+Use rational coefficients throughout. Write $G=\PGL_2(F)$,
+$H=\Aff_1(F)$ and $s(x)=1/x$, with $s$ interchanging $0$ and
+$\infty$. Put $C_j=\bigwedge^j\QQ[X]$, with boundary $d$ given
+by deleting one entry at a time with signs beginning with $+1$.
+For a group $L$ write $J_L M$ for the span of $gm-m$ with $g\in L$
+and $m\in M$. The spaces of interest are
+\[
+ A_j=J_H C_j,\qquad N_j=\ker(1+s:C_j\longrightarrow C_j),
+ \qquad U_j=A_j\cap N_j .
+\]
+An inversion-stable set $S\subset X$ supports the subspace
+$U_j(S)=C_j(S)\cap U_j$, where $C_j(S)=\bigwedge^j\QQ[S]$.
+In particular we test all affine identifications of individual
+lists in $S$. We do not require the identifying transformation
+to preserve $S$. Define
+\[
+ T(S)=U_3(S)\cap\ker d,\qquad L(S)=dU_4(S),\qquad
+ Q(S)=T(S)/L(S).
+\]
+Our problem is to calculate the image of $Q(S)$ in $Q(S')$ as
+the allowed support increases. A primitive of $z\in T(S)$ means
+$w\in U_4(S')$ with $dw=z$.
+
+\begin{thm}\label{t:intro}
+Let $P_j=(C_j)_G$. There are natural isomorphisms
+\[
+ \cD(F):=\frac{\ker(d:P_5\to P_4)}{dP_6}
+ \ \simeq\ \frac{B\cap J_G C_4}{J_G B}
+ \ \simeq\ Q(X),\qquad B=\ker(d:C_4\to C_3).
+\]
+In particular $\cD(F)=0$ if and only if for every finite
+inversion-stable $S$ there is a finite inversion-stable
+$S'\supseteq S$ with zero map $Q(S)\to Q(S')$.
+\end{thm}
+
+The common lift proposed in the transfer note \cite{transfer} gives
+the second isomorphism. Section~\ref{s:lift} proves the assertion and
+makes the comparison with the two-letter criterion of \cite{stars}.
+For characteristic zero the projective comparison \cite{comp},
+using \cite[Proposition~10.5(v)]{krs}, identifies $\cD(F)$ with
+$K_4^{(2)}(F)_{\QQ}$. We use no such comparison in calculating
+the maps of finite supports.
+
+\head{The families.}
+Write $P(u)=\{u,u^{-1}\}$, and use the following nested lists of
+rational functions of a single indeterminate $a$
+\begin{align*}
+ R_1(a)&=(-a,\ a+1,\ 2a+1),\\
+ R_2(a)&=R_1(a)\ \text{followed by}\ (a+2,\ 1-a),\\
+ R_3(a)&=R_2(a)\ \text{followed by}\
+ \left(-a-1,\ a,\ 1-2a,\ \frac{-a}{a-2},\ \frac{-a-3}{a+1}\right).
+\end{align*}
+Starting from $B_0=\{\infty,0,1,-1,2,1/2\}$, put
+\[
+ S_i(n)= B_0\ \cup\
+  \bigcup_{\nu=1}^n\ \bigcup_{u\in R_i(a_\nu)} P(u)
+ \qquad (i=1,2,3).
+\]
+For the dimension statements take $F=\QQ(a_1,\ldots,a_n)$ with
+algebraically independent parameters. The sizes are $6+6n$, $6+10n$
+and $6+20n$ respectively. The first inclusion for $n=1$ is the
+one-parameter construction of \cite{transfer}.
+
+\begin{thm}\label{t:main}
+For every $n\ge0$, with $b=\binom n2$, one has
+\[
+\begin{array}{lrrr}
+\toprule
+ S&\dim T(S)&\dim L(S)&\dim Q(S)\\
+\midrule
+ S_1(n)&5+27n+22b&5+25n+22b&2n\\
+ S_2(n)&5+79n+66b&5+69n+66b&10n\\
+\bottomrule
+\end{array}
+\]
+Both arrows $Q(S_1(n))\to Q(S_2(n))\to Q(S_3(n))$ are zero.
+For $n=1$ the last space has dimension six. Each of the five
+pairs added at the second step is necessary if one only takes
+subsets of that particular enlargement.
+\end{thm}
+
+The statement allows arbitrary rational coefficients on all mixed
+triples. In particular it applies without a bound on the number of
+parameters or the number of nonzero terms. The finite computations
+needed in its proof involve at most four parameters. Section~\ref{s:width}
+gives an independent six-parameter test in a more general setting.
+
+
+\section{From projected cycles to simultaneous lifts}\label{s:lift}
+
+\begin{proof}[Proof of Theorem~\ref{t:intro}]
+The cone $p_x(w)=[x]\wedge w$ satisfies $dp_x+p_xd=1$.
+Send a projected cycle with lift $c\in C_5$ to $dc$ modulo $J_G B$.
+A change of lift contributes $dJ_G C_5=J_G B$, and a lifted boundary
+contributes zero. Every element of the numerator has a lift by the
+cone identity. If $dc\in J_G B$, subtracting a lift in $J_G C_5$
+leaves a literal cycle in $C_5$, which bounds by the same identity.
+
+The affine group and $s$ generate $G$. For example, when $c\ne0$
+the projectivity $x\mapsto(ax+b)/(cx+d)$ factors as the affine map
+$x\mapsto cx+d$, followed by $s$, followed by
+$y\mapsto (b-ad/c)y+a/c$. The nonzero determinant makes the last
+slope nonzero. The homogeneous formula also works at the pole
+and at infinity. Since $(gh-1)w=(g-1)hw+(h-1)w$, and
+$N_j=(s-1)C_j$, we get $J_G C_j=A_j+N_j$. Similarly
+$J_G B=J_H B+(s-1)B$.
+
+Write $w=a-b\in B$ with $a\in A_4$ and $b\in N_4$.
+Its common boundary $da=db$ belongs to $T(X)$.
+Changing the decomposition changes the boundary by an element of
+$L(X)$. Conversely $z\in T(X)$ has the two lifts
+\[
+ a=p_\infty z,\qquad b=\tfrac12(1-s)p_\infty z .
+\]
+The first uses $H$-equivariance of $p_\infty$. The second uses
+$sz=-z$. Both have boundary $z$.
+
+Finally $A_4\cap B=J_H B$ by applying the equivariant projection
+$dp_\infty$ to an affine difference presentation. Also
+$N_4\cap B=(s-1)B$ by division by $-2$. If the common boundary has
+a simultaneous lift $t$, then $a-t$ and $b-t$ are closed and belong
+to the respective subspaces, so $w\in J_G B$. In the other direction
+use the decomposition by closed differences to obtain zero common
+boundary. This proves the second isomorphism.
+
+Every chain and every primitive is supported on a finite set.
+For necessity apply vanishing to a finite basis of $T(S)$, take
+the union of the supports of the primitives with $S$ and close
+under $s$. Sufficiency follows by taking the support of an arbitrary
+cycle together with its inverse.
+\end{proof}
+
+\head{A witness with two letters.}
+The same calculation works for any group acting on a set, a subset
+of generators fixing one point, and one additional involution. If
+$w\in J_G B$, express it as a sum of $(g^{-1}-1)b$ with $db=0$
+and $g$ a chosen generator. Either orientation suffices by telescoping
+and using $-(g^{-1}-1)g=g-1$. Adjoin two free orbits with distinct
+letters $u,v$, and pass to simultaneous coinvariants. Using exterior
+concatenation, one has
+\[
+ d\big([b,u,v]-[b,gu,v]\big)=[(g^{-1}-1)b,u].
+\]
+Indeed the fixed deletions vanish, the terms with $v$ cancel,
+and the remaining term with $gu$ is moved to the frame of $u$.
+The converse via evaluation at a fixed point is included in
+\cite{stars}. In the Lean development the equality of the two tests
+uses this comparison on ordered lists modulo the adjacent-swap
+relations.
+
+\section{The local linear calculations}\label{s:local}
+
+A color is an index $\nu$ of a parameter $a_\nu$. All the labels
+coming from $R_i(a_\nu)$ have color $\nu$ and the six base labels
+have no color. For a list $t$ let $\suppc(t)$ be the set of its
+colors. Inversion preserves that set. We use $n=0,1,2$ with both
+families, and the components on exactly three or exactly four
+colors. The latter components are isolated by the following observation.
+
+\begin{lemma}\label{l:shape}
+A list of size three or four on at least two colors has its own
+color set determined by its affine orbit whenever that orbit is
+nonzero in the alternating affine coinvariants.
+\end{lemma}
+
+\begin{proof}
+A triple containing infinity is zero in affine coinvariants, since
+reflection about the midpoint of the finite pair reverses its
+orientation. Otherwise we have at least three finite entries.
+The ordered affine shape is described by the ratios
+$(z-x)/(y-x)$ on the finite entries, together with the position
+of infinity if present. The subfield generated by all such ratios
+is unchanged by reordering.
+
+Fix one color $i$ which occurs. If two finite entries are outside
+$i$, using them for $x,y$ and an entry of color $i$ for $z$ gives
+a ratio depending on $a_i$. Otherwise take two entries $x,y$
+of color $i$ and the remaining entry $z$ of another color.
+As a function of $z$ the ratio is affine with coefficients
+$1/(y-x)$ and $-x/(y-x)$. Both cannot be constant in $a_i$, since
+they recover $x$ and $y$. For precision, if the ratio were independent
+of $a_i$, replace $a_i$ by an independent copy. The two affine functions
+of the transcendental $z$ would agree, so their two coefficients would
+agree with their copies and be constant. Thus the set of parameters
+on which the shape depends is exactly the color set. An orbit of
+a list on zero or one color cannot have this set of dependencies.
+\end{proof}
+
+For $U_3,U_4,T,L$ write $\pi_n$ for projection onto the lists using
+all $n$ colors. For $n=0$ it is the identity. Projection here simply
+retains coordinates. In particular it need not commute with $d$.
+
+\begin{lemma}[Finite calculations]\label{l:finite}
+The following are dimensions, in the indicated order.
+\begin{center}
+\begin{tabular}{ccrrrrrrrr}
+\toprule
+&&\multicolumn{4}{c}{Full support}&
+ \multicolumn{4}{c}{Image under $\pi_n$}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Family&$n$&$U_3$&$U_4$&$T$&$L$&$U_3$&$U_4$&$T$&$L$\\
+\midrule
+Both&0&10&5&5&5&10&5&5&5\\
+$S_1$&1&48&31&32&30&38&26&27&25\\
+$S_1$&2&108&79&81&77&22&22&22&22\\
+$S_2$&1&116&77&84&74&106&72&79&69\\
+$S_2$&2&288&215&229&209&66&66&66&66\\
+\bottomrule
+\end{tabular}
+\end{center}
+On exactly three or four colors the spaces $U_3$ and $U_4$ are
+zero for either family. Both inclusions in Theorem~\ref{t:main}
+kill the original quotient for $n=1$.
+\end{lemma}
+
+\begin{proof}[Verification]
+Use increasing subsets as the ordered exterior basis. For each orbit
+of $s$ on subsets take the nonzero columns $(1-s)t$, one per orbit,
+with the common factor two removed if present. For each such column
+project both terms to the signed affine orbit basis, omitting the
+orbits that admit an odd automorphism. This gives a matrix $J_j$
+with at most two nonzero rows per column. Kernel bases give $U_j$
+in the original exterior basis. Apply deletion to a basis of $U_3$
+and take its kernel to obtain $T$. Apply deletion to a basis of $U_4$
+to obtain generators for $L$. Compute the four projected ranks by
+restricting rows to all-color subsets. For three and four colors
+Lemma~\ref{l:shape} allows restriction at the outset. The nonempty
+tests of these last kernels have the following column counts.
+\[
+\begin{array}{lrrr}
+\toprule
+ & j=3,\ n=3 & j=4,\ n=3 & j=4,\ n=4\\
+\midrule
+ S_1&108&1458&648\\
+ S_2&500&9750&5000\\
+\bottomrule
+\end{array}
+\]
+Every displayed matrix has full column rank.
+
+To test inclusion let $Z$ be the original cycle matrix and $Y$
+the later boundary matrix in common coordinates. A certificate
+of residual dimension $g$ consists of $g$ selected columns $W$
+of $Z$, rational matrices $D,C$ and a matrix of row functionals $R$
+with
+\[
+ Z=YD+WC,\qquad RY=0,\qquad RW=I_g .
+\]
+These equalities prove
+$g=\rank[Y\mid Z]-\rank Y$. If $g=0$, the columns of $D$
+give the required lifts. The first step for $n=1$ gives $32$
+lifts. Using only one of the two reciprocal pairs leaves residual
+dimension one in either case. For $n=2$ the direct calculation
+gives $81$ lifts. At the second step for $n=1$ the computation gives
+the following table. Pair numbers refer to the order in $R_3$ after
+$R_2$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Omitted pair&$\dim T$&$\dim L$&$\dim Q$&Old residual\\
+\midrule
+None&313&307&6&0\\
+1&235&227&8&3\\
+2&220&207&13&3\\
+3&251&243&8&1\\
+4&278&273&5&1\\
+5&278&273&5&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zero in the first row covers all $84$ input basis vectors.
+Monotonicity under inclusion shows that every proper subcollection
+of the five pairs fails. The numerical assertions have the exact
+replay described in Section~\ref{s:replay}.
+\end{proof}
+
+\section{Passage to arbitrary supports in the two families}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We give the argument for the two families together. First consider
+$U_3$ and $U_4$. By Lemma~\ref{l:shape}, the component using
+exactly a specified set of at least two colors is separately
+affine-trivial, and is also odd. Thus it belongs to $U_j$ on its
+own. The pure components on three and four colors vanish by
+Lemma~\ref{l:finite}. Larger color sets cannot occur.
+
+Fix two colors $i,j$ and put $r=22$ for the first family and $r=66$
+for the second. On the pure component for these two colors,
+\[
+ U_4^{ij}\xrightarrow{\ \pi_{ij}d\ } U_3^{ij}
+\]
+is an isomorphism. Indeed the source and target have dimension $r$
+and the image has rank $r$ by the last four columns of the table.
+A four-list on fewer colors contributes zero to this image.
+
+Consequently any $z\in T$ can be reduced to the part on at most
+one color by subtracting actual boundaries, one for each pair.
+In doing so we retain the lower-color terms of the boundaries.
+In $L$ the same argument applies, and no new relation on fewer
+colors can arise from pure two-color four-lists, by injectivity.
+The two spaces $T$ and $L$ therefore each acquire exactly
+$r\binom n2$ dimensions from pairs.
+
+We justify the treatment of the remaining components, since an
+affine orbit with constant shape can be shared by different colors.
+Let $W$ denote $U_4$ or $T$. On two colors the part of $W$
+with zero two-color coordinates is exactly the sum of the two
+one-color spaces, each including the base. Inclusion is immediate.
+The dimension of the sum is $2\dim W(1)-\dim W(0)$ since the
+intersection is supported on the base. This agrees with
+$\dim W(2)-\dim\pi_2 W(2)$ by the table.
+
+Now let $w$ be supported on the base and single colors. Retain one
+color and rename all the others to a common second color, without
+changing their slot indices. On this subspace the operation preserves
+all relevant conditions. It commutes with deletion and inversion.
+It respects each affine match, since the two finite slots defining
+an affine map remain distinct in their respective lists. An identity
+of normalized shapes persists when the parameters of two different
+lists are set equal. This includes an odd self-identification.
+Each list is monochromatic or constant, so no collision is created
+inside it. The two-color calculation gives a one-color element of
+$W$ with exactly the original coordinates of the retained color.
+Subtract such an element for each color. What remains is supported
+on the base and is in $W(0)$.
+
+Apply this argument to $U_4$ and then take its boundary to obtain
+the same generation result for the lower-color part of $L$.
+Its one-color images contribute $\dim\pi_1 L(1)$ independently,
+since the image of the projection to the coordinates of color $i$
+is zero on all other one-color spaces. For the base part, $T(0)=L(0)$,
+so there is no further boundary on the base to account for. The
+same count for $T$ gives the formulas.
+
+Every class modulo boundaries is now a sum of classes supported on the
+base and one color. The two one-color inclusion calculations in
+Lemma~\ref{l:finite} give lifts on the prescribed larger sets. In
+particular, the two-color isomorphisms are only needed on the source
+of each map. No dimension formula for $S_3(n)$ with $n>1$ is used.
+\end{proof}
+
+\begin{cor}\label{c:open}
+For each fixed $n$, the conclusions of Theorem~\ref{t:main}
+hold over any characteristic-zero field on a nonempty Zariski open
+set of parameters. In particular the parameters may be functions
+on a single curve, subject to those open conditions.
+\end{cor}
+
+\begin{proof}
+Exclude poles and collisions of required labels. For every candidate
+matching of two lists in a finite support, requiring infinity to
+map to infinity, normalize at two distinct finite slots and compare
+the remaining ordered coordinates. From any failed matching choose
+one nonzero numerator witnessing its failure, and exclude its zero
+set. This is a finite collection of exclusions. All valid identities
+persist. The matrices are therefore the very same rational matrices,
+including the signs of odd stabilizers. This proves the assertion.
+
+If only the source cycle is given as a combination of the formal
+basis cycles, the nonidentities among auxiliary labels need not be
+preserved. Whenever the labels remain distinct and the identities
+are defined, extra affine matches still allow the old cancellations.
+Extra matches on the source can, however, create new target vectors.
+\end{proof}
+
+\head{An explicit family of curve specializations.}
+One can write down algebraically dependent parameters that preserve
+the entire incidence calculation. Let $t$ be any transcendental
+element of a characteristic-zero field. Take
+\[
+ a_i=t^{\,9^{i-1}}\quad(1\le i\le n).
+\]
+Each comparison of normalized coordinates, after clearing denominators,
+has total degree at most six. For instance, writing $x_i=p_i/q_i$
+and $D_{ij}=p_iq_j-q_ip_j$, the ratio
+$(x_k-x_i)/(x_j-x_i)$ is $D_{ki}q_j/(D_{ji}q_k)$.
+The numerator and denominator have degree at most three. On the
+finite collection of comparisons the base-nine substitution sends
+distinct monomials to distinct powers, so no nonzero polynomial
+becomes zero. For a concrete positive-genus specialization take the elliptic
+curve $y^2=x^3-x+1$ over $\kk$ with point at infinity $O$.
+Put $a_1=x$ and $a_i=x^{9^{i-1}}+y$ for $i>1$.
+At $O$, $x$ and $y$ have pole orders two and three. For example
+in the chart $Y=1$ the equation $Z=X^3-XZ^2+Z^3$ shows that
+$X$ is a uniformizer and $Z$ has order three. The pole orders of
+the parameters are $2\cdot9^{i-1}$, so distinct monomials in any
+of the tests have distinct pole orders. Cancellation of the term of
+largest pole order is impossible. Already $a_1$ and $a_2$ generate
+the elliptic function field. This gives simultaneous lifts on
+explicit supports in the field of the elliptic test.
+
+
+\section{A bound for invariant relations}\label{s:width}
+
+The two families above have particularly simple mixed components.
+There is also a bound which requires no calculation of those components.
+
+Let $\Omega$ be a countably infinite set of names. A word module
+over a commutative ring $R$ is free on words, possibly with an
+orientation for each word. Each basis word has a finite set of
+names, and finite permutations act by signed permutation of the
+basis with the corresponding effect on name sets. A permutation
+fixing the names of a word pointwise must fix the word itself,
+including its orientation. The width is at
+most $d$ if each basis word uses at most $d$ distinct names. Write
+$V[S]$ for the submodule on names in $S$. The condition that a
+word uses a name refers to that word itself, not to its entire
+orbit.
+
+\begin{thm}\label{t:names}
+Let $K$ be any permutation-invariant submodule of a word module of
+width at most $d$. For every finite $S\subset\Omega$,
+\[
+ K\cap V[S]=
+ \sum_{\substack{T\subseteq S\\ |T|\le 2d}} K\cap V[T].
+\]
+The bound cannot be lowered in general over $\QQ$.
+\end{thm}
+
+\begin{proof}
+Induct on $d$ and then on $|S|$. There is nothing to show when
+$d=0$ or $|S|\le 2d$. Pick $i\in S$, a fresh $p\notin S$ and
+$x\in K\cap V[S]$. Write $x=y+z$ by separating words that contain
+$i$ from words that do not. In particular $z$ is fixed by $(i\,p)$.
+Thus $(1-(i\,p))y\in K$.
+
+Take the submodule on words containing $i$ but avoiding $p$.
+Relative to the names outside $\{i,p\}$ it has width at most $d-1$.
+Within it the condition $(1-(i\,p))u\in K$ defines an invariant
+submodule for the smaller permutation group. By induction on width,
+write $y$ as a sum of $u$ satisfying that condition and using,
+besides $i$, only a set $T\subset S\setminus\{i\}$ of at most
+$2d-2$ names. For each such summand choose $j\in S\setminus(T\cup\{i\})$.
+Applying $(p\,j)$ to the relation gives
+\[
+ u-(i\,j)u\in K\cap V[T\cup\{i,j\}].
+\]
+Here $(p\,j)$ fixes $u$. Subtract these differences from $x$.
+The remainder belongs to $K$ and uses only $S\setminus\{i\}$, so
+induction on $|S|$ finishes the proof. In particular the fresh name
+used for the argument is absent from every resulting relation.
+
+For sharpness let $V$ be the rational space on $d$-subsets, $d>0$.
+Use unsigned deletion $D$ taking a subset to the sum of its
+codimension-one subsets and put $K=\ker D$. On a set of size $m$
+let $U$ be the orthogonal transpose of $D$ across the full grading,
+with the subset basis orthonormal. Counting additions and deletions
+on level $d$ gives $UD-DU=(2d-m)I$. Off the diagonal the two orders
+count the same replacement once. Hence
+\[
+ \|Dx\|^2=\|Ux\|^2+(2d-m)\|x\|^2 .
+\]
+There is no nonzero kernel on fewer than $2d$ names. On $d$
+disjoint ordered pairs sum over all ways to choose one member per
+pair with sign $(-1)^j$ for $j$ second choices. The sum is nonzero
+and its deletion vanishes by cancellation in the omitted pair.
+\end{proof}
+
+\begin{cor}\label{c:six}
+Suppose each name indexes a copy of a fixed set of labels. Allow
+also fixed labels and suppose that the conditions for membership in
+$T$ are preserved by every finite permutation of the names.
+If every cycle on at most six copies admits a lift, every cycle
+admits a lift. If each local lift uses only the prescribed
+enlargements of its own copies and fixed labels, so can the global
+lift.
+\end{cor}
+
+\begin{proof}
+Each triple has width at most three. Apply Theorem~\ref{t:names}
+to the simultaneous kernel of the three conditions. Add the resulting
+local primitives. The space in which primitives are sought need not
+carry a permutation action, once the hypotheses on their supports
+are checked separately.
+\end{proof}
+
+For example, the names may stand for independent copies of a point
+on an irreducible curve over an algebraically closed field, with
+labels given by fixed rational functions of each point. Permuting
+factors in a finite product of the curve permutes the field
+identities. Relations within a copy need not be freely generated.
+For this application one must still solve the problems on at most
+six copies. An arbitrary collection of points on a single curve
+need not satisfy the permutation hypothesis.
+
+\head{A related rank criterion.}
+Let $V_i$ be a directed system of rational vector spaces of finite
+dimension, with arbitrary transition maps. For $b\ge0$ one has
+\[
+ \dim\varinjlim V_i\le b
+ \quad\Longleftrightarrow\quad
+ \forall i\ \exists j\ge i,\quad \rank(V_i\to V_j)\le b.
+\]
+Indeed, if the bound on the left holds, a basis of the kernel at
+$i$ dies simultaneously at a later index. In the converse direction
+$b+1$ independent elements in the limit would have representatives
+at a common stage which remain independent at all later stages.
+For a system of homology groups the rank on the right can thus be
+computed by the augmented matrix test in Section~\ref{s:local}.
+One must take the actual transported cycles and all available
+boundaries at the later stage. The result requires no bound on
+the dimension of $V_j$. Theorem~\ref{t:main} illustrates the distinction.
+
+\section{Reproducibility and scope}\label{s:replay}
+
+\head{Affine comparisons.}
+The accompanying program \texttt{affine\_families.py} uses one
+regular rational specialization for ordering and rejection.
+An affine map of a finite rational set onto another is increasing
+or decreasing. Thus, for any candidate with equal specialized
+shapes, there are at most two ordered matches of the finite slots.
+An identity over the function field must persist there, since all
+slots remain distinct. The program checks every accepted match
+again by cross multiplication in the indeterminates. It also checks
+the order reversal when testing for an odd stabilizer. Polynomial
+exponents are stored in base nine and arithmetic is integral.
+The degree bound in Corollary~\ref{c:open} prevents aliasing.
+
+\head{Linear verification.}
+The sparse columns of $J_j$ define a graph, with signed coefficients
+and possibly just one incident row. Different connected components
+use disjoint rows. The calculation splits rank tests at these
+components, retaining zero columns in the original counts. Integer
+elimination supplies vectors with different final nonzero positions.
+They are linearly independent. Direct multiplication tests every
+proposed kernel vector, and certified ranks check that their number
+is sufficient. The matrices in the inclusion tests use every
+coordinate occurring on either side. When $g=0$ we also reconstruct
+each individual four-chain and recheck all three equations on it.
+The replay uses \cite{re2}, with the native producer disabled for
+verification, and includes a sign mutation for each of the 151
+certificates. File names, revisions and commands are in the
+accompanying research note.
+
+\head{Formal scope.}
+The module \texttt{MovingProjective} proves the common-lift
+equivalence in Lean. Its model of the line uses an option type
+and its group is a subgroup of permutations. The two containment
+proofs for nonsingular matrix actions are in \texttt{LineGroup}.
+Theorems \texttt{common\_terminal} and \texttt{common\_fixed} in
+\texttt{MovingCommon} work with arbitrary groups under the indicated
+generator hypotheses. The abstract bound in Theorem~\ref{t:names}
+is proved in \texttt{SmallRelations}, with support expressed by
+invariance under transpositions outside a finite set. For finite
+linear combinations of basis words this agrees with support on the
+given names, since swapping a name in a nonzero term with a fresh
+one would produce a nonzero term outside the original support.
+The proof of sharpness, the rank criterion, the finite computations
+and their use for the dimension formulas are separate arguments
+on paper or by exact arithmetic.
+
+\head{The outstanding question.}
+The general five-point problem would follow if, for every
+inversion-stable finite support, the original obstruction could be
+eliminated on some larger support. The explicit two-step family
+does not exhaust such supports. In particular a specialization
+can create an affine match between triples that were previously
+unrelated. The resulting larger kernel requires new lifts.
+This is the part of the argument left open.
+
+\begin{thebibliography}{9}
+\bibitem{comp} \href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/campaign6/Comparison.md}{\emph{What would a universal correction prove?}} Research note at revision \texttt{82de364c}, 2026.
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra, \emph{The Goncharov Lie coalgebra of a field}, \href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}, 2026.
+\bibitem{re2} \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{Riemann-Encabulator-2}, release 2.0.0-alpha.12, revision \texttt{9f10857a}.
+\bibitem{stars} \emph{Two moving letters in a projective configuration complex}, companion manuscript, 2026.
+\bibitem{transfer} \emph{Beilinson--Soul\'e. Four remaining problems}, supplied transfer note and replay archive, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,47 @@
+{
+  "assumptions": [],
+  "conclusion": {
+    "basis": [
+      "orientation*L7",
+      "orientation*L11",
+      "orientation*L13",
+      "orientation*L14",
+      "orientation*L19",
+      "orientation*L21",
+      "orientation*L22",
+      "orientation*L25",
+      "orientation*L26",
+      "orientation*L28",
+      "orientation*L31"
+    ],
+    "decision": {
+      "denominator": "1",
+      "numerators": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "status": "certified"
+    },
+    "predicate": "common_tensor_exists",
+    "ring": "Q",
+    "source_sha256": "ee6923303ba7fa5c61ed8f63766b1e78f0a68ef72416f35d5fec45c3c14ed933",
+    "system_sha256": "eedebf186d86633b91ef7528b9a0e506edbedd6127addef8d8649b40c53df1d3"
+  },
+  "formal": true,
+  "format": "encabulator/composition-check-v1",
+  "objective_met": true,
+  "proof_sha256": "c41ed62ac299cb22ae5219a05491f6372eb25ea0aa515cfd86f6b52f9e36dc2a",
+  "request_sha256": "c3d651eae7b3bfaade36883cf0b8bf97731928cf00394b913f03b033fbc0411a",
+  "rule": "joint_tensor_lift_v1",
+  "scope": "graded_cyclic_presentations",
+  "status": "verified"
+}

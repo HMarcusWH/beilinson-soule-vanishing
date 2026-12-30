@@ -1,0 +1,1 @@
+{"certificate":{"certificate":{"invariants":["2"],"u":[["1"]],"u_inverse":[["1"]],"v":[["1","-2"],["0","1"]],"v_inverse":[["1","2"],["0","1"]]},"format":"encabulator/linear-certificate-v1","kind":"smith","matrix_sha256":"88f8b390ac45fcb56b4cd5adac1a75a4ad716a721c124fa8fed4af5fe76c52fc"},"replay":{"rank":1},"task":{"matrix":{"columns":2,"entries":[[0,0,2],[0,1,4]],"rows":1}}}

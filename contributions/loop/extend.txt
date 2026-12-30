@@ -1,0 +1,4 @@
+Starting with 480 generators, 422 words, 384 unresolved entries
+Four-tuple step used 14592 ordered arcs and 6144 circuits, grouped into 481 additional words
+PASS  all original columns preserved, all 484 rows zero, all required edge boundaries preserved
+PASS  assembled actual equality using 3784 six-point terms and 3003 transported pentad terms

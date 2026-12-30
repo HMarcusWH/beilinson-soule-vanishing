@@ -1,0 +1,3 @@
+PASS  ranks mod 1009 for low, low+moved, low+moved+fixed = 78 119 120
+PASS  rational ranks of the two larger systems = 119 and 120 by integer null vector and column count
+PASS  dual obstruction on 120 basis vectors, required value = -1200

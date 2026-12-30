@@ -1,0 +1,674 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Exterior relations and projective patches}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\hypersetup{pdftitle={Exterior relations on curves and the homology of projective patches}}
+\newcommand{\KM}{K^{\mathrm M}}
+\newcommand{\ga}{\gamma}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\dlog}{\mathrm{dlog}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\hp}{\mathrm{H}}
+\newcommand{\Cech}{\v{C}ech}
+\newcommand{\val}{\boldsymbol b}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\cover}{\mathfrak U}
+\newcommand{\hof}{\operatorname{hofib}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\hatB}{\widehat B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\bdy}{\partial}
+\newcommand{\gLie}{\mathfrak{sl}_2}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY \hfill 29 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Exterior relations on curves and the\\[3pt]
+homology of projective patches\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With selected lemmas in Lean}
+\end{center}
+
+\begin{abstract}
+Let several fields of transcendence degree one in a common extension have pairwise independent parameters. We determine the first possible relation among the exterior squares of their rationalized multiplicative groups modulo constants. Five fields are required. At five, every relation comes from the five-term identity, with its arguments in the given fields. In higher exterior powers the first formal threshold is never attained by algebraic logarithms. We apply the degree-two result to the homology of alternating projective configurations. We also construct a split copy of the homology of the discrete projective linear group in the \v{C}ech homology of projective coordinate fields. A projection obtained from the Bloch--Wigner dilogarithm works on arbitrary sums of Steinberg symbols on intersections. The copy can contain classes killed on passage to the full family of rational fields.
+\end{abstract}
+
+\section{Introduction}
+
+We consider two questions about the Steinberg expression
+\[
+                        \delta x=[x]\wedge[1-x].
+\]
+First, suppose a sum of alternating tensors on different curve fields vanishes. How many fields are needed, and are the tensors forced to have a special form? Second, when such identities are placed at the vertices of a graph, what additional relations arise from allowing more fields? The first question concerns a vector space kernel. The second concerns homology in positive degree. The distinction matters for the weight-two Beilinson--Soul\'e problem.
+
+Let $k$ be algebraically closed of characteristic zero and $P/k$ any field extension. Put
+\[
+     V(L)=(L^\times/k^\times)\otimes_{\Z}\QQ,\qquad
+     S(L)=\langle \delta x\mid x\in L\setminus\{0,1\}\rangle_{\QQ}
+                    \subseteq \bigwedge\nolimits^2 V(L)
+\]
+for $k\subseteq L\subseteq P$. Brackets denote multiplicative classes, written additively. All exterior powers of $V$ are over $\QQ$. By a list of \emph{directions} we mean subfields $F_i\subseteq P$ of transcendence degree one over $k$ such that each $F_iF_j$, for $i\ne j$, has transcendence degree two. In particular any two nonconstant elements from different fields are algebraically independent.
+
+\begin{thm}\label{t:web}
+Let $F_1,\ldots,F_r$ be directions, and consider the sum map
+\begin{equation}\label{e:sum}
+             \bigoplus_{i=1}^r\bigwedge\nolimits^p V(F_i)
+                      \longrightarrow \bigwedge\nolimits^p V(P).
+\end{equation}
+For $p\ge2$ write $d=p(p+1)/2$. The map is injective if $r<d+2$. At $r=d+2$ it is still injective for $p\ge3$. At $p=2$, $r=5$ its kernel has dimension at most one. Every nonzero vector in that kernel is a common rational multiple of
+\begin{equation}\label{e:five}
+  \left(\delta x,\ -\delta y,\ -\delta(x/y),\
+  \delta\left(\frac{1-x}{1-y}\right),\
+  \delta\left(\frac{x(1-y)}{y(1-x)}\right)\right)
+\end{equation}
+for algebraically independent $x,y$. The five arguments belong, in order, to the five indicated fields.
+\end{thm}
+
+Even decomposability of the summands in \eqref{e:five} is a conclusion. The example is the configuration of Bol's five-web. Classical work on web geometry studies additive relations between functions pulled back from the individual curves. In exterior degree two we keep two independent copies of the variables. Our condition is different from maximal rank for ordinary additive relations. For background on that distinction and on the dilogarithm in the geometry of webs see \cite{chern,webs,conic}. 
+
+For the second question fix $k=\kk$, let $F$ contain $k$ and take $\Omega=F(t_i\mid i\in I)$, with countably infinitely many independent variables. For a family $\cA$ of fields in $\Omega$ containing $k$ put
+\[
+       C_p(\cA,S)=\bigoplus_{\substack{J\subseteq\cA\\|J|=p+1}}
+            S\left(\bigcap_{L\in J}L\right)\otimes\operatorname{or}(J),
+\]
+where $\operatorname{or}(J)$ is the rational orientation line. The differential deletes a field with alternating sign. Let $\cU$ consist of all purely transcendental fields of finite transcendence degree over $k$ in $\Omega$, and write $\cU_{\le b}$ for the degree bound $b$.
+
+Set $G=\PGL_2(F)$, always given the discrete topology. For an ordered quadruple let $R$ be its fourth coordinate after normalizing the first three to $\infty,0,1$. For a finite $A\subseteq I$ with $|A|\ge4$ and labels $a_i\in G$, set
+\begin{equation}\label{e:patch}
+   L(A,a)=k\big(R(a_i t_i,a_j t_j,a_l t_l,a_m t_m)\mid
+                         i,j,l,m\text{ distinct in }A\big).
+\end{equation}
+Let $\cP$ consist of these fields and $\cP_b$ of those with $|A|\le b$. Normalization exhibits $L(A,a)$ as a rational field of transcendence degree $|A|-3$.
+
+\begin{thm}\label{t:main}
+For every $p\ge1$ there is a split injection
+\begin{equation}\label{e:split}
+          H_{p+3}(G,\QQ)\longrightarrow H_p(\cP,S).
+\end{equation}
+The same split summand is present on $\cP_b$ for $b\ge p+5$. For $p=1$ the composite
+\begin{equation}\label{e:main}
+  H_4(G,\QQ)\longrightarrow H_1(\cP_6,S)
+        \longrightarrow H_1(\cU_{\le3},S)
+        \xrightarrow{\ \sim\ }H_1(\cU,S)
+        \simeq K_4^{(2)}(F)_{\QQ}
+\end{equation}
+is onto, with kernel the image of the diagonal torus. It is given by evaluation of projective configurations. Its kernel can be nonzero even for a rational $F/k$.
+\end{thm}
+
+Here $K_4^{(2)}$ denotes the rational Adams eigenspace of weight two. We use the comparison of Kupers, Rudenko and Sierra \cite[Proposition 10.5(v)]{krs} for its identification with projective homology. We give the other comparisons below. Theorem~\ref{t:main} shows why allowing all numbers of independently labeled projective points can still leave an obstruction to filling a null class. It does not settle whether the target of \eqref{e:main} vanishes.
+
+\begin{thm}\label{t:graph}
+Every class on the right of \eqref{e:main} can be represented, up to a common rational factor, by a balanced array on a finite simple bipartite graph of degree five with five edge colors. The vertex fields are of the form \eqref{e:patch} on five indices. Each nonconstant pair intersection is the field of a single cross ratio on an edge. All triple intersections are $k$. The five entries at a vertex form a relation \eqref{e:five}, up to signs and ordering. The space of balanced arrays on this finite family has dimension the number of connected components.
+\end{thm}
+
+We first prove Theorem~\ref{t:web} by comparing formal parameters to successively higher orders. The proof of Theorem~\ref{t:main} uses a different form of rigidity. Every projective intersection has a partition of the common indices. Cross ratios in a block give an explicit subspace of its symbols. A projection onto this subspace must be compatible with mergers of blocks and must handle rational functions depending on several blocks jointly. We obtain such a projection by integrating a bounded dilogarithm against the signed volumes of triples of unit vectors.
+
+\section{Relations between formal parameters}\label{s:formal}
+
+Let $\mathfrak m=(X,Y)k[[X,Y]]$. Give its $p$th exterior power over $k$ the total order filtration and take its completion. Equivalently take antisymmetric series on $p$ independent pairs of variables, of positive degree in each pair. The natural map from exterior powers of any finite-dimensional subspace is injective, since some finite jet map is already injective on that subspace.
+
+For $1\le i\le r$ take $h_i\in\mathfrak m$ with linear parts $\ell_i$ nonzero and pairwise nonproportional. A relation is an identity
+\begin{equation}\label{e:formal}
+ \sum_i\sum_{1\le a_1<\cdots<a_p}
+        C_i(a_1,\ldots,a_p)\ h_i^{a_1}\wedge\cdots\wedge h_i^{a_p}=0.
+\end{equation}
+The coefficients are in $k$. We allow an invertible formal coordinate change in the plane and separate invertible one-variable substitutions of the $h_i$. These substitutions act by continuous triangular maps on the coefficient arrays and preserve the filtration. Multiplication of expressions in a single slot of a tensor will be kept distinct from juxtaposition of slots.
+
+\begin{lemma}\label{l:leading}
+For any positive integer $s$, the dimension of the space of relations in which every $a_1\ge s$ is at most
+\[
+       \sum_{s\le a_1<\cdots<a_p}(r-1-a_1-\cdots-a_p)_+.
+\]
+At $s=1$, $r=d+2$, the coefficients on $(1,\ldots,p)$ determine the entire relation. For a nonzero relation these $r$ coefficients are all nonzero.
+\end{lemma}
+
+\begin{proof}
+Choose coordinates and scales with $\ell_i=X+\alpha_iY$. At the least total order $e$ with a nonzero coefficient, projection to the ordered distinct degrees $a_1,\dots,a_p$ gives
+\[
+             \sum_i C_i(a)\,\ell_i^{a_1}\otimes\cdots\otimes\ell_i^{a_p}=0.
+\]
+The coefficient equations are the moments of orders $0,\ldots,e$ at the nodes $\alpha_i$. Indeed every integer in that interval splits into a sum of integers between $0$ and $a_j$ in the respective slots. Binomial coefficients are nonzero. The moment matrix has rank $\min(e+1,r)$ on any list of distinct nodes. For each tuple record the coefficients outside any first $\min(e+1,r)$ nodes. If two relations have the same records, a least difference would contradict this rank calculation. There are only finitely many recorded positions. At $r=d+2$ the first moment kernel has dimension one and contains no vector of support less than $r$ except zero.
+\end{proof}
+
+For the rest of the section put $r=d+2$. In particular the linear list $\ell_i$ has a relation, with just its first coefficients $c_i$ nonzero. For the normalized linear parts these satisfy
+\begin{equation}\label{e:mom}
+                \sum_i c_i\alpha_i^k=0\qquad (0\le k\le d).
+\end{equation}
+
+\begin{lemma}\label{l:cancel}
+Let $P_i$ be binary forms of degree $m$. Let $0\le b<d$ and assume $b=0$ or $m+2b\le d$. If
+\begin{equation}\label{e:cancel}
+           \sum_i c_i\alpha_i^k\ell_i^bP_i=0
+                       \qquad(0\le k<d-b),
+\end{equation}
+then there are binary forms $A,B$ of degree $m$ such that $P_i=A+\alpha_i B$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Suppose $b>0$. Put $n=d-b-1$ and let $M_k$ be the sum in \eqref{e:cancel} with exponent $b-1$ in place of $b$. We have
+\[
+              XM_k+YM_{k+1}=0\qquad(0\le k\le n).
+\]
+Thus $Y^{n+1}$ divides $M_0$. But $\deg M_0\le m+b-1\le n$, so $M_0=0$ and each $M_k$ through $k=n+1$ vanishes as well. Repeat until $b=0$. Now interpolate $A,B$ at two chosen nodes. By \eqref{e:mom} their affine combination has the same $d$ zero moments. Subtracting it leaves at most $d$ entries, all zero by Vandermonde and $c_i\ne0$.
+\end{proof}
+
+\begin{prop}\label{p:step}
+Take two lists having nonzero relations and agreeing through order $m-1$, $m\ge2$. Unless $m=p=2$, changes of coordinates and of parameters equal to the identity through order $m-1$ can make them agree through order $m$.
+\end{prop}
+
+\begin{proof}
+Use common normalized linear parts and normalize the leading coefficients of both relations to $c_i$. Write $P_i$ for the degree $m$ differences of the two parameters. The coefficient arrays agree at total orders less than $d+m-1$. Indeed the first possible effect of changing a parameter raises the order by $m-1$. A first lower discrepancy after the leading coefficients would contradict the moment rank in Lemma~\ref{l:leading}.
+
+Choose a slot $j=b+1$ with $1\le j\le p$ and $j+m-1>p$. At order $d+m-1$ take the tuple with $j$ replaced by $j+m-1$ in $1,\ldots,p$, rearranged in increasing order. In the difference, a change of slot in the leading term contributes only from slot $j$, with factor $j c_i\ell_i^{j-1}P_i$ there, up to the permutation sign. The only other contribution is the discrepancy in the coefficient of the selected tuple, multiplying pure powers of the $\ell_i$. Since $jc_i\ne0$, absorb the latter term by adding a multiple of $\ell_i^m$ to $P_i$. After multiplying together the unaffected slots one obtains
+\[
+       \sum_i c_i\ell_i^{d-j}\otimes\ell_i^{j-1}P'_i=0,
+                     \qquad P_i-P'_i\in k\ell_i^m .
+\]
+This gives precisely \eqref{e:cancel}. If $m>p$ take $b=0$. Otherwise take $b=p-m+1$. Then $m+2b=2p-m+2\le2p\le d$ for $p\ge3$. The omitted case is the sole exception.
+
+By Lemma~\ref{l:cancel}, $P'_i=A+\alpha_i B$. This change is supplied by substituting $(X+A,Y+B)$ for $(X,Y)$. The multiples of $\ell_i^m$ are supplied by the separate one-variable changes. The same conclusion holds after undoing the initial scalings.
+\end{proof}
+
+\begin{cor}\label{c:linear}
+For $p\ge3$ any list with a relation at $r=d+2$ is formally equivalent to its linear parts. In those coordinates the relation uses only $(1,\ldots,p)$.
+\end{cor}
+
+\begin{proof}
+Apply Proposition~\ref{p:step} with the linear list as reference. The successive substitutions converge coefficientwise to invertible formal changes since the new terms begin in successively higher degrees. The assertion on the relation follows from uniqueness in Lemma~\ref{l:leading}.
+\end{proof}
+
+\section{The exceptional quadratic comparison}\label{s:exception}
+
+For $p=2$, $r=5$ normalize the first three linear parts to $X,Y,X-Y$. The remaining two admit unique scalings such that
+\begin{equation}\label{e:ab}
+            \ell_4=A X-B Y,\qquad
+            \ell_5=(1-A)X-(1-B)Y .
+\end{equation}
+Indeed expand $X-Y$ in the last two lines. All of $A,B,1-A,1-B,A-B$ are nonzero.
+
+\begin{prop}\label{p:bol}
+Every list with a nonzero exterior relation at $p=2$, $r=5$ is formally equivalent to the linear model or to the five arguments in \eqref{e:five}, centered and reparametrized at a regular point.
+\end{prop}
+
+\begin{proof}
+Let $P_i$ be the quadratic term of $h_i$. Normalize $c_i$ for the current scalings of the linear forms. Project \eqref{e:formal} at total degree four to bidegree $(2,2)$. It gives the necessary equation
+\begin{equation}\label{e:quadratic}
+                         \sum_i c_i\ell_i^2\wedge P_i=0.
+\end{equation}
+The left side has rank three on the space of five quadratics, since three distinct squares span the space of binary quadratics. Its kernel has dimension twelve. Common quadratic coordinate changes and separate quadratic changes of parameters span an eleven-dimensional subspace. They satisfy \eqref{e:quadratic} by applying the changes to the linear solution. For independence, if the common change sends each $\ell_i$ to a multiple of $\ell_i^2$, its components are multiples of $X^2,Y^2$ respectively. Testing $X-Y$ makes both zero.
+
+A twelfth vector is supplied by actual solutions. Put
+\[
+             x_0=\frac A{A-1},\qquad y_0=\frac B{B-1},\qquad
+             x=x_0\exp(tX),\qquad y=y_0\exp(tY).
+\]
+For $t\ne0$ take the five arguments in \eqref{e:five}, divide each by its constant term, and take its formal logarithm divided by $t$. All five arguments and their complements have nonzero constant terms. The first three parameters are exactly $X,Y,X-Y$. The fourth is
+\begin{equation}\label{e:bol2}
+     AX-BY+\frac t2\big(A(1-A)X^2-B(1-B)Y^2\big)+O(3),
+\end{equation}
+and the fifth is the third minus the fourth. The relation is obtained by the exterior product of the normalized logarithms of each argument and its complement with the signs of \eqref{e:five}. It vanishes by multiplicative expansion of the five expressions. Each term is nonzero, since for an argument $u$ the ratio $\dlog(1-u)/\dlog u=u/(u-1)$ is nonconstant.
+
+The quadratic vector for $t=1$ lies outside the eleven-dimensional subspace. Its first three components vanish, forcing the common coordinate change to vanish. Its fourth component is nonzero with no mixed term, so it cannot be a multiple of $\ell_4^2$. Thus a unique $t$ matches the quadratic data modulo the eleven changes, taking the linear solution for $t=0$. All higher orders can now be matched by Proposition~\ref{p:step}. All nonzero $t$ yield equivalent lists by scalar changes.
+\end{proof}
+
+\begin{cor}\label{c:failure}
+Change only one of five parameters of a solution, first at order $m\ge2$, by a form $P_i\notin k\ell_i^m$. A relation with nonzero leading term fails first at order $m+2$.
+\end{cor}
+
+\begin{proof}
+All shorter truncations still agree. In bidegree $(1,m+1)$ the extra term is $2c_i\ell_i\otimes\ell_iP_i$. Adjusting the coefficients of the new tuple adds only elements of the span of $\ell_j\otimes\ell_j^{m+1}$. These are totally symmetric under polarization in $m+2$ variables. In coordinates with $\ell_i=X$, a totally symmetric tensor whose first slot is supported on $X$ must be a multiple of $X^{\otimes(m+2)}$. This is excluded.
+\end{proof}
+
+\section{Algebraic logarithms}\label{s:alg}
+
+\begin{proof}[Proof of Theorem~\ref{t:web}]
+A putative relation involves finite-dimensional subspaces of the source. Reduce each $F_i$ to a finitely generated field containing the entries and at least one transcendental element. Replace $P$ by the compositum of these fields. Choose a smooth model on an open set and a $k$-point where the finite list of unit representatives is invertible, the maps to smooth models of the curves are regular, their differentials are pairwise independent, and together they have rank $\operatorname{trdeg}_k P$. These are nonempty open conditions by separability. Indeed the chosen transcendental elements together generate a field over which the compositum is finite separable.
+
+On each of the chosen unit spans take the logarithm of the formal expansion after division by the value at the point. This is additive in multiplicative classes. The map is injective even after extending scalars from $\QQ$ to $k$. A linear relation of logarithms gives a relation of logarithmic differentials, first in the completion and then in the curve field. Residues give the same relation of divisor vectors on the smooth projective curve. The divisor map modulo constants is injective and its rank on a finite subspace is preserved by scalar extension.
+
+Choose a tangent plane on which all the linear parts remain pairwise independent. A generic pair of tangent vectors works. Restrict the formal series to the corresponding plane in local coordinates. Substitution of a series with nonzero linear term into one-variable series is injective. Thus a nonzero summand stays nonzero. Lemma~\ref{l:leading} proves the assertion below the threshold and the dimension statement at equality.
+
+At equality the compositum has transcendence degree two. To see this, multiply the slots in the leading identity before restricting to the chosen plane. It gives a dependence of $d+2$ distinct $d$th powers with nonzero coefficients. If the linear forms spanned dimension at least three, choose three independent ones. A linear functional on the space of linear forms kills the second and third and is nonzero at the first. For each of the $d-1$ remaining forms choose another functional zero there and nonzero at the first. Their product separates the selected $d$th power, a contradiction. The chosen differential rank now proves the claim. In particular we may use the full two-dimensional completion.
+
+A nonzero decomposable $p$-vector determines the span of its factors by contraction in $p-1$ slots. This continues to hold for finite sums of wedges of formal series, by taking a finite jet on which their joint span injects. In the linear model the span for each summand therefore contains a formal parameter $u$ and its square $u^2$. Both belong to the $k$-span of logarithms from the respective curve field. Hence both differentials are rational one-forms from that field. Their ratio is $2u$, so $u$ is the expansion of a rational function. The exact differential $du$ has zero residues. A linear combination of logarithmic differentials with zero residues on a projective curve is zero, by the divisor argument above. This contradicts the nonzero linear part of $u$. By Corollary~\ref{c:linear} this disposes of every $p\ge3$ at equality.
+
+In the nonlinear model of Proposition~\ref{p:bol} the normalized logarithms of an argument $f$ and of $1-f$ are in the corresponding span. The ratio of their derivatives is $f/(f-1)$ and belongs to the curve field. Thus $f$ itself is in that field. Undoing the formal coordinate change preserves this ratio of proportional differentials. The formal identities of the five arguments are now identities in $P$, since the field embeds in the fraction field of the completed smooth local ring. The first two functions are algebraically independent by their differentials. Comparison in a nonzero rational coordinate makes the common scalar rational. This proves \eqref{e:five}.
+\end{proof}
+
+\pagebreak[3]
+\begin{cor}\label{c:four}
+With the order in \eqref{e:five} fixed, the first four directions force the fifth argument whenever a completion exists.
+\end{cor}
+
+\begin{proof}
+Compare two solutions $x,y$ and $x',y'$ with the same first four fields. In the first two fields respectively take the ratios $\dlog x'/\dlog x$ and $\dlog y'/\dlog y$. These are equal by the third direction and independence of $dx,dy$. Their common value $a$ is a nonzero constant since the fields meet in $k$. Apply the same argument to the complements, using the fourth direction, to get a nonzero constant $b$. Thus
+\[
+            \frac{a x'}{x}=\frac{b(1-x')}{1-x},\qquad
+            x'=\frac{b x}{a+(b-a)x}.
+\]
+Logarithmic differentiation forces $a+(b-a)x=1$. Hence $a=b=1$ and $x'=x$, $y'=y$. The overfield containing the fifth argument need not be unique.
+\end{proof}
+
+\begin{lemma}\label{l:edge}
+If $\delta u$ and $\delta v$ are nonzero and proportional over $\QQ$, then $v$ is an anharmonic transform of $u$ and the scalar is $\pm1$.
+\end{lemma}
+
+\begin{proof}
+The two supporting planes coincide. In particular a power of $v$ is a constant times a product of powers of $u,1-u$. On the smooth projective curve with function field $k(u,v)$ the order vectors for $u,1-u$ are zero or positive multiples of
+\[
+                           (1,0),\quad (0,1),\quad (-1,-1).
+\]
+Each ray occurs because a nonconstant rational function maps onto the projective line. The invertible matrix taking the two divisor vectors to those of $v,1-v$ permutes the three rays. Composing with an anharmonic transform of $v$ fixes the rays individually. The resulting matrix is scalar, since the three displayed generators sum to zero. Comparing the logarithmic differential ratios as above gives equality of the transformed function with $u$. Anharmonic transforms act on $\delta$ by their signs.
+\end{proof}
+
+\begin{remark}
+The same leading calculation with $p=2$ and both slots of order at least $s$ gives the lower bound $r\ge2s+3$. The choice of point here must be regular and transverse for all the indicated curve parameters. Congruences at a place alone need not give this transversality.
+\end{remark}
+
+\section{Intersections of projective patches}\label{s:intersect}
+
+Return to $k=\kk$, $F$, $G$, $I$ and $\Omega$ of the introduction. Let $J$ be a nonempty finite family of patches \eqref{e:patch}. Use $W$ for their common index set, the intersection of their supports. Partition $W$ by declaring that $i,l$ belong to the same block if $a_i^{-1}a_l$ is the same in every patch. Equivalently, fix one tuple $a$ and set $h_i^{(b)}=b_i a_i^{-1}$ for every other tuple $b$. The blocks are the simultaneous equality classes of all the tuples $h^{(b)}$.
+
+\begin{lemma}\label{l:lie}
+Over a field of characteristic zero a Lie subalgebra of $\gLie^{W}$ containing the ordinary diagonal is the product of full diagonals on its simultaneous equality classes.
+\end{lemma}
+
+\begin{proof}
+Write a traceless matrix as $hH+eE+fF_0$ in the usual basis, with $H$ diagonal of entries $1,-1$. Bracketing twice with the constant $H/2$ and subtracting from the original isolates the family $hH$. Applying this operation after bracketing with constant $E$ or $F_0$ isolates the other two coefficient families on $H$. Conversely bracketing a multiple of $H$ with constants produces the corresponding multiples of $E,F_0$. Thus the functions occurring as coefficients on $H$ form a unital algebra under pointwise operations, multiplication being supplied by $[eE,fF_0]=efH$.
+
+Fix an index. For every index outside its equality class there is a function in this algebra separating the two. Subtract a constant and scale to make the value at the fixed index one and the other zero. The product of these functions is the class indicator. Taking brackets with constants supplies the three basis elements on that class alone.
+\end{proof}
+
+\begin{prop}\label{p:intersection}
+With $z_i=a_i t_i$, the intersection $L_J$ of the fields of $J$ is
+\begin{equation}\label{e:intersection}
+          k\big(R(z_i,z_j,z_l,z_m)\mid i,j,l,m
+                                  \text{ in one block}\big).
+\end{equation}
+In particular it is rational. On deleting a patch every old block is contained in a new block. On such an inclusion the old and new representatives of its point variables differ by a single projectivity.
+\end{prop}
+
+\begin{proof}
+Independence over $F$ restricts a common element to $F(t_i\mid i\in W)$. Its expression in the $z_i$ has coefficients in $k$, since a rational function over $k$ independent of some variables can be written over $k$ in the other variables. Specialize the unused coordinates to constants avoiding a zero denominator.
+
+Over an algebraic closure of $F$ the common element is invariant under the ordinary diagonal projective group and the diagonals conjugated in the individual factors by $(h_i^{(b)})^{-1}$. These invariances are rational identities. The generated Lie algebra acts trivially on the element, and Lemma~\ref{l:lie} identifies the algebra as the product of diagonals on the blocks, by faithfulness of the adjoint representation of $\PGL_2$. Thus the element is invariant under the projective group on each block. Indeed each of the two infinitesimal unipotent actions integrates to its rational one-parameter subgroup, by vanishing of the derivative in characteristic zero. The unipotent subgroups generate the group over the algebraic closure.
+
+Normalizing three entries in each block with at least three indices gives \eqref{e:intersection} over $k$. Smaller blocks contribute no invariants by transitivity on generic tuples. Conversely the indicated generators belong to every patch. The assertion on deletion follows from the definition of the blocks.
+\end{proof}
+
+Every index of a patch of size at least four occurs essentially in a cross ratio. Thus equality of fields forces equality of supports and, by Proposition~\ref{p:intersection}, equality of the label tuples up to one simultaneous left multiplication. For the latter assertion, if there were two blocks, take a quadruple meeting both. Its cross ratio varies under separate projectivities of one block.
+
+\section{A projection by integration}\label{s:projection}
+
+For a finite set $B$ put
+\[
+        E_q(B)=\bigwedge\nolimits^q\QQ[B],\qquad
+        C(B)=\ker(\bdy:E_3(B)\longrightarrow E_2(B)),
+\]
+where $\bdy$ is alternating deletion. For an intersection indexed by $J$, take $E_q(J)$ and $C(J)$ to be the direct sums over its blocks, with the natural inclusions on deletion of a patch. The notation distinguishes the blocks from the indexing family. There is a natural map
+\begin{equation}\label{e:eta}
+     \eta_J:C(J)\longrightarrow S(L_J),\qquad
+           \bdy[i,j,l,m]\longmapsto\delta R(z_i,z_j,z_l,z_m).
+\end{equation}
+Exactness of the simplex on each block and the signed five-term identity make the map well-defined. Anharmonic transforms have the required signs.
+
+\begin{thm}\label{t:int}
+The maps \eqref{e:eta} admit a left inverse compatible with deletion of patches.
+\end{thm}
+
+\begin{proof}
+Choose an embedding $k\hookrightarrow\CC$. In \eqref{e:intersection} replace the independent $z_i$ by point variables $u_i$ on $\PP^1(\CC)$, identified with the round unit sphere $S^2\subset\RR^3$. This uses the abstract rational expressions over $k$, so no embedding of $F$ is required.
+
+For $s=\sum_\nu r_\nu\delta f_\nu$ in $S(L_J)$ put
+\[
+                    \Phi_s(u)=\sum_\nu r_\nu D(f_\nu(u)),
+\]
+where $D$ is the Bloch--Wigner dilogarithm \cite[\S\S3--4]{zag}. This is a bounded measurable function on the product, defined off a null set. It is invariant under simultaneous projectivities on each block separately.
+
+\head{Independence of the presentation}
+The function $\Phi_s$ is well-defined modulo an additive constant. Indeed on a common open set
+\[
+            dD(f)=\log|f|\,d\arg(1-f)-\log|1-f|\,d\arg f.
+\]
+If the sum of the symbols is zero, the corresponding sum in the exterior square before dividing by constants is a sum of wedges with a constant slot. Thus $d\Phi$ is a real linear combination of $d\arg g$ for rational functions $g$. Single-valuedness gives zero integral around a small meridian of each prime divisor. Dividing by $2\pi$ shows that the corresponding sums of divisor orders are zero. The kernel of the finite divisor matrix over the reals is spanned by rational relations. On clearing denominators the latter give products with zero divisor on the projective product, hence constants. It follows that $d\Phi=0$. The common nonempty Zariski open is connected, as required.
+
+\head{The triple coefficients}
+Write $\mu$ for normalized area on the round sphere. For distinct indices take
+\begin{equation}\label{e:T}
+              T_{ijl}(s)=\int\Phi_s(u)\det(u_i,u_j,u_l)\,d\mu^W(u).
+\end{equation}
+The determinant kills additive constants under integration. Any unused index gives zero by integration in that variable. If the three indices belong to more than one block, some block contains just one of them. Rotating that entire block and averaging gives zero. The coefficients are alternating.
+
+For $i,j$ in a single block $B$ one has
+\begin{equation}\label{e:ward}
+                           \sum_{l\in B} T_{ijl}(s)=0.
+\end{equation}
+Indeed, for a fixed $v\in\RR^3$ the field $v-(v\cdot u)u$ on the sphere is the gradient of $v\cdot u$. Its covariant derivative is $-(v\cdot u)$ times the identity on the tangent space. Consequently its divergence is $-2v\cdot u$ and its flow is conformal, hence projective. One can also obtain the flow by rotating the axis to a pole and using stereographic dilation. Let $X_v$ be the sum of these fields on the block. Change variables by the flow in an integral against a smooth test $h$. Invariance of $\Phi_s$ gives
+\[
+           \int\Phi_s\left(X_v h-2h\sum_{l\in B}v\cdot u_l\right)d\mu^W=0.
+\]
+Only the smooth test and the Jacobian are differentiated. Their derivatives are bounded on a compact domain for time in a compact interval, so bounded measurability of $\Phi_s$ suffices. For each vector $v$ of an orthonormal basis take $h=\det(v,u_i,u_j)$. The sum of the three derivative terms is
+\[
+                -\det(u_i,u_i,u_j)-\det(u_j,u_i,u_j)=0.
+\]
+This proves \eqref{e:ward}. Thus the coefficients are in $C(J)\otimes\RR$.
+
+\head{Compatibility}
+Deleting a patch may enlarge the support and merge blocks. In the new coordinates the rational expressions in cross ratios on an old block have exactly the same formulas. Integrating out unused variables changes nothing. No new mixed coefficients appear, by the separate rotation argument applied to the original blocks. This proves naturality.
+
+\head{Normalization}
+For $s=\delta R(z_0,z_1,z_2,z_3)$ the coefficients are supported on these four labels and equal $\gamma\,\bdy[0,1,2,3]$ by \eqref{e:ward}. Their scale does not depend on other labels. Expanding the determinant gives
+\begin{equation}\label{e:gamma}
+ 4\gamma=\int D(R(u_0,u_1,u_2,u_3))
+      \det(u_1-u_0,u_2-u_0,u_3-u_0)\,d\mu^4 .
+\end{equation}
+The two factors have the same zero locus on distinct tuples, the coplanar quadruples on the sphere, equivalently real cross ratio. The sign of $D$ on each open half-plane follows, for example, by differentiating along rays. For $0<\theta<\pi$,
+\[
+   \frac{d}{dr} D(re^{i\theta})=
+           \frac{-\log r\,\sin\theta}{1-2r\cos\theta+r^2}.
+\]
+It increases up to $1$, then decreases to its zero limit. Conjugation gives the other sign. Each of the two components of the noncoplanar quadruples is connected, by parametrization by a projectivity and a point of an open half-plane. Interchanging two entries switches the signs of both factors. Their product therefore has one strict sign almost everywhere. In particular $\gamma\ne0$.
+
+Divide \eqref{e:T} by $\gamma$. This gives the desired retraction with real coefficients. Apply any fixed $\QQ$-linear projection $\RR\to\QQ$ taking $1$ to $1$ to each coefficient. This gives a rational retraction with the same compatibility.
+\end{proof}
+
+The use of bounded functions in this construction is confined to the auxiliary projection. There is no continuity condition on a linear functional on projective cycles.
+
+\section{The homology summand and its image}\label{s:homology}
+
+\begin{prop}\label{p:resolution}
+For $p\ge1$ the groups $H_p(\cP,C)$ and $H_{p+3}(G,\QQ)$ are naturally isomorphic. Restriction to patches with at most $b$ labels gives the same answer when $b\ge p+5$.
+\end{prop}
+
+\begin{proof}
+Use the resolution
+\begin{equation}\label{e:E}
+         \cdots\longrightarrow E_6\longrightarrow E_5
+                       \longrightarrow E_4\xrightarrow{\bdy} C\to0,
+\end{equation}
+which is exact at every intersection by the augmented simplices on the blocks. Place $E_4$ at vertical degree zero of the \v{C}ech double complex. Vertical homology gives the complex for $C$. Horizontally, at each length $q\ge4$ the complex of $E_q$ is the sum over oriented $q$-subsets with a $G$-label at each index modulo one simultaneous left multiplication, taking one orientation per subset. Indeed such a labeled set belongs to a block of $J$ precisely when every member of $J$ extends its label orbit. For each orbit the resulting complex is that of a simplex, on all extensions. The set itself is an extension. Thus horizontal homology is concentrated in degree zero with those labeled subsets as basis.
+
+Before taking label orbits let $A_q$ be the oriented chains on $q$ distinct indices, each with a label in $G$. No two vertices of a simplex may use the same index. The augmented chain complex with $A_1$ in degree zero is a free resolution of $\QQ$ over $\QQ[G]$. The diagonal action is free even on unoriented simplices, and a fresh index cones any finite cycle. The differential is deletion of a labeled entry. After coinvariants the portion starting at length four computes $H_{p+3}(G,\QQ)$ at length $p+4$ for $p\ge1$. With the size bound $b$ the horizontal calculation is unchanged through length $b$. Only lengths through $p+5$ are needed at degree $p$.
+\end{proof}
+
+Together with Theorem~\ref{t:int} this proves the split injection of Theorem~\ref{t:main}. We give details of the comparison needed to identify its image, so that the scope of the calculation is explicit.
+
+\subsection{The projective list comparison}
+
+For an infinite field $E$ let $P_j(E)$ be the alternating projective configurations of $j$ distinct points modulo projectivities, with rational coefficients. Put
+\[
+             D(E)=\ker(\bdy:P_5(E)\to P_4(E))/\bdy P_6(E).
+\]
+Here and below coinvariants of an oriented orbit with an odd stabilizer are zero.
+
+\begin{lemma}\label{l:krs}
+For $E$ of characteristic zero one has $D(E)\simeq K_4^{(2)}(E)_{\QQ}$.
+\end{lemma}
+
+\begin{proof}
+Put $Y=\PP^1(E)$, $H=\PGL_2(E)$ and $M=\ker(\QQ[Y]\to\QQ)$. Deletion on the exterior chains of the full simplex is contraction with augmentation. Its kernel at length two is $\bigwedge^2M$. In lengths $j\ge3$ each term is projective over $\QQ[H]$, being a direct sum of modules induced from orientation representations of finite stabilizers. This gives a resolution of $\bigwedge^2M$ starting in length three. On taking coinvariants length five is in degree two.
+
+In rank two the Steinberg module is $M$. The double Steinberg module is $M\otimes M$. In the passage to indecomposables in \cite[\S\S2.4--2.5]{krs}, a splitting into lines $a,b$ gives, up to sign, the square of the apartment $[a]-[b]$. These squares span the symmetric tensors. Indeed for a fixed base point $o$ use the basis $e_a=[a]-[o]$ of $M$ and the squares of $e_a$ and $e_a-e_b$. Thus the coefficient $\mathrm{St}^{\infty}_2(E)$ of \cite[Proposition 10.5(v)]{krs} is $\bigwedge^2 M$. Applying that proposition to $H_2(H,\bigwedge^2 M)$ gives the assertion.
+\end{proof}
+
+For the comparisons below, the following facts about rational algebraic $K$-theory suffice. On adjoining an indeterminate, the quotient by the ground field in degree $j$ and weight two is a direct sum of residue groups of degree $j-1$ and weight one, by localization and homotopy invariance. These vanish for $j\ge3$. The groups of a field inject rationally into those of any extension by specialization for rational extensions, transfer for finite extensions and continuity. In particular for $k\subseteq L$ contained in a pure patch, $K_j^{(2)}(L)_{\QQ}=K_j^{(2)}(k)_{\QQ}$ for $j\ge3$. Also $K_4(k)_{\QQ}=0$ by the even-degree calculation for number fields and continuity. We use these standard facts in the form recalled in \cite{wei}.
+
+\begin{lemma}\label{l:relative}
+Write $\bar P_j(L)=P_j(L)/P_j(k)$. On every intersection of rational patches the sequence
+\begin{equation}\label{e:S}
+       \bar P_6(L)\longrightarrow\bar P_5(L)\longrightarrow
+               \bar P_4(L)\xrightarrow{\delta} S(L)\to0
+\end{equation}
+is exact at the last three nonzero terms. At length four the map is $\delta$ of the cross ratio.
+\end{lemma}
+
+\begin{proof}
+For length five use $D(L)=0$ and $P_4(k)\cap\bdy P_5(L)=\bdy P_5(k)$. The latter identity follows by specializing a finite relation on a finitely generated $k$-model at a $k$-point, avoiding every pole and collision in the lists and projectivities in the equality. Subtract the corresponding constant five-chain.
+
+For length four write $U(L)=L^\times\otimes\QQ$. Before quotienting by constants in the exterior square, Suslin's Bloch group sequence \cite{sus} identifies the kernel modulo five terms with the image of $K_3^{\rm ind}(L)_{\QQ}=K_3^{(2)}(L)_{\QQ}$. The map factors rationally through the anharmonic signs. In particular the kernel after imposing those signs is still generated modulo five terms by the images of constant classes.
+
+To justify the extra quotient, suppose a sum of Steinberg wedges in $\bigwedge^2 U(L)$ vanishes in $\bigwedge^2 V(L)$. It is a sum of wedges with a constant slot and has zero image in Milnor $K_2$. The map
+\[
+       U(k)\otimes V(L)\longrightarrow
+          \big(\KM_2(L)/\KM_2(k)\big)\otimes\QQ
+\]
+is injective. For a finite sum work in a finitely generated field of definition, using rational field injectivity. Take independent first factors in $U(k)$ and use tame symbols at the prime divisors of a normal projective model. The divisor of each second factor is zero, making it a constant. Consequently the original sum lies in $\bigwedge^2 U(k)$ and is a sum of constant Steinberg wedges by the presentation of Milnor $K_2$ and field injectivity. Subtract these and apply the preceding Bloch group argument. Surjectivity follows from the definition of $S$.
+\end{proof}
+
+\begin{prop}\label{p:all}
+For either $\cA=\cU_{\le3}$ or $\cA=\cU$ there is an isomorphism
+\[
+                     H_1(\cA,S)\simeq D(\Omega)
+\]
+compatible with enlargement.
+\end{prop}
+
+\begin{proof}
+Call a projective list eligible if it can be normalized in a member of $\cA$. The horizontal augmentation of \v{C}ech chains on $\bar P_j$ is exact onto the span of eligible orbits modulo constants. Indeed choose one orientation for each surviving projective orbit. Membership in a field is membership of the parameters after normalizing the first three points. This test is preserved by intersections. Any stabilizer of a normalized list over a smaller field is defined there by its action on three points. Each orbit therefore gives an augmented simplex.
+
+Apply the two filtrations to the rectangle with terms $C_p(\cA,\bar P_{4+s})$ for $p\ge0$, $0\le s\le2$. Horizontal first gives homology at the eligible $\bar P_5$ in total degree one. Vertical first gives $H_1(\cA,S)$ by Lemma~\ref{l:relative}. No differential from the top of the truncated rectangle meets this term. Explicitly one lifts a cycle as a sum of patch five-chains. Its boundary splits as a sum of pair differences of four-chains. Applying $\delta$ on every pair gives the skew array.
+
+To compare eligible homology with all lists, work before coinvariants on the exterior chains on $\PP^1(\Omega)$ and allow all chains of length at most three. The eligible subcomplex is exact through length five, by coning from a point transcendental over the finitely generated fields of definition of all the original data and their witnesses. Indeed a five-list normalizes into a purely transcendental field of degree at most two. If the two parameters are independent take them. Otherwise their field, if nonconstant, is unirational of transcendence degree one, hence rational. To see the latter, restrict a rational map from a pure parameter space to a line on which a chosen nonconstant function stays nonconstant and use L\"uroth's theorem. Adjoining the cone point in the normalized chart adds at most one variable. Shorter lists require at most two variables in total.
+
+Starting at length three we thus have projective resolutions through the needed degree of the same kernel at length two as in Lemma~\ref{l:krs}. Extend by arbitrary projectives if necessary and apply comparison. Exactness at length five already fixes the image from length six, since a surjection onto the kernel stays surjective after coinvariants. Passing to the quotient by constant lists preserves this homology by $D(k)=0$ and specialization in length four as in Lemma~\ref{l:relative}.
+\end{proof}
+
+\subsection{Evaluation and a nonzero kernel class}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+In degree one the edge description of \eqref{e:E} takes a cycle of labeled five-sets, chooses a patch extending each, and pairs equal four-faces with opposite coefficients. Clearing rational denominators allows ordinary pairings. Between two chosen patches put the class of the oriented four-face in $C$ on the corresponding edge, with the boundary signs. Repeated patches give zero edge. At each vertex the sum vanishes by $\bdy^2=0$. This realizes the comparison of Proposition~\ref{p:resolution}, since the paired four-faces lift the horizontal boundary equation in $E_4$.
+
+Applying \eqref{e:eta} and using Proposition~\ref{p:all} sends the class to the five-lists of projective points $a_i t_i$. The original five-sets can use patches of size five and the six-set relations require only size six. Replacing every $t_i$ by one fixed $a\in\PP^1(F)$ induces the same map to projective homology over $\Omega$. Order the source by index and take the alternating prism between the two evaluations, keeping both images at the repeated vertex. The side faces cancel. Repeats in the projective target give zero. Forgetting the indices on the ordered source maps its resolution to the ordinary homogeneous group resolution by an augmentation-preserving chain map.
+
+It remains to identify evaluation from group homology. Resolve the augmentation by the exterior simplex chains on $\PP^1(F)$ and apply group homology for $G$. In the resulting first page
+\[
+             E^1_{p,q}=H_q\left(G,\bigwedge\nolimits^{p+1}\QQ[\PP^1(F)]\right)
+                   \ \Longrightarrow\ H_{p+q}(G,\QQ),
+\]
+the entries for $p\ge2$ and $q>0$ vanish by finite stabilizers. The point stabilizer contributes $H_q(F^\times,\QQ)$, since the scalar $2$ acts on degree $j>0$ of the additive radical by $2^j$. The central action lemma kills the higher contributions in the extension spectral sequence. The pair stabilizer is $F^\times\rtimes C_2$ with the orientation character. Only odd $q$ survive, and there the map to the point stabilizer is multiplication by $\pm2$, the difference between identity and inversion on the torus homology.
+
+Thus $(4,0)$ survives, with possible targets at $(2,1),(1,2),(0,3)$ all zero. There is no incoming differential. The only other possible surviving position in total degree four is $(0,4)$, the image of the point stabilizer and hence of the diagonal torus. By naturality from the free homogeneous simplex, the quotient onto $E^2_{4,0}=D(F)$ is precisely evaluation at $a$. Finally $D(F)\to D(\Omega)$ is an isomorphism by Lemma~\ref{l:krs} and invariance under adjoining variables. This proves the claimed description of \eqref{e:main}.
+\end{proof}
+
+\begin{prop}\label{p:example}
+For $F=k(s_1,s_2,s_3,s_4)$ with independent variables, the kernel of \eqref{e:main} contains a nonzero class represented by an alternating sum of $24$ bar words.
+\end{prop}
+
+\begin{proof}
+Set $a_i=\operatorname{diag}(s_i,1)$ in $G$. The alternating bar sum of $(a_1,a_2,a_3,a_4)$ over the permutations is a cycle because the entries commute. For the adjoint representation $\rho$ on $\gLie(F)$ put $\theta(g)=d\rho(g)\rho(g)^{-1}$, with differential over $k$. This is a one-cocycle for conjugation through $\rho$. Take its fourth cup power, followed by matrix product, exterior multiplication of one-forms and the trace. These are equivariant multilinear operations with trivial action on the resulting $\Omega^4_{F/k}$. Hence the result is a four-cocycle.
+
+On the diagonal entries $\theta(a_i)$ has diagonal $d\log s_i,0,-d\log s_i$ in the standard weight basis. Conjugation has no effect on these diagonal matrices. The evaluation is
+\[
+                     48\,d\log s_1\wedge d\log s_2\wedge
+                              d\log s_3\wedge d\log s_4\ne0.
+\]
+Thus the class survives on the entire projective family by the splitting. Its image under \eqref{e:main} is zero, already by evaluating at the fixed point of the diagonal subgroup.
+\end{proof}
+
+\section{Five-regular representatives}\label{s:graph}
+
+A balanced array on a finite family $P_\sigma$ means entries
+\[
+     s_{\sigma\tau}\in S(P_\sigma\cap P_\tau),\qquad
+     s_{\tau\sigma}=-s_{\sigma\tau},\qquad
+     \sum_\tau s_{\sigma\tau}=0.
+\]
+This is a \v{C}ech one-cycle with the chosen sign convention. A boundary is a sum of triangle arrays with coefficients on triple intersections.
+
+\begin{proof}[Proof of Theorem~\ref{t:graph}]
+By Theorem~\ref{t:main} choose a lifting group cycle. Use the unnormalized homogeneous complex modulo simultaneous translation, so every face, including one with a consecutive repetition, is matched. Clear denominators, expand integral multiplicities into signed copies and pair occurrences of each oriented four-entry face against occurrences of opposite boundary sign, using the order-preserving identification. The two tuples on a matched face differ by simultaneous left multiplication by one group element. It is unique since the left action on a group element is free.
+
+This gives a finite gluing of oriented four-simplices. Every facet of codimension one is paired exactly once. All gluings preserve the inherited order. A return to a face cannot permute its vertices and a simultaneous left multiplier returning the tuple to itself is the identity. No manifold assumption at lower faces is needed.
+
+\head{Subdivision}
+Take two barycentric subdivisions. In the first the vertices of each simplex have distinct dimensions as faces of the old complex. Each closed simplex is consequently embedded. Indeed a subface is determined inside it by its dimension colors, and any identification within one subface is order preserving. Different cells may still have the same vertex set. In the second subdivision the vertices are these embedded cells and simplices are flags under inclusion, now determined by their vertex sets. This is a finite abstract simplicial complex. Each tetrahedron lies on exactly two distinct four-simplices. Color the vertices by the dimensions $0,\ldots,4$ of the cells in the first subdivision. Every maximal simplex has all five colors, and is ordered by them.
+
+On a subdivided simplex give the barycenter of a face the group label of its last vertex for the old order. This respects simultaneous multipliers. Iterating gives labels $g_{\sigma v}$ at every vertex $v$ of every maximal simplex $\sigma$. Keep the sign of the induced orientation relative to the color order. The sum of the signed subdivided tuples is the same normalized bar chain as before subdivision. For one simplex only the flag with successive last vertices $0,1,\ldots,4$ can survive normalization, since any repetition of last vertices is consecutive. That flag has positive relative sign. This works also when the old tuple is itself degenerate. The new tuples before normalization are still a cycle by the matched faces.
+
+\head{The fields}
+Assign a distinct index $v\in I$ to each global vertex. The labeled simplices form a cycle in the resolution of Proposition~\ref{p:resolution}. Its image in group homology is the lifted class by the subdivision calculation, using the color order on these finitely many indices. The patch $P_\sigma$ is \eqref{e:patch} on its five vertices with the indicated labels. The projective points $g_{\sigma v}t_v$ are independent over $F$. Retaining the first three together with the other two normalized coordinates is a rational coordinate change over $F$, by inversion of normalization.
+
+Two simplices meet in at most four vertices. For four common vertices the face labels match up to translation, so Proposition~\ref{p:intersection} gives the rational field of one cross ratio. For fewer common vertices the field is $k$. No three distinct top simplices contain a common tetrahedron. Triple intersections are therefore $k$. Two distinct top simplices cannot share two different tetrahedra, since those would give the same five vertices.
+
+The resulting graph is simple and five-regular. Color each edge by the missing color in its tetrahedron. The omitted color is the same at both ends, so opposite boundary signs imply opposite orientation signs on the two four-simplices. This proves bipartiteness.
+
+\head{The arrays}
+The paired four-face construction in \eqref{e:main} gives precisely the signed edge coefficients. At one vertex any two of the five cross ratios are algebraically independent. Normalize the three common entries of those tetrahedra, after which the other two parameters are independent, up to separate anharmonic transforms. Theorem~\ref{t:web} now gives a one-dimensional space of relations in each row. Each edge entry in the displayed relation is nonzero. Its scalar at one vertex forces that at each adjacent vertex, so balanced arrays have one parameter per connected component.
+\end{proof}
+
+In the converse direction a connected balanced array with five pairwise independent one-dimensional directions at each vertex and no zero edges determines a projective cycle. Apply Theorem~\ref{t:web} at the vertices and Lemma~\ref{l:edge} on the edges. Each row is the alternating boundary of a weighted five-list after applying $\delta$. The four-lists themselves cancel projectively with sign along each edge, and the absolute rational weights agree throughout the component. This conclusion requires no choice of global independent indices for an arbitrary array.
+
+On the original finite family all triple groups are zero. Thus every nonzero representative fails to bound on that family alone. For example take all labels equal to the identity and the underlying complex the boundary of the five-dimensional cross polytope. There are two vertices of each color, with the $32$ maximal simplices choosing one from each pair. The graph is the five-cube. The resulting array is nonzero on this family, yet the label cycle maps to zero in group homology. In contrast, the example in Proposition~\ref{p:example} survives even the enlargement to all projective patches.
+
+\section{The first obstruction and formal checks}\label{s:checks}
+
+Corollary~\ref{c:failure} predicts the first obstruction in the following example. Take
+\[
+  x=2+U,\qquad y=3+U+V,\qquad
+  f_5=\frac{x(1-y)}{y(1-x)}+\lambda U^2
+\]
+and keep the first four arguments of \eqref{e:five}. The five slopes are $0,1,-2,-1,-1/2$. In particular $U^2$ is not proportional to the square of the fifth linear part. At total order $N$ form the matrix whose columns are the pairs of powers $a<b$ of $f_i-f_i(0)$ with $a+b\le N$, taken as exterior products. The rows are wedges of distinct nonconstant ambient monomials of combined degree at most $N$. The exact ranks are displayed in Table~\ref{tab:ranks}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$N$&Rows&Columns&Rank at $\lambda=0$&Rank at $\lambda=1$\\
+\midrule
+3&7&5&4&4\\
+4&18&10&9&10\\
+5&40&20&19&20\\
+6&73&30&29&30\\
+\bottomrule
+\end{tabular}
+\caption{The order-three relation and the first obstruction.}\label{tab:ranks}
+\end{table}
+
+At order four group the columns by types $(1,2)$ and $(1,3)$. The block form is
+\[
+        \begin{pmatrix}B&0\\ U_0+\lambda V_0&D_0\end{pmatrix}.
+\]
+Only the first variation in $\lambda$ can contribute. In the lower-order part $B$ has rank four with kernel generator $c=(36,-4,-2916,2304,729)^t$. Order monomials by total degree then increasing exponent of $U$, and order row pairs lexicographically in that order. In the higher target append to $D_0$ the coordinate columns with indices outside $0,1,2,3,7$, using zero-based indices, to obtain an invertible matrix $A_0$. Multiplication gives
+\begin{align*}
+ A_0^{-1}U_0c&=(36,-20/9,2916,0,3645/2,0,0,0,0,0,0)^t,\\
+ A_0^{-1}V_0c&=(-72,-20/3,34992,-27648,24057/2,0,-72,288,0,-36,144)^t .
+\end{align*}
+In the last six coordinates replace the fifth unit vector by $w=(0,-2,8,0,-1,4)^t$ and put this first. Subtract the contributions of columns two through five of $D_0$ from the low kernel generator. The first four columns of $B$ and their full images split off four pairs. Columns two through five of $D_0$ split off four more. Retaining column one of $D_0$ followed by the corrected generator, and retaining the first and the $w$ coordinates in the target, leaves
+\begin{equation}\label{e:schur}
+          M_n=\begin{pmatrix}1&36-2n\\0&n\end{pmatrix},
+                                      \qquad n=36\lambda .
+\end{equation}
+There are also eight unused target lines. The transformation to this chart is rational.
+
+Give the sources in \eqref{e:schur} levels $e,0$ and the targets levels $e,e$ with $e>0$. At page zero a pair cancels. The remaining differential is multiplication by $n$ from level zero to level $e$. For $n\ne0$ the first stable page is $e+1$, despite every path in the support having length at most one. For $n=0$ the surviving pair is closed. Over the integer lattice \emph{in this chart}, the vector $(0,1)$ is in the image precisely when $n=\pm1$. Thus with $n=36$ it is rationally in the image and has integral obstruction of order $36$. No assertion about a preferred integral lattice of Taylor coefficients is intended.
+
+\head{Reproducibility}
+The companion scripts \mcode{web\_jets.py} and \mcode{web\_obstruction.py} retain the raw questions and evidence for the two revisions in \cite{re2}. The first checks the ranks, moment and flag comparisons and sign controls. The second reconstructs \eqref{e:schur} symbolically and compares the original and reduced schedules at $e=1,3,5$ and $n=0,\pm1,\pm2,36,72$. The checks include rejection of altered conclusions. At $(e,n)=(3,36)$ there are separate formal receipts for the two support laws and the filtered integral contraction. Translated tower diagnostics retain their own convergence obligation. No convergence assertion about motivic cohomology uses these finite computations.
+
+\head{Lean scope}
+The project modules \mcode{WebJets} and \mcode{WebChange} prove the moment and cancellation arguments, slot choice, residual quadratic calculation and integral image test from their displayed algebraic hypotheses. The modules \mcode{WebPlanes} and \mcode{WebRecovery} concern the signed normal form and the ratio identities. The module \mcode{ProjectiveLie} proves the separation argument of Lemma~\ref{l:lie}. The module \mcode{ProjectiveSphere} proves the determinant identities, including \eqref{e:ward} from the three integral tests and the factor four in \eqref{e:gamma}. The module \mcode{ProjectiveRetract} proves reflection of triangle boundaries by compatible local projections and composes it with the degree-one comparison in \mcode{CoverComparison}. For comparison of proof organization see the exterior power and \v{C}ech constructions in \cite{gln}, the elementary expansions in \cite{cat}, and the separation of comparison and input statements in \cite{zeta}.
+
+These checks leave the passage from formal series to the projected equations, the algebraic geometry, the analytic projection and the group and field comparisons as paper proofs. The remaining weight-two problem is to show that every group class in degree four lies in the torus image, or equivalently that every array of Theorem~\ref{t:graph} bounds in $\cU_{\le3}$. Proposition~\ref{p:example} shows that restricting the latter test to projective patches changes its answer for individual arrays.
+
+\begin{thebibliography}{99}
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra,
+\href{https://arxiv.org/abs/2606.23863}{The Goncharov Lie coalgebra of a field},
+arXiv:2606.23863, 2026.
+\bibitem{webs} J. V. Pereira and L. Pirio,
+\href{https://arxiv.org/abs/0806.3290}{The classification of exceptional CDQL webs on compact complex surfaces},
+arXiv:0806.3290, 2008.
+\bibitem{chern} L. Pirio,
+\href{https://arxiv.org/abs/math/0212146}{Abelian functional equations, planar web geometry and polylogarithms},
+arXiv:math/0212146, 2002.
+\bibitem{conic} L. Pirio,
+\href{https://arxiv.org/abs/2401.06711}{On the 10-web by conics on the quartic del Pezzo surface},
+arXiv:2401.06711, 2024.
+\bibitem{sus} A. A. Suslin,
+\href{https://www.maths.dur.ac.uk/users/herbert.gangl/Suslin_K3_Bloch_group.pdf}{$K_3$ of a field, and the Bloch group},
+\emph{Proc. Steklov Inst. Math.} \textbf{183} (1991), 217--239.
+\bibitem{wei} C. A. Weibel,
+\href{https://sites.math.rutgers.edu/~weibel/Kbook.html}{\emph{The $K$-book. An introduction to algebraic $K$-theory}},
+Graduate Studies in Mathematics 145, American Mathematical Society, 2013.
+\bibitem{zag} D. Zagier,
+\href{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-30308-4_1/fulltext.pdf}{The dilogarithm function},
+in \emph{Frontiers in Number Theory, Physics, and Geometry II},
+Springer, 2007, 3--65.
+\bibitem{gln} \href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}{\emph{constantterm/gln}}, Lean source tree, revision \texttt{9924a353}.
+\bibitem{cat} \href{https://github.com/HMarcusWH/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15}{\emph{HMarcusWH/math}}, research catalogue, revision \texttt{0364b3e0}.
+\bibitem{zeta} \href{https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81/research/NativeTensorStep4}{\emph{HMarcusWH/zeta-23-lean}}, NativeTensorStep4, revision \texttt{f2df1d93}.
+\bibitem{re2} \emph{Riemann-Encabulator-2},
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/ac628d3f2a0b1d5677eea024803db377e81c9153}{joint flags at revision \texttt{ac628d3f}}
+and \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/a699fe0810e45447ef43ecaf43ae1c18bb50af14}{filtered contraction and replay at \texttt{a699fe08}}, 2026.
+\end{thebibliography}
+\end{document}

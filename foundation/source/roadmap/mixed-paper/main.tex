@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Quartic fillings for cubic pencils}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cH}{\mathcal H}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\pr}{pr}
+\hypersetup{pdftitle={Quartic fillings for cubic pencils on elliptic curves},
+pdfsubject={Finite incidence theorems and their scope in a vanishing problem}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  {\footnotesize\color{teal}\sffamily RESEARCH MANUSCRIPT\quad$\cdot$\quad 29 DECEMBER 2026}\\[12pt]
+  {\LARGE\bfseries\color{ink} Quartic fillings for cubic pencils\\[4pt]on elliptic curves\par}
+  \vspace{9pt}
+  {\normalsize\itshape Signed switches, compatible markings and finite support}
+\end{center}
+\begin{abstract}
+A triple of fibres of a degree-three map from an elliptic curve carries two different types of relations. Alternating deletion is local to the pencil. A switch may take a triple to a different pencil. We study the simultaneous kernel of the two equations. We show that modulo quartic relations every finite cycle moves to any prescribed nonempty open set of complete triples, with a linear bound on the number of moves. The six centred coordinates of each resulting triple can simultaneously be made independent modulo any prescribed finite-dimensional space of points. Extending a marked quartic by one point gives sixteen quartic relations with sum zero. We prove a relative exactness theorem that allows repeated attachments. For a general configuration of $n$ fibres of any fixed noncyclic pencil we include every marking, every first switch and all triples on the resulting lists. The simultaneous kernel has a basis of $81\binom n4$ quartics. This basis theorem requires joint conditions on the fibres. The moving theorem imposes only individual conditions, leaving general generation open. We give exact finite witnesses and specify the incidence arguments formalized in Lean.
+\end{abstract}
+
+\section{The simultaneous kernel}\label{sec:setup}
+Let $E$ be an elliptic curve over $k=\kk$, written additively. For an effective divisor $D$ write $s(D)$ for its group sum. A cubic pencil $P$ is a base-point-free two-dimensional space of sections of a line bundle of degree three, equivalently a degree-three map $E\to\PP^1$ up to projective change of target. Write $m_P$ for the common sum of its fibres, $F_P(t)$ for the complete fibre containing $t$, and $C_P(t)=F_P(t)-[t]$. These definitions include multiplicities. Two distinct fibres determine $P$.
+
+Use the rational vector space $A_r$, for $r\ge2$, on lists of $r$ distinct fibres of one pencil. Permuting the rows multiplies the symbol by the sign. Simultaneous translation preserves it and simultaneous inversion negates it. A negative stabilizer therefore makes a symbol zero. For $r\ge3$, $\dd$ denotes alternating deletion, with sign $(-1)^i$ at position $i$ starting at zero. In a triple write
+\[
+  G_i=X_i+[r_i],\qquad p_i=s(X_i),\quad r_i=m-p_i,\quad m=m_P .
+\]
+A \emph{switch} keeps the three residual pairs $X_i$ and replaces $m$ by
+\begin{equation}\label{eq:switch}
+       m'=p_0+p_1+p_2-m .
+\end{equation}
+This adds $m-\sum_i r_i$ to each selected point. Lemma~\ref{lem:three} shows that the result is again a triple of fibres. Let $\pi$ be the quotient by differences of triples under all switches. We study
+\[
+       \K=\ker(\dd:A_3\to A_2)\cap\ker\pi.
+\]
+For a set of signed triple coordinates $D$, let $\K(D)=\K\cap\QQ[D]$ inside $A_3$. In particular all equations, including equations involving rows outside a proposed support, are imposed in their original spaces.
+
+A \emph{pentad} consists of five ordered pairs of points $X_i$ (each pair itself unordered) and a point $M$ with $\sum_i p_i=2M$ such that
+\begin{equation}\label{eq:pentad}
+ H_i=(X_j+[M-p_i-p_j])_{j\ne i}
+\end{equation}
+is a list of four distinct fibres at one pencil for each $i$. Use the induced order. The \emph{quartic} of this pentad is
+\begin{equation}\label{eq:q}
+        q(X;M)=\dd\sum_{i=0}^4(-1)^i H_i .
+\end{equation}
+Indeed $\dd q=0$ by double deletion. The two occurrences of any retained three pairs have common sums $M-p_i,M-p_j$, related by \eqref{eq:switch}, and opposite signs. Thus $\pi q=0$. Let $R_5$ be the span of these elements. This sign choice makes the projected boundary in \cite[Quartic switch, \S3]{repo} equal to $-q$.
+
+\paragraph{Scope.}
+The question $\K=R_5$ in \cite[Quintic, \S5]{repo} arises in a proposed approach to $K_4^{(2)}(k(E))_{\QQ}=0$. This paper works in the explicit fibre spaces. It uses no identification with a motivic group. Such a comparison, the passage from restricted supports to $\K$, and the all-field statement
+\[
+     K_n(F)_{\QQ}^{(q)}=0 \qquad(q>0,\ n\ge 2q)
+\]
+are separate issues. For the place of weight two among the general conjectures see \cite[Thm.~10.9 and Cor.~10.13]{KRS}. The results below give finite or support-restricted fillings. No vanishing theorem for these $K$-groups is claimed.
+
+\paragraph{Results.}
+Section~\ref{sec:cube} gives a relation among sixteen quartics and an exactness criterion for the resulting incidence equations, including the case where previous support is retained. Section~\ref{sec:control} gives a signed mixed example, a separating functional for a restricted search and a complete correction without the original column. Section~\ref{sec:star} treats all first switches for a general finite list at one pencil, allowing arbitrary size. Section~\ref{sec:special} explains the obstacle to using that theorem for a prescribed input. Sections~\ref{sec:rank} and~\ref{sec:open} prove the moving theorems for arbitrary mixed inputs. We end with an exact gluing criterion and the scope of formal verification.
+
+\section{Completion with a total label}\label{sec:completion}
+We give the determinant argument of \cite[Quintic, \S1]{repo} and deduce the four-row completion directly by applying it twice.
+
+\begin{lemma}\label{lem:three}
+For disjoint effective pairs $U,V,W$ with distinct sums $p,q,r$, the parameters $m$ for which $U+[m-p],V+[m-q],W+[m-r]$ lie in a pencil form an effective divisor of degree two on $E$ with sum $p+q+r$. All these pencils are base-point-free.
+\end{lemma}
+\begin{proof}
+On $E\times E$, use projections $h_1,h_2$ and diagonal $\Delta$. Put $\cA=h_1^*\mathcal O(2[0])\otimes\mathcal O(\Delta)$. On a fibre over $m$ this has degree three and sum $m$. By Riemann--Roch and cohomology and base change, $\cV=h_{2*}\cA$ has rank three and
+$\cL_U=h_{2*}(\cA\otimes h_1^*\mathcal O(-U))$ has rank one. The inclusion cuts out $U+[m-p]$. Restriction to $\Delta$ has constant rank-two kernel after pushforward for $\cA$, and $\mathcal O(\Delta)|_\Delta$ is trivial. Hence $\det\cV\simeq\mathcal O(2[0])$. Likewise $\cL_U\simeq\mathcal O(2[0]-U)$, since the nontrivial degree-zero bundle has vanishing cohomology, and in the trivial case the diagonal section generates the pushforward.
+
+The determinant of the three inclusions is a section of $\mathcal O(U+V+W-4[0])$. It is nonzero. For $x$ in $U$ take $m=r+x$. The first and third sections vanish at $x$ and are independent, since no degree-three divisor contains both pairs. The second section does not vanish there. At a determinant zero, a base point would have to be an added point in two rows, contradicting distinct pair sums. The divisor class gives both assertions.
+\end{proof}
+
+Mark four distinct fibres $X_i+[m-p_i]$, $0\le i<4$. Set $M=\sum_{i<4}p_i-m$ and $p_4=M-m$. Call the marking admissible when $p_4\ne p_i$ for all $i<4$. Equivalently all four switches are nontrivial.
+
+\begin{lemma}\label{lem:four}
+Every admissible marking extends uniquely to a pentad with total $M$ and fifth pair of sum $p_4$.
+\end{lemma}
+\begin{proof}
+For $i<4$, switch the other three rows to the pencil $P_i$ of sum $m_i=M-p_i$. The point $r_i=m-p_i$ misses their residual pairs and misses their three added points. Indeed equality $r_i=m_i-p_j$ would give $p_j=p_4$. Put $Y_i=C_{P_i}(r_i)$, of sum $m_i-r_i=p_4$. For $i\ne j$ let $k,l$ be the other two indices below four. The pairs $X_k,X_l,Y_i$ form three rows at $m_i$. They have disjoint support and distinct sums. At their complementary parameter
+\[
+                 p_k+p_l+p_4-m_i=M-p_j=m_j
+\]
+the first two rows determine $P_j$. The third row is $Y_i+[r_j]$ and so $Y_i=Y_j$. This common pair supplies all four lists and is forced by any one of them. The original list is $H_4$.
+\end{proof}
+
+\paragraph{Marked incidence.}
+Write $d^\sharp$ for alternating deletion of residual pairs retaining $M$. A marked four-list retains the marks, equivalently the pairs and $m=\sum p_i-M$. A marked triple retains only its pairs and $M$. Let $P_{\rm forg}$ forget the four marks and $B=\dd P_{\rm forg}$. Then $B\ds(X;M)=q(X;M)$. The marked sequence
+\begin{equation}\label{eq:marked}
+   C_5^\sharp\xrightarrow{\ds} C_4^\sharp\xrightarrow{\ds} C_3^\sharp
+\end{equation}
+with pentads, admissible four-lists and their marked triples is exact in the middle. To see this, fix a triple of pair-sum total $p$ and a label $M$. For either completion the missing mark must be $p-M$, and its residual pair is forced by the pencil through the triple. The two incident faces are thus precisely two faces of one pentad by Lemma~\ref{lem:four}. Orient the five faces by the pentad boundary. Each of the ten equations equates the two corresponding coefficients. The common coefficient gives the required primitive, component by component. Translation changes $M$ by $5u$ for a shift $u$. Restriction to $M=0$ and coinvariants under $E[5]$ therefore compute the translation quotient. Averaging over this finite group and projecting to the odd part preserve exactness.
+
+If $Bf=b$, the problem is to find a finite $u$ such that
+\begin{equation}\label{eq:lift}
+                 Bu=0,\qquad \ds u=-\ds f .
+\end{equation}
+Exactness then gives $f+u=\ds w$. Forgetting $M$ before the middle equality need not give this conclusion.
+
+\input{cube}
+\input{control}
+\input{star}
+\input{star-proof}
+\input{special}
+\input{rank}
+\input{open}
+\input{conclusion}

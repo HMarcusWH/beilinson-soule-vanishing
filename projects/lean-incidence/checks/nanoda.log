@@ -1,0 +1,16 @@
+180 Lean source files in both roots, 1500 named theorems
+Exporting BSCountermodel with 2 theorems
+4372386 539c7e999cdd585ab0d81c452679c45b98695e1c9da58016cdfc3aa1fc311563
+Checked 1549 declarations with no errors
+Exporting BeilinsonSoule with 710 theorems
+200348653 c5928a99bcfea9695199a03ba03e8d1521c01051e536a1d43ff57181c241e08f
+Checked 27700 declarations with no errors
+Exporting BeilinsonSoule with 733 theorems
+135868383 22dda4762062bdc8b44e21af1cdec7b864e21f677f870e291839e228b83754fe
+Checked 22691 declarations with no errors
+Exporting BeilinsonSoule with 55 theorems
+20869484 b6f52e02dc0f6e25b4c5fde3244c5a6a64012bd098882d42e2fba80ff52b93dc
+Checked 5374 declarations with no errors
+Nanoda checked 1500 named endpoints
+lake env leanchecker-paranoid
+paranoid replay succeeded

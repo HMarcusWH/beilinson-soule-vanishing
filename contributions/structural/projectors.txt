@@ -1,0 +1,7 @@
+PASS  copy projection, binomial products and exterior projectors through 32
+PASS  individual Adams eigen-coefficient equalities = 11440
+rank 4, weight 2, determinant dropped: ['1/3', '1/6', '1/3']
+block coefficients at degree 4: ['4', '-3', '4/3', '-1/4']
+PASS  degree 0 binary-slot cover count 3 max retained directions 1
+PASS  degree 1 binary-slot cover count 57 max retained directions 2
+PASS  degree 2 binary-slot cover count 16203 max retained directions 3

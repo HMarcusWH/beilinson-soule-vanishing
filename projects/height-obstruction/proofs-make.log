@@ -1,0 +1,10 @@
+[('01234', [1, 0, 0, 1, 0, 1]), ('01324', [0, 1, 0, 1, 1, 0]), ('02134', [0, 1, 1, 0, 0, 1]), ('12043', [1, 1, 0, 0, 0, 1]), ('13042', [1, 0, 1, 1, 0, 0]), ('23041', [1, 0, 0, 1, 1, 0])]
+spanning 12 [[(0, 1, 2, 3), 1, [2, 2, 2, 2, 2]], [(0, 1, 2, 4), 1, [2, 2, 2, 2, 2]]]
+Nonempty graphs 1023 forced 653 classes 33
+Four-cycles, free unary occurrences: 105 slots, matching rank 100. Anchors [60, 84, 66, 87, 72]
+conormal 0 6 0 72 [80, 80, 20]
+conormal 2 7 0 90 [1, 1, 1]
+conormal 2 7 1 90 [1, 1, 1]
+conormal 5 11 0 210 [1, 1, 1]
+Characteristic two: linear rank 5 for the two sets of deviations, common jet rank 9
+77 certificates, 24 source ranges checked separately

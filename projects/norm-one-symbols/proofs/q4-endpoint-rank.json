@@ -1,0 +1,1 @@
+{"certificate":{"certificate":{"kernel":null,"minor":{"columns":[0],"rows":[0]},"prime":2147483647,"rank":1},"format":"encabulator/linear-certificate-v1","kind":"rank","matrix_sha256":"f73e20012acfc8eca69eb35d84b7b29fe70ed6cf26d96b57e72dae30c9443e53"},"replay":{"field":"Q","rank":1},"task":{"matrix":{"columns":1,"entries":[[0,0,"-10"]],"rows":1}}}

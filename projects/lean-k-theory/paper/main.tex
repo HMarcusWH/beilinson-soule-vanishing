@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Adams weights on stable primitive homology}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Adams weights on stable primitive homology}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY \hfill 30 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Adams weights on stable primitive\\[3pt]
+homology\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With a formalization in Lean 4}
+\end{center}
+
+
+
+\newcommand{\Kp}{K^{\mathrm{pr}}}
+\newcommand{\Ad}{\Psi}
+\newcommand{\bd}{\partial}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\wtv}[2]{\Kp_{#2}(#1)}
+\newcommand{\triv}{\mathbf{1}}
+\newcommand{\fwd}[1]{(#1)_*}
+
+\begin{abstract}
+We work with rational primitive classes in the homology of stable
+general linear groups. We construct the second Adams operation over
+every commutative ring by explicit decompositions of matrix indices.
+A class over a field injects into the corresponding group of every
+nonzero commutative algebra over the field. The argument uses one
+finite set of entries in one boundary witness. It yields an
+equivalent test for the rational Beilinson--Soul\'e assertion on
+algebraic closures of finitely generated fields. Over every field, a primitive class of degree at least
+two represented at rank $r$ splits into weights between $2$ and
+$r$. For positive characteristic, we reduce a single integral
+intertwiner by Smith normal form and remove the resulting
+triangular extensions by finite averaging on rational chains.
+Thus weight one vanishes in degree at least two in every
+characteristic. Over algebraic extensions of finite fields all
+positive degrees vanish. We specify the exact chain implication left to
+prove for general fields.
+\end{abstract}
+
+\section{Statements}
+
+For a discrete group $G$ use homology over $\QQ$. Write $P_d(G)$
+for the kernel in degree $d$ of
+\[
+  \Delta_*-(i_1)_*-(i_2)_*:
+    H_d(G)\longrightarrow H_d(G\times G).
+\]
+Here $\Delta$ is the diagonal and $i_1,i_2$ are the inclusions of
+the two factors. For a commutative ring $R$ set
+\[
+ K^{\mathrm{pr}}_d(R)=
+ \varinjlim_r P_d(\GL_r(R)).
+\]
+The transition maps use $g\mapsto g\oplus I$. Let $\iota_r$
+denote the map from the $r$th stage. For the interpretation in
+$K$-theory we take $d>0$.
+
+\begin{thm}\label{t:main}
+For every commutative ring $R$ there is a unique linear endomorphism
+$\Ad$ of $\wtv R d$ such that
+\begin{equation}\label{e:sq}
+ \Ad\iota_r x=
+ \iota_{r^2}\fwd{g\mapsto g\otimes g}x
+ -
+ 2\,\iota_{\binom r2}\fwd{g\mapsto \bigwedge^2 g}x .
+\end{equation}
+It commutes with change of rings. For a field $F$ and a nonzero
+commutative $F$-algebra $A$, the map $\wtv F d\to\wtv A d$
+is injective.
+\end{thm}
+
+Write $V(R,q,d)$ for the assertion $\ker(\Ad-2^q)=0$ on
+$\wtv R d$. The strong rational vanishing problem considered here is
+\begin{equation}\label{e:bs}
+  V(F,q,d)\qquad
+    \text{for all fields } F,\quad q>0,\quad d\ge 2q .
+\end{equation}
+
+\begin{thm}\label{t:lower}
+The following cases and reductions hold.
+\begin{enumerate}
+\item For $R$ a field or a commutative $\QQ$-algebra, and $d\ge 2$, every
+$\iota_r x$ belongs to the sum of the eigenspaces of $\Ad$
+of eigenvalues $2^j$ with $2\le j\le r$. In particular
+$V(R,1,d)$ holds.
+\item If $R$ is integral over a finite commutative ring, then
+$\wtv R d=0$ for every $d>0$.
+\item For any fixed $q,d$, vanishing for all fields is equivalent
+to vanishing for the fields generated over their prime fields by
+finitely many elements. It is also equivalent to vanishing for
+the algebraic closures of those fields.
+\end{enumerate}
+\end{thm}
+
+The Lean development starts with homogeneous group chains. The arguments make no assumption of a uniform bound on
+the size of a class or the complexity of its primitive witness.
+They also make no assertion that the outstanding cases of
+\eqref{e:bs} follow from the listed cases.
+
+\head{Relation to ordinary rational $K$-theory.}
+We record the standard comparison separately from the Lean
+statements. In positive degree the rational Hurewicz map on
+$B\GL(R)^+$ identifies rational $K_d(R)$ with the primitives of
+stable group homology \cite[IV, pp.~11--12]{wei}. Homology and
+the primitive kernel commute with filtered colimits over the
+ranks. Indeed any one chain and the witnesses for any one equality
+of classes involve only finitely many matrices. This gives
+$\wtv R d$. For fields, the operation on the classifying family of
+the defining representation is the second Newton polynomial
+$[V\otimes V]-2[\bigwedge^2 V]$, by the classifying description
+of operations \cite[IV, \S5]{wei}. On a primitive class, addition
+of families induces addition of the images, by the defining
+identity for the diagonal. Translation of a rank component uses
+the constant family, which induces zero on primitives. Hence
+\eqref{e:sq} describes the ordinary second Adams operation under
+this comparison. The plus construction and its comparison with
+the chain model are external to our formalization.
+
+\section{Primitives, stabilization and Adams square}\label{s:ps}
+
+For $x\in P_d(G)$ and a homomorphism
+$f:G\longrightarrow\GL_n(R)$ write
+$[f]_x=\iota_n f_*x$. Conjugate homomorphisms have the same value,
+by invariance of group homology under inner automorphisms. In
+particular a bijection of matrix indices has no effect, as its
+permutation matrix intertwines the two actions.
+
+\begin{lemma}\label{l:block}
+For representations $f,g$ of $G$ on finite free modules one has
+$[f\oplus g]_x=[f]_x+[g]_x$. A trivial representation has
+value zero.
+\end{lemma}
+\begin{proof}
+Apply the definition of $P_d(G)$ to the map
+$(a,b)\mapsto f(a)\oplus g(b)$ from $G\times G$.
+Its first restriction is a stabilization of $f$. Conjugate the
+second restriction by the permutation exchanging blocks to see
+a stabilization of $g$. For the trivial homomorphism to a fixed
+group, apply the same primitive identity to the constant
+homomorphism from $G\times G$. Its value is twice itself.
+\end{proof}
+
+\begin{proof}[Construction in Theorem~\ref{t:main}]
+Under the stabilization $f\mapsto f\oplus\triv$ the tensor square
+splits into four blocks. The old block has both indices old, the
+two mixed blocks each carry $f$, and the last block is trivial.
+On exterior pairs $i<j$, the old pairs give the old exterior
+square, and the pairs with $j$ the final index give one copy of
+$f$. All off-block entries in these decompositions vanish. For
+the exterior square this follows directly from
+\[
+  (\textstyle\bigwedge^2 a)_{ij,kl}=a_{ik}a_{jl}-a_{il}a_{jk}.
+\]
+Thus the change in \eqref{e:sq} is $2[f]_x-2[f]_x=0$.
+The subtraction takes place in rational homology, also when the
+coefficient ring has characteristic two. Induction gives
+compatibility with arbitrary padding. Existence and uniqueness
+follow by the universal property of the colimit. The matrix
+formulas are natural for every ring homomorphism, so the induced
+linear maps intertwine $\Ad$.
+\end{proof}
+
+
+\section{Chains and finite witnesses}\label{s:chains}
+
+Write $D_d(G)$ for the free rational vector space on tuples
+$(g_0,\ldots,g_d)$, with raw differential $b$ the alternating
+sum of deletions. The degree-zero differential is zero. Right
+translation of all entries by the same element is denoted by $R_g$.
+Retain one element per right orbit by the normalization
+\[
+ N(g_0,\ldots,g_d)=(g_0g_0^{-1},g_1g_0^{-1},\ldots,g_dg_0^{-1}).
+\]
+Use the subspace of normalized tuples as the complex $C_d(G)$ with
+differential $\bd=Nb$. Thus $\bd N=Nb$. Repetitions in a tuple
+are allowed. A homomorphism acts by application to every entry.
+All chains have finite support.
+
+An explicit representative of a primitive consists of a cycle $z$
+and a chain $w$ in degree $d+1$ for $G\times G$ with
+\begin{equation}\label{e:pri}
+ \bd w=\Delta_*z-(i_1)_*z-(i_2)_*z .
+\end{equation}
+The homology class is unchanged if a boundary is added to $z$.
+In particular a primitive is represented over a finitely generated
+subgroup. Take the entries of $z$ and the two projections of
+the entries of $w$ together. In the subgroup they generate, the
+two identities still hold, since inclusion induces an injection
+on chains. At this step there is no assertion of injectivity on
+homology of subgroups.
+
+For $G=\GL_r(R)$ write $p_{r,s}$ for padding to rank $s$.
+For a primitive cycle $y$ at rank $r$ define
+\[
+ B(y)\quad\Longleftrightarrow\quad
+ \exists s\ge r,\ \exists v\in C_{d+1}(\GL_s(R)),\quad
+       \bd v=(p_{r,s})_*y .
+\]
+This is zero of the class in the filtered colimit. Put
+$e=\max(r,r^2,\binom r2)$ and define the primitive cycle
+\begin{align}
+ D_q(z)={}&
+ (p_{r^2,e})_*\fwd{g\mapsto g\otimes g}z
+ -2 (p_{\binom r2,e})_*\fwd{g\mapsto\bigwedge^2g}z
+ -2^q (p_{r,e})_*z .\label{e:defect}
+\end{align}
+
+\begin{prop}\label{p:chain}
+For any nonnegative integer $a$, $V(R,q,d)$ is equivalent to
+\begin{equation}\label{e:test}
+ \forall r\ge a,\quad\forall z\in C_d(\GL_r(R))
+   \text{ primitive cycles},\qquad B(D_q(z))\ \Longrightarrow\ B(z).
+\end{equation}
+\end{prop}
+\begin{proof}
+The class of $D_q(z)$ is $(\Ad-2^q)\iota_r[z]$ by
+\eqref{e:sq}. Every class of the colimit has a representative in
+some rank at least $a$. Hence either assertion implies the other.
+\end{proof}
+
+\begin{lemma}\label{l:finite}
+Suppose $z$ is given with its witnesses for \eqref{e:pri} and
+$B(D_q(z))$. There is a finite subset $T$ of $R$ such that these
+same data exist over any subring containing $T$ and give the
+original data on inclusion. For a single witness to $B(y)$ the
+analogous assertion holds whenever a lift of $y$ is given.
+\end{lemma}
+\begin{proof}
+Collect the entries of all matrices occurring in the relevant
+chains, including entries of their inverses. The subring need
+contain nothing else in advance. These matrices remain invertible
+and the inclusion is injective on the normalized chains, also for
+the product group. The formulas for the representations, the
+diagonal, padding and the differential commute with inclusion.
+Thus all the chain identities hold already in the smaller ring.
+For the last assertion only the entries from the boundary
+witness and their inverses are needed. In the formal construction
+the preimage of a matrix can be chosen by an arbitrary left inverse
+to inclusion. Only matrices in the indicated image are used in
+the resulting chain.
+\end{proof}
+
+\section{Injectivity over a field}\label{s:transfer}
+
+The proof uses a single change of matrix size. We state a version
+for arbitrary base rings first.
+
+\begin{lemma}\label{l:repr}
+Let $S$ be a commutative $R$-algebra admitting a unital
+$R$-algebra homomorphism $u:S\longrightarrow M_k(R)$, $k>0$.
+Then $\wtv R d\longrightarrow\wtv S d$ is injective.
+\end{lemma}
+\begin{proof}
+At rank $m$ apply $u$ entrywise, flatten the block matrix and
+identify the ordered pairs of indices with the indices of
+$M_{mk}(R)$. This gives a group homomorphism
+$\rho_m:\GL_m(S)\to\GL_{mk}(R)$. Its composite with extension
+of scalars $\alpha_m:\GL_m(R)\to\GL_m(S)$ sends $g$ to
+$g\otimes I_k$. After interchanging the two indices this is a
+block sum of $k$ copies of $g$. By Lemma~\ref{l:block},
+\[
+  \iota_{mk}(\rho_m\alpha_m)_*y=k\iota_m y
+       \qquad (y\in P_d(\GL_m(R))).
+\]
+Now suppose $\iota_n x$ dies upon extension. In some rank $m\ge n$,
+$y=(p_{n,m})_*x$ satisfies $(\alpha_m)_*y=0$. Consequently
+$k\iota_n x=0$. Divide in the rational vector space. There is no
+need to assemble the $\rho_m$ into a transfer between direct
+systems.
+\end{proof}
+
+\begin{proof}[Injectivity in Theorem~\ref{t:main}]
+First suppose $A$ has finite type over $F$. Choose a maximal ideal
+$\mathfrak n$. By Zariski's lemma the residue field $L$ is a
+finite extension of $F$. Compose $A\to L$ with the left regular
+representation on an $F$-basis of $L$. This supplies $u$ in
+Lemma~\ref{l:repr} with $k=[L:F]>0$. The residue extension may
+be inseparable.
+
+For general $A$ choose a primitive representative over $F$ whose
+class dies over $A$. By Lemma~\ref{l:finite} the padded filling
+exists over the subalgebra generated over $F$ by its finite set of
+entries, with inverses included as in that lemma. This subalgebra
+is nonzero since $A$ is. The finite type case proves the claim.
+\end{proof}
+
+\begin{proof}[Field reductions in Theorem~\ref{t:lower}]
+For a given primitive cycle $z$ over a field $F$ satisfying
+$B(D_q(z))$, choose $T$ as in Lemma~\ref{l:finite}. Let $E$ be
+the subfield generated by $T$. Then $z$ descends to an input of
+\eqref{e:test} over $E$. Vanishing there gives the desired
+filling over $F$ by inclusion. If vanishing is known instead over
+$\overline E$, injectivity and compatibility with $\Ad$ imply
+vanishing over $E$ first. The reverse directions follow by
+restriction of the quantifier over fields.
+\end{proof}
+
+In particular one can enlarge the field freely when testing a
+fixed class. There is still a distinction between the finite sets
+of entries needed to state the hypothesis in \eqref{e:test} and
+the unknown set needed for its conclusion.
+
+
+\section{Two direct calculations with primitive classes}\label{s:abelian}
+
+For the unquotiented complex, prepending a vertex $v$ gives a cone
+$c_v$ with $bc_v+c_v b=1$ in positive degrees. We will apply
+the cone only after constructing an actual cycle before passage
+to coinvariants.
+
+\begin{lemma}\label{l:finitegrp}
+If every finitely generated subgroup of $G$ is finite, then
+$P_d(G)=0$ for $d>0$.
+\end{lemma}
+\begin{proof}
+It suffices by \eqref{e:pri} and finite support to take $G$ finite.
+Put $A=\sum_{g\in G}R_g$. Right translation commutes with $b$ and
+$AN=A$ by permutation of the summands. For a normalized cycle $z$,
+$bAz=ANbz=0$. Hence $N c_1 Az$ fills $NAz=|G|z$. Divide by
+$|G|$.
+\end{proof}
+
+\begin{proof}[Integral extensions in Theorem~\ref{t:lower}]
+Fix finitely many matrices in $\GL_r(R)$. The entries of the
+matrices and of their inverses lie in a subalgebra generated by a
+finite set of integral elements over a finite ring. This subalgebra
+is module finite, hence a finite set. Every element of the subgroup
+they generate has all entries in the subalgebra. Apply
+Lemma~\ref{l:finitegrp} at every rank and take the colimit.
+\end{proof}
+
+\begin{lemma}\label{l:cyc}
+Let $G=\langle t\rangle$ be infinite cyclic. Then every normalized
+cycle $z$ of degree $d\ge 2$ is a boundary.
+\end{lemma}
+\begin{proof}
+Write $U=R_t$. The kernel of $N$ on the unquotiented complex
+is the image of $U-1$. Indeed the difference of a tuple and its
+normalized translate is a telescoping sum of such differences,
+also for a negative exponent. From $Nbz=0$ write $bz=(U-1)w$.
+Then $(U-1)bw=0$. A nonzero tuple has infinite orbit under
+$U$, so finite support forces $bw=0$. The degree of $w$ is
+positive, whence $v=c_1w$ satisfies $bv=w$. Now
+$u=z-(U-1)v$ satisfies $bu=0$ and $Nu=z$. Thus $Nc_1u$
+fills $z$.
+\end{proof}
+
+\begin{prop}\label{p:comm}
+For any abelian group $A$, $P_d(A)=0$ for $d\ge 2$.
+\end{prop}
+\begin{proof}
+For $x\in P_d(G)$ and homomorphisms $f,g:G\to A$ the identity
+\[
+  (fg)_*x=f_*x+g_*x
+\]
+follows by applying $(a,b)\mapsto f(a)g(b)$ to the primitive
+identity. It follows that $(f^i)_*x=i f_*x$ for every integer $i$.
+
+We show that $f_*x=0$ when the image is contained in the subgroup
+generated by a finite set $S$, by induction on its cardinality.
+The empty case uses the trivial homomorphism. Remove $a$ from $S$
+and let $U$ be the subgroup generated by the rest. If $a^i\in U$
+for a nonzero integer $i$, apply induction to $f^i$ and divide by
+$i$. Otherwise write $f(b)=u_b a^{m_b}$ with $u_b\in U$.
+Uniqueness of the exponent makes $m$ additive. The factor through
+$\langle a\rangle$ induces zero by Lemma~\ref{l:cyc}, and the
+factor through $U$ does so by induction. This proves the assertion.
+For a primitive in $A$, descend the primitive and its witness to
+a finitely generated subgroup, then apply the result to the inclusion.
+\end{proof}
+
+\section{Reduction of integral representations}\label{s:modular}
+
+We need equality on homology for two polynomial representations of
+the matrix monoid with equal characters over $\QQ$. The integral
+intertwiner between them can lose rank after reduction. We give
+the argument that handles this loss, including characteristic two.
+
+\begin{lemma}\label{l:locally}
+Let $f,g:G\longrightarrow H$ be homomorphisms of discrete groups.
+Suppose $A\le H$ is locally finite, $f(G)$ normalizes $A$, and
+$f(a)^{-1}g(a)\in A$ for every $a\in G$. Then $f$ and $g$ induce
+the same maps on rational group homology.
+\end{lemma}
+\begin{proof}
+Write $J_A$ for the span of $R_a w-w$, $a\in A$, on homogeneous
+chains of $H$. It is a subcomplex, stable under $R_{f(x)}$.
+First let $z$ be a chain of augmentation zero with $bz\in J_A$.
+Choose a finite subgroup $U\le A$ containing all the elements
+in a finite expression of $bz$ in these generators. Write
+$T=\sum_{a\in U}R_a$. Then $bTz=0$, so $v=c_1 Tz/|U|$ satisfies
+$z-bv\in J_A$. The augmentation hypothesis gives the same formula
+in degree zero. This finite-witness step is related to
+\cite{locfinite}.
+
+Construct a homotopy modulo $J_A$ between the raw maps $f_\#$ and
+$g_\#$, starting with $h_{-1}=0$. Suppose $h_{i-1}$ has been
+constructed, equivariant for $G$ acting on the right through $f$.
+On a normalized generator $x$ of degree $i$, set
+\[
+           z=f_\#x-g_\#x-h_{i-1}b x .
+\]
+This has augmentation zero, and $bz\in J_A$ by the preceding
+homotopy identity and $b^2=0$. Choose $h_i x=v$ as above. Extend
+to all translates by $h_i R_a x=R_{f(a)}h_i x$. Such extension
+is unambiguous since the diagonal action is free. The discrepancy
+from changing $R_{g(a)}$ into $R_{f(a)}$ belongs to $J_A$.
+Thus the homotopy identity holds on all generators modulo $J_A$.
+Passing to full coinvariants kills $J_A$ and gives the result.
+\end{proof}
+
+\begin{lemma}\label{l:graded}
+Over a field $F$ of positive characteristic, a representation
+preserving a finite filtration induces the same maps on rational
+homology as its associated graded, in any chosen compatible basis.
+\end{lemma}
+\begin{proof}
+Give the basis vectors indices $v_i\ge0$ so that a nonzero matrix
+entry in position $(i,j)$ requires $v_i\le v_j$. For $k\ge0$
+retain entries with $\min(v_i,k)=\min(v_j,k)$, setting the rest
+to zero. This preserves multiplication, since a contributing
+intermediate index lies between $v_i$ and $v_j$. We pass from the
+original action to the graded one as $k$ increases.
+
+For the step from $k$ to $k+1$, let $e$ project onto the basis
+vectors with $v_i=k$. The finer action $f$ commutes with $e$.
+The coarser one $g$ differs from it only by entries in the
+rectangle $v_i=k<v_j$. The subgroup
+\[
+          A=\{1+u\mid eu=u,\ ue=0\}
+\]
+is additive in the variable $u$ since products of two such
+entries vanish. It is locally finite, as a finite set generates a
+finite-dimensional space over the prime field. The finer action
+normalizes $A$, and $f(a)^{-1}g(a)\in A$. Apply
+Lemma~\ref{l:locally} to every step. A change of basis is an
+inner conjugation and acts trivially on homology.
+\end{proof}
+
+\begin{prop}\label{p:equal}
+Let $\rho,\sigma$ be polynomial representations of the matrix
+monoid $M_r$ on finite free modules, natural for all commutative
+rings. Suppose they preserve transpose over $\QQ$ and their
+traces agree on $M_r(\QQ)$. Their restrictions to $\GL_r(F)$
+induce the same maps on rational group homology for every field $F$.
+\end{prop}
+\begin{proof}
+Evaluation at the identity gives equal ranks. Over $\QQ$ every
+invariant subspace has invariant orthogonal complement by transpose
+compatibility. The semisimple character criterion gives a single
+rational intertwining isomorphism on the entire matrix monoid
+\cite{oai}. Clear its denominators. The resulting integer
+matrix $B$ has full rank over $\QQ$, and
+$B\rho(X)=\sigma(X)B$ on integral matrices. On a matrix of
+indeterminates this equality holds over the integral polynomial
+ring since it holds at every integral point. Naturality carries
+the identity to any ring. This proves the assertion in
+characteristic zero.
+
+Let the characteristic now be $p>0$. Choose integral invertible
+matrices $P,Q$ with $BP=QD$ by Smith normal form. Write
+$D_{ii}=p^{v_i}u_i$, with $p\nmid u_i$. In the bases given by
+$P,Q$ the two polynomial actions $A,C$ satisfy $DA=CD$. For
+the matrix of indeterminates the $(i,j)$ equation is
+\[
+     p^{v_i}u_i A_{ij}=p^{v_j}u_j C_{ij}.
+\]
+Cancel the smaller power in the integral polynomial ring
+\emph{before} evaluating in $F$. When $v_i<v_j$ this gives
+$A_{ij}=0$. When $v_j<v_i$ it gives $C_{ij}=0$. On equal levels
+we have $u_i A_{ij}=C_{ij}u_j$. The two associated graded actions
+for the opposite filtrations are therefore conjugate by the
+invertible diagonal matrix with entries $\overline{u_i}$.
+Apply Lemma~\ref{l:graded} to both actions.
+\end{proof}
+
+\section{Removing weight one}\label{s:wtone}
+
+Take $R$ to be a field of arbitrary characteristic or a commutative
+$\QQ$-algebra. We use the polynomial representation calculus of
+\cite{oai} and the preceding comparison for fields.
+
+\head{Characters and derivatives.}
+For a stage representative $x\in P_d(\GL_r(R))$ put
+$W=\wtv R d$. For each of the polynomial matrix representations
+$\rho$ in the imported calculus, let $\chi_\rho$ be its trace
+as a function on $M_r(\QQ)$. These representations are natural
+under change of coefficient rings and preserve transpose over
+$\QQ$. There is a rational linear map $E$ on the space of
+rational-valued functions on $M_r(\QQ)$ with
+\[
+ E(\chi_\rho)=[\rho]_x,\qquad
+ E(\chi_\rho\chi_\sigma)=
+  (\dim\rho) E(\chi_\sigma)+(\dim\sigma)E(\chi_\rho).
+\]
+Here dimensions are the ranks of the underlying free modules.
+For the first assertion use Proposition~\ref{p:equal} in the
+field case. For a rational algebra the rational conjugacy in its
+proof already extends to $R$. Additivity for block
+sums and clearing rational denominators give the linear map on
+the character span. Extend it linearly. For the second assertion
+apply primitivity to the two factors acting by tensor product.
+Restriction to one factor gives a direct sum of copies.
+
+In particular $E(1)=0$. If $\sigma_2$ denotes pullback by
+$g\mapsto g^2$, then
+\[
+ \Ad E(\chi_\rho)= E(\sigma_2\chi_\rho).
+\]
+This follows from the trace identity
+$\Tr(A^2)=\Tr(A)^2-2\Tr(\bigwedge^2 A)$ and \eqref{e:sq}.
+All the character assertions here are used on the indicated
+span only. The extension to other functions is immaterial.
+
+\head{The shorter polynomial.}
+Write $c_i(g)$ for the coefficient of $T^i$ in
+$\det(1+Tg)$, the character of $\bigwedge^i$. For a linear
+functional $\ell$ on $W$ put
+\[
+ P_\ell(T)=\sum_{i=0}^r \ell(E(c_i))T^i.
+\]
+The constant term is zero and the linear coefficient is
+$\ell(\iota_r x)$. For $d\ge 2$ the top exterior representation
+has rank one, so Proposition~\ref{p:comm} gives $E(c_r)=0$.
+This is the extra condition that removes the first weight from the
+original polynomial calculation. In particular for $r\ge 1$,
+$\deg P_\ell\le r-1$.
+
+The identity
+$\det(1-T^2g^2)=\det(1+Tg)\det(1-Tg)$ gives, after applying
+the derivative rule and $\ell$,
+\begin{equation}\label{e:short}
+ P_{\ell\Ad}(-T^2)
+  =(1+T)^r P_\ell(-T)+(1-T)^r P_\ell(T).
+\end{equation}
+One can first substitute rational numbers for $T$ in the
+character calculation. The resulting polynomial identity follows
+from the infinitude of $\QQ$.
+
+\begin{lemma}\label{l:short}
+Let a vector $y\in W$ admit polynomials of degree at most $r-1$
+with zero constant coefficient, linear coefficient $\ell(y)$
+and equation \eqref{e:short} for every $\ell$, with $r\ge 1$.
+Then $y$ belongs to the sum of the kernels of $\Ad-2^j$ for
+$2\le j\le r$.
+\end{lemma}
+\begin{proof}
+For $r=1$ the linear coefficients vanish and the dual separates
+points. For $r\ge 2$ evaluate \eqref{e:short} at $-1$.
+The polynomial
+\[
+ Q_\ell(T)=\frac{P_{\ell\Ad}(T)-2^r P_\ell(T)}{1+T}
+\]
+is well defined. Its constant coefficient is zero and its
+linear coefficient is $\ell((\Ad-2^r)y)$. Subtract the equations
+for the two terms in its numerator and cancel the common factor
+$1-T^2$. The new equation has exponent $r-1$ and the new degree
+bound is $r-2$. By induction $(\Ad-2^r)y$ belongs to the sum of
+the earlier eigenspaces. On each of them $\Ad-2^r$ acts by
+a nonzero scalar. Subtract a preimage from that same sum, leaving
+a vector killed by $\Ad-2^r$.
+\end{proof}
+
+\begin{proof}[The weight assertion in Theorem~\ref{t:lower}]
+Use Lemma~\ref{l:short} for $y=\iota_r x$. At rank zero the
+group is trivial. On the finite sum of eigenspaces obtained at
+any rank, $\Ad-2$ is injective, since the eigenvalues are
+distinct and all are at least four. Every stable class is
+represented at some rank.
+\end{proof}
+
+
+\clearpage
+\section{Formal scope and the remaining implication}
+
+The companion package uses Lean 4.35.0 and Mathlib at revision
+\texttt{56a00585}. Sixteen files in the dependency closure of
+\texttt{RegImage.Stable.Model} are reproduced from
+\cite{oai}. The included manifest records upstream paths and
+hashes. The new proof uses that chain model throughout, with its
+actual definition of the primitive kernel. In the following
+table all module names are relative to \texttt{WeightProof}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.33\linewidth}p{0.61\linewidth}@{}}
+\toprule
+Modules & Content\\
+\midrule
+\texttt{Block}, \texttt{Tensor} & Conjugacy by reindexing,
+block sums, tensor and exterior-square decompositions, construction
+of $\Ad$ and agreement on rational algebras.\\[3pt]
+\texttt{Certificates}, \texttt{AllFields} &
+Equations \eqref{e:bs} and \eqref{e:test}, with both directions
+of Proposition~\ref{p:chain}.\\[3pt]
+\texttt{Change}, \texttt{Descent} & Naturality, finite support
+of the three certificates, passage to finitely generated fields.\\[3pt]
+\texttt{Transfer}, \texttt{Specialization} & Finite free matrix
+representations, injectivity, and the algebraic closure reduction.\\[3pt]
+\texttt{Cyclic}, \texttt{FiniteStage}, \texttt{Abelian} &
+Finite support for a primitive class, the infinite cyclic
+calculation and Proposition~\ref{p:comm}.\\[3pt]
+\texttt{Finite}, \texttt{Algebraic} & Averaging and the
+integrality argument of Section~\ref{s:abelian}.\\[3pt]
+\texttt{Reduced}, \texttt{One} & The stricter polynomial bound,
+spectral calculation and the rational algebra case.\\[3pt]
+\texttt{Local}, \texttt{Shear}, \texttt{Grade} &
+The chain homotopy of Lemma~\ref{l:locally} and invariance
+under passage to the associated graded.\\[3pt]
+\raggedright\texttt{IntegralMatrix}, \texttt{Smith}, \texttt{Reduction} &
+Integral polynomial identities, diagonalization and reduction
+of the matrix entries.\\[3pt]
+\texttt{Characters}, \texttt{Fields} &
+Proposition~\ref{p:equal} and weight one over all fields.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formulation \texttt{WeightProof.BeilinsonSoule} is a
+proposition. The theorem \texttt{Specialization.closure\_all}
+gives an equivalence with a smaller family of fields. Neither
+side is a hypothesis of the vanishing proofs in the cases above.
+For example, the degree-four weight-two assertion still requires
+that a padded filling of
+\[
+  (\otimes^2)_*z-2(\bigwedge^2)_*z-4z
+\]
+imply a padded filling of $z$, with the common ranks in
+\eqref{e:defect} understood. The spectral estimate permits this
+weight in every rank at least two. The determinant argument
+alone imposes no further condition on this eigenspace.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{oai} \emph{RegImage. The rational $K$-source and the stable
+primitive model}. Lean sources in
+\href{https://github.com/HMarcusWH/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage}{\texttt{HMarcusWH/math}},
+revision \texttt{0364b3e0}. In particular
+\texttt{Source}, \texttt{Stable.Stable},
+\texttt{Stable.Model} and \texttt{Spectral.Functional}.
+\bibitem{locfinite} \emph{Finite extensions and locally finite
+coinvariants}. Lean source in
+\href{https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/GroupTheory/PeriodicGroups/Homology/FiniteExtensions.lean#L395-L436}{\texttt{HMarcusWH/math}}, revision \texttt{0364b3e0},
+lines 395--436.
+\bibitem{wei} C.~A. Weibel, \emph{The $K$-book. An introduction to
+algebraic $K$-theory}, Graduate Studies in Mathematics 145,
+American Mathematical Society, 2013.
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf}{Chapter IV},
+\S\S 1 and 5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+n 2 cliques [3, 3, 1] ranks [2, 1] RE2 and mod 2
+n 3 cliques [5, 10, 10, 5] ranks [4, 6, 4] RE2 and mod 2
+wrong incidence sign rejected
+n 4 cliques [10, 40, 80, 80] ranks [9, 31, 49] RE2 and mod 2
+Lean spin mask 0x69969669ff0000fff0f00f0fcccc3333aaaa5555 27 vertices checked
+n 5 cliques [27, 216, 720, 1080] ranks [26, 190, 530] RE2 and mod 2
+n 6 cliques [126, 2016, 10080, 20160, 16128] ranks [125, 1891, 8189, 11971] mod 2

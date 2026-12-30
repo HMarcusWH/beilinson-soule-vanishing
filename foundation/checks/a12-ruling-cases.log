@@ -1,0 +1,5 @@
+rulings 4 sizes [5, 10, 15, 10, 1] ranks [4, 6, 9, 1]
+rulings 5 sizes [10, 40, 96, 80, 16] ranks [9, 31, 65, 15]
+rulings 6 sizes [27, 216, 720, 720, 216] ranks [26, 190, 530, 190]
+rulings 7 sizes [126, 2016, 8640, 10080, 4032] ranks [125, 1891, 6749, 3331]
+complete solve

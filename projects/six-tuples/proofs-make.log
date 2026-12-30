@@ -1,0 +1,8 @@
+0 0 375 33 37 70
+0 15 375 18 42 60
+4 0 225 33 37 70
+4 15 225 18 42 60
+23 0 150 33 37 70
+23 15 150 18 42 60
+unary Smith ['1', '1', '1', '1', '1', '1', '1', '1', '1', '2']
+24 certificates, 25 configurations, 75 labels, 4 core configurations, 5 free coordinates

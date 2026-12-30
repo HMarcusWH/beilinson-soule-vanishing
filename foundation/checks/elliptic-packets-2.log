@@ -1,0 +1,12 @@
+elliptic 24 12 terminal 48 each 120 384 combined 192 564 triangles and exterior (3600, 4320)
+chosen 119 ranks 119 119 separator 11
+chosen 120 ranks 120 119 solution 120
+chosen 120 ranks 120 119 solution 120
+single dual rescaling accepted, testing changed row
+chosen 144 ranks 143 143 separator 1
+single dual rescaling accepted, testing changed row
+chosen 191 ranks 190 190 separator 1
+chosen 190 ranks 190 190 separator 19
+chosen 191 ranks 191 190 solution 120
+chosen 192 ranks 191 190 solution 120
+complete solve

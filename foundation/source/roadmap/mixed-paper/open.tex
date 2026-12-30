@@ -1,0 +1,120 @@
+\section{Moving to an open set of complete triples}\label{sec:open}
+
+Let $\mathcal T$ parametrize a normalized cubic pencil and three ordered, distinct complete fibres. In the plane model $|3[0]|$ this is a centre off $E$ and three different lines through it. Thus $\mathcal T$ is irreducible of dimension five. The ramified rows are included. Ordering the individual entries is a finite operation.
+
+\begin{thm}\label{thm:open}
+Fix any nonempty Zariski open $\mathcal U\subset\mathcal T$ and any finite-dimensional $B\subset E(k)\otimes\QQ$. Every $b\in\K$ is congruent modulo $R_5$ to a cycle whose triples have rank six modulo $B$ and whose normalized triples all lie in $\mathcal U$. One may impose the open condition on every switch image as well, in every ordering of the rows and for every normalization and inversion. The cost in quartic occurrences is linear in input length, independently of $\mathcal U$ and $B$.
+\end{thm}
+
+This allows conditions on the three fibres themselves in addition to the earlier moving result on centres \cite[Pencil moving]{repo}. It concerns each triple separately. Even two triples in one cycle may have mandatory common rows.
+
+\subsection{Two dimension tests}
+Work over $\Omega$ as in Section~\ref{sec:rank}, and first apply Theorem~\ref{thm:rank} modulo \emph{all} constant points. We keep this linear independence throughout. Write $d(T)$ for the transcendence degree over $k$ of a normalized triple, with the entries ordered if desired. Changes of normalization, permutation and inversion preserve this number. So does switching, which is an invertible rational linear change on the six point coordinates up to finite choices. In particular $1\le d(T)\le5$.
+
+For a subspace of scalar assignments defined over $\QQ$, use the corresponding connected subgroup of $E^6$. An integer matrix acts by the indicated sums of points. Rational matrices give the same dimension calculations after clearing denominators, since multiplication by a nonzero integer is finite and surjective. A rational kernel of dimension $j$ determines the identity component of the geometric kernel, of dimension $j$. These facts also follow by integral row and column reduction. Below the notation $D$ for a rational subspace also denotes this connected subgroup. All loci are irreducible closures of the given tuples over $k$.
+
+For each of the tests of Section~\ref{sec:tests}, let $F:E^6\to E^f$ be the corresponding map of full row rank, with $f=4$ for retaining two rows and $f=3$ for \eqref{eq:cross}. Write $D$ for its connected kernel and $d(F)$ for the dimension of the image of the locus of the tuple under $F$. Thus $\dim D=6-f$. A tie in the new argument means
+\begin{equation}\label{eq:dtie}
+                       d(F)=d(T)+f-5 .
+\end{equation}
+For $f=4$ call this an active row. Given the retained pair of rows the pencil is determined, leaving at most one free fibre. Replacement using a generic $t$ gives dimension exactly $d(F)+1$, proving the test in this case.
+
+We prove the second test, including its behaviour when several equalities hold. Choose coordinates at the one retained pair $U=[u]+[-u]$, centring its sum at zero. Write $V',W'$ for the other two pairs. The end sums are $m=v+a$, $n=v+b'$ with $v=s(V')$. Thus $w=s(W')=v+a+b'$. The first end consists of
+\[
+           U+[v+a],\qquad V'+[a],\qquad W'+[-b'] .
+\]
+The three base coordinates of \eqref{eq:cross} amount, up to finite choices, to $u,a,b'$. Indeed the difference of the two residual points gives $2u$, and $a-b'$ and $a+b'$ are the difference of end sums and the difference of the other pair sums. They are independent modulo constant points by rank six. In particular $U$ is reduced and the exceptional equalities $a=\pm b'$ are excluded.
+
+Use the generalized Jacobian $G$ of $E$ with modulus $U$. Concretely a point is a degree-zero line bundle with a nonzero identification of the fibres at $u$ and $-u$. Tensor product is the group operation. It is an irreducible surface, a $\mathbb G_m$-bundle on $\Pic^0 E$, as can also be seen by taking the two restrictions of a Poincaré line bundle. Write $e_x$ for the class of $[x]-[0]$ with the identification given by its divisor section, and $e(V')$ for the sum on a pair. This agrees with taking divisors off $U$ modulo functions with equal, nonzero values on $U$.
+
+We recall the elementary calculations from \cite[Pair link, \S\S1--3]{repo}. A pair of sum $v\ne0$ off $U$ is determined by its class in $G$. In degree two restriction to $U$ is an isomorphism on sections because the kernel and cokernel are cohomology of a nontrivial degree-zero bundle. In particular the projective line of pairs of sum $v$ is parametrized by the ratio of these two evaluations, including zero and infinity. For $v=0$ every such pair off $U$ has class zero, since the restriction image has dimension one. In particular $e_{-x}=-e_x$. In degree three the pencil containing $U+[m]$ is determined by the common evaluation ratio of its other fibres. Consequently
+\begin{equation}\label{eq:square}
+                 e(W')=e(V')+e_a+e_{b'} .
+\end{equation}
+Indeed equate the classes of $V'+[a]$ and $W'+[-b']$. Conversely this equation gives the concurrence, away from the closed exclusions on the fibres.
+
+Over fixed $u,a,b'$ the old data are parametrized up to finite choices by $g=e(V')$ on $G$. The opposite switch retaining $U$ and the two new pairs at a generic $t$ has the same base up to signs and exchange of $a,b'$. Its first new pair has class $g+e_a-e_t$. Its new axes are $-a,b'$, by the sums of the pentad. Thus if $g$ has relative dimension $h$, the new relative dimension is $\min(2,h+1)$. For $h=1$ the translates of an irreducible curve by $e_t$ cannot all coincide. Otherwise their differences would stabilize it, whereas sums $e_x+e_y=e_x-e_{-y}$ include an open set of $G$. The other two cases follow directly from translation. This proves that dimension never decreases, with equality precisely in \eqref{eq:dtie}. In a tie the whole surface over the base is available. The next lemma records the needed fact about the \emph{ordered} surface.
+
+\subsection{The surface over the three base coordinates}
+Use $V'=[y]+[v-y]$, $W'=[z]+[w-z]$. At generic $v$ equation \eqref{eq:square} identifies the two projective lines of unordered pairs by a projectivity, matching the two ends of their evaluation ratios. Let $S_{u,a,b'}\subset E^3$ be the closure of the ordered surface in the coordinates $v,y,z$.
+
+\begin{lemma}\label{lem:surface}
+This surface is geometrically irreducible and has finite translation stabilizer. Its translation class determines $u,a,b'$ up to finitely many choices. Every homomorphism from $E^3$ given by a rational matrix of rank one or two has image of that dimension on this surface.
+\end{lemma}
+
+\begin{proof}
+Over an algebraic closure of the function field of $v$, ordering the two pairs gives two double covers of the identified projective line, with sources the copies of $E$ in coordinates $y,z$. If these coincided there would be an isomorphism
+\[
+                          z=\lambda y+c
+\]
+intertwining their involutions. The linear part $\lambda$ is among the finite origin-preserving automorphisms of $E$. Hence $2c=w-\lambda v$. At $y=u$ the matched ratio forces $z=u$ or $z=w-u$. For the first alternative $c$ is constant, forcing $\lambda=1$ and $c=0$. For the second $c=w-u-\lambda u$ and comparison of the variable parts gives $\lambda=-1$ and $c=w$. Both imply $a+b'=0$. Thus the covers are distinct. Their fibre product is geometrically irreducible at the generic point of the line, and hence the indicated surface is irreducible.
+
+We describe the two exceptional fibres in the $v$ projection. At $v\ne0,-a-b'$ the graph of the projectivity is finite over each of the $y,z$ lines after pulling back to $E^2$. The ratio construction varies regularly there, since the two restrictions remain isomorphisms. At $v=0$ there are precisely the full coordinate curves given by
+\[
+      y=u,\ -u\quad(z\text{ arbitrary}),\qquad
+      z=a,\ b'\quad(y\text{ arbitrary}).
+\]
+To see this take a general $y$ away from $\pm u$. In the limit the class of $V'$ is zero and $W'$ is the pair $[a]+[b']$. Conversely at general $z$ the limiting $V'$ must meet $U$, since otherwise the same computation forces $z=a$ or $b'$. It must therefore equal $U$. Both orders occur by the two involutions. These limits exist by properness, or by surjectivity of the two projections to the $(v,y)$ and $(v,z)$ planes. This proves the description, since every full coordinate curve is visible over a general coordinate. At $v=-a-b'$ interchange the two sides and use $-a,-b'$.
+
+The two distinguished $v$ values thus recover $a+b'$ up to sign. The differences of the fixed $y$ and $z$ values at a distinguished fibre recover $2u$ and $a-b'$ up to sign and the finite choice of fibre. These data are unaffected by arbitrary translations. A stabilizing translation must preserve the finite sets in all three coordinates after possibly exchanging the two special fibres. Its possibilities are finite. Finally if the surface failed to have full image under a projection of rank one or two, its generic fibres would contain whole cosets of the connected kernel by the dimension formula. The kernel would stabilize the surface, a contradiction.
+\end{proof}
+
+\subsection{Which ties can occur together?}\label{sec:joint}
+
+We will show that at any tuple with $d=d(T)<5$ the two connectivity conclusions for the nonexceptional cases in Lemma~\ref{lem:flats} still hold. Here use \eqref{eq:dtie} to define the active rows and the forbidden edges. The following comparison explains why the much larger collection of algebraic subvarieties requires no additional enumeration.
+
+Suppose first there is a tie of either of these two kinds.
+\begin{enumerate}
+\item An active row at a noncyclic pencil.
+\item A tie of type \eqref{eq:cross}.
+\end{enumerate}
+Fix one such test with kernel $D_0$ of dimension $e=2$ or $3$, and project by $\lambda$ to the quotient by $D_0$. Let $Y$ be the locus in that base, of dimension $h=d-e+1$. The general fibre of our tuple locus over $Y$ has dimension $e-1$. Up to a finite change of coordinates, in case 1 this fibre is the ordered row curve $\Gamma_P$ at the pencil determined by the two retained rows. In case 2 it is the entire surface of Lemma~\ref{lem:surface}. Both statements follow from irreducibility and equality of dimensions in the given parameterizations. Finite choices, such as a half of a pair sum, can be made on an irreducible finite cover of the base.
+
+For case 1 note that a noncyclic $\Gamma_P$ is irreducible, and has finite translation stabilizer. Indeed if $\Gamma_P+(a,b)=\Gamma_Q$ for normalized pencils, taking the sums over both projections gives
+\[
+                            a+2b=b+2a=0 .
+\]
+There are only finitely many such shifts and the translated curve determines $Q$. In particular the curve dominates every nonzero one-dimensional projection. These properties and those in Lemma~\ref{lem:surface} are unchanged in the dimension arguments by fixed isogenies. To make this precise, one can work in the coordinates used to parametrize the ordered fibre, with all linear maps multiplied by common denominators. A fixed finite surjective homomorphism has only finitely many irreducible components over a given irreducible image. Thus if the images of such fibres agree up to translations, the fibres themselves have only finitely many possibilities up to translations, by lifting the translations and taking components.
+
+For another test $F$ of rank $f$, put $\ell=\dim F(D_0)$ and $c=\dim \lambda(D)$ where $D=\ker(F)^0$. Then
+\[
+                c=6-e-f+\ell,\qquad d+f-5=h-c+\ell .
+\]
+Project $Y$ by the induced map to the target of $F$ modulo $F(D_0)$, and denote the image dimension by $b_1$. Its connected kernel in the base is $\lambda(D)$, so $b_1\ge h-c$. Equality holds precisely when translation by $\lambda(D)$ preserves $Y$. Indeed in equality the general fibres contain entire cosets of the connected kernel. Passing to closures proves stability, and the converse is immediate.
+
+If $\ell<e$, the fibre of dimension $e-1$ projects dominantly in the $\ell$ directions by the properties just proved. Thus $d(F)=b_1+\ell$ and a tie is exactly stability of $Y$ under $\lambda(D)$. For $\ell=e$ the image of each old fibre is a divisor in the $e$ directions. If these divisors vary over a general fibre of the projection of $Y$, their union is dense there, giving the same criterion. We need only consider a tie where the divisors stay constant on each of finitely many components. This gives
+\[
+             d(F)=b_1+e-1,\qquad h-b_1=c-1=5-f>0.                \tag{*}
+\]
+In case 2 this is impossible. The divisors determine the three base parameters up to finite choices by Lemma~\ref{lem:surface}, yet they stay fixed along a positive-dimensional family of these parameters.
+
+In case 1 constancy of the divisors first forces $P$ to be fixed along that family, by the observation on $\Gamma_P$. The shifts in the image are then fixed up to finitely many choices by the finite stabilizer. Hence on a positive-dimensional component the two old rows, say $H$, vary in $\Gamma_P^2$ with $F(H,0)$ constant. For $f=3$ equation $(*)$ requires both rows to vary over the whole product. No nonzero linear form is constant on that product, whereas $F$ has rank three and only two coordinates are in the variable row. For $f=4$ the required variation is a curve. Its containing coset inside the two old row planes must have dimension at least two, since no projection of an elliptic curve can be the noncyclic $\Gamma_P$. Thus the whole two-plane $D$ lies in the sum of those two row planes. Among the $120$ row planes this happens only for the two old rows at the same vertex. This last finite test is also checked in \texttt{full\_rank.py}. The calculation takes the span of each two row planes at each of the forty vertices and counts the row planes it contains.
+
+For clarity, in this last case stability under $\lambda(D)$ cannot create a tie that was lost by the divisor calculation. In fact for $\ell=e$ and $b_1=h-c$ the constant-divisor value would be $d+f-6$, excluded by the lower bound for $d(F)$ in Section~\ref{sec:open}. We have therefore proved the following rule. Take the rational sum $W$ of $D_0$ and all test kernels $D$ for which $\lambda(D)$ stabilizes $Y$. Then a test is a tie exactly when $D\subset W$, with the possible exception of the other rows at the original active vertex. The exception changes neither the set of free vertices nor the edge test \eqref{eq:cross}. The rule follows because sums of translation subgroups preserving $Y$ also preserve it.
+
+Now $\dim W\le e+h=d+1\le5$. Equality with five would make $Y$ a coset of a rational subgroup of codimension one in its base, because $\dim\lambda(W)=5-e\ge h$. This would give a nonzero rational linear combination of the entries constant modulo torsion, contrary to rank six over the constants. Thus $\dim W\le4$. Lemma~\ref{lem:flats} gives the required connectivity and an edge from each nonfree vertex to the free set.
+
+The only case left is where there are no ties of type \eqref{eq:cross} and every active vertex is cyclic. No two such vertices can be adjacent. Two cyclic ends of a switch would have the three residual pairs translates by torsion, contrary to rank six. Thus at most thirteen vertices are nonfree, since each has twenty-seven neighbours out of forty vertices. Any two vertices have at least $27+27-40=14$ common neighbours. The free graph is therefore connected and every nonfree vertex has a free neighbour.
+
+\subsection{The geometric move and specialization}\label{sec:spec}
+
+Use the minimum $d(T)<5$ in the support. All retained pairs arising from active deletions have dimension $d(T)-1$. Any other term meeting such a pair has at most one more parameter, so is also at the minimum with that row active. The other active rows are recovered as well. To see this, at a fixed pencil work over the field generated by its normalized centre. Each row, since it is determined up to finite choice by its line through the centre, adds at most one to transcendence degree. An active row is precisely a parameter transcendental over the field of the others and the centre. It remains so upon omitting another row. Thus adjoining any such independent row leaves all the other activity tests unchanged. Here any two of the rows recover the centre. This is the ordinary deletion rule for an independent element of a tuple of field generators.
+
+Perform the coning and path elimination of Section~\ref{sec:ordinary} with this definition of activity. A common generic point at a pencil works for all the finitely many choices there. For a tied replacement choose the ordering of the new row with the mark in the designated slot. Over the algebraic closure of the field of the retained pair this can be done in the same component of the ordered fibre curve as the original row, since each component maps onto $E$ by the marked entry. The replacement and the original tuple therefore have the same locus over $k$. Applying the prescribed switch to the replacement gives a free opposite end. This accounts for both ends even for cyclic pencils. Every new triple still has rank six over the constants, by Section~\ref{sec:tests}. The quantity $d(T)$ increases for all terms that remain from that minimum. At most five further stages after the six linear stages suffice. The same per-stage cost bound applies. All resulting normalized triples and their switch images have dimension five, so individually belong to every prescribed nonempty open over $k$.
+
+We justify the return to $k$. The finitely many points and incidences, all chosen translations and each equality of finite chains are defined over a finitely generated extension of $k$. Use an irreducible model for this field. Restrict to a common nonempty open where all constructions specialize, with every required inequality, admissibility condition and open condition on the final triples. This gives a specialization if only the open is prescribed. To impose the rank condition as well, we give the following argument.
+
+\begin{lemma}\label{lem:spec}
+Let $Z/k$ be irreducible and $f_1,\ldots,f_s$ rational maps $Z\dashrightarrow E$ independent over $\QQ$ modulo constant maps. One can choose a point of any prescribed nonempty open of definition such that the images are independent modulo any prescribed finite-dimensional $B\subset E(k)\otimes\QQ$.
+\end{lemma}
+\begin{proof}
+Pass to a projective closure of a graph so all maps are morphisms, retaining an open isomorphic to an open of $Z$. If $s>0$ the dimension is positive. Cut down to a projective irreducible curve meeting that open by general hyperplanes \cite{Bertini}, then normalize. Every nonconstant integral combination remains nonconstant on this one curve. Indeed a fibre of a nonconstant combination has dimension $\dim Z-1$ on the projective model and must meet the intersection of $\dim Z-1$ hyperplanes by projective dimension. This holds for every fibre, so the curve maps onto $E$.
+
+Define the curve, maps, points spanning $B$ and a finite map $\tau$ of the curve to $\PP^1$ over one number field $K$. Write $D=\deg\tau$. On general fibres the sum of the $D$ images of $f_i$ is a fixed $c_i\in E(K)$, since it defines a rational map from $\PP^1$ to $E$. Use Hilbert irreducibility \cite[Thm.~3.4.1]{Serre} to obtain unramified irreducible fibres above $K$-points of unbounded height, avoiding the finite exceptional set. As in Lemma~\ref{lem:fresh}, the height Gram matrix shows that the maps $D f_i-c_i$ specialize to independent points at sufficiently large heights. If an integral combination of $f_i$ at a chosen point lay in $B$ after rationalization, taking the trace over its $D$ conjugates would give the same combination of the $c_i$ equal to $D$ times that element of $B$. Subtraction contradicts the independence just established, unless all coefficients were zero.
+\end{proof}
+
+Apply the lemma to a basis of the span of the final coordinates modulo constants. Enlarge $B$ by the finitely many constant terms needed to express all these coordinates in that basis. Specializing preserves all required ranks. This proves Theorem~\ref{thm:open}, with the sum of the cost bound in Section~\ref{sec:rank} extended to $j=10$.
+
+\begin{remark}
+A sufficient remaining assertion would be quartic generation for \emph{arbitrary} finite mixtures whose individual triples belong to a single such open. Algebraic dependence between the triples is still allowed. Neither the moving theorem nor Theorem~\ref{thm:star} establishes that assertion.
+\end{remark}

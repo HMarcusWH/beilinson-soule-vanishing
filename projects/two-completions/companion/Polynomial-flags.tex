@@ -1,0 +1,1202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Polynomial flags and congruence loops}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\hypersetup{pdftitle={Polynomial flags and congruence loops on curves}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY\hfill RESEARCH MANUSCRIPT \quad 30 DECEMBER 2026}
+\par\vspace{2mm}\hrule\par\vspace{6mm}
+{\LARGE\bfseries\color{ink}Polynomial flags and congruence loops\\[2pt]
+on curves\par}
+\begin{abstract}
+Let $C$ be a pointed smooth projective curve over an algebraically
+closed field. We give a presentation of a source for the primitive
+weight-two quotient of $K_4(k(C))$ modulo constants. It uses
+relations among products of two-dimensional cycles over a polynomial
+ring with loops over the curve. A single separating function can be
+specified in advance. The ordinary two-dimensional factor can be
+read off from the first chamber of a symplectic building, using
+two flag equations and two equations at infinity. We compute this
+factor through level degree two and construct nonzero cycles in
+every larger degree. We explain exactly where a further vanishing
+theorem is needed.
+\end{abstract}
+
+\section{A product relation}
+
+Let $k$ be algebraically closed, in arbitrary characteristic.
+All homology and $K$-groups have rational coefficients. Fix a smooth
+connected projective curve $C/k$, a point $O$, and a separating
+nonconstant function $t$ in $A=k[C-O]$. Write
+\[
+ R=k[t],\qquad F=k(C),\qquad
+ M_C=K_4^{(2)}(F)/\im K_4^{(2)}(k).
+\]
+Here the index $(2)$ denotes Adams weight two. We use matrix size
+as the index on symplectic groups and write $G_m=\Sp_m(A)$.
+Choose any finite set of forbidden values of $t$, including
+the affine branch values. Our levels $f$ are nonconstant monic
+squarefree polynomials in $R$ avoiding those values.
+
+Write $H(h)$ for the free plane with alternating matrix
+$\left(\begin{smallmatrix}0&h\\-h&0\end{smallmatrix}\right)$ and
+$H=H(1)$. For $m=4,6$ put
+\[
+ N_m(f)=H^{m/2-1}\perp H(f),\quad
+ P_m(f)=\Aut_R(N_m(f),\omega),
+\]
+\[
+ J_m(f)=\ker\left(P_m(f)\to\Aut(N_m(f)^\sharp/N_m(f))\right),
+\]
+where the sharp denotes the dual lattice. Put
+$\Gamma(f)=\ker(\SL_2(A)\to\SL_2(A/f))$.
+Glue the two planes $H(f)$ and $H(-f)$ along the identity
+of their discriminant modules, after scalar extension to $A$.
+This gives homomorphisms
+\begin{equation}\label{p:glue}
+ \iota_m\colon \Gamma(f)\times J_m(f)\longrightarrow G_{m+2}.
+\end{equation}
+The first factor acts on $H(-f)$. Adding a standard plane
+at the front is denoted by $s$.
+
+For each level define
+\[
+ U_f=\ker\big(H_2(J_4(f))\xrightarrow{s}H_2(J_6(f))\big),
+ \qquad V_f=H_1(\Gamma(f)).
+\]
+Consider the map
+\begin{equation}\label{p:theta}
+ \Theta\colon\bigoplus_f V_f\otimes U_f\longrightarrow H_3(G_6),
+ \qquad b\otimes a\longmapsto(\iota_4)_*(b\times a).
+\end{equation}
+Use normalized chains with the first factor written first.
+Products include the indicated group maps.
+
+\begin{thm}\label{p:main}
+For every such $t$ and every such finite exclusion there is a
+surjection
+\[
+                  \ker\Theta\twoheadrightarrow M_C .
+\]
+For a sum $\sum_i b_i\otimes a_i$ in the kernel, take cycles for
+$a_i,b_i$ and chains satisfying
+\[
+             \dd v=\sum_i b_i\times a_i,\qquad
+             \dd u_i=s a_i,
+\]
+with $v$ over $G_6$ and each $u_i$ over the appropriate $J_6(f)$.
+Take the primitive weight-two image over $F$ of
+\begin{equation}\label{p:cycle}
+             s v+\sum_i b_i\times u_i \quad\text{in } G_8.
+\end{equation}
+This image modulo constants is independent of all choices.
+\end{thm}
+
+We will show that the map uses only the ordinary orbit cycles
+of the two factors, before gluing. The gluing itself is essential.
+The discriminant at every root of $f$ has dimension two on
+each side. Their common overlattice is perfect, and the original
+two summands usually do not split it integrally.
+
+For the comparison with $K$-theory we use the companion manuscript
+\cite{flags}. In particular its \S10 shows that vanishing of every
+$M_C$ is equivalent to degree-four, weight-two vanishing over all
+fields. The analogous assertions for other degrees or weights are
+separate questions.
+
+
+\section{Lattices and marked configurations}
+
+\subsection{The identification in \eqref{p:glue}}
+The last plane of $N_m(f)$ has basis $e,u$ with $\omega(e,u)=f$.
+Its discriminant has basis $e/f,u/f$ modulo the lattice and
+pairing $1/f$ modulo $R$. On $H(-f)$ use the same coordinates
+with opposite form. The inverse image of the diagonal in the
+two discriminants is integral and self-dual. This follows either
+by orthogonality of the diagonal to itself and comparison of
+lengths, or by pairing with its two displayed generators.
+It is a free perfect alternating lattice over the principal ideal
+domain $R$, hence standard by splitting off planes. Make this
+identification once on the last four coordinates. It commutes
+with adding a plane at the front. Both actions in \eqref{p:glue}
+are trivial on the discriminants, so the construction works after
+scalar extension even though only one group comes from $R$.
+
+The full discriminant group preserving the pairing is
+$\SL_2(R/f)$. The map from $P_m(f)$ is onto by elementary matrices
+on the last plane and the Chinese remainder theorem. The same
+holds for the isometries of $H(-f)$. Changing a gluing by any
+isometry of the discriminant therefore changes the data by an
+isometry of one block. The identifications of the perfect
+overlattice differ by integral symplectic transformations.
+
+\subsection{The top obstruction in size eight}
+Use the complex $\cX_8(A)$ of good frames from \cite[\S5]{flags}.
+It has unimodular vectors modulo $k^\times$ as vertices.
+An ordered tuple is a simplex if it is independent in every
+closed fibre, all its pairings are constant and every positive
+even principal Pfaffian is nonzero. We use alternating chains.
+Write
+\[
+  T= \widetilde H_3(\cX_8(A))_{G_8},
+  \qquad
+  \cB=C_*(\cX_8(A)\hc G_8),\qquad
+  \epsilon\colon\cB\longrightarrow C_*(G_8)
+\]
+for the coinvariants, homotopy quotient chains and augmentation.
+We recall precisely the inputs from \cite[\S\S5,7,8]{flags}.
+\begin{enumerate}
+\item Reduced frame homology vanishes through degree two.
+The first possible group is generated by joins of four
+differences of vertices as specified in the join lemma there.
+\item With differential $(x,b)\mapsto(\dd x+\epsilon b,-\dd b)$,
+$H_4(\operatorname{Cone}(\epsilon))=T$. A three-cycle of frames
+in group degree zero goes to its class in $T$.
+\item The standard vertex gives $H_3(G_6)\simeq H_3(\cB)$.
+The primitive weight-two map from $H_4(G_8)$ surjects onto $M_C$
+and kills the augmentation of $H_4(\cB)$.
+\end{enumerate}
+These statements use no assertion that the space of all frame
+classes is generated by group four-cycles.
+
+\subsection{A refinement of the interpolation}
+\begin{lemma}\label{p:six}
+The joins needed in $T$ can be taken in the form
+\[
+  ([x]-[y])*L,\qquad
+  L=\mathop{\textstyle *}_{i=1}^{3}([v_i]-[b_i]).
+\]
+After an integral symplectic transformation the six columns
+$S=(v_i,b_i)_{i=1}^3$ lie in $R^8$ and span a direct summand
+as a module there. Their alternating lattice is isometric over
+$R$ to $N_6(f)$ for an allowed level. Each triple choosing
+one column from each pair is independent in the nonsingular
+quotient of that lattice at every root of $f$. Both $S,x$
+and $S,y$ are unimodular over $A$.
+\end{lemma}
+
+\begin{proof}
+We detail the extra open conditions in the polynomial interpolation
+of \cite[\S6]{flags}, extending the construction of
+\cite[\texttt{PARITY}]{notes}. Start with eight columns for
+which any seven are unimodular. Make the three replacements
+of $v_i$ there, keeping $b_i$ and the last two columns. At the
+$i$-th replacement write $U$ for the old list minus $v_i$.
+The new column $z$ has constant pairings with the old columns
+except $b_i$ and has a polynomial pairing $a$ with $b_i$.
+Each move is made by an edge in the common link of the other
+transversals. In particular it preserves the class of the join.
+
+Here are the features of the parameter space used below.
+At every point of the affine curve the seven pairings with $U$
+can be prescribed freely in that fibre. Away from the finite
+interpolation fibres, $a$ admits arbitrary first jets in $t$
+independently of the constants. To recall why the first assertion
+holds even on exceptional fibres, the old determinant has simple
+zeros at most once in each such fibre. At a zero the two lists
+omitting $v_i$ and $b_i$ span the same hyperplane, with each
+a basis. At another point above the same value of $t$, the
+interpolated entry against $b_i$ can be varied using the constant
+against $v_i$, whose coefficient in the old dependence is nonzero.
+The remaining six entries are free. All openness requirements
+below are simultaneous with those in that interpolation.
+
+Keep the first two internal pairings nonconstant and the
+Pfaffian of the first four columns generically nonzero.
+These are among the available conditions, since each internal
+entry has a free high-degree part. In the second move require
+that the five columns consisting of the first two pairs and
+$b_3$ have rank four for the alternating form everywhere.
+More precisely, for each transversal triple of those five require
+its radical to pair nontrivially with at least one of the
+other two columns in every fibre.
+
+For a triple $r,s,z$ containing the new column, the radical is
+generated by
+\[
+         \omega(s,z)r+\omega(z,r)s+\omega(r,s)z .
+\]
+Pairing this with the two remaining columns imposes two
+independent linear conditions for failure, since their two
+pairings against $z$ have nonzero coefficient $\omega(r,s)$
+and are independent of the first two. The incidence over the
+curve therefore has projection with proper closure. For a triple
+without $z$, pairing the radical with the mate of its first
+vertex gives a nonzero constant multiple of the first internal
+pairing plus a constant. It can vanish only at finitely many
+points. At each, exclude the proper linear condition of
+orthogonality to $z$. This proves the five-column assertion.
+
+In the third move the triples using $b_3$ retain this property.
+For triples containing the new column apply the same two
+independent tests against the retained mates in the first
+two pairs. For the six-column Pfaffian the coefficient of $a$
+is, up to sign, the first four-column Pfaffian. At its finitely
+many zeros the five retained columns still have rank four for
+the form, so some other coefficient is nonzero. Exclude zeros of
+the new Pfaffian at those points, on the finite exceptional
+fibres, and over the forbidden values. Elsewhere a double zero
+imposes two independent first-jet conditions. Require
+nonconstancy by a high-degree variation of $a$. Each incidence
+argument takes place in one finite-dimensional affine space,
+after increasing polynomial degrees as necessary.
+Thus the final six-column Pfaffian is a polynomial, with simple
+zeros away from the exclusions. Absorb its leading constant
+in the basis of its last plane and write $f$ for its monic
+associate.
+
+The seven columns $S,x$ have Gram matrix over $R$. Their signed
+maximal Pfaffians generate the unit ideal over $A$, by completing
+them to a basis. They do so over $R$ because every finite
+$t$-fibre is nonempty. Choose a last row and column over $R$
+to give Pfaffian one. Splitting the resulting perfect form gives
+seven columns over $R$ in a symplectic basis. The isometry of
+the two seven-column spans over $A$ extends to the full space.
+Indeed extend the functional of a completing vector on the
+target hyperplane, and use perfection to represent that
+functional. The resulting map preserves a perfect form, so
+has unit determinant. The first six columns now form a module
+summand over $R$. By the elementary divisors of an alternating
+form over a principal ideal domain, squarefreeness of $f$ gives
+two perfect planes and one $H(f)$. This proves all assertions.
+\end{proof}
+
+
+\section{Crossing a two-cycle with a loop}
+
+\subsection{Periods}
+Identify $S$ also with the lattice it spans. Its orthogonal
+complement in $R^8$ has rank two. Projection to $S^\sharp$
+is onto by primitivity and perfection. The complementary
+projection has the same property. Modulo the sum of the two
+lattices the ambient module is therefore the graph of an
+anti-isometry of discriminants. Indeed each projection is also
+injective on this quotient, since each lattice is its own
+intersection with the ambient module in its rational span.
+The complementary plane is free, and its pairing generator has
+the same principal ideal $(f)$ by the discriminant calculation.
+After choosing bases and lifting a discriminant isometry we are
+in \eqref{p:glue}. In particular the group fixing $S$ pointwise
+in $G_8$ is precisely $\Gamma(f)$ on the complementary plane.
+
+Take a frame three-chain $D$ with $\dd D=L$. For $g\in\Gamma(f)$ define
+\[
+             \delta(g,L)=[(g-1)D]\in T.
+\]
+It is independent of the filling because the difference of two
+fillings is a cycle. The identity
+$gh-1=(g-1)+g(h-1)$ makes this additive in $g$ on coinvariants.
+
+\begin{lemma}\label{p:periods}
+The periods $\delta(g,L)$ obtained this way span $T$.
+\end{lemma}
+\begin{proof}
+We include the last-column argument of \cite[\texttt{PERIODS}]{notes}.
+If $x,y$ have identical lists of pairings with $S$, the
+unimodular hyperplanes $S,x$ and $S,y$ are isometric by
+the specified correspondence. Extend as in Lemma~\ref{p:six}.
+The resulting element fixes $S$ and sends $x$ to $y$, so the join
+is a period up to sign, using $[x]*L$ as filling.
+
+For $x$ prescribe the seven pairings of $w$ with $S,x$ as
+arbitrary constants. Add the span of finitely many generators of
+the kernel of this pairing map to a linear section on constants.
+The resulting parameters evaluate onto the full ambient fibre
+at every point. Require $S,w$ unimodular and require each of
+the eight triples in $L$, together with $x,w$, to form a good
+five-tuple. Independence failures have codimensions two and
+four at a fixed point. Each new Pfaffian test is a proper
+linear exclusion by expansion against an old odd good subset.
+Hence the allowed parameters form a set containing a dense open.
+Its projection onto the first six constants contains a dense
+open by constructibility. Repeat with $y$ and take a common
+list in the intersection. The two edge joins change $x,y$
+to vertices with equal lists, so the first argument applies.
+\end{proof}
+
+\subsection{The singular polynomial lattice}
+Let $\cX(N_6(f))$ use the same projective frame tests as before,
+with independence at each root tested in the nonsingular quotient
+of the reduced form. Let $\cB_f$ be its homotopy quotient chains
+under $J_6(f)$ and $\epsilon_f$ the augmentation. The triple
+condition of Lemma~\ref{p:six} makes $L$ an actual two-cycle
+there, in group degree zero.
+
+\begin{lemma}\label{p:vert}
+The standard vertex induces a surjection
+$H_2(J_4(f))\to H_2(\cB_f)$.
+\end{lemma}
+
+\begin{proof}
+Use group homology of simplex stabilizers with orientation
+coefficients as in \cite[\S7]{flags}. Every even good tuple
+splits off perfect planes. For an odd tuple, after splitting
+the initial even tuple the remaining vector pairs onto $R$ by
+the fibre tests. Split a further perfect plane. Each complement
+has the required standard form by elementary divisors. Correct
+the action on the discriminant by an isometry of that complement,
+using surjectivity to $\SL_2(R/f)$. This works for tuples of
+length at most three, which suffice here. Thus there is one
+projective orbit of vertices, edges and triangles in each case.
+A triangle can be normalized to have its three cyclic pairings
+equal to one. Its permutations are realized in the standard
+four-space. In particular the signed triangle term in group
+degree zero is zero.
+
+The vertex stabilizer has Levi $k^\times\times J_4(f)$.
+Its two-step unipotent radical contributes zero positive rows
+to the Levi homology. In characteristic zero the two graded
+parameters scale by $2$ and $4$ under a central Levi element,
+so the positive exterior-power terms are killed by the centre.
+In positive characteristic the radical is locally finite of
+$p$-power order on each finitely generated subgroup. The
+pointwise projective edge stabilizer equals the same Levi.
+The two faces differ by inversion on $k^\times$ and identity
+on the complement. Taking signed coinvariants under the edge
+swap therefore kills column one on page two and leaves in
+bidegree $(0,2)$ a quotient of
+\[
+                 H_2(J_4(f))\oplus \bigwedge^2 H_1(k^\times).
+\]
+There are no other terms left in total degree two.
+
+The torus term is represented within the constant four-space.
+The good-frame complex of that space over $k$ has zero reduced
+homology through degree two by adjoining a common general
+vertex to finitely many simplices of dimension at most two.
+Its homotopy quotient therefore maps isomorphically to
+$H_2(\Sp_4(k))$ in that degree. The latter is generated by
+$\Sp_2(k)$ on the complementary standard plane by field
+stability \cite[Theorem 1.1]{spstab}. Hence the torus term
+also comes from the required vertex.
+\end{proof}
+
+\subsection{Passage through the cone}
+We now prove surjectivity in Theorem~\ref{p:main}. The independence
+assertion is proved in the next section. Use right homogeneous
+bar chains in the group direction, with the representative
+$[g]$ chosen to have boundary $g-1$ before coinvariants. The
+total differential on the frame direction carries the sign of
+the group degree. Since $g$ fixes $L$,
+\[
+           \dd([g]\otimes D)=(g-1)D-[g]\otimes L .
+\]
+This correcting chain has zero augmentation. Thus in
+$H_4(\operatorname{Cone}(\epsilon))$ the period can be
+represented by $(0,[g]\otimes L)$.
+
+Choose a four-cycle $x$ on $G_8$ with the required primitive
+image. Lemma~\ref{p:periods} and the cone identification give
+a four-chain $z$ on $\cB$ such that
+\begin{equation}\label{p:z}
+         \dd z=\sum_i [g_i]\otimes L_i,\qquad \epsilon z\sim x.
+\end{equation}
+Rational coefficients may be absorbed into the $L_i$.
+The embeddings used here may be taken to be the fixed maps
+\eqref{p:glue}. Changes of the full integral model act trivially
+on the coinvariant classes and take place before choosing $z$.
+
+For one term write $b=[g]$. By Lemma~\ref{p:vert} choose a
+two-cycle $a$ on $J_4(f)$ and a three-chain $w$ on $\cB_f$
+with $\dd w=i_f a-L$, where $i_f$ is the vertex map. Thus
+\[
+             u=\epsilon_f w,\qquad \dd u=s a ,
+\]
+since $\epsilon_f L=0$ on chains. In particular $[a]\in U_f$.
+The $\Gamma(f)$ action fixes the whole six-column lattice
+pointwise. Shuffling its bar chain with the group direction
+of $\cB_f$ therefore gives a cross product into $\cB$,
+compatible with augmentation and with the vertex maps.
+In degree one its differential has the sign
+$\dd(b\times w)=-b\times\dd w$.
+
+Subtract these products from $z$ and call the result $z'$.
+We obtain
+\[
+ \dd z'=i\sum_i b_i\times a_i,\qquad
+ \epsilon z'=\epsilon z-\sum_i b_i\times u_i ,
+\]
+where $i$ is the size-eight vertex map. Injectivity of $i$
+on degree-three homology implies the existence of $v$ over
+$G_6$ with $\dd v=\sum_i b_i\times a_i$. Thus $z'-iv$ is
+closed. Its augmentation has zero primitive image modulo
+constants. Equation \eqref{p:z} now gives exactly
+\eqref{p:cycle}. This proves surjectivity.
+
+
+\section{Ordinary products and simultaneous changes of level frame}
+
+\subsection{The full weight quotient}
+Fix the rank augmentation to $H\QQ$ and put
+\[
+             D_F=K(F)_{\QQ}\otimes_{K(k)_{\QQ}}^{\mathbf L}H\QQ .
+\]
+We give a strengthening of the edge comparison that dispenses
+with a lifting condition on the ordinary cycles below.
+
+\begin{prop}\label{p:bar}
+Let $F$ be a field containing the algebraically closed field $k$.
+Fix $q>0$ and assume, over $k$ and $F$,
+\[
+ K_j^{(i)}=0 \qquad(0<i<q,\ j\ge 2i).
+\]
+For $n\ge 2q$ the edge map induces an isomorphism
+\[
+ K_n^{(q)}(F)/\im K_n^{(q)}(k)
+       \ \xrightarrow{\ \sim\ }\ (\pi_n D_F)_{[2^q]} ,
+\]
+where the subscript denotes the generalized eigenspace of $\psi^2$.
+There is a natural projection onto this summand. In particular
+this holds for $q=2$ unconditionally.
+\end{prop}
+\begin{proof}
+Restriction $K_j(k)\to K_j(F)$ is injective. Any equality killing
+a class holds over some finitely generated $k$-subalgebra of $F$
+by continuity. Evaluation at a $k$-point retracts the restriction
+to that subalgebra. Work with the cofiber $N$ of the map of
+$K(k)_{\QQ}$-modules from $K(k)_{\QQ}$ to $K(F)_{\QQ}$.
+Its homotopy groups are the corresponding quotients and vanish
+in degree zero. After derived tensoring the cofiber sequence
+with $H\QQ$, the map from $D_F$ to the resulting cofiber is
+an isomorphism on homotopy groups in positive degrees. In
+degree one this uses the isomorphism on degree zero given by
+rank.
+
+Use the normalized two-sided bar spectral sequence for
+$N\otimes_{K(k)_{\QQ}}^{\mathbf L}H\QQ$. Its first page is
+\[
+ E^1_{p,l}=
+ \bigoplus_{\substack{a+\sum b_i=l\\a,b_i>0}}
+ \pi_a N\otimes K_{b_1}(k)\otimes\cdots\otimes K_{b_p}(k) .
+\]
+The strictly positive first index $a$ is useful. Degeneracies
+split off the unit in the other slots. The bound $l\ge p+1$
+gives a finite filtration in every total degree. Adams operations
+act multiplicatively by \cite[Construction B.15 and Remark B.16]{em}
+on smooth $k$-algebras, and by continuity on $F$, since $k$ is
+perfect and finitely generated subfields admit smooth models.
+The finite weight decomposition of field groups and weight-one
+vanishing are used as in \cite[IV, \S5]{weibel}.
+
+In positive length $p$, a weight-$q$ term must have $p+1$
+positive weights, each smaller than $q$. Its internal degree is
+therefore at most $2q-(p+1)$. Thus it cannot contribute in total
+degree $n$ or $n+1$. The length-zero weight-$q$ group survives
+unchanged and is the whole weight-$q$ contribution. The finite
+filtration has finitely many eigenvalues and finite nilpotence
+exponents on generalized eigenspaces. Primary decomposition,
+equivalently the polynomial Bezout identity, gives the natural
+projection. The weight-one theorem supplies the hypothesis
+for $q=2$.
+\end{proof}
+
+\subsection{The larger product group}
+Write $X_m$ for the building of self-dual norms over $F_O$
+in size $m$ and $X_m^0$ for the analogous building over
+$k((1/t))$. For $X_4^0$ use the form on $N_4(f)$ and for the
+tree $X_2$ use $H(-f)$. Set
+\[
+ Y=G_6\qu X_6,\quad Y_f=J_4(f)\qu X_4^0,\quad
+ Z_f=\Gamma(f)\qu X_2,\qquad S_f=\SL_2(R/f).
+\]
+Both $S_f$ and $\SL_2(A/f)$ act on the respective congruence
+quotients by change of frame. The first is a subgroup of the
+second by base change. Define
+\[
+ \Delta_f=\{(g,h)\in\SL_2(A)\times P_4(f)
+     \mid g\bmod f=\bar h\},
+ \qquad
+ Q_f=\Delta_f\qu(X_2\times X_4^0).
+\]
+Here $\bar h$ denotes the discriminant matrix on the polynomial
+side, extended to $A/f$ in making the comparison. Both factors
+surject onto the needed residue matrices by elementary lifts.
+We have
+\begin{equation}\label{p:balanced}
+             Q_f=S_f\qu(Z_f\times Y_f)
+\end{equation}
+for the simultaneous action. The glue of \eqref{p:glue}
+extends to the whole $\Delta_f$, by preservation of the
+diagonal of discriminants.
+
+Extend a self-dual norm on the four-space to $F_O$, multiplying
+its real weights by the ramification index. Take its orthogonal
+sum with the norm on the two-space. This gives
+$\mu_f\colon Q_f\to Y$. On apartments these constructions
+are affine after fixing splitting bases. The extension is
+independent of the bases by the inequalities characterizing
+changes of splitting basis. As in \cite[\S4]{flags}, the products
+and projections are compatible with equivariant subdivisions.
+One may intersect each product cell with inverse images of
+ambient cells, then use flags of faces and the minimal carriers.
+All relevant cuts in a bounded cell are finite. The resulting
+cellular realizations are homotopic to the norm maps within
+the carriers.
+
+Let $T_f^o$ be the image
+\[
+ H_1(Z_f)\otimes H_2(Y_f)
+ \longrightarrow H_3(Q_f)
+\]
+of the cross product followed by \eqref{p:balanced}. All groups
+here are ordinary homology. In particular taking the image at
+chain level in top dimension accounts for all stabilizers,
+even when taking coinvariants does not preserve injections.
+Put
+\[
+     \mathcal R=\ker\left(\bigoplus_f T_f^o
+                   \xrightarrow{\ \sum(\mu_f)_*\ } H_3(Y)\right).
+\]
+In each of the three-dimensional spaces the equation is literal
+equality of top cycles, with orientations.
+
+\begin{thm}\label{p:ordinary}
+There is a surjection $\mathcal R\to M_C$. The map in
+Theorem~\ref{p:main} factors through this one by sending the
+two factors to their ordinary orbit classes and then applying
+\eqref{p:balanced}. It is enough in the definition of $T_f^o$
+to use the image of $U_f$ in the second factor.
+
+For any nonconstant $u\in A$ with $t\in k[u]$, products for
+which the loop comes from $\Gamma(f)\cap\SL_2(k[u])$ are in
+$\mathcal R$ and have zero image. This holds for every ordinary
+two-cycle in $Y_f$.
+\end{thm}
+
+\begin{proof}
+For each $f$ there are projections from $Q_f$ to
+$Z=\SL_2(A)\qu X_2$ and $Y'_f=P_4(f)\qu X_4^0$.
+Allow a separate copy of $Z$ for each level. Form the cofiber
+of rational suspension spectra of the map with components
+\begin{equation}\label{p:coneprod}
+ \bigoplus_f Q_f
+ \xrightarrow{\ (\mu_f,-\pr_1,-\pr_2)_f\ }
+ Y\ \oplus\ \bigoplus_f (Z\oplus Y'_f).
+\end{equation}
+The notation for spaces in this formula stands for their
+suspension spectra with disjoint base point. The projections
+use only spaces of dimensions one and two. Since $\dim Y=3$,
+degree four of the cofiber identifies, up to the conventional
+sign of the connecting map, with the kernel in degree three of
+the sum of the $\mu_f$. In particular it contains $\mathcal R$.
+
+The additive orbit map of \cite[\S3]{flags} gives a map of this
+cofiber to $D_F$. We recall the compatibility used here.
+At every simplex the $k$-linear span of the stabilizer matrices
+has finite dimension, by the bounds on poles at all places
+including $O$. On the polynomial side the same argument applies
+at infinity on the $t$-line. In the simplicial groupoids of
+the actions, apply homotopy $K$-theory to the linear spans
+of morphisms, then extend scalars over $K(k)$ by rank.
+Each orbit contributes a finite sum of copies of $H\QQ$
+by nil-invariance and Morita invariance. Consequently the maps
+from groupoids factor naturally through the free rational
+degree-zero objects on simplex orbits. This construction is
+additive with a specified homotopy for a sum of representations,
+by the direct-sum functor to vector spaces. On $\Delta_f$
+the ambient representation is the sum of the two projections
+after the fixed isometry over $F$. This supplies the
+nullhomotopy of the composite in \eqref{p:coneprod}, compatibly
+with the same construction on group homotopy quotients.
+Follow by the projection of Proposition~\ref{p:bar}.
+
+To compare with \eqref{p:cycle}, first use the cofiber diagram
+of classifying spaces for $\Gamma(f)\times J_4(f)$ and the two
+factors mapping out of it. The normalized shuffle of two chains
+of positive degrees projects to zero on either factor, since
+each projected simplex is degenerate. For a relation as in
+Theorem~\ref{p:main} take the cone cycle
+\[
+                 (v,0,0\,;\,-\sum_i b_i\times a_i).
+\]
+Use the sign of the edge identification giving the positive
+sum of products. In the stabilized diagram, adding the cone
+boundary with edge component $\sum_i b_i\times u_i$ changes
+this cycle to \eqref{p:cycle} at the central vertex, since
+$\dd(b_i\times u_i)=-b_i\times s a_i$. Adding the constant
+standard plane preserves the positive-degree map to $D_F$.
+More explicitly, its summand throughout the diagram is the
+constant representation on the polynomial factor and the
+central vertex, with the identity between them on each edge.
+It factors through the corresponding diagram of points, whose
+cofiber has zero homotopy in degree four. Naturality under
+the passage to $\Delta_f$ and then to ordinary orbits proves
+the asserted factorization. The dimension argument identifies
+the ordinary cone class using only the two ordinary cycles.
+This also proves independence of representatives, fillers and
+tensor presentations in Theorem~\ref{p:main}. Surjectivity
+uses only second factors coming from $U_f$.
+
+Finally take a polynomial loop as in the statement. In this
+subdiagram the entire gluing can first be done over $k[u]$,
+using the two buildings at infinity over $k(u)$ and $k(t)$.
+The central building modulo $\Sp_6(k[u])$ is a sector, hence
+has zero third homology \cite[Theorem 3.2]{wendt}. This proves
+the relation already there. Its image in $M_C$ factors through
+the weight-two quotient for $k(u)$ by the preceding construction
+and extension of norms. That quotient vanishes by localization
+at the finite points of the affine line and weight-one
+vanishing. This proves the final assertion.
+\end{proof}
+
+For the original one-point construction of \cite{flags} the
+same Proposition~\ref{p:bar} extends the map to all ordinary
+incidence cycles. The lift conditions used to prove surjectivity
+remain sufficient. They can be dropped from the larger source
+when defining the map.
+
+
+\section{Four equations at the first chamber}
+
+We compute the entire ordinary factor $H_2(Y_f)$.
+The argument in this section and the next works over any field
+over which $f$ splits into distinct linear factors, including
+finite fields. Write the roots as $r_1,\ldots,r_d$. Use the
+self-dual completion of $N_4(f)$ obtained by dividing the second
+vector of its last plane by $f$. Denote the sole undivided
+basis vector of that plane by $e$. In standard coordinates the
+acting group is a subgroup of $\mathcal G=\Sp_4(R)$.
+
+\begin{lemma}\label{p:marks}
+The subgroup $J_4(f)$ in this completion consists of the
+$g\in\mathcal G$ such that
+\[
+             ge\equiv e\pmod f,\qquad
+             \omega(e,ge)\equiv0\pmod {f^2}.
+\]
+There is a bijection
+\begin{equation}\label{p:mark}
+   J_4(f)\qu\mathcal G
+       \longrightarrow \mathcal L_d=
+       \big((k^4-\{0\})\times k\big)^d
+\end{equation}
+given by $w=g^{-1}e$ and the labels
+$v_i=w(r_i)$, $c_i=\omega(w(r_i),w'(r_i))$.
+Constants act on the vectors by inverse substitution and
+preserve every $c_i$.
+\end{lemma}
+
+\begin{proof}
+The first congruence implies that the perpendicular hyperplane
+of $e$ modulo $f$ is preserved, hence also the original lattice.
+Triviality on the class of $e/f$ requires in addition the
+second congruence. Triviality on the class of the divided mate
+then follows by pairing with $e$. Conversely these are necessary
+by the same discriminant calculation.
+
+Two columns $w,\widehat w$ have the same labels exactly when
+they agree modulo $f$ and $\omega(w,\widehat w)$ is divisible
+by $f^2$. For the derivative at a root compare
+$\omega(v_i,\widehat w'(r_i)-w'(r_i))$. Applying the
+corresponding symplectic matrix gives precisely the left
+coset condition, using that $J_4(f)$ is closed under inverses.
+
+Choose any nonzero vector and first derivative realizing the
+given scalar at each root. This gives a primitive vector
+modulo $f^2$ by the Chinese remainder theorem. Over each
+local factor it is a column of a symplectic basis.
+For surjectivity of the lift, elementary symplectic root
+matrices act transitively on primitive vectors over each
+local factor. Move a unit coordinate to the first position
+by Weyl elements. The two short-root additions using that
+coordinate clear its complementary plane, and the long root
+clears the remaining mate. A diagonal unit on the first
+plane is a product of upper and lower elementary matrices.
+These operations can be lifted one at a time with zero root
+parameters on every other factor. This proves surjectivity.
+\end{proof}
+
+Use the constant Borel $B$ of upper triangular matrices in
+coordinates $(x,y,z,h)$ on $e_1,e_2,f_2,f_1$, with the
+usual pairings. Denote the two simple roots by $\alpha,\beta$,
+in the order short, long. The positive root actions on columns
+are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Root & Substitution of parameter $b$\\
+\midrule
+$\alpha$ & $(x+b y,y,z-bh,h)$\\
+$\beta$ & $(x,y+bz,z,h)$\\
+$\alpha+\beta$ & $(x+b z,y+b h,z,h)$\\
+$2\alpha+\beta$ & $(x+b h,y,z,h)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each simple root $j$ define two enlargements of $B$ acting
+on the labels.
+\begin{itemize}
+\item $P_j$ adds the constant negative simple root $-j$.
+\item $D_j$ adds all polynomial positive root groups for
+roots whose expansion contains $j$.
+\end{itemize}
+The action of a polynomial matrix on labels uses its value and
+first derivative at each $r_i$. In particular it factors through
+reduction modulo $f^2$. We use orbit notation for column actions,
+equivalent by inversion to the right coset convention.
+
+Let $F_B=\QQ[B\qu\mathcal L_d]$. Write $\pi_H$ for pushforward
+from $F_B$ to the free vector space on $H$-orbits for any of the
+four enlargements.
+
+\begin{thm}\label{p:four}
+Restriction to the first open alcove of the polynomial sector
+identifies
+\[
+ H_2(Y_f)=
+    \bigcap_{j=\alpha,\beta}(\ker\pi_{P_j}\cap\ker\pi_{D_j})
+                     \ \subseteq F_B .
+\]
+Every such cycle is supported in the part of the sector meeting
+$0\le\alpha,\beta\le2d-1$. The conditions give an exact test
+even for infinite $k$, using finite chains.
+\end{thm}
+
+\begin{proof}
+Use the sector theorem and root description of stabilizers
+\cite[Theorem 3.2 and Proposition 3.3]{wendt}.
+The closed Weyl sector $\alpha,\beta\ge0$ is a simplicial
+fundamental domain for $\mathcal G$ on $X_4^0$. In the interior
+of an alcove $c$, the stabilizer $B_c$ is generated by the
+constant torus and the positive root groups with parameters of
+degree at most $\lfloor\rho(c)\rfloor$ at the root $\rho$.
+At a panel take the values on its relative interior, including
+the negative simple root for a wall through the origin. This
+description also follows directly by preserving the split norms.
+For the first alcove all four positive roots lie between zero
+and one. Its stabilizer is $B$.
+
+Orbits above $c$ are indexed by $J_4(f)\qu\mathcal G/B_c$.
+Orient each alcove by the orientation of the real apartment,
+transported to its translates. There is no ambiguity since the
+action preserves types. On a panel between two alcoves the two
+pushforwards must agree. On an outer wall of the sector the
+sole pushforward must be zero. Every interior panel is in
+$\rho=n$ for a positive root and an integer $n>0$. Its
+stabilizer equals that of the farther alcove, on the side
+$\rho>n$. Going out along a generic ray therefore forces the
+next coefficient vector to be the pushforward of the preceding
+one. Every alcove is reached this way by choosing a general
+point inside it. Consequently the whole chain is forced by its
+first vector $a$ and equals its pushforward under every $B_c$.
+Conversely these pushforwards satisfy every interior equation.
+The initial wall equations are precisely $\pi_{P_j}a=0$.
+Every later wall of the same type has stabilizer containing $P_j$,
+so there is no further boundary condition there.
+
+There remains finite support. Along a strip where the other
+simple root is between zero and one and $j$ tends to infinity,
+the images of the stabilizers on labels eventually agree with
+that of $D_j$. Indeed every class modulo $f^2$ has a polynomial
+representative of degree at most $2d-1$. Thus finite support
+forces $\pi_{D_j}a=0$. Conversely wherever $j>2d-1$ the
+stabilizer action already contains the $D_j$ action. Both
+equations at infinity together give bounded support. Only
+finitely many alcoves meet the indicated box and each carries
+an image of the original finite chain. Finally $Y_f$ has
+dimension two, so no quotient by boundaries occurs.
+\end{proof}
+
+\subsection{Translation of the derivative labels}
+The lower shear of the last $H(f)$ by $b$ sends $e$ to
+$e+fb\,e'$ in the chosen completion, where $e'$ is the
+divided mate. It is integral there. On the first chamber its
+action by left translation takes
+\begin{equation}\label{p:shift}
+        (v_i,c_i)\longmapsto(v_i,c_i-f'(r_i)b(r_i)).
+\end{equation}
+Indeed use the inverse shear in $g^{-1}e$ and pair the derivative
+with the original vector. The unchanged value at the root
+leaves the derivative of $g^{-1}$ contributing just $c_i$.
+All independent translations occur.
+
+\begin{cor}\label{p:free}
+For infinite $k$, the orbit of a nonzero class of $H_2(Y_f)$
+under the one-parameter lower shear at any one root spans an
+infinite-dimensional space. In characteristic zero even the
+translates by the powers of any nonidentity such shear are
+linearly independent.
+\end{cor}
+\begin{proof}
+Use the injection into $F_B$. The label $c_i$ has finite support
+there and is unchanged by $B$. Over an infinite field pick
+infinitely many translates of this finite support that are
+pairwise disjoint. In characteristic zero each orbit for the
+cyclic translation is a copy of $\mathbb Z$. A nonzero
+finite Laurent polynomial cannot be annihilated by another
+nonzero Laurent polynomial.
+\end{proof}
+In particular the image of a subspace of $U_f$ on which
+the indicated translation action is locally finite as a linear
+representation is zero. This statement concerns the span of
+the orbit, also in positive characteristic.
+
+
+\section{The first nonzero ordinary level}
+
+\begin{thm}\label{p:small}
+For a split squarefree level of degree $d$,
+\[
+                H_2(Y_f)=0\quad\Longleftrightarrow\quad d\le 2 .
+\]
+For $d\ge 3$ the group is infinite dimensional if $k$ is infinite.
+\end{thm}
+
+\subsection{The first two levels}
+Write $E=k^4$ and let $\ell_0\subset L_0$ be the standard line
+and Lagrangian plane. Consider a finite vector $a$ satisfying
+the four tests of Theorem~\ref{p:four}. First impose just the
+two $P_j$ tests. Fix the $c_i$ and a constant symplectic orbit
+of the ordered vectors. The two tests say precisely that we
+have a one-cycle of the incidence graph of lines in Lagrangian
+planes, modulo the pointwise stabilizer of the chosen tuple.
+Indeed the two projections forget either the line or the plane,
+and the chamber orbits are double cosets. Give every edge the
+orientation from the line to the plane. There is no multiplicity
+in either endpoint map.
+
+For a tuple spanning a line there are four $B$-orbits in its
+constant orbit, given by the last nonzero coordinate of the
+first vector. Upper triangular root operations clear all
+earlier coordinates and the torus normalizes the last.
+One of the parabolic projections merges positions $1,2$ and
+$3,4$ in pairs. The other merges only $2,3$.
+Thus the incidence graph is a path and has no cycle.
+This settles $d=1$ and the dependent part for $d=2$.
+
+Assume $d=2$ and put $U=\langle v_1,v_2\rangle$ for an
+independent pair. We will use the additional equation for
+$D_\alpha$ only. The following observation specifies exactly
+what it can distinguish. If both vectors lie in $\ell_0^\perp$,
+equivalently have last coordinate zero, this condition persists
+in the entire $D_\alpha$-orbit. On this locus the action
+preserves the scalar labels $c_i$. Indeed each of the polynomial
+root actions for $\alpha,\alpha+\beta,2\alpha+\beta$ changes only
+the first coordinate of the vector at a root. Its derivative
+term from differentiating the parameter pairs to zero with the
+new vector. The induced action on
+$\ell_0^\perp/\ell_0$ is just the common constant upper triangular
+symplectic action from $B$. Thus the ordered projected vectors,
+up to this common action, and their relation to the distinguished
+line $L_0/\ell_0$ can still be read after pushforward.
+
+\head{A perfect plane.}
+If the ordered pairing is nonzero, write $E=U\perp W$.
+The stabilizer is $\Sp(W)$. The line orbits consist of lines
+$\ell$ in $U$, one orbit $w$ in $W$, and mixed lines $m_\ell$
+whose projection to $U$ is $\ell$. The plane orbits are
+the split planes $L_\ell$ meeting $U$ in $\ell$ and one orbit
+$L_*$ of graphs of anti-isometries $U\to W$. This list follows
+by the two projections and transitivity of $\Sp(W)$ on
+nonzero vectors. The graph consists of the paths
+\[
+           w \ \text{---}\ L_\ell\ \text{---}\ m_\ell\
+                 \text{---}\ L_*
+\]
+and one leaf $\ell$ at each $L_\ell$. Indeed on the split
+plane the stabilizer scales its $W$-line transitively on
+nonzero vectors, giving one mixed incidence. On a graph
+plane there is exactly one line projecting to a specified
+$\ell$.
+
+On the first edge of each path the flag line lies in $W$,
+so in standard flag coordinates both given vectors lie in
+$\ell_0^\perp$. They project to a basis of its two-dimensional
+quotient. Their pairing specifies the constant orbit and the
+preimage of the distinguished quotient line specifies $\ell$
+in this ordered basis. No other flag type has the same data.
+The $D_\alpha$ equation therefore kills every such first-edge
+coefficient. The leaf equations and then the paths kill the rest.
+
+\head{A Lagrangian plane.}
+If the two independent vectors pair to zero, write $E=U\oplus U^*$
+with the standard hyperbolic pairing. The stabilizer consists
+of shears by symmetric maps $U^*\to U$. Lines in $U$ give
+themselves, and the remaining line orbits are indexed by their
+projection to $U^*$. A symmetric map can take a specified
+nonzero covector to any vector, also in characteristic two.
+The plane orbits are $U$, the planes $L_\ell$ meeting $U$ in
+a line $\ell$, and one orbit $U'$ of Lagrangian complements.
+The incidence graph consists of the paths
+\[
+             U\ \text{---}\ \ell\ \text{---}\ L_\ell\
+                  \text{---}\ \ell^\circ\ \text{---}\ U',
+\]
+where $\ell^\circ$ is the annihilator line. For the middle
+plane its second generator projects to $\ell^\circ$.
+The shears can prescribe the $U$-component of that generator,
+including when a line over $\ell^\circ$ has been marked.
+Lagrangian complements are graphs of symmetric maps.
+
+On the first edge the two vectors are in $L_0$ and their
+projections modulo $\ell_0$ have rank one. The kernel in the
+ordered coefficient space determines the flag line $\ell$.
+The condition of being in $L_0$ is preserved in this locus
+by $D_\alpha$. Only dependent tuples could now introduce
+further coincidences, and their coefficients have already
+vanished. Thus the first-edge coefficients vanish and the
+remaining paths carry no cycles. This proves the small-level
+assertion.
+
+\subsection{An explicit cycle from degree three onward}
+Choose a symplectic basis and take the eight flags of its
+spherical apartment, with the alternating coefficients of the
+oriented octagon. Explicitly its four lines are the coordinate
+lines, and its four planes are the spans of one line from
+each hyperbolic pair. Let $v_1$ be the sum of the four basis
+vectors and choose $v_2,v_3$ completing $v_1$ to a basis of
+$v_1^\perp$. Further vector entries can be any nonzero vectors.
+Use the same tuple throughout the octagon and set the scalar
+labels to zero.
+
+To read these flags in $F_B$, carry each to the standard flag
+and transform the tuple by the same matrix. All eight flags
+give distinct orbits. The pointwise stabilizer of the first
+three vectors consists of transvections along $v_1$. Two
+different coordinate lines have different projections modulo
+$k v_1$, and the only such transvection fixing any one of
+them is the identity since each pairs nontrivially with $v_1$.
+This also distinguishes the two flags on a given coordinate
+line. The octagon is thus a nonzero vector satisfying the
+two wall equations.
+
+Subtract a second copy with $c_1=1$ and every other label
+unchanged. This difference is still nonzero. In every standard
+flag chart the last coordinate $h$ of $v_1$ is nonzero.
+A highest-root polynomial shear whose value is zero at all
+roots changes $c_1$ by $-b'(r_1)h^2$. The derivative can be
+prescribed freely, with zero derivatives at the other roots,
+by interpolation modulo $f^2$. This root belongs to both
+$D_\alpha$ and $D_\beta$. The two copies therefore agree
+after either pushforward. All four equations hold. This
+proves nonvanishing, and Corollary~\ref{p:free} proves the
+infinite-dimensional statement.
+
+In particular the polynomial factor in Theorem~\ref{p:ordinary}
+can be restricted to levels of degree at least three. The
+octagons are examples in the ordinary building. We have made
+no assertion that they all come from $U_f$ or give a nonzero
+class after gluing.
+
+
+\section{Computations and the remaining map}
+
+\subsection{Splitting the derivative labels}
+Here is a smaller exact calculation of the four kernels.
+For any $k$ use
+\[
+           \QQ[k]=\QQ[0]\oplus\ker(\aug\colon\QQ[k]\to\QQ)
+\]
+in each derivative label. Here $\QQ[0]$ means the line on the
+basis element at zero. Choose the augmentation summands on a
+subset $I$ of the roots. In this summand the two wall matrices
+are those for the ordered vectors alone. The $\alpha$ equation
+at infinity retains a column only when $h_i=0$ for every
+$i\in I$, and the $\beta$ equation retains it only when
+$z_i=h_i=0$ for every $i\in I$. Within the retained columns,
+the rows are indexed by the corresponding orbits of the vectors.
+
+Indeed at a label where $h_i\ne0$ the highest root can translate
+$c_i$ freely while fixing the vector. For $D_\beta$ this also
+works at $h_i=0,\ z_i\ne0$ using the long simple root. In each
+remaining case every allowed derivative term pairs to zero
+and the label is preserved. These alternatives are invariant
+under the respective orbit action. The Chinese remainder theorem
+allows independent values and derivatives at each root.
+Consequently the free vector space on the enlarged orbits
+retains precisely the scalar slots on which there are no
+translations. In the splitting above, forgetting a slot kills
+its augmentation summand and maps the basis element at zero
+to one. The tests thus separate by $I$, including in their
+targets.
+
+\subsection{Exact checks}
+Over $\F_p$, let $n_s$ be the nullity of the resulting four
+matrices stacked for one subset of size $s$. All subsets of that
+size give the same answer by permutation of the roots. The
+dimension is
+\begin{equation}\label{p:dimension}
+                 \sum_{s=0}^d \binom ds(p-1)^s n_s .
+\end{equation}
+The following checks use split levels. The columns count
+$B$-orbits of vector tuples before adjoining scalar labels.
+The wall column records the nullity using only the two
+parabolic equations.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$p$&$d$&Columns&Wall&$n_0$&$n_1$&$n_2$&$n_3$&Dimension\\
+\midrule
+$2,3,5$&1&4&0&0&0&--&--&0\\
+2&2&28&4&0&0&0&--&0\\
+3&2&56&9&0&0&0&--&0\\
+5&2&136&25&0&0&0&--&0\\
+3&3&2160&792&543&616&658&684&17607\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the last line uses
+$543+6\cdot616+12\cdot658+8\cdot684=17607$.
+The prime-field implementation enumerates all nonzero column
+tuples. It takes constant root and torus orbits first, then
+enlarges them with the indicated negative root or the independent
+positive roots at individual places. It also checks each wall
+rank by the connected components of the incidence graph.
+
+The replay contains 26 rank certificates from \cite{re2}.
+For the five largest checks it first eliminates 1260 unit pivots
+using only wall rows and exact column operations. The independent
+checker reconstructs that reduction, then verifies each residual
+certificate with both producers disabled. It also rejects the
+same certificate against a changed matrix sign. The finite
+calculations illustrate the ordinary orbit space. The proof of
+Theorem~\ref{p:small} applies without a bound on the field size.
+
+\subsection{What the reduction requires}
+Let $\mathcal P\subset\mathcal R$ be the span of the ordinary
+products from intermediate polynomial rings in
+Theorem~\ref{p:ordinary}. The problem in degree four and weight
+two over the curve, modulo constants, is precisely whether the
+surjection
+\[
+                  \mathcal R/\mathcal P\longrightarrow M_C
+\]
+is zero. We may restrict the two-cycle factor to the image of
+$U_f$ if we restrict the domain and take the corresponding
+intersection with $\mathcal P$. Ordinary zero products before
+gluing, changes by a simultaneous discriminant frame, and the
+first two level degrees require no further work. A sufficient
+condition is generation of the remaining relations by the
+polynomial products. The argument does not require that stronger
+condition. It leaves open how to evaluate a general relation
+concentrated in levels with at least three roots.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{flags}
+\emph{Symplectic flags and the weight-two obstruction for function
+fields of curves}, companion research manuscript, 30 December
+2026, included with the source.
+\bibitem{em}
+E. Elmanto and M. Morrow, \emph{Motivic cohomology of equicharacteristic
+schemes}, \href{https://arxiv.org/abs/2309.08463}{arXiv:2309.08463}.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\bibitem{spstab}
+M. Schlichting, \emph{On the homology stability range for symplectic
+groups}, \href{https://arxiv.org/abs/2205.08021}{arXiv:2205.08021}.
+\bibitem{weibel}
+C. Weibel, \emph{The $K$-book. An introduction to algebraic $K$-theory},
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{Graduate
+Studies in Mathematics 145, AMS, 2013}.
+\bibitem{wendt}
+M. Wendt, \emph{On homology of linear groups over $k[t]$},
+\href{https://arxiv.org/abs/1011.5110}{arXiv:1011.5110}.
+\bibitem{notes}
+HMarcusWH, \emph{Beilinson--Soulé Encabulator},
+\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap}{research
+notes at revision 82de364c}, especially \texttt{FRAMES},
+\texttt{JOINS}, \texttt{PERIODS}, \texttt{PARITY}, \texttt{SYMPLECTIC},
+\texttt{ONE-POINT}, \texttt{FIRST-ORBIT} and \texttt{SQUARE}.
+\end{thebibliography}
+\end{document}

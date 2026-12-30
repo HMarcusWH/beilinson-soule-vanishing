@@ -1,0 +1,13 @@
+N 5 sizes [11, 70, 60] ranks [11, 59] homology [0, 0, 1] corrupt 8
+N 6 sizes [19, 680, 1740, 1080] ranks [19, 661, 1079] homology [0, 0, 0, 1] corrupt 12
+basis tests 20480 excluded diagonal 5120 trace ranks 8 8
+Full False
+mutation rejected changed request, scope, checker or selected plan
+Dimension True
+mutation rejected changed request, scope, checker or selected plan
+Drop0 True
+mutation rejected changed request, scope, checker or selected plan
+Drop1 True
+mutation rejected changed request, scope, checker or selected plan
+Drop2 True
+mutation rejected changed request, scope, checker or selected plan

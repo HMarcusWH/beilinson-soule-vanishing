@@ -1,0 +1,77 @@
+✔ [1683/1692] Built Research.PoleCovers (16s)
+✔ [1684/1692] Built Research.OrderWitness (18s)
+✔ [1685/1692] Built Research.FrameRoute (15s)
+✔ [1686/1692] Built Research.CubicPaths (13s)
+✔ [1687/1692] Built Research.PoleUnits (16s)
+✔ [1688/1692] Built Research.CubicBound (16s)
+✔ [1689/1692] Built Research.CoverOrders (19s)
+✔ [1690/1692] Built Research.OpenFrame (16s)
+ℹ [1691/1692] Built CubicAudit (18s)
+info: CubicAudit.lean:12:0: 'BeilinsonSoule.OrderWitness.one' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:13:0: 'BeilinsonSoule.OrderWitness.inv' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:14:0: 'BeilinsonSoule.OrderWitness.neg' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:15:0: 'BeilinsonSoule.OrderWitness.above_unit' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:16:0: 'BeilinsonSoule.OrderWitness.obstruction' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:17:0: 'BeilinsonSoule.OrderWitness.leading' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:18:0: 'BeilinsonSoule.OrderWitness.nonzero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:19:0: 'BeilinsonSoule.FrameRoute.denominator' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:20:0: 'BeilinsonSoule.FrameRoute.cost_next' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:21:0: 'BeilinsonSoule.FrameRoute.mon_next' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:22:0: 'BeilinsonSoule.FrameRoute.pairing' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:23:0: 'BeilinsonSoule.FrameRoute.transport' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:24:0: 'BeilinsonSoule.FrameRoute.pair_end' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:25:0: 'BeilinsonSoule.FrameRoute.one_end' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:26:0: 'BeilinsonSoule.CubicPaths.ab4_valid' does not depend on any axioms
+info: CubicAudit.lean:27:0: 'BeilinsonSoule.CubicPaths.ab4_charge' does not depend on any axioms
+info: CubicAudit.lean:28:0: 'BeilinsonSoule.CubicPaths.ab4_zero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:29:0: 'BeilinsonSoule.CubicPaths.ac4_valid' does not depend on any axioms
+info: CubicAudit.lean:30:0: 'BeilinsonSoule.CubicPaths.ac4_charge' does not depend on any axioms
+info: CubicAudit.lean:31:0: 'BeilinsonSoule.CubicPaths.ac4_zero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:32:0: 'BeilinsonSoule.CubicPaths.bc4_valid' does not depend on any axioms
+info: CubicAudit.lean:33:0: 'BeilinsonSoule.CubicPaths.bc4_charge' does not depend on any axioms
+info: CubicAudit.lean:34:0: 'BeilinsonSoule.CubicPaths.bc4_zero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:35:0: 'BeilinsonSoule.CubicPaths.ab23_valid' does not depend on any axioms
+info: CubicAudit.lean:36:0: 'BeilinsonSoule.CubicPaths.ab23_charge' does not depend on any axioms
+info: CubicAudit.lean:37:0: 'BeilinsonSoule.CubicPaths.ab23_zero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:38:0: 'BeilinsonSoule.CubicPaths.ac23_valid' does not depend on any axioms
+info: CubicAudit.lean:39:0: 'BeilinsonSoule.CubicPaths.ac23_charge' does not depend on any axioms
+info: CubicAudit.lean:40:0: 'BeilinsonSoule.CubicPaths.ac23_zero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:41:0: 'BeilinsonSoule.CubicPaths.bc23_valid' does not depend on any axioms
+info: CubicAudit.lean:42:0: 'BeilinsonSoule.CubicPaths.bc23_charge' does not depend on any axioms
+info: CubicAudit.lean:43:0: 'BeilinsonSoule.CubicPaths.bc23_zero' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:44:0: 'BeilinsonSoule.PoleUnits.vpow' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:45:0: 'BeilinsonSoule.PoleUnits.vdiv' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:46:0: 'BeilinsonSoule.PoleUnits.ab4_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:47:0: 'BeilinsonSoule.PoleUnits.ab4_cost' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:48:0: 'BeilinsonSoule.PoleUnits.ac4_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:49:0: 'BeilinsonSoule.PoleUnits.ac4_cost' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:50:0: 'BeilinsonSoule.PoleUnits.bc4_product' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:51:0: 'BeilinsonSoule.PoleUnits.bc4_cost' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:52:0: 'BeilinsonSoule.PoleUnits.ab23_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:53:0: 'BeilinsonSoule.PoleUnits.ab23_cost' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:54:0: 'BeilinsonSoule.PoleUnits.ac23_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:55:0: 'BeilinsonSoule.PoleUnits.ac23_cost' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:56:0: 'BeilinsonSoule.PoleUnits.bc23_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:57:0: 'BeilinsonSoule.PoleUnits.bc23_cost' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:58:0: 'BeilinsonSoule.CubicBound.cancel4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:59:0: 'BeilinsonSoule.CubicBound.cancel23' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:60:0: 'BeilinsonSoule.CubicBound.through_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:61:0: 'BeilinsonSoule.CubicBound.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:62:0: 'BeilinsonSoule.PoleCovers.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:63:0: 'BeilinsonSoule.PoleCovers.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:64:0: 'BeilinsonSoule.PoleCovers.root4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:65:0: 'BeilinsonSoule.PoleCovers.recover4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:66:0: 'BeilinsonSoule.PoleCovers.intermediate4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:67:0: 'BeilinsonSoule.PoleCovers.intermediate23' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:68:0: 'BeilinsonSoule.CoverOrders.sum_min' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:69:0: 'BeilinsonSoule.CoverOrders.sub_min' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:70:0: 'BeilinsonSoule.CoverOrders.order4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:71:0: 'BeilinsonSoule.CoverOrders.order23' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:72:0: 'BeilinsonSoule.CoverOrders.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:73:0: 'BeilinsonSoule.CoverOrders.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:74:0: 'BeilinsonSoule.OpenFrame.flag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:75:0: 'BeilinsonSoule.OpenFrame.moves' depends on axioms: [propext, Quot.sound]
+info: CubicAudit.lean:76:0: 'BeilinsonSoule.OpenFrame.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:77:0: 'BeilinsonSoule.OpenFrame.four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubicAudit.lean:78:0: 'BeilinsonSoule.OpenFrame.mixed_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1692 jobs).

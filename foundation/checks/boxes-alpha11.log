@@ -1,0 +1,11 @@
+symbolic rows 4
+elliptic configurations 220
+p,d,equations,coordinates,constraints,potentials,gap (11, 2, 148, 128, 75, 44, 9)
+p,d,equations,coordinates,constraints,potentials,gap (11, 4, 147, 128, 71, 45, 12)
+p,d,equations,coordinates,constraints,potentials,gap (11, 10, 148, 128, 76, 44, 8)
+p,d,equations,coordinates,constraints,potentials,gap (13, 2, 324, 200, 145, 55, 0)
+p,d,equations,coordinates,constraints,potentials,gap (13, 4, 323, 200, 144, 56, 0)
+p,d,equations,coordinates,constraints,potentials,gap (13, 12, 325, 200, 144, 56, 0)
+p,d,equations,coordinates,constraints,potentials,gap (17, 2, 1013, 392, 314, 78, 0)
+p,d,equations,coordinates,constraints,potentials,gap (17, 4, 1015, 392, 314, 78, 0)
+p,d,equations,coordinates,constraints,potentials,gap (17, 16, 1013, 392, 314, 78, 0)

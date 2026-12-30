@@ -1,0 +1,68 @@
+{'compatible': True, 'binary_sha256': 'c9b8ca56a51464edf2d8cde55b2ff0e1a1640d1d98a89797ca710c66c36771c5', 'adapter_sha256': 'ce5f9e339c9594a8d29be1684189bb185fd8d25c45753c80e9e076f40be885ca', 'catalogue_sha256': 'f8a023b5dfec135ef270d0716cb73bf52861386953782b40f6e73afab2027aa1', 'schema_sha256': 'fcbd87f0afff308880f6cafc6d74dc40222860aa25ff50315d6023ed4702370e'}
+PASS action_inspect 339 direct False
+PASS bands_dilate 688 direct False
+PASS bands_evaluate 211 direct False
+PASS bands_profile 685 direct False
+PASS bands_pullback 686 direct False
+PASS bands_update 850 direct False
+PASS block_window 23173 shared_source True
+PASS boardman_pages 4004 direct True
+PASS causal_pages 7132 direct True
+PASS charge_branch 226 direct False
+PASS compressed_tower 12568 direct True
+PASS dilation_crossing 273 direct False
+PASS discover_conditions 2023 direct True
+PASS division_inclusion 296 direct False
+PASS division_intersection 333 direct False
+PASS division_normalize 350 direct False
+PASS division_split 310 direct False
+PASS family_pages 4881 direct True
+PASS filtered_defect 236 direct False
+PASS filtered_page_ranks 1349 direct True
+PASS flag_joint 832 direct False
+PASS indexed_family_pages 4574 direct True
+PASS integral_pages 12708 direct True
+PASS interval_intersections 1588 direct False
+PASS jets_erasure 2578 direct False
+PASS jets_lift 495 direct False
+PASS map_transfer 718 direct False
+PASS match_image 199 direct False
+PASS moment_observations 382 direct False
+PASS move_leg 683 direct False
+PASS order_one_bars 405 direct False
+PASS pivot_plan 3555 direct True
+PASS realize_legs 203 direct False
+PASS recovery_design 4022 direct False
+PASS rees_compare 349 direct False
+PASS rees_lattice 436 direct False
+PASS rees_recognize 299 direct False
+PASS relation_compose 205 direct False
+PASS relation_converse 224 direct False
+PASS relation_image 249 direct False
+PASS relation_inverse_image 253 direct False
+PASS schur_pages 5745 direct True
+PASS select_candidates 5236 shared_witnesses False
+PASS sparse_family_pages 3933 direct True
+PASS symbolic_conditions 1170 direct True
+PASS trace_form 229 direct False
+PASS trace_scaled_decoder 202 direct False
+PASS trace_transport 260 direct False
+PASS translated_couple 8143 direct True
+PASS transport_page 5505 direct True
+DIRECT 50 100 15 0
+REVIEW block_window 4 3 True [{'witness': 0, 'side': 'original', 'obligation': 'theorem_8_2'}, {'witness': 0, 'side': 'reduced', 'obligation': 'theorem_8_2'}, {'witness': 1, 'side': 'original', 'obligation': 'theorem_8_2'}, {'witness': 1, 'side': 'reduced', 'obligation': 'theorem_8_2'}]
+REVIEW boardman_pages 1 0 True [{'witness': 0, 'side': 'subject', 'obligation': 'theorem_8_2'}]
+REVIEW causal_pages 1 1 True []
+REVIEW compressed_tower 2 3 True [{'witness': 0, 'side': 'original', 'obligation': 'theorem_8_2'}, {'witness': 0, 'side': 'reduced', 'obligation': 'theorem_8_2'}]
+REVIEW discover_conditions 1 1 True []
+REVIEW family_pages 1 1 True []
+REVIEW filtered_page_ranks 1 0 True []
+REVIEW indexed_family_pages 0 1 True []
+REVIEW integral_pages 2 2 True []
+REVIEW pivot_plan 0 1 True []
+REVIEW schur_pages 2 1 True []
+REVIEW sparse_family_pages 0 1 True []
+REVIEW symbolic_conditions 0 1 True []
+REVIEW translated_couple 1 1 True []
+REVIEW transport_page 2 3 True []
+TOTAL 50 100 15 0

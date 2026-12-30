@@ -1,0 +1,86 @@
+
+\section{All first switches at a noncyclic pencil}\label{sec:star}
+
+Fix a noncyclic degree-three map $P:E\to\PP^1$ and translate to $m_P=0$. Choose $n\ge4$ distinct reduced fibres, called the root fibres. A marked subset chooses one point $r_i$ on each of its fibres. The remaining pair $X_i$ has sum $-r_i$. For a marked three-subset $A$ put $m_A=-\sum_{i\in A}r_i$. Its switched pencil $P_A$ contains the three \emph{core} rows
+\[
+                        X_i+[m_A+r_i]\qquad(i\in A).
+\]
+For each extension to a marked four-subset $Q=A\cup\{\ell\}$, add to this pencil the \emph{auxiliary} row
+\begin{equation}\label{eq:aux}
+     Y_Q+[r_\ell],\qquad Y_Q=C_{P_A}(r_\ell),
+       \qquad s(Y_Q)=-\sum_{i\in Q}r_i.
+\end{equation}
+By Lemma~\ref{lem:four} the pair $Y_Q$ depends only on $Q$. In particular the four uses of this pair must not be separated as independent data. We use both the index and its mark when taking intersections of marked sets.
+
+Take \emph{all} triples in the root list and all triples in each of these $27\binom n3$ secondary lists. Write $D(P,n)$ for this support, suppressing the parameters. Each secondary list has $3+3(n-3)=3n-6$ rows. The new triples include those with two or three auxiliary rows, which are absent from the proposed generators.
+
+\begin{thm}\label{thm:star}
+For every such fixed $P$ and $n$, on a nonempty Zariski open of the parameters of the $n$ root fibres, all the constructions above are defined. The support has
+\[
+           N=\binom n3\left(1+27\binom{3n-6}3\right)
+\]
+distinct nonzero coordinates. The $81\binom n4$ quartics attached to all marked four-subsets form a basis for $\K(D(P,n))$.
+\end{thm}
+
+An open in the parameters of the root fibres in this theorem is different from a condition only on the centres of pencils. This distinction matters for the moving problem in Section~\ref{sec:special}.
+
+\subsection{Separation of the added pairs}
+We work first over an algebraic closure $L$ of the field of the generic parameters. All vector spans of points below are taken in $V=E(L)\otimes_{\Z}\QQ$. This device only rules out coincidences. It will be applied to a finite set of tests, so no independence hypothesis of infinite order is required at specializations.
+
+\begin{lemma}\label{lem:ind}
+At the generic tuple the three points in root fibre $i$ span a plane $V_i$ with sole relation their sum, and these planes are independent. If $D_Q=y_Q-z_Q$ is the difference of the two points of $Y_Q$, in either order, then
+\[
+       \bigoplus_i V_i \ \oplus\ \bigoplus_Q\QQ D_Q
+                    \ \longrightarrow\ V
+\]
+is injective and each $D_Q$ is nonzero.
+\end{lemma}
+
+\begin{proof}
+The ordered-fibre curve $H$ is the normalization of the Galois closure of $P$. It is connected with group $S_3$, since a transitive noncyclic subgroup of $S_3$ is $S_3$. Its three maps $e_j:H\to E$ select the slots. Work on the product of $n$ such curves, with independent permutations of slots. Each triple spans the standard representation. Indeed its sum is zero and a varying slot is not torsion, so the map from the irreducible standard representation is nonzero. Taking differences under permutations in one factor isolates that factor. This proves independence for the old planes.
+
+We add fibres in order. Fix an algebraic closure of the previous parameter field. For each marked triple $A$ of previous fibres, the pencil $P_A$ is simply ramified and the branch set $B_A$ on $E$ of its residual double cover avoids all points of all ramified fibres of $P$. We justify both generic assertions.
+
+Keep two of the residual pairs $U,V'$ of sums $p,q$ fixed. The third mark varies, so $m_A$ varies freely. The pencil at a value $m$ is determined by $U+[m-p],V'+[m-q]$. Except at finitely many $m$ they are disjoint. A triple fibre would be $3[w]$ with $3w=m$. Translate by $-w$ in a Weierstrass plane cubic. The lines of the translated pairs would be parallel since the third line is the line at infinity. Their slope functions in $w$ are different. At a solution of $2w=p$ outside both supports the first chord is vertical and the second is not. Such a solution exists since $U$ is reduced and the other pair has just two points. This proves simple ramification for general $m$ as in \cite[Split grades, \S4]{repo}. For each point $x$ of the fixed finite ramified fibres of $P$, specialize $m=p+x$. The row $U+[x]$ is reduced and disjoint from $V'+[p+x-q]$ for general $U,V'$. Indeed the first pair and $x$ are distinct, the second pair varies independently, and $q$ is nonconstant. Thus the fibre through $x$ is reduced for general $m$. Applying these finite exclusions for every marked triple suffices.
+
+The double cover ordering the two members of $C_{P_A}(x)$ branches precisely at the six simple points $b$ in fibres $2[a]+[b]$ of $P_A$. Locally at $b$ the two residual points coalesce with a simple square-root parameter. At $a$ they are distinct. By Riemann--Hurwitz the ramification divisor of $P_A$ has class twice the fibre class, since $\omega_E$ is trivial. Hence
+\begin{equation}\label{eq:branch}
+          s(B_A)=6m_A-2\sum a=2m_A .
+\end{equation}
+In particular the $B_A$ are distinct, since the $m_A$ are distinct in $V$ and nonzero by the independence of the root planes.
+
+Pull these covers back to the ordered-fibre curve $H$ of the newest parameter along each $e_j$. Their branch sets are the nonempty sets $e_j^{-1}B_A$, because $e_j$ is unramified there. For the same slot they are distinct by \eqref{eq:branch}. For different slots an equality would make the common set invariant under both slot stabilizers, hence under all of $S_3$. Then $B_A$ would be a union of two complete reduced fibres of $P$, with sum zero, again contradicting \eqref{eq:branch}.
+
+Each quadratic extension of the function field of $H$ thus gives a distinct nontrivial character of the Galois group of their compositum. The corresponding $D_Q$ transforms by that character. It is not torsion, since as a map on the covering curve it vanishes at a branch point and is nonzero at the generic point. A torsion-valued map killed by a fixed integer would be constant. The previous points and the new root slots are fixed. Projection by the rational character idempotents isolates every $D_Q$. Pairwise distinctness of the characters suffices, without any assertion of linear independence of their square classes. This completes the induction.
+\end{proof}
+
+\subsection{Reading the signed coordinates}
+Center a row of sum $m$ in $V$ by subtracting $m/3$ from each entry. Translation disappears and inversion changes the simultaneous sign. The span of the centered entries of a triple is preserved by a switch. In fact the increment is a linear combination of the entries and the operation is reversible. If that span has dimension six, the six free entries used for the formal orbit in Section~\ref{sec:cube} specialize injectively over $\QQ$. Thus no new sign or identification within the orbit is possible.
+
+\begin{lemma}\label{lem:orbits}
+At the generic parameters all pair positions in the lists are distinct and nonzero. So are all triple positions before switching. In the switch quotient the blocks of these triples are as follows.
+\begin{enumerate}
+\item For each root three-subset there is one block of $28$ positions consisting of its root triple and the $27$ marked neighbours.
+\item A triple with one auxiliary row lies in a block of two. Its other position uses the same $Y_Q$ and the same two residual core pairs at the other possible secondary pencil.
+\item Every triple containing at least two auxiliary rows has a singleton block.
+\end{enumerate}
+There are no negative stabilizers, and the paired positions in (2) are related by a single switch in the inherited order.
+\end{lemma}
+\begin{proof}
+For each mark let $d_i$ be the difference of the two points of $X_i$. Then $r_i,d_i$ form a basis of $V_i$. The centered entries of a secondary triple span the residual differences $d_i$ or $D_Q$ and, one per row, the vectors
+\begin{equation}\label{eq:third}
+ r_i+\tfrac23m_A\quad\text{for a core row},\qquad
+ r_\ell-\tfrac13m_A\quad\text{for an auxiliary row}.
+\end{equation}
+The residual differences are independent of these vectors. The three vectors in \eqref{eq:third} are independent as well. If all are core, the change of matrix is the identity minus two thirds of the all-ones matrix. If one or two are core, first project to the extra root planes. One or two distinct extra marks, even on a single fibre, are independent. The remaining proper subset of the core vectors is independent. If all three are auxiliary, the only possible relation after projection to the extra planes occurs for all three slots of one fibre with equal coefficients. Their sum in \eqref{eq:third} is $-m_A\ne0$. All triples therefore have rank six. The rows in each list are distinct, since the core rows are distinct and the auxiliary rows carry different nonzero $D_Q$ components. This also establishes the required distinctness of the auxiliary fibres.
+
+Projection of the span to the $D_Q$ lines recovers the names of all auxiliary pairs. With none, the root three-subset is recovered from the supporting root planes. Its $27$ marked neighbours are distinct in the formal orbit. With one name $Q$, the two core indices are recovered from the $d_i$ directions relative to the four marks in $Q$. There are just two choices of omitted index among the other two. They are the two completions of the retained pairs in the same pentad. With two or more names, the intersection of any two marked sets is exactly $A$, including when two extra marks lie on the same fibre. The core row, if present, is then detected by its $d_i$. This proves the block assertions. The two positions in (2) are distinct since the nontrivial switch has rank-six input. The formal sign calculation precludes any negative stabilization.
+
+For pair positions, the centered entries still recover the $D_Q$ names. With two names they determine $A$ and both rows. A sign reversal preserving such a pair would fix each named row. Its two entries with nonzero $D_Q$ component must then form the same residual pair. Inversion followed by translation would require the shift to equal both residual sums, which are distinct. With one name the core index is again detected by its $d_i$ component. The entries carrying the difference components identify both residual pairs. A positive translation preserving them is zero in $V$ by taking sums, and a negative translation would again require equality of the two residual sums. The two possible secondary sums are distinct.
+
+A root pair spans just two root planes. A pair of core rows $i,j$ at $A=\{i,j,k\}$ has projections of dimension two in $V_i,V_j$ and dimension one in $V_k$, the last in the direction $r_k$. This identifies $i,j$ up to order and the third mark. The row containing $d_i$ is intrinsic, since its projection to $V_i$ spans dimension two while the other row projects to a line. Its projection to $V_j$ is the multiset
+\[
+                         (r_j/3,r_j/3,-2r_j/3).
+\]
+It identifies $r_j$ and the sign, because no two of the three root points are negatives. Interchanging $i,j$ recovers $r_i$. For a root pair, the two distinct planes determine the rows and their point sets are not invariant under negation. This proves the remaining claims.
+\end{proof}

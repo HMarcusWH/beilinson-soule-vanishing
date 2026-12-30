@@ -1,0 +1,938 @@
+theorem BeilinsonSoule.Grids.diff_expansion.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.2071674389._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → (forall (t : F),
+  Eq
+    (HSub.hSub
+      (HMul.hMul (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul t x)) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul t y)))
+        (HSub.hSub (OfNat.ofNat 1) (HMul.hMul t z)))
+      (HMul.hMul (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul t a)) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul t b)))
+        (HSub.hSub (OfNat.ofNat 1) (HMul.hMul t c))))
+    (HMul.hMul t
+      (HSub.hSub (BeilinsonSoule.Grids.fstD a b c x y z) (HMul.hMul t (BeilinsonSoule.Grids.sndD a b c x y z))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.comp_iff.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.1648790164._hygCtx._hyg.3 : Field F] {a b c x y z q : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne q (OfNat.ofNat 0) → Iff
+    (BeilinsonSoule.Grids.comp q a b c x y z)
+    (Eq (BeilinsonSoule.Grids.fstD a b c x y z) (HMul.hMul q (BeilinsonSoule.Grids.sndD a b c x y z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.cubic_comparison.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.4211227074._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → (forall (t : F),
+  Eq
+    (HSub.hSub (HMul.hMul (HMul.hMul (HSub.hSub t x) (HSub.hSub t y)) (HSub.hSub t z))
+      (HMul.hMul (HMul.hMul (HSub.hSub t a) (HSub.hSub t b)) (HSub.hSub t c)))
+    (HMul.hMul t
+      (HSub.hSub (HMul.hMul t (BeilinsonSoule.Grids.fstD a b c x y z)) (BeilinsonSoule.Grids.sndD a b c x y z)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.regular.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.3747482980._hygCtx._hyg.3 : Field F] {a b c x y z q : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne a x → Ne a y → Ne a z → Ne q
+      (OfNat.ofNat 0) →
+  BeilinsonSoule.Grids.comp q a b c x y z → And (Ne (BeilinsonSoule.Grids.fstD a b c x y z) (OfNat.ofNat 0))
+    (Ne (BeilinsonSoule.Grids.sndD a b c x y z) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Grids.unique_scale.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.3460978017._hygCtx._hyg.3 : Field F] {a b c x y z q : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne q (OfNat.ofNat 0) → Ne
+      (BeilinsonSoule.Grids.sndD a b c x y z) (OfNat.ofNat 0) →
+  Iff (BeilinsonSoule.Grids.comp q a b c x y z)
+    (Eq q (HDiv.hDiv (BeilinsonSoule.Grids.fstD a b c x y z) (BeilinsonSoule.Grids.sndD a b c x y z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.exists_unique_scale.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.3560236465._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne (BeilinsonSoule.Grids.fstD a b c x y z)
+      (OfNat.ofNat 0) →
+  Ne (BeilinsonSoule.Grids.sndD a b c x y z) (OfNat.ofNat 0) → ExistsUnique
+    (fun (t : F) => And (Ne t (OfNat.ofNat 0)) (BeilinsonSoule.Grids.comp t a b c x y z)) :=
+  _
+
+theorem BeilinsonSoule.Grids.unit_transfer.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.649950766._hygCtx._hyg.3 : Field F] {a b c x y z q : F},
+  BeilinsonSoule.Grids.comp q a b c x y z → Ne a x → Ne a y → Ne a z → Ne q (OfNat.ofNat 0) → Ne
+    (HSub.hSub (OfNat.ofNat 1) (HMul.hMul q a)) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Grids.reciprocal_fst.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.2087139240._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne (HMul.hMul (HMul.hMul a b) c)
+      (OfNat.ofNat 0) →
+  Eq
+    (HMul.hMul (HMul.hMul (HMul.hMul a b) c)
+      (BeilinsonSoule.Grids.fstD (Inv.inv a) (Inv.inv b) (Inv.inv c) (Inv.inv x) (Inv.inv y) (Inv.inv z)))
+    (BeilinsonSoule.Grids.sndD a b c x y z) :=
+  _
+
+theorem BeilinsonSoule.Grids.reciprocal_snd.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.4245715381._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne (HMul.hMul (HMul.hMul a b) c)
+      (OfNat.ofNat 0) →
+  Eq
+    (HMul.hMul (HMul.hMul (HMul.hMul a b) c)
+      (BeilinsonSoule.Grids.sndD (Inv.inv a) (Inv.inv b) (Inv.inv c) (Inv.inv x) (Inv.inv y) (Inv.inv z)))
+    (BeilinsonSoule.Grids.fstD a b c x y z) :=
+  _
+
+theorem BeilinsonSoule.Grids.reciprocal_scale.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridScale.993437481._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → Ne (HMul.hMul (HMul.hMul a b) c)
+      (OfNat.ofNat 0) →
+  Eq
+    (HDiv.hDiv (BeilinsonSoule.Grids.fstD (Inv.inv a) (Inv.inv b) (Inv.inv c) (Inv.inv x) (Inv.inv y) (Inv.inv z))
+      (BeilinsonSoule.Grids.sndD (Inv.inv a) (Inv.inv b) (Inv.inv c) (Inv.inv x) (Inv.inv y) (Inv.inv z)))
+    (Inv.inv (HDiv.hDiv (BeilinsonSoule.Grids.fstD a b c x y z) (BeilinsonSoule.Grids.sndD a b c x y z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.match_recovers.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridMatch.1936161622._hygCtx._hyg.3 : AddCommGroup G] {a b c d e f g h i : G},
+  BeilinsonSoule.Grids.Match a b c d e f g h i → And (Eq e (HSub.hSub b (HSub.hSub a d)))
+    (And (Eq f (HSub.hSub c (HSub.hSub a d)))
+      (And (Eq h (HSub.hSub b (HSub.hSub a g)))
+        (And (Eq i (HSub.hSub c (HSub.hSub a g)))
+          (Eq (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 0) (HSub.hSub a d)) (HSub.hSub a g))
+            (HAdd.hAdd (HAdd.hAdd a b) c))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.match_make.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridMatch.2068796390._hygCtx._hyg.3 : AddCommGroup G] {x y z u v w : G},
+  Eq (HAdd.hAdd (HAdd.hAdd u v) w) (HAdd.hAdd (HAdd.hAdd x y) z) → BeilinsonSoule.Grids.Match (HSub.hSub x u)
+    (HSub.hSub y u) (HSub.hSub z u) (HSub.hSub x v) (HSub.hSub y v) (HSub.hSub z v) (HSub.hSub x w) (HSub.hSub y w)
+    (HSub.hSub z w) :=
+  _
+
+theorem BeilinsonSoule.Grids.match_unique.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridMatch.1347911550._hygCtx._hyg.3 : AddCommGroup G]
+    {a b c d g x y z u v w : G},
+  Eq a (HSub.hSub x u) → Eq b (HSub.hSub y u) → Eq c (HSub.hSub z u) → Eq d (HSub.hSub x v) → Eq g
+      (HSub.hSub x w) →
+  And (Eq x (HAdd.hAdd a u))
+    (And (Eq y (HAdd.hAdd b u))
+      (And (Eq z (HAdd.hAdd c u)) (And (Eq v (HAdd.hAdd (HSub.hSub a d) u)) (Eq w (HAdd.hAdd (HSub.hSub a g) u))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.two_rows.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridMatch.3949580935._hygCtx._hyg.3 : AddCommGroup G] {a b e f g i : G},
+  Eq (HAdd.hAdd (HAdd.hAdd a e) i) (OfNat.ofNat 0) → Eq (HAdd.hAdd (HAdd.hAdd b f) g) (OfNat.ofNat 0) →
+  BeilinsonSoule.Grids.Match a b (Neg.neg (HAdd.hAdd e g)) (Neg.neg (HAdd.hAdd b i)) e f g (Neg.neg (HAdd.hAdd a f))
+    i :=
+  _
+
+theorem BeilinsonSoule.Grids.third_row_forced.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridMatch.2245976495._hygCtx._hyg.3 : AddCommGroup G] {a b c d e f g h i : G},
+  BeilinsonSoule.Grids.Match a b c d e f g h i → And (Eq c (Neg.neg (HAdd.hAdd e g)))
+    (And (Eq d (Neg.neg (HAdd.hAdd b i))) (Eq h (Neg.neg (HAdd.hAdd a f)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.bal_add.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.3477501839._hygCtx._hyg.3 : AddCommGroup G]
+    {A B : BeilinsonSoule.Grids.Table G},
+  BeilinsonSoule.Grids.Bal A → BeilinsonSoule.Grids.Bal B → BeilinsonSoule.Grids.Bal (HAdd.hAdd A B) :=
+  _
+
+theorem BeilinsonSoule.Grids.bal_sum.{u_1 u_2} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.1255394533._hygCtx._hyg.3 : AddCommGroup G] {J : Type u_2}
+    (s : Finset J) (A : J → BeilinsonSoule.Grids.Table G),
+  (forall (i : J), Membership.mem s i → BeilinsonSoule.Grids.Bal (A i)) → BeilinsonSoule.Grids.Bal
+    (Finset.sum s (fun (a : J) => A a)) :=
+  _
+
+theorem BeilinsonSoule.Grids.atom_row.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.3860467126._hygCtx._hyg.3 : AddCommGroup G]
+    (i j a : BeilinsonSoule.Grids.I) (x : G),
+  Eq (Finset.sum Finset.univ (fun (b : BeilinsonSoule.Grids.I) => BeilinsonSoule.Grids.atom i j x a b))
+    (ite (Eq i a) x (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Grids.atom_col.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.4132164750._hygCtx._hyg.3 : AddCommGroup G]
+    (i j b : BeilinsonSoule.Grids.I) (x : G),
+  Eq (Finset.sum Finset.univ (fun (a : BeilinsonSoule.Grids.I) => BeilinsonSoule.Grids.atom i j x a b))
+    (ite (Eq j b) x (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Grids.bal_box.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.3436915077._hygCtx._hyg.3 : AddCommGroup G]
+    (i u j v : BeilinsonSoule.Grids.I) (x : G),
+  BeilinsonSoule.Grids.Bal (BeilinsonSoule.Grids.box i u j v x) :=
+  _
+
+theorem BeilinsonSoule.Grids.box_corner.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.4285341050._hygCtx._hyg.3 : AddCommGroup G]
+    {i u j v : BeilinsonSoule.Grids.I},
+  Ne u i → Ne v j → (forall (x : G),
+  Eq (BeilinsonSoule.Grids.box i u j v x i j) x) :=
+  _
+
+theorem BeilinsonSoule.Grids.box_support.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.2816855204._hygCtx._hyg.3 : AddCommGroup G]
+    (i u j v a b : BeilinsonSoule.Grids.I) (x : G),
+  Ne (BeilinsonSoule.Grids.box i u j v x a b) (OfNat.ofNat 0) → And (Or (Eq i a) (Eq u a)) (Or (Eq j b) (Eq v b)) :=
+  _
+
+theorem BeilinsonSoule.Grids.spare (i : BeilinsonSoule.Grids.I) :
+  Exists
+    (fun (u : BeilinsonSoule.Grids.I) =>
+    Exists (fun (v : BeilinsonSoule.Grids.I) => And (Ne u i) (And (Ne v i) (Ne u v)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.boxes_meet.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.1641775742._hygCtx._hyg.3 : AddCommGroup G]
+    {i u u' j v v' a b : BeilinsonSoule.Grids.I} {x y : G},
+  Ne u u' → Ne v v' → Ne (BeilinsonSoule.Grids.box i u j v x a b) (OfNat.ofNat 0) → Ne
+      (BeilinsonSoule.Grids.box i u' j v' y a b) (OfNat.ofNat 0) →
+  And (Eq i a) (Eq j b) :=
+  _
+
+theorem BeilinsonSoule.Grids.atom_sum.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridBoxes.1056145987._hygCtx._hyg.3 : AddCommGroup G]
+    (A : BeilinsonSoule.Grids.Table G),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (i : BeilinsonSoule.Grids.I) =>
+      Finset.sum Finset.univ (fun (j : BeilinsonSoule.Grids.I) => BeilinsonSoule.Grids.atom i j (A i j)))) A :=
+  _
+
+theorem BeilinsonSoule.Grids.second.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridIsolate.4188321489._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridIsolate.4188321489._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridIsolate.4188321489._hygCtx._hyg.10 : Module Rat V] (e : G → V) (a b : G),
+  Membership.mem (BeilinsonSoule.Grids.Quad e) (HSub.hSub (HSub.hSub (e (HAdd.hAdd a b)) (e a)) (e b)) :=
+  _
+
+theorem BeilinsonSoule.Grids.point.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridIsolate.1615186005._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridIsolate.1615186005._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridIsolate.1615186005._hygCtx._hyg.10 : Module Rat V] (e : G → V)
+    {s : BeilinsonSoule.Grids.Table G},
+  BeilinsonSoule.Grids.Bal s → Membership.mem (BeilinsonSoule.Grids.Reach e) (BeilinsonSoule.Grids.law e s) :=
+  _
+
+theorem BeilinsonSoule.Grids.isolate.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridIsolate.833704384._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridIsolate.833704384._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridIsolate.833704384._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (i j : BeilinsonSoule.Grids.I) (x y : G),
+  Membership.mem (BeilinsonSoule.Grids.Reach e)
+    (BeilinsonSoule.Grids.atom i j (HSub.hSub (HSub.hSub (e (HAdd.hAdd x y)) (e x)) (e y)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.isolate_quad.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridIsolate.1277857122._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridIsolate.1277857122._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridIsolate.1277857122._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (i j : BeilinsonSoule.Grids.I) {v : V},
+  Membership.mem (BeilinsonSoule.Grids.Quad e) v → Membership.mem (BeilinsonSoule.Grids.Reach e)
+    (BeilinsonSoule.Grids.atom i j v)) :=
+  _
+
+theorem BeilinsonSoule.Grids.all_quad.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridIsolate.1828290286._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridIsolate.1828290286._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridIsolate.1828290286._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall {A : BeilinsonSoule.Grids.Table V},
+  (forall (i j : BeilinsonSoule.Grids.I), Membership.mem (BeilinsonSoule.Grids.Quad e) (A i j)) → Membership.mem
+    (BeilinsonSoule.Grids.Reach e) A) :=
+  _
+
+theorem BeilinsonSoule.Grids.neg_error.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridClean.3129489347._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridClean.3129489347._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridClean.3129489347._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (x : G),
+  Membership.mem (BeilinsonSoule.Grids.Quad e) (HSub.hSub (Neg.neg (e x)) (e (Neg.neg x)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.signed_box.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridClean.2094104139._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridClean.2094104139._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridClean.2094104139._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (i u j v : BeilinsonSoule.Grids.I) (x : G),
+  Membership.mem (BeilinsonSoule.Grids.Reach e) (BeilinsonSoule.Grids.box i u j v (e x))) :=
+  _
+
+theorem BeilinsonSoule.Grids.box_linear.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridClean.1363048050._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridClean.1363048050._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridClean.1363048050._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (i u j v : BeilinsonSoule.Grids.I) {w : V},
+  Membership.mem (BeilinsonSoule.Grids.Mass e) w → Membership.mem (BeilinsonSoule.Grids.Reach e)
+    (BeilinsonSoule.Grids.box i u j v w)) :=
+  _
+
+theorem BeilinsonSoule.Grids.bal_clean.{u_2} :
+  forall {V : Type u_2} [inst._@.Research.GridClean.486712833._hygCtx._hyg.7 : AddCommGroup V]
+    (A : BeilinsonSoule.Grids.Table V),
+  BeilinsonSoule.Grids.Bal (BeilinsonSoule.Grids.clean A) :=
+  _
+
+theorem BeilinsonSoule.Grids.clean_mem.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridClean.248056882._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridClean.248056882._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridClean.248056882._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall {A : BeilinsonSoule.Grids.Table V},
+  (forall (i j : BeilinsonSoule.Grids.I), Membership.mem (BeilinsonSoule.Grids.Mass e) (A i j)) → Membership.mem
+    (BeilinsonSoule.Grids.Reach e) (BeilinsonSoule.Grids.clean A)) :=
+  _
+
+theorem BeilinsonSoule.Grids.clean_corner.{u_2} :
+  forall {V : Type u_2} [inst._@.Research.GridClean.889552819._hygCtx._hyg.7 : AddCommGroup V]
+    (A : BeilinsonSoule.Grids.Table V) {i j : BeilinsonSoule.Grids.I},
+  Ne i (OfNat.ofNat 2) → Ne j (OfNat.ofNat 2) → Eq (BeilinsonSoule.Grids.clean A i j) (A i j) :=
+  _
+
+theorem BeilinsonSoule.Grids.zero_moment.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridMarginals.2253375707._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridMarginals.2253375707._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridMarginals.2253375707._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (f : BeilinsonSoule.Grids.I → G),
+  Eq (Finset.sum Finset.univ (fun (i : BeilinsonSoule.Grids.I) => f i)) (OfNat.ofNat 0) → Membership.mem
+    (BeilinsonSoule.Grids.Quad e) (Finset.sum Finset.univ (fun (i : BeilinsonSoule.Grids.I) => e (f i)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.required.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridMarginals.1079977427._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridMarginals.1079977427._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridMarginals.1079977427._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall {A : BeilinsonSoule.Grids.Table V},
+  Membership.mem (BeilinsonSoule.Grids.Reach e) A → BeilinsonSoule.Grids.Compatible e A) :=
+  _
+
+theorem BeilinsonSoule.Grids.last_in.{u_2} :
+  forall {V : Type u_2} [inst._@.Research.GridMarginals.3303169093._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridMarginals.3303169093._hygCtx._hyg.10 : Module Rat V] {S : Submodule Rat V}
+    {f : BeilinsonSoule.Grids.I → V},
+  Membership.mem S (Finset.sum Finset.univ (fun (i : BeilinsonSoule.Grids.I) => f i)) → Membership.mem S
+      (f (OfNat.ofNat 0)) →
+  Membership.mem S (f (OfNat.ofNat 1)) → Membership.mem S (f (OfNat.ofNat 2)) :=
+  _
+
+theorem BeilinsonSoule.Grids.boundary.{u_2} :
+  forall {V : Type u_2} [inst._@.Research.GridMarginals.815271476._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridMarginals.815271476._hygCtx._hyg.10 : Module Rat V] {S : Submodule Rat V}
+    (A : BeilinsonSoule.Grids.Table V),
+  (forall (i j : BeilinsonSoule.Grids.I),
+    Ne i (OfNat.ofNat 2) → Ne j (OfNat.ofNat 2) → Eq (A i j) (OfNat.ofNat 0)) →
+  (forall (i : BeilinsonSoule.Grids.I),
+    Membership.mem S (Finset.sum Finset.univ (fun (j : BeilinsonSoule.Grids.I) => A i j))) →
+  (forall (j : BeilinsonSoule.Grids.I),
+    Membership.mem S (Finset.sum Finset.univ (fun (x : BeilinsonSoule.Grids.I) => A x j))) →
+  (forall (i j : BeilinsonSoule.Grids.I),
+  Membership.mem S (A i j)) :=
+  _
+
+theorem BeilinsonSoule.Grids.sufficient.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridMarginals.2861265174._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridMarginals.2861265174._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridMarginals.2861265174._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall {A : BeilinsonSoule.Grids.Table V},
+  BeilinsonSoule.Grids.Compatible e A → Membership.mem (BeilinsonSoule.Grids.Reach e) A) :=
+  _
+
+theorem BeilinsonSoule.Grids.signed_marginals.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridMarginals.1038204978._hygCtx._hyg.4 : AddCommGroup G]
+    [inst._@.Research.GridMarginals.1038204978._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridMarginals.1038204978._hygCtx._hyg.10 : Module Rat V] (e : G → V),
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 0) → (forall (A : BeilinsonSoule.Grids.Table V),
+  Iff (Membership.mem (BeilinsonSoule.Grids.Reach e) A) (BeilinsonSoule.Grids.Compatible e A)) :=
+  _
+
+theorem BeilinsonSoule.Grids.scaled_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.3118415997._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) (HMul.hMul (HMul.hMul x y) z) → (forall (q : F),
+  Eq (HMul.hMul (HMul.hMul (HMul.hMul q a) (HMul.hMul q b)) (HMul.hMul q c))
+    (HMul.hMul (HMul.hMul (HMul.hMul q x) (HMul.hMul q y)) (HMul.hMul q z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.internal_comp.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.3410448513._hygCtx._hyg.3 : Field F] {a b c x y z : F},
+  Iff (BeilinsonSoule.Grids.comp (OfNat.ofNat 1) a b c x y z)
+    (Eq
+      (HMul.hMul (HMul.hMul (HSub.hSub (OfNat.ofNat 1) a) (HSub.hSub (OfNat.ofNat 1) b)) (HSub.hSub (OfNat.ofNat 1) c))
+      (HMul.hMul (HMul.hMul (HSub.hSub (OfNat.ofNat 1) x) (HSub.hSub (OfNat.ofNat 1) y))
+        (HSub.hSub (OfNat.ofNat 1) z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.sextet_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.2667892691._hygCtx._hyg.3 : Field F] {a b c x y z k : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) k → Eq (HMul.hMul (HMul.hMul x y) z) k → Eq
+    (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul b c) (HMul.hMul a c)) (HMul.hMul a b)) x) y) z)
+    (HPow.hPow k (OfNat.ofNat 3)) :=
+  _
+
+theorem BeilinsonSoule.Grids.weighted_triple.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.2973841978._hygCtx._hyg.3 : Field F] {a b c x y z k : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) k → Ne k (OfNat.ofNat 0) → Eq
+    (HMul.hMul k
+      (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv x (HMul.hMul b c)) (HDiv.hDiv y (HMul.hMul a c))) (HDiv.hDiv z (HMul.hMul a b))))
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul x a) (HMul.hMul y b)) (HMul.hMul z c)) :=
+  _
+
+theorem BeilinsonSoule.Grids.inverse_sum.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.3304655085._hygCtx._hyg.3 : Field F] {a b c k : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) k → Ne k (OfNat.ofNat 0) → Eq
+    (HMul.hMul k
+      (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) a) (HDiv.hDiv (OfNat.ofNat 1) b)) (HDiv.hDiv (OfNat.ofNat 1) c)))
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul b c) (HMul.hMul a c)) (HMul.hMul a b)) :=
+  _
+
+theorem BeilinsonSoule.Grids.sextet_trace.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.1414995502._hygCtx._hyg.3 : Field F] {a b c x y z k : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) k → Eq (HMul.hMul (HMul.hMul x y) z) k → Ne k (OfNat.ofNat 0) → Iff
+    (Eq
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HMul.hMul b c) (HMul.hMul a c)) (HMul.hMul a b)) x) y) z)
+      (HMul.hMul k
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul b c)) (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul a c)))
+                (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul a b))) (HDiv.hDiv (OfNat.ofNat 1) x))
+            (HDiv.hDiv (OfNat.ofNat 1) y)) (HDiv.hDiv (OfNat.ofNat 1) z))))
+    (BeilinsonSoule.Grids.comp (OfNat.ofNat 1) a b c x y z) :=
+  _
+
+theorem BeilinsonSoule.Grids.cross_label.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.3431051854._hygCtx._hyg.3 : Field F] {a b c k : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) k → Ne k (OfNat.ofNat 0) → (forall (t : F),
+  Eq (HDiv.hDiv (HMul.hMul (HMul.hMul b c) t) k) (HDiv.hDiv t a)) :=
+  _
+
+theorem BeilinsonSoule.Grids.first_internal.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.3613876515._hygCtx._hyg.3 : Field F] {a b c k : F},
+  Eq (HMul.hMul (HMul.hMul a b) c) k → Ne k (OfNat.ofNat 0) → Eq
+    (HDiv.hDiv (HMul.hMul (HMul.hMul a c) (HMul.hMul a b)) k) a :=
+  _
+
+theorem BeilinsonSoule.Grids.second_internal.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.2502114244._hygCtx._hyg.3 : Field F] {x y z k : F},
+  Eq (HMul.hMul (HMul.hMul x y) z) k → Ne k (OfNat.ofNat 0) → Eq (HDiv.hDiv (HMul.hMul y z) k) (Inv.inv x) :=
+  _
+
+theorem BeilinsonSoule.Grids.rescale_label.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.3090559645._hygCtx._hyg.3 : Field F] (q a x : F),
+  Ne q (OfNat.ofNat 0) → Eq (HDiv.hDiv (HMul.hMul q x) (HMul.hMul q a)) (HDiv.hDiv x a) :=
+  _
+
+theorem BeilinsonSoule.Grids.ratios_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.4017219669._hygCtx._hyg.3 : Field F] {a b c d : F},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Ne c (OfNat.ofNat 0) → Eq
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 1) (HDiv.hDiv a c)) d)
+    (HMul.hMul (HMul.hMul a b) (HDiv.hDiv d (HMul.hMul b c))) :=
+  _
+
+theorem BeilinsonSoule.Grids.ratio_minor.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridTrace.242382797._hygCtx._hyg.3 : Field F] {a b c d : F},
+  Ne a (OfNat.ofNat 0) → Eq (HMul.hMul a d) (HMul.hMul b c) → Eq (HDiv.hDiv b (HDiv.hDiv a c)) d :=
+  _
+
+theorem BeilinsonSoule.Grids.four_cuts.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridCuts.718275002._hygCtx._hyg.4 : AddCommGroup G]
+    (ab ac ad ar axs bc bd br bs cd cr cs dr ds rs : G),
+  Eq
+    (HSub.hSub
+      (HSub.hSub
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) axs) bd) br) cd) cr) ds)
+            rs)
+          (HAdd.hAdd
+            (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) ar) bd) bs) cd) cs) dr)
+            rs))
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ad) axs) bc) br) cd) cs) dr)
+          rs))
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ad) ar) bc) bs) cd) cr) ds) rs))
+    (HAdd.hAdd (HSub.hSub (HSub.hSub (HAdd.hAdd ac bd) ad) bc) (HSub.hSub (HSub.hSub (HAdd.hAdd ac bd) ad) bc)) :=
+  _
+
+theorem BeilinsonSoule.Grids.half_double.{u_2} :
+  forall {V : Type u_2} [inst._@.Research.GridCuts.2840791837._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridCuts.2840791837._hygCtx._hyg.10 : Module Rat V] (x : V),
+  Eq (HSMul.hSMul (Inv.inv (OfNat.ofNat 2)) (HAdd.hAdd x x)) x :=
+  _
+
+theorem BeilinsonSoule.Grids.extract_rectangle.{u_2} :
+  forall {V : Type u_2} [inst._@.Research.GridCuts.3720683589._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridCuts.3720683589._hygCtx._hyg.10 : Module Rat V] (S : Submodule Rat V)
+    (ab ac ad ar axs bc bd br bs cd cr cs dr ds rs : V),
+  Membership.mem S
+      (HSub.hSub
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) axs) bd) br) cd) cr) ds)
+          rs)
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ad) axs) bc) br) cd) cs) dr)
+          rs)) →
+  Membership.mem S
+      (HSub.hSub
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) ar) bd) bs) cd) cs) dr)
+          rs)
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ad) ar) bc) bs) cd) cr) ds)
+          rs)) →
+  Membership.mem S (HSub.hSub (HSub.hSub (HAdd.hAdd ac bd) ad) bc) :=
+  _
+
+theorem BeilinsonSoule.Grids.edge_average.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridCuts.722472465._hygCtx._hyg.4 : AddCommGroup G]
+    (ab ac ad ar axs bc bd br bs cd cr cs dr ds rs : G),
+  Eq
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (HAdd.hAdd
+                        (HAdd.hAdd
+                          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ad ar) axs) bd) br) bs) cd)
+                          cr) cs)
+                      (HAdd.hAdd
+                        (HAdd.hAdd
+                          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ac ar) axs) bc) br) bs) cd)
+                          dr) ds))
+                    (HAdd.hAdd
+                      (HAdd.hAdd
+                        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ac ad) axs) bc) bd) bs) cr)
+                        dr) rs))
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ac ad) ar) bc) bd) br) cs) ds)
+                    rs))
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ar) axs) bc) bd) cr) cs) dr)
+                  ds))
+              (HAdd.hAdd
+                (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ad) axs) bc) br) cd) cs)
+                  dr) rs))
+            (HAdd.hAdd
+              (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ad) ar) bc) bs) cd) cr)
+                ds) rs))
+          (HAdd.hAdd
+            (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) axs) bd) br) cd) cr) ds)
+            rs))
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) ar) bd) bs) cd) cs) dr)
+          rs))
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) ad) br) bs) cr) cs) dr) ds))
+    (HSMul.hSMul (OfNat.ofNat 6)
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd ab ac) ad) ar) axs) bc) bd) br)
+                    bs) cd) cr) cs) dr) ds) rs)) :=
+  _
+
+theorem BeilinsonSoule.Grids.outside.{u_1} :
+  forall {G : Type u_1} [inst._@.Research.GridCauchy.2546429649._hygCtx._hyg.4 : CommGroup G] {U : G → Sort 0},
+  BeilinsonSoule.Grids.Rich U → (forall (x y z : G),
+  Exists (fun (t : G) => And (U t) (And (U (HMul.hMul x t)) (And (U (HMul.hMul y t)) (U (HMul.hMul z t)))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.remove_exception.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridCauchy.2510273423._hygCtx._hyg.4 : CommGroup G]
+    [inst._@.Research.GridCauchy.2510273423._hygCtx._hyg.7 : AddCommGroup V] {U : G → Sort 0} {f : G → V},
+  BeilinsonSoule.Grids.Rich U → BeilinsonSoule.Grids.WeakRect U f → (forall {s a b : G},
+  U a → U (HMul.hMul s a) → U b → U (HMul.hMul s b) → Eq (HSub.hSub (f (HMul.hMul s a)) (f a))
+    (HSub.hSub (f (HMul.hMul s b)) (f b))) :=
+  _
+
+theorem BeilinsonSoule.Grids.general_increment.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridCauchy.3380498430._hygCtx._hyg.4 : CommGroup G]
+    [inst._@.Research.GridCauchy.3380498430._hygCtx._hyg.7 : AddCommGroup V] {U : G → Sort 0} {f : G → V},
+  BeilinsonSoule.Grids.Rich U → BeilinsonSoule.Grids.WeakRect U f → Exists
+    (fun (ψ : G → V) =>
+    And (forall (s t : G), U t → U (HMul.hMul s t) → Eq (ψ s) (HSub.hSub (f (HMul.hMul s t)) (f t)))
+      (forall (s r : G), Eq (ψ (HMul.hMul s r)) (HAdd.hAdd (ψ s) (ψ r)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.inversion_fixes.{u_1 u_2} :
+  forall {G : Type u_1} {V : Type u_2} [inst._@.Research.GridCauchy.3829188951._hygCtx._hyg.4 : CommGroup G]
+    [inst._@.Research.GridCauchy.3829188951._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.GridCauchy.3829188951._hygCtx._hyg.10 : Module Rat V] {U : G → Sort 0} {f : G → V},
+  BeilinsonSoule.Grids.Rich U → BeilinsonSoule.Grids.WeakRect U f → (forall (a : G), U a → U (Inv.inv a)) →
+  (forall (a : G), U a → Eq (f (Inv.inv a)) (Neg.neg (f a))) → Exists
+    (fun (ψ : G → V) =>
+    And (forall (s : G), U s → Eq (ψ s) (f s))
+      (forall (s r : G), Eq (ψ (HMul.hMul s r)) (HAdd.hAdd (ψ s) (ψ r)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.parameter_laws.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.2469181585._hygCtx._hyg.3 : Field F] {u v s k l : F},
+  Ne u (OfNat.ofNat 0) → Ne v (OfNat.ofNat 0) → Eq s (HMul.hMul u v) → Ne s (OfNat.ofNat 1) → Eq k
+      (HDiv.hDiv (HSub.hSub u (OfNat.ofNat 1)) (HSub.hSub s (OfNat.ofNat 1))) →
+  Eq l (HDiv.hDiv (HSub.hSub (Inv.inv u) (OfNat.ofNat 1)) (HSub.hSub (Inv.inv s) (OfNat.ofNat 1))) → And
+    (Eq l (HMul.hMul v k)) (Eq (HSub.hSub (OfNat.ofNat 1) l) (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) k) u)) :=
+  _
+
+theorem BeilinsonSoule.Grids.recover_u.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.104372486._hygCtx._hyg.3 : Field F] {u k l : F},
+  Eq (HSub.hSub (OfNat.ofNat 1) l) (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) k) u) → Ne u (OfNat.ofNat 0) → Ne
+      (HSub.hSub (OfNat.ofNat 1) l) (OfNat.ofNat 0) →
+  Eq (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) k) (HSub.hSub (OfNat.ofNat 1) l)) u :=
+  _
+
+theorem BeilinsonSoule.Grids.recover_v.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.3734347657._hygCtx._hyg.3 : Field F] {v k l : F},
+  Eq l (HMul.hMul v k) → Ne k (OfNat.ofNat 0) → Eq (HDiv.hDiv l k) v :=
+  _
+
+theorem BeilinsonSoule.Grids.recover_parameter.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.2249129773._hygCtx._hyg.3 : Field F] {u v k l : F},
+  Ne k (OfNat.ofNat 0) → Ne (HSub.hSub (OfNat.ofNat 1) l) (OfNat.ofNat 0) → Eq u
+      (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) k) (HSub.hSub (OfNat.ofNat 1) l)) →
+  Eq v (HDiv.hDiv l k) → Eq (HSub.hSub u (OfNat.ofNat 1)) (HMul.hMul k (HSub.hSub (HMul.hMul u v) (OfNat.ofNat 1))) :=
+  _
+
+theorem BeilinsonSoule.Grids.reciprocal_parameter.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.3756435480._hygCtx._hyg.3 : Field F] {u v k l : F},
+  Eq u (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) k) (HSub.hSub (OfNat.ofNat 1) l)) → Eq v (HDiv.hDiv l k) → And
+    (Eq (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) l) (HSub.hSub (OfNat.ofNat 1) k)) (Inv.inv u))
+    (Eq (HDiv.hDiv k l) (Inv.inv v)) :=
+  _
+
+theorem BeilinsonSoule.Grids.background_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.2357511946._hygCtx._hyg.3 : Field F] (u v a b : F),
+  Eq (HMul.hMul (HMul.hMul (OfNat.ofNat 1) (HMul.hMul a u)) (HMul.hMul (HMul.hMul b u) v))
+    (HMul.hMul (HMul.hMul (HMul.hMul u v) a) (HMul.hMul b u)) :=
+  _
+
+theorem BeilinsonSoule.Grids.background_sum.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.768235557._hygCtx._hyg.3 : Field F] {u v k : F},
+  Eq (HSub.hSub u (OfNat.ofNat 1)) (HMul.hMul k (HSub.hSub (HMul.hMul u v) (OfNat.ofNat 1))) → (forall (a b : F),
+  Eq
+    (HSub.hSub (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul a u)) (HMul.hMul (HMul.hMul b u) v))
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul u v) a) (HMul.hMul b u)))
+    (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul u v))
+      (HSub.hSub (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a k)) (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) k))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.background_pin.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.2361213714._hygCtx._hyg.3 : Field F] {u v a b : F},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → Ne u (OfNat.ofNat 0) → Ne v (OfNat.ofNat 0) → And
+    (Eq (HDiv.hDiv a (OfNat.ofNat 1)) a)
+    (And (Eq (HDiv.hDiv (HMul.hMul u v) (HMul.hMul (HMul.hMul b u) v)) (Inv.inv b))
+      (And (Eq (HDiv.hDiv (HMul.hMul b u) (OfNat.ofNat 1)) (HMul.hMul b u))
+        (Eq (HDiv.hDiv (HMul.hMul u v) (HMul.hMul a u)) (HDiv.hDiv v a)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.parameter_of_scale.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.268786495._hygCtx._hyg.3 : Field F] {a b : F},
+  Ne a b → (forall (c : F),
+  let k : F := HDiv.hDiv (HSub.hSub (HSub.hSub (OfNat.ofNat 1) b) (Inv.inv c)) (HSub.hSub a b);
+  Eq (HSub.hSub (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a k)) (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) k))) (Inv.inv c)) :=
+  _
+
+theorem BeilinsonSoule.Grids.parameter_unique.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.1227766943._hygCtx._hyg.3 : Field F] {k a b c : F},
+  Ne a b → Eq (HSub.hSub (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a k)) (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) k)))
+      (Inv.inv c) →
+  Eq k (HDiv.hDiv (HSub.hSub (HSub.hSub (OfNat.ofNat 1) b) (Inv.inv c)) (HSub.hSub a b)) :=
+  _
+
+theorem BeilinsonSoule.Grids.background_scale.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridParameters.3851619309._hygCtx._hyg.3 : Field F] {u v k a b c : F},
+  Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul u v)) (OfNat.ofNat 0) → Eq
+      (HSub.hSub (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a k)) (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) k)))
+      (Inv.inv c) →
+  Eq (HSub.hSub u (OfNat.ofNat 1)) (HMul.hMul k (HSub.hSub (HMul.hMul u v) (OfNat.ofNat 1))) → Eq
+    (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) (HMul.hMul u v))
+      (HSub.hSub (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul a u)) (HMul.hMul (HMul.hMul b u) v))
+        (HAdd.hAdd (HAdd.hAdd (HMul.hMul u v) a) (HMul.hMul b u)))) c :=
+  _
+
+theorem BeilinsonSoule.Grids.changed_D.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.3854089518._hygCtx._hyg.3 : Field F]
+    (t r x r₂ r₃ x₂ x₃ : F),
+  Eq (HSub.hSub (HAdd.hAdd (HAdd.hAdd (HMul.hMul t r) r₂) r₃) (HAdd.hAdd (HAdd.hAdd (HMul.hMul t x) x₂) x₃))
+    (HAdd.hAdd (HSub.hSub (HAdd.hAdd (HAdd.hAdd r r₂) r₃) (HAdd.hAdd (HAdd.hAdd x x₂) x₃))
+      (HMul.hMul (HSub.hSub r x) (HSub.hSub t (OfNat.ofNat 1)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.change_ratio.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.3329541158._hygCtx._hyg.3 : Field F] {c d a : F},
+  Ne d (OfNat.ofNat 0) → Eq c (HDiv.hDiv a d) → (forall (t : F),
+  Eq (HDiv.hDiv (HAdd.hAdd d (HMul.hMul a (HSub.hSub t (OfNat.ofNat 1)))) d)
+    (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c (HSub.hSub t (OfNat.ofNat 1))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.change_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.3617146233._hygCtx._hyg.3 : Field F] (a b d x y z t : F),
+  Eq (HMul.hMul (HMul.hMul a b) d) (HMul.hMul (HMul.hMul x y) z) → Eq (HMul.hMul (HMul.hMul (HMul.hMul t a) b) d)
+    (HMul.hMul (HMul.hMul (HMul.hMul t x) y) z) :=
+  _
+
+theorem BeilinsonSoule.Grids.choose_change.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.2000682654._hygCtx._hyg.3 : Field F] {t c : F},
+  Ne (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c (HSub.hSub t (OfNat.ofNat 1)))) (OfNat.ofNat 0) → (forall (b : F),
+  let c' : F := HAdd.hAdd c (HMul.hMul b (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c (HSub.hSub t (OfNat.ofNat 1)))));
+  Eq
+    (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c' (HSub.hSub t (OfNat.ofNat 1))))
+      (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul c (HSub.hSub t (OfNat.ofNat 1)))))
+    (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b (HSub.hSub t (OfNat.ofNat 1))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.eps_ratio.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.1149281883._hygCtx._hyg.3 : Field F] (a b x y : F),
+  Eq (HDiv.hDiv (HDiv.hDiv a x) (HDiv.hDiv b y)) (HDiv.hDiv (HDiv.hDiv a b) (HDiv.hDiv x y)) :=
+  _
+
+theorem BeilinsonSoule.Grids.common_product.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.3415596535._hygCtx._hyg.3 : Field F] (a b t : F),
+  Ne t (OfNat.ofNat 0) → Eq (HDiv.hDiv (HDiv.hDiv a t) (HDiv.hDiv b t)) (HDiv.hDiv a b) :=
+  _
+
+theorem BeilinsonSoule.Grids.scale_ratio.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.2708694060._hygCtx._hyg.3 : Field F] (p d dn r rn : F),
+  Ne p (OfNat.ofNat 0) → Eq (HDiv.hDiv (HDiv.hDiv d (HMul.hMul p dn)) (HDiv.hDiv r (HMul.hMul p rn)))
+    (HDiv.hDiv (HDiv.hDiv d r) (HDiv.hDiv dn rn)) :=
+  _
+
+theorem BeilinsonSoule.Grids.relative_epsilon.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.2198936926._hygCtx._hyg.3 : Field F] (g z : F),
+  Ne g (OfNat.ofNat 0) → Eq (HMul.hMul g (HAdd.hAdd (HSub.hSub (OfNat.ofNat 1) z) (HMul.hMul (Inv.inv g) z)))
+    (HAdd.hAdd z (HMul.hMul g (HSub.hSub (OfNat.ofNat 1) z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.relative_depth.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.324412406._hygCtx._hyg.3 : Field F] (z g : F),
+  Eq (HAdd.hAdd z (HMul.hMul g (HSub.hSub (OfNat.ofNat 1) z)))
+    (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HSub.hSub g (OfNat.ofNat 1)) (HSub.hSub (OfNat.ofNat 1) z))) :=
+  _
+
+theorem BeilinsonSoule.Grids.parameter_step.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.4242382434._hygCtx._hyg.3 : Field F] {a u v : F},
+  Ne (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul u v)) (OfNat.ofNat 0) → Eq
+    (HSub.hSub (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul u a)) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul u v)))
+      (OfNat.ofNat 1)) (HMul.hMul u (HDiv.hDiv (HSub.hSub a v) (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul u v)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.common_mixed_change.{u_1} :
+  forall {F : Type u_1} [inst._@.Research.GridCorrection.3171390253._hygCtx._hyg.3 : Field F] (p t x y b : F),
+  Ne t (OfNat.ofNat 0) → Ne p (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → And
+    (Eq (HDiv.hDiv (HMul.hMul t x) (HMul.hMul t p)) (HDiv.hDiv x p))
+    (And (Eq (HDiv.hDiv y (HMul.hMul t p)) (HDiv.hDiv (HDiv.hDiv y p) t))
+      (Eq (HDiv.hDiv (HMul.hMul t x) b) (HMul.hMul t (HDiv.hDiv x b)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.simultaneous_iff.{u_1 u_2} :
+  forall {B : Type u_1} {A : Type u_2} [inst._@.Research.GridSimul.1664686538._hygCtx._hyg.4 : AddCommGroup B]
+    [inst._@.Research.GridSimul.1664686538._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.Research.GridSimul.1664686538._hygCtx._hyg.10 : Module Rat B]
+    [inst._@.Research.GridSimul.1664686538._hygCtx._hyg.16 : Module Rat A] (X Y : LinearMap (RingHom.id Rat) B A)
+    {b : B},
+  Iff (BeilinsonSoule.Grids.Simul X Y b)
+    (And (Eq (DFunLike.coe (HAdd.hAdd X Y) b) (OfNat.ofNat 0)) (Eq (DFunLike.coe X b) (OfNat.ofNat 0))) :=
+  _
+
+theorem BeilinsonSoule.Grids.same_images.{u_1 u_2} :
+  forall {B : Type u_1} {A : Type u_2} [inst._@.Research.GridSimul.903608154._hygCtx._hyg.4 : AddCommGroup B]
+    [inst._@.Research.GridSimul.903608154._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.Research.GridSimul.903608154._hygCtx._hyg.10 : Module Rat B]
+    [inst._@.Research.GridSimul.903608154._hygCtx._hyg.16 : Module Rat A] (X Y : LinearMap (RingHom.id Rat) B A),
+  (forall (b : B),
+    Exists
+      (fun (p : B) =>
+      And (Eq (DFunLike.coe (HAdd.hAdd X Y) p) (OfNat.ofNat 0)) (Eq (DFunLike.coe X p) (DFunLike.coe X b)))) →
+  Eq (Set.image (DFunLike.coe Y) (Set.ofPred (fun (b : B) => Eq (DFunLike.coe X b) (OfNat.ofNat 0))))
+    (Set.range (DFunLike.coe (HAdd.hAdd X Y))) :=
+  _
+
+theorem BeilinsonSoule.Grids.residual_class.{u_1 u_2 u_3} :
+  forall {B : Type u_1} {A : Type u_2} [inst._@.Research.GridSimul.4145748041._hygCtx._hyg.4 : AddCommGroup B]
+    [inst._@.Research.GridSimul.4145748041._hygCtx._hyg.7 : AddCommGroup A]
+    [inst._@.Research.GridSimul.4145748041._hygCtx._hyg.10 : Module Rat B]
+    [inst._@.Research.GridSimul.4145748041._hygCtx._hyg.16 : Module Rat A] (X Y : LinearMap (RingHom.id Rat) B A)
+    {E : Type u_3} [inst._@.Research.GridSimul.4145748041._hygCtx._hyg.45 : AddCommGroup E]
+    [inst._@.Research.GridSimul.4145748041._hygCtx._hyg.48 : Module Rat E] (ρ : LinearMap (RingHom.id Rat) B E)
+    (m : B),
+  Eq (DFunLike.coe X m) (OfNat.ofNat 0) → Iff
+    (Exists (fun (n : B) => And (Eq (DFunLike.coe ρ n) (DFunLike.coe ρ m)) (BeilinsonSoule.Grids.Simul X Y n)))
+    (Exists
+      (fun (c : B) =>
+      And (Eq (DFunLike.coe ρ c) (OfNat.ofNat 0))
+        (And (Eq (DFunLike.coe X c) (OfNat.ofNat 0)) (Eq (DFunLike.coe Y c) (DFunLike.coe Y m))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.move_cycle.{u_1 u_2 u_3 u_4} :
+  forall {B : Type u_1} {B' : Type u_2} {A : Type u_3} {A' : Type u_4}
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.6 : AddCommGroup B]
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.9 : AddCommGroup B']
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.12 : AddCommGroup A]
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.15 : AddCommGroup A']
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.18 : Module Rat B]
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.24 : Module Rat B']
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.30 : Module Rat A]
+    [inst._@.Research.GridSimul.4167806417._hygCtx._hyg.36 : Module Rat A'] {X Y : LinearMap (RingHom.id Rat) B A}
+    {X' Y' : LinearMap (RingHom.id Rat) B' A'} {d : LinearMap (RingHom.id Rat) B' B}
+    {δ : LinearMap (RingHom.id Rat) A' A},
+  (forall (b : B'), Eq (DFunLike.coe X (DFunLike.coe d b)) (DFunLike.coe δ (DFunLike.coe X' b))) → (forall (b : B'),
+    Eq (DFunLike.coe Y (DFunLike.coe d b)) (DFunLike.coe δ (DFunLike.coe Y' b))) →
+  (forall (a : B'),
+    Exists
+      (fun (p : B') =>
+      And (Eq (DFunLike.coe (HAdd.hAdd X' Y') p) (OfNat.ofNat 0)) (Eq (DFunLike.coe X' p) (DFunLike.coe X' a)))) →
+  (forall (b : B),
+  Eq (DFunLike.coe (HAdd.hAdd X Y) b) (OfNat.ofNat 0) → Exists
+      (fun (a : B') => Eq (DFunLike.coe δ (DFunLike.coe X' a)) (DFunLike.coe X b)) →
+  Exists
+    (fun (p : B') =>
+    And (Eq (DFunLike.coe (HAdd.hAdd X' Y') p) (OfNat.ofNat 0))
+      (BeilinsonSoule.Grids.Simul X Y (HSub.hSub b (DFunLike.coe d p))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.move_witness.{u_1 u_2 u_3 u_4 u_5} :
+  forall {B : Type u_1} {B' : Type u_2} {A : Type u_3} {A' : Type u_4}
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.6 : AddCommGroup B]
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.9 : AddCommGroup B']
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.12 : AddCommGroup A]
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.15 : AddCommGroup A']
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.18 : Module Rat B]
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.24 : Module Rat B']
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.30 : Module Rat A]
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.36 : Module Rat A'] {X Y : LinearMap (RingHom.id Rat) B A}
+    {X' Y' : LinearMap (RingHom.id Rat) B' A'} {d : LinearMap (RingHom.id Rat) B' B}
+    {δ : LinearMap (RingHom.id Rat) A' A},
+  (forall (b : B'), Eq (DFunLike.coe X (DFunLike.coe d b)) (DFunLike.coe δ (DFunLike.coe X' b))) → (forall (b : B'),
+    Eq (DFunLike.coe Y (DFunLike.coe d b)) (DFunLike.coe δ (DFunLike.coe Y' b))) →
+  (forall (a : B'),
+    Exists
+      (fun (p : B') =>
+      And (Eq (DFunLike.coe (HAdd.hAdd X' Y') p) (OfNat.ofNat 0)) (Eq (DFunLike.coe X' p) (DFunLike.coe X' a)))) →
+  (forall (b : B),
+  Eq (DFunLike.coe (HAdd.hAdd X Y) b) (OfNat.ofNat 0) → Exists
+      (fun (a : B') => Eq (DFunLike.coe δ (DFunLike.coe X' a)) (DFunLike.coe X b)) →
+  (forall {C : Type u_5} [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.218 : AddCommGroup C]
+    [inst._@.Research.GridSimul.3879986341._hygCtx._hyg.221 : Module Rat C] (e : LinearMap (RingHom.id Rat) B C),
+  (forall (b : B'), Eq (DFunLike.coe e (DFunLike.coe d b)) (OfNat.ofNat 0)) → Exists
+    (fun (w : B) => And (BeilinsonSoule.Grids.Simul X Y w) (Eq (DFunLike.coe e w) (DFunLike.coe e b))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.total_point.{u_1} :
+  forall {X : Type u_1} (x : X),
+  Eq (DFunLike.coe BeilinsonSoule.Grids.total (BeilinsonSoule.Grids.pt x)) (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Grids.norm_diff.{u_2} :
+  forall {G : Type u_2} [inst._@.Research.GridMeasures.1975624372._hygCtx._hyg.4 : AddCommGroup G],
+  Eq (BeilinsonSoule.Grids.diffPt (OfNat.ofNat 0)) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Grids.center_formula.{u_2} :
+  forall {G : Type u_2} [inst._@.Research.GridMeasures.2180529729._hygCtx._hyg.4 : AddCommGroup G]
+    (m : BeilinsonSoule.Grids.Measure G),
+  Eq (DFunLike.coe (Finsupp.linearCombination Rat BeilinsonSoule.Grids.diffPt) m)
+    (HSub.hSub m (HSMul.hSMul (DFunLike.coe BeilinsonSoule.Grids.total m) (BeilinsonSoule.Grids.pt (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.mass_space.{u_2} :
+  forall {G : Type u_2} [inst._@.Research.GridMeasures.2483663477._hygCtx._hyg.4 : AddCommGroup G]
+    (m : BeilinsonSoule.Grids.Measure G),
+  Iff (Membership.mem (BeilinsonSoule.Grids.Mass BeilinsonSoule.Grids.diffPt) m)
+    (Eq (DFunLike.coe BeilinsonSoule.Grids.total m) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Grids.joint_atom.{u_2} :
+  forall {G : Type u_2} [inst._@.Research.GridMeasures.4025405980._hygCtx._hyg.4 : AddCommGroup G]
+    (s : BeilinsonSoule.Grids.Arr G),
+  Eq (DFunLike.coe BeilinsonSoule.Grids.measures (BeilinsonSoule.Grids.pt s))
+    (BeilinsonSoule.Grids.law BeilinsonSoule.Grids.pt (Subtype.val s)) :=
+  _
+
+theorem BeilinsonSoule.Grids.joint_center.{u_2} :
+  forall {G : Type u_2} [inst._@.Research.GridMeasures.3067689652._hygCtx._hyg.4 : AddCommGroup G]
+    (m : BeilinsonSoule.Grids.Measure (BeilinsonSoule.Grids.Arr G)),
+  Eq
+    (DFunLike.coe
+      (Finsupp.linearCombination Rat
+        (fun (s : BeilinsonSoule.Grids.Arr G) => BeilinsonSoule.Grids.law BeilinsonSoule.Grids.diffPt (Subtype.val s)))
+      m)
+    (HSub.hSub (DFunLike.coe BeilinsonSoule.Grids.measures m)
+      (HSMul.hSMul (DFunLike.coe BeilinsonSoule.Grids.total m)
+        (BeilinsonSoule.Grids.law BeilinsonSoule.Grids.pt (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.mass_one_criterion.{u_2} :
+  forall {G : Type u_2} [inst._@.Research.GridMeasures.1738596899._hygCtx._hyg.4 : AddCommGroup G]
+    (A : BeilinsonSoule.Grids.Table (BeilinsonSoule.Grids.Measure G)),
+  Iff
+    (Exists
+      (fun (m : BeilinsonSoule.Grids.Measure (BeilinsonSoule.Grids.Arr G)) =>
+      And (Eq (DFunLike.coe BeilinsonSoule.Grids.total m) (OfNat.ofNat 1))
+        (Eq (DFunLike.coe BeilinsonSoule.Grids.measures m) A)))
+    (BeilinsonSoule.Grids.Compatible BeilinsonSoule.Grids.diffPt
+      (HSub.hSub A (BeilinsonSoule.Grids.law BeilinsonSoule.Grids.pt (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Grids.log_formula.{u} :
+  forall {G : Type u} [inst._@.Research.GridMoments.617639426._hygCtx._hyg.3 : AddCommGroup G]
+    (m : BeilinsonSoule.Grids.Measure G),
+  Eq (DFunLike.coe (Finsupp.linearCombination Rat (DFunLike.coe BeilinsonSoule.Grids.universalLog)) m)
+    (DFunLike.coe (Submodule.mkQ (BeilinsonSoule.Grids.Quad BeilinsonSoule.Grids.diffPt))
+      (HSub.hSub m
+        (HSMul.hSMul (DFunLike.coe BeilinsonSoule.Grids.total m) (BeilinsonSoule.Grids.pt (OfNat.ofNat 0))))) :=
+  _
+
+theorem BeilinsonSoule.Grids.quad_moment.{u} :
+  forall {G : Type u} [inst._@.Research.GridMoments.1494618775._hygCtx._hyg.3 : AddCommGroup G]
+    {m : BeilinsonSoule.Grids.Measure G},
+  Eq (DFunLike.coe BeilinsonSoule.Grids.total m) (OfNat.ofNat 0) → Iff
+    (Membership.mem (BeilinsonSoule.Grids.Quad BeilinsonSoule.Grids.diffPt) m) (BeilinsonSoule.Grids.zeroMoment m) :=
+  _
+
+theorem BeilinsonSoule.Grids.remove_origin.{u} :
+  forall {G : Type u} [inst._@.Research.GridMoments.1508094863._hygCtx._hyg.3 : AddCommGroup G]
+    (m : BeilinsonSoule.Grids.Measure G),
+  Iff (BeilinsonSoule.Grids.zeroMoment (HSub.hSub m (BeilinsonSoule.Grids.pt (OfNat.ofNat 0))))
+    (BeilinsonSoule.Grids.zeroMoment m) :=
+  _
+
+theorem BeilinsonSoule.Grids.moment_line.{u} :
+  forall {G : Type u} [inst._@.Research.GridMoments.363393386._hygCtx._hyg.3 : AddCommGroup G]
+    (A : BeilinsonSoule.Grids.I → BeilinsonSoule.Grids.Measure G),
+  (forall (i : BeilinsonSoule.Grids.I), Eq (DFunLike.coe BeilinsonSoule.Grids.total (A i)) (OfNat.ofNat 1)) → Iff
+    (Membership.mem (BeilinsonSoule.Grids.Quad BeilinsonSoule.Grids.diffPt)
+      (Finset.sum Finset.univ
+        (fun (i : BeilinsonSoule.Grids.I) => HSub.hSub (A i) (BeilinsonSoule.Grids.pt (OfNat.ofNat 0)))))
+    (BeilinsonSoule.Grids.zeroMoment (Finset.sum Finset.univ (fun (i : BeilinsonSoule.Grids.I) => A i))) :=
+  _
+
+theorem BeilinsonSoule.Grids.joint_iff.{u} :
+  forall {G : Type u} [inst._@.Research.GridMoments.911245344._hygCtx._hyg.3 : AddCommGroup G]
+    (A : BeilinsonSoule.Grids.Table (BeilinsonSoule.Grids.Measure G)),
+  Iff
+    (Exists
+      (fun (m : BeilinsonSoule.Grids.Measure (BeilinsonSoule.Grids.Arr G)) =>
+      And (Eq (DFunLike.coe BeilinsonSoule.Grids.total m) (OfNat.ofNat 1))
+        (Eq (DFunLike.coe BeilinsonSoule.Grids.measures m) A)))
+    (And (forall (i j : BeilinsonSoule.Grids.I), Eq (DFunLike.coe BeilinsonSoule.Grids.total (A i j)) (OfNat.ofNat 1))
+      (And
+        (forall (i : BeilinsonSoule.Grids.I),
+        BeilinsonSoule.Grids.zeroMoment (Finset.sum Finset.univ (fun (j : BeilinsonSoule.Grids.I) => A i j)))
+        (forall (j : BeilinsonSoule.Grids.I),
+        BeilinsonSoule.Grids.zeroMoment (Finset.sum Finset.univ (fun (i : BeilinsonSoule.Grids.I) => A i j))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,1386 @@
+{
+ "format": "beilinson-soule/evidence-v1",
+ "about": "Certified gaps of the roadmap. Replay with tests/audit_evidence.py.",
+ "engine": {
+  "repository": "HMarcusWH/Riemann-Encabulator-2",
+  "checkers": [
+   "encabulator-linear check",
+   "verification/check_linear.py",
+   "verification/check_polynomial.py"
+  ]
+ },
+ "entries": [
+  {
+   "id": "pilot-base",
+   "statement": "Campaign 22 pilot set base (degree 2, letters x, y, x - 1, y - 1, x - y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 15 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot base --out roadmap/evidence/pilot-base --certify --factorizations",
+   "certificate": {
+    "file": "pilot-base/gap.json",
+    "sha256": "9cd4bad0e24362796ac25656485a8130e447e5f4c1c7334578726c17262b82d0",
+    "kind": "gap",
+    "sha256_of_certificate_json": "bd94a2fad51c53375bb6615d0fef669aa08b154d312765e26e4c644b5b9585b9"
+   },
+   "inputs": [
+    {
+     "file": "pilot-base/J.json",
+     "sha256": "1023affac1574c191b03b6f252b76a935cf3c185db59b1749d9793d87ed37bbd",
+     "rows": 38,
+     "columns": 15
+    },
+    {
+     "file": "pilot-base/S.json",
+     "sha256": "acd5d6be7009fd00dc3aa100db716d56bfe28322e198926c130f688d0a310e7e",
+     "rows": 15,
+     "columns": 8
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-base/factorizations.json",
+    "sha256": "51ab075455bac8141b93a0749ea9a97979cf5ad687152f877c4395f35ad1328f",
+    "polynomials": 12
+   },
+   "manifest": {
+    "file": "pilot-base/manifest.json",
+    "sha256": "23a7181c395da81c11458924d2d015bb62e0b08e94a76af11627ae4ba6b50d67"
+   }
+  },
+  {
+   "id": "pilot-wide2",
+   "statement": "Campaign 22 pilot set wide2 (degree 2, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 81 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot wide2 --out roadmap/evidence/pilot-wide2 --certify --factorizations",
+   "certificate": {
+    "file": "pilot-wide2/gap.json",
+    "sha256": "18d55c45790f507624bebce4cacb5c5c188b8becc1bfbe2c085428583b3d06fd",
+    "kind": "gap",
+    "sha256_of_certificate_json": "cf5ef2f8d2e26b54618831d468cc1f3f562e3c6a8f50ce768f571903ccf6c799"
+   },
+   "inputs": [
+    {
+     "file": "pilot-wide2/J.json",
+     "sha256": "b4e208554c941147dc41cff1b131a8e4793ac20449bdb609c9c5d6590c12d014",
+     "rows": 228,
+     "columns": 81
+    },
+    {
+     "file": "pilot-wide2/S.json",
+     "sha256": "1cd2ab5b4663823ba9223806544eb1bc1444eb275eea0c5a28b898293dc7e1b0",
+     "rows": 81,
+     "columns": 39
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-wide2/factorizations.json",
+    "sha256": "4f4c09c9734cabd15051911fa2c38023fbc3a21941f524b40040655155e2e06e",
+    "polynomials": 42
+   },
+   "manifest": {
+    "file": "pilot-wide2/manifest.json",
+    "sha256": "d88081d94423a11bdce81b3b9385631344e606c0f1d8d3a1692325b1c8050743"
+   }
+  },
+  {
+   "id": "pilot-wide3",
+   "statement": "Campaign 22 pilot set wide3 (degree 3, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 96 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot wide3 --out roadmap/evidence/pilot-wide3 --certify --factorizations",
+   "certificate": {
+    "file": "pilot-wide3/gap.json",
+    "sha256": "80a3675b3620e2fb504e27b3b1b30e0ad9aaefaaab03c42affa7462dda9b7c81",
+    "kind": "gap",
+    "sha256_of_certificate_json": "0bc52cd85ecb4e8921ff89ddec30611334d515f0a5fefe689ed57b8d9aef7242"
+   },
+   "inputs": [
+    {
+     "file": "pilot-wide3/J.json",
+     "sha256": "fb5756a9220549349e70459dea54eae15aa40f652f9b89ac85a049fc453f505b",
+     "rows": 245,
+     "columns": 96
+    },
+    {
+     "file": "pilot-wide3/S.json",
+     "sha256": "24f85456ede9392525fd1317c3f3c27965866a3eba05c7c7cafdd3f2f87f364b",
+     "rows": 96,
+     "columns": 59
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-wide3/factorizations.json",
+    "sha256": "3a7de2957f31d1a39d68ee20a81fe07f0c822e072e508b9ecad93712edb9ea01",
+    "polynomials": 58
+   },
+   "manifest": {
+    "file": "pilot-wide3/manifest.json",
+    "sha256": "90ce1ef146289473fe6bebca3bef1d3042f2b919ab0eeecb54ebc77d01fdcee2"
+   }
+  },
+  {
+   "id": "pilot-cyclic",
+   "statement": "Campaign 22 pilot set cyclic (degree 4, letters x, y, z, x - 1, y - 1, z - 1, x*z - x + 1, x*y - y + 1, y*z - z + 1, x*y*z + 1): with J the coproduct rows involving z and S the relation columns and the z-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 66 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot cyclic --out roadmap/evidence/pilot-cyclic --certify --factorizations",
+   "certificate": {
+    "file": "pilot-cyclic/gap.json",
+    "sha256": "aa657b860d99e2a14209fc77e0e451bba3ec5056d56383ca5625427167e82e22",
+    "kind": "gap",
+    "sha256_of_certificate_json": "c4a66d41e6e1d45dd184b4876f26c0d10ada1bea521f38bdf2303078d3f555e0"
+   },
+   "inputs": [
+    {
+     "file": "pilot-cyclic/J.json",
+     "sha256": "259bd70cad1e88d92181e836cc4e7fa009a55214b82524cb2d7511f1ad5ff625",
+     "rows": 198,
+     "columns": 66
+    },
+    {
+     "file": "pilot-cyclic/S.json",
+     "sha256": "681a689ae722b14f4b414b51b8db3e96f7ff63942f9691d4b34963a48b4d6c1e",
+     "rows": 66,
+     "columns": 38
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-cyclic/factorizations.json",
+    "sha256": "f8110a09131ec2343081e61af58558716a71f0c23a084f88a8b25d6aa0ed06c2",
+    "polynomials": 57
+   },
+   "manifest": {
+    "file": "pilot-cyclic/manifest.json",
+    "sha256": "a8fb3e01e6f7174abb98691a7587d08db006d473760aae9c9dfd11751dee2893"
+   }
+  },
+  {
+   "id": "pilot-wide4",
+   "statement": "Campaign 22 pilot set wide4 (degree 4, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 1.",
+   "scope": "the 102 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot wide4 --out roadmap/evidence/pilot-wide4 --certify --factorizations",
+   "certificate": {
+    "file": "pilot-wide4/gap.json",
+    "sha256": "9a5b0accc39457adfacfb5219c7028e5eafee6649841e1ab9dccdea4d6f649dc",
+    "kind": "gap",
+    "sha256_of_certificate_json": "e0b2462198cc3589b3108aaf8d10df9a7a23aa6c8935ac6816dbbe00a2eae49f"
+   },
+   "inputs": [
+    {
+     "file": "pilot-wide4/J.json",
+     "sha256": "1bdf6307c56940151de0b750a4f47f6a671892c5343cf737a244d68614e90720",
+     "rows": 245,
+     "columns": 102
+    },
+    {
+     "file": "pilot-wide4/S.json",
+     "sha256": "4438fa11bc5304c21a56f87254858fbf70cff876c03539714251eaa0db37ffbf",
+     "rows": 102,
+     "columns": 70
+    }
+   ],
+   "expect": {
+    "gap": 1
+   },
+   "factorizations": {
+    "file": "pilot-wide4/factorizations.json",
+    "sha256": "da63207278dba0149021e60e3efa2653c99ef93d1bcfd0b1f1fcedcef89f2064",
+    "polynomials": 66
+   },
+   "manifest": {
+    "file": "pilot-wide4/manifest.json",
+    "sha256": "593736e9555ba3cd04a63250367ab5d701b1a89247bf99992dfaac136342cc10"
+   }
+  },
+  {
+   "id": "pilot-extended",
+   "statement": "Campaign 22 pilot set extended (degree 4, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y, x*y + 1): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 156 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot extended --out roadmap/evidence/pilot-extended --certify --factorizations",
+   "certificate": {
+    "file": "pilot-extended/gap.json",
+    "sha256": "5293ef0eb5e530960fd10947e44f476b695df4f06ecafd832656d952738d6418",
+    "kind": "gap",
+    "sha256_of_certificate_json": "eddc0e718f8b6814897dbb92bcaeac8719fb1867c4e4e69832aab435ae439991"
+   },
+   "inputs": [
+    {
+     "file": "pilot-extended/J.json",
+     "sha256": "d7abab502b630b89b758d66aa42277e39b4964612aa6bdc639e94f7d3b19c96f",
+     "rows": 340,
+     "columns": 156
+    },
+    {
+     "file": "pilot-extended/S.json",
+     "sha256": "a44affef6c0a0489763d972804f15fdbf708dff7a1abe9e78381029bcf668cfb",
+     "rows": 156,
+     "columns": 125
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-extended/factorizations.json",
+    "sha256": "a9d95ccd21316f310af058f4acad861447bf65545d5eb49aa56b6b7768885eb5",
+    "polynomials": 88
+   },
+   "manifest": {
+    "file": "pilot-extended/manifest.json",
+    "sha256": "12e9b19e6d2421d1fc4aaee32bce6bbafc2f13ce0f3b8ea4d18fdb9c4ed29cb9"
+   }
+  },
+  {
+   "id": "control-d4",
+   "statement": "Non-split pilot, arm control x^2-y, degree 4, encoder 1: gap 0, of which 0 inherited from the symbols that do not touch p = x^2 - y and 0 new.",
+   "scope": "the 150 symbols of the degree-4 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 0 4 --out roadmap/evidence/control-d4 --certify --factorizations",
+   "certificate": {
+    "file": "control-d4/gap.json",
+    "sha256": "072c1205e6d3367ba807452fce487963e00ecfaec7dce5413ee141f2829a3496",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8738ae1824b6d5fec81024a0d11e524b1a3f29960cbaf665eea565d8b85fc8b5"
+   },
+   "inputs": [
+    {
+     "file": "control-d4/J.json",
+     "sha256": "cac8747a2292656561238b3a4c0e113c964e50ecf65625d1faf2bdf67f3d0c72",
+     "rows": 339,
+     "columns": 150
+    },
+    {
+     "file": "control-d4/S.json",
+     "sha256": "28222f2f510ce1de7f23c037b881964cba356704eda3c35be916bc44e0c894b9",
+     "rows": 150,
+     "columns": 115
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "control-d4/factorizations.json",
+    "sha256": "2bd4db747a6939d6db699b7006af23f47daa20f7c5e811edcfd7d2cc863769d6",
+    "polynomials": 80
+   },
+   "manifest": {
+    "file": "control-d4/manifest.json",
+    "sha256": "2986811ddc43fc29760350e5b6c04d54d0ef0d620430c9264dab55ff3803fe02"
+   },
+   "old_columns": {
+    "file": "control-d4/old.json",
+    "sha256": "3e292babba8b1a9b5ab910634ed6f86cad0887e5b94284b867bf8129081e3127"
+   }
+  },
+  {
+   "id": "control-d5",
+   "statement": "Non-split pilot, arm control x^2-y, degree 5, encoder 1: gap 0, of which 0 inherited from the symbols that do not touch p = x^2 - y and 0 new.",
+   "scope": "the 150 symbols of the degree-5 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 0 5 --out roadmap/evidence/control-d5 --certify --factorizations",
+   "certificate": {
+    "file": "control-d5/gap.json",
+    "sha256": "072c1205e6d3367ba807452fce487963e00ecfaec7dce5413ee141f2829a3496",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8738ae1824b6d5fec81024a0d11e524b1a3f29960cbaf665eea565d8b85fc8b5"
+   },
+   "inputs": [
+    {
+     "file": "control-d5/J.json",
+     "sha256": "cac8747a2292656561238b3a4c0e113c964e50ecf65625d1faf2bdf67f3d0c72",
+     "rows": 339,
+     "columns": 150
+    },
+    {
+     "file": "control-d5/S.json",
+     "sha256": "28222f2f510ce1de7f23c037b881964cba356704eda3c35be916bc44e0c894b9",
+     "rows": 150,
+     "columns": 115
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "control-d5/factorizations.json",
+    "sha256": "2bd4db747a6939d6db699b7006af23f47daa20f7c5e811edcfd7d2cc863769d6",
+    "polynomials": 80
+   },
+   "manifest": {
+    "file": "control-d5/manifest.json",
+    "sha256": "a2866f4d9c30516232d6201c27afcbfe55ff01560706f3a2f8edea5bf495644f"
+   },
+   "old_columns": {
+    "file": "control-d5/old.json",
+    "sha256": "3e292babba8b1a9b5ab910634ed6f86cad0887e5b94284b867bf8129081e3127"
+   }
+  },
+  {
+   "id": "elliptic-d4",
+   "statement": "Non-split pilot, arm elliptic x^2-(y^3-y), degree 4, encoder 1: gap 1, of which 1 inherited from the symbols that do not touch p = x^2 - y^3 + y and 0 new.",
+   "scope": "the 156 symbols of the degree-4 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 1 4 --out roadmap/evidence/elliptic-d4 --certify --factorizations",
+   "certificate": {
+    "file": "elliptic-d4/gap.json",
+    "sha256": "d44deb49a674fbe3c3a27a56422a75a6de7c23bc928da517c3a7f8d4efea584e",
+    "kind": "gap",
+    "sha256_of_certificate_json": "48102388964d48bd57f3e37764615a04c16af50f3bf3b73a78fff127b720f2ab"
+   },
+   "inputs": [
+    {
+     "file": "elliptic-d4/J.json",
+     "sha256": "008cf97b4bb136ac9940ef36a992f2f96c55ba631d0897366698c2bf9924d4bb",
+     "rows": 377,
+     "columns": 156
+    },
+    {
+     "file": "elliptic-d4/S.json",
+     "sha256": "807148468fc3789527477251426e08afc21b74888f149b2e522e330f94c3bc21",
+     "rows": 156,
+     "columns": 151
+    }
+   ],
+   "expect": {
+    "gap": 1,
+    "inherited": 1,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "elliptic-d4/factorizations.json",
+    "sha256": "d8e18160feaa9b10958a42c5a968f0f1bbacf4bbf5bc34f7b62a68ebd705b5dc",
+    "polynomials": 81
+   },
+   "manifest": {
+    "file": "elliptic-d4/manifest.json",
+    "sha256": "ad7031c775e72137d318b1d6f61e753f3420008f2e3c44a182c17250e6fdd841"
+   },
+   "old_columns": {
+    "file": "elliptic-d4/old.json",
+    "sha256": "712dd6e720bd1abc2f35ef3e51a3857d9605bebc274095a64096b657ec470b52"
+   }
+  },
+  {
+   "id": "elliptic-d5",
+   "statement": "Non-split pilot, arm elliptic x^2-(y^3-y), degree 5, encoder 1: gap 1, of which 1 inherited from the symbols that do not touch p = x^2 - y^3 + y and 0 new.",
+   "scope": "the 165 symbols of the degree-5 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 1 5 --out roadmap/evidence/elliptic-d5 --certify --factorizations",
+   "certificate": {
+    "file": "elliptic-d5/gap.json",
+    "sha256": "04a3c4bd9de90cbf2add462668e13d222e697661364de744e83ce29330710342",
+    "kind": "gap",
+    "sha256_of_certificate_json": "681d5c4b30cfe0d7e014cbed72ea6b7086f943b2272fac8ac0ad8b0dd83f5ef1"
+   },
+   "inputs": [
+    {
+     "file": "elliptic-d5/J.json",
+     "sha256": "d652b7f2fe756ac7408ba42a5b1e0f17f1c2f5aaf07113e240cf33ae756d9067",
+     "rows": 515,
+     "columns": 165
+    },
+    {
+     "file": "elliptic-d5/S.json",
+     "sha256": "19dad88f1903bf75e34981a43c731b693f2757907dad3f5349b271fe214edb78",
+     "rows": 165,
+     "columns": 160
+    }
+   ],
+   "expect": {
+    "gap": 1,
+    "inherited": 1,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "elliptic-d5/factorizations.json",
+    "sha256": "7b32f390e7674c42d26e343b092793fd44c8a6fe21b18d7a9f5a26c4810cfc8b",
+    "polynomials": 91
+   },
+   "manifest": {
+    "file": "elliptic-d5/manifest.json",
+    "sha256": "472c15e54221bb873493d7dd0ffc2ba318343c994727814d8dc15a0c1b28b621"
+   },
+   "old_columns": {
+    "file": "elliptic-d5/old.json",
+    "sha256": "07cfd9e087c209afa5315db7f8f9a8f8a9d08b30f7e25bcc714621ad0578b862"
+   }
+  },
+  {
+   "id": "encoder2-control-d3",
+   "statement": "Non-split pilot, arm control x^2-y, degree 3, encoder 2: gap 2, of which 2 inherited from the symbols that do not touch p = x^2 - y and 0 new.",
+   "scope": "the 189 symbols of the degree-3 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py with roadmap/encoder2.py",
+   "command": "python -B roadmap/build.py arm 0 3 --encoder2 --out roadmap/evidence/encoder2-control-d3 --certify --factorizations",
+   "certificate": {
+    "file": "encoder2-control-d3/gap.json",
+    "sha256": "f6637fd1f16b2fe14c5b7233cdac4a1a23470c2671127d2930b6e1dff2f86a1e",
+    "kind": "gap",
+    "sha256_of_certificate_json": "18315afa7169daef00508ca84e9ef40f25811d3ccf336e43f0b98f1a5a2c5d01"
+   },
+   "inputs": [
+    {
+     "file": "encoder2-control-d3/J.json",
+     "sha256": "37aee85dea118754cd71fd55f3797cbbf9c9cf7c9af6da47d77b5acb4bd3d56e",
+     "rows": 428,
+     "columns": 189
+    },
+    {
+     "file": "encoder2-control-d3/S.json",
+     "sha256": "a029aca0c1ec6fa4bc2eb3286355eada1eeb4aa61cef394befe453d40b9325ee",
+     "rows": 189,
+     "columns": 136
+    }
+   ],
+   "expect": {
+    "gap": 2,
+    "inherited": 2,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "encoder2-control-d3/factorizations.json",
+    "sha256": "7619545b80883b5f5bd82bda54621ad2c924b2e316d6048010d0b088c0b6cea5",
+    "polynomials": 109
+   },
+   "manifest": {
+    "file": "encoder2-control-d3/manifest.json",
+    "sha256": "e902b9bdd8773e4a9159ec6b6a6fc47f9e63417b2db99410f3b4db858e58e6f5"
+   },
+   "old_columns": {
+    "file": "encoder2-control-d3/old.json",
+    "sha256": "c438f1f910049bbb497177a106d768495488a465ea65be6a60e459bc66053cea"
+   }
+  },
+  {
+   "id": "encoder2-secant-d3",
+   "statement": "Non-split pilot, arm Mordell-Weil secants x^2-(y^3+17), degree 3, encoder 2: gap 0, of which 0 inherited from the symbols that do not touch p = x^2 - y^3 - 17 and 0 new.",
+   "scope": "the 138 symbols of the degree-3 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py with roadmap/encoder2.py",
+   "command": "python -B roadmap/build.py arm 3 3 --encoder2 --out roadmap/evidence/encoder2-secant-d3 --certify --factorizations",
+   "certificate": {
+    "file": "encoder2-secant-d3/gap.json",
+    "sha256": "4911dc2cba0eea68aadfcd61e61323d10bae5d5332ec23bab702719ab1ceb339",
+    "kind": "gap",
+    "sha256_of_certificate_json": "a52c6f78987e4d481dceb8e1b56b446efbbb4b3be2785b1e806e7027a6020992"
+   },
+   "inputs": [
+    {
+     "file": "encoder2-secant-d3/J.json",
+     "sha256": "98f61ad0f53dc7ded6d2fc8caae0fbef6c089d3d5bf46a21eedb3019e9451624",
+     "rows": 700,
+     "columns": 138
+    },
+    {
+     "file": "encoder2-secant-d3/S.json",
+     "sha256": "a83e2622947d253b5e0c5b96a45d2473cd55305c5884a91f4affbdcd77e052b9",
+     "rows": 138,
+     "columns": 116
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "encoder2-secant-d3/factorizations.json",
+    "sha256": "a7f9d2ab0b3a585b9133cd09c9eff390fae7d414261a4a85c5b7f5bce49dc422",
+    "polynomials": 99
+   },
+   "manifest": {
+    "file": "encoder2-secant-d3/manifest.json",
+    "sha256": "14bb65f1e080fc15ef01fe26e2689f9dd75321f90424ca2fcd814aaae671d43e"
+   },
+   "old_columns": {
+    "file": "encoder2-secant-d3/old.json",
+    "sha256": "958eb27de8a0ca4bbb50f6b6f52fdd1e36ec87ee0af793f5fa495c25d7ed3b66"
+   }
+  },
+  {
+   "id": "w2-pilot-wide4",
+   "statement": "Rung W2 (weight two), list wide4: 34 two-term orbits of symbols, rank J2 = 12, and with S the 60 distinct five-term columns and the 3 x-free symbols, dim ker J2 - rank S = 0.",
+   "scope": "the 34 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py wide4 --certify roadmap/evidence/w2-pilot-wide4",
+   "certificate": {
+    "file": "w2-pilot-wide4/gap.json",
+    "sha256": "a38880840498a71a37f9d7108eabc2e98c28b6db9f067a0617488c3818831808",
+    "kind": "gap",
+    "sha256_of_certificate_json": "1f489f66cc3cadb2abfab5e2aa3815fb57ebaf9deda0aedf64856939d4f6d013"
+   },
+   "inputs": [
+    {
+     "file": "w2-pilot-wide4/J.json",
+     "sha256": "1241dc0d32b3cd33b64d9091433e5a0e5a6a9313e605ad7cda2dea64071c0ac8",
+     "rows": 13,
+     "columns": 34
+    },
+    {
+     "file": "w2-pilot-wide4/S.json",
+     "sha256": "d7b9dd94f058b685c2229f1602d4a8b66aa6c07b4c2b0a4fa515be3babca6097",
+     "rows": 34,
+     "columns": 63
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w2-control-d5",
+   "statement": "Rung W2 (weight two), list control x^2-y d=5: 50 two-term orbits of symbols, rank J2 = 16, and with S the 108 distinct five-term columns and the 3 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 50 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 0 5 --certify roadmap/evidence/w2-control-d5",
+   "certificate": {
+    "file": "w2-control-d5/gap.json",
+    "sha256": "0a8be0d66f4b946d23cc75724c1cd1825aabfeacc69cb2a4fcaf16ad43c86fdc",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8666e239ece023d89f8b423a10b01c967c26ae1c63b4f8bf721ad91661dbd6c9"
+   },
+   "inputs": [
+    {
+     "file": "w2-control-d5/J.json",
+     "sha256": "f72cce4639ea78af4e6616821094770061496d8ac6dd2566603b383f0599dab8",
+     "rows": 19,
+     "columns": 50
+    },
+    {
+     "file": "w2-control-d5/S.json",
+     "sha256": "88a232dde597e08c43e088a462e167dd1a6d92ed9e49969d96bcd445f8040eb5",
+     "rows": 50,
+     "columns": 111
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-control-d5/old.json",
+    "sha256": "e5cb79e442fbc5de1e5b91f71a423f5d5ee9674200a4ccff7e9a02dafa35c01c"
+   }
+  },
+  {
+   "id": "w2-elliptic-d5",
+   "statement": "Rung W2 (weight two), list elliptic x^2-(y^3-y) d=5: 55 two-term orbits of symbols, rank J2 = 15, and with S the 96 distinct five-term columns and the 18 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 55 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 1 5 --certify roadmap/evidence/w2-elliptic-d5",
+   "certificate": {
+    "file": "w2-elliptic-d5/gap.json",
+    "sha256": "9754fdf67e394514786f5fd7a0a9c2126b52485575913def6b53f7aabf710962",
+    "kind": "gap",
+    "sha256_of_certificate_json": "62c67c8deadd017537b5ffcb24a9f7a5e20b6ba492c07900a8c72908d163de5d"
+   },
+   "inputs": [
+    {
+     "file": "w2-elliptic-d5/J.json",
+     "sha256": "20e39e23e8eb14eb167d7eb735aa3e7be91ceeff3cb7dc739d85adcebf142cba",
+     "rows": 18,
+     "columns": 55
+    },
+    {
+     "file": "w2-elliptic-d5/S.json",
+     "sha256": "52f83acf90d7138d4adc45f5f49bbd2291fed4ee1c397c2ab9d527d9360b2378",
+     "rows": 55,
+     "columns": 114
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-elliptic-d5/old.json",
+    "sha256": "1a945174253b501b78402694b1a93d02f8ab1972dc23396959f51c49fc8c37f6"
+   }
+  },
+  {
+   "id": "w2-adapted-d5",
+   "statement": "Rung W2 (weight two), list elliptic, curve-adapted d=5: 67 two-term orbits of symbols, rank J2 = 18, and with S the 116 distinct five-term columns and the 24 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 67 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 2 5 --certify roadmap/evidence/w2-adapted-d5",
+   "certificate": {
+    "file": "w2-adapted-d5/gap.json",
+    "sha256": "d1efbf1dd5d8af65aa8b5dc988489535394d9f227d341ddffa82f68faae5c554",
+    "kind": "gap",
+    "sha256_of_certificate_json": "029bee4e51c89a3f9acf72dcb033c2cd6a370c3459ec795291eb05e2ffd91602"
+   },
+   "inputs": [
+    {
+     "file": "w2-adapted-d5/J.json",
+     "sha256": "b572d0ebc9d697a3da7e0d63f1a94da796cf4d7338501cb68e9733f6b2fe738c",
+     "rows": 22,
+     "columns": 67
+    },
+    {
+     "file": "w2-adapted-d5/S.json",
+     "sha256": "6c70d62b2c363c0bac031f1751b78e9d77688f8cf3dc448c4ec75c4a35153b0b",
+     "rows": 67,
+     "columns": 140
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-adapted-d5/old.json",
+    "sha256": "9179e09b23a82d489dc499aeadc839ddb7af1d8602251f00c109acd7cedd0d35"
+   }
+  },
+  {
+   "id": "w2-deg2-F3",
+   "statement": "Theorem W2_2 over F_3: on all 41 two-term orbits of symbols of t-degree <= 2 (rank J2 = 15, kernel 26), the five-term families F0-F3 of roadmap/W2.md (1, 9, 12, 36 distinct columns) and the 1 constant symbols span the kernel: dim ker J2 - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_3; an exhaustive check of the claim the proof makes, for one field",
+   "source": "roadmap/w2deg2.py",
+   "command": "python -B roadmap/w2deg2.py field 3 --certify roadmap/evidence/w2-deg2-F3",
+   "certificate": {
+    "file": "w2-deg2-F3/gap.json",
+    "sha256": "3e36228dde5ae0e19a5f9a49b073b3af014e8e23ea329baa9ec51778bf0534db",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8e22cb1d2b7953245f3396dc5bfd45f438a2e5b7f18d68e90389a6437381a2e2"
+   },
+   "inputs": [
+    {
+     "file": "w2-deg2-F3/J.json",
+     "sha256": "98d646b7b2eade7034a38c1db6c96a351573ee996d026302ffae79a07293685b",
+     "rows": 15,
+     "columns": 41
+    },
+    {
+     "file": "w2-deg2-F3/S.json",
+     "sha256": "d42c1ee9b2578e8e53250bcdfec9db05cc8eb0e56ea3252bfe5103a9a80be284",
+     "rows": 41,
+     "columns": 59
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w2-deg2-F5",
+   "statement": "Theorem W2_2 over F_5: on all 521 two-term orbits of symbols of t-degree <= 2 (rank J2 = 105, kernel 416), the five-term families F0-F3 of roadmap/W2.md (15, 381, 160, 800 distinct columns) and the 1 constant symbols span the kernel: dim ker J2 - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_5; an exhaustive check of the claim the proof makes, for one field",
+   "source": "roadmap/w2deg2.py",
+   "command": "python -B roadmap/w2deg2.py field 5 --certify roadmap/evidence/w2-deg2-F5",
+   "certificate": {
+    "file": "w2-deg2-F5/gap.json",
+    "sha256": "dca42bfac0e6a02e18ee1b60cbc3d4e2abf387a47a20a6ea7b31bd807707c590",
+    "kind": "gap",
+    "sha256_of_certificate_json": "07447ac3bdab3c1e162bfc5fdad11088a82eeeddc76d60da02dd5f0192afd419"
+   },
+   "inputs": [
+    {
+     "file": "w2-deg2-F5/J.json",
+     "sha256": "e137766fe4e1b00a44db309a254ca3e75fe44040f651e8376f533cdd137a4f22",
+     "rows": 105,
+     "columns": 521
+    },
+    {
+     "file": "w2-deg2-F5/S.json",
+     "sha256": "e8430fcbb1e1f480c176e0ed814a0f721cf1f63d5bf3e6980fb2c616f0d900d4",
+     "rows": 521,
+     "columns": 1357
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F3",
+   "statement": "Weight 3 at t-degree <= 2 over F_3: on all 120 inversion classes of nonconstant symbols of t-degree <= 2 (rank J = 53, kernel 67), the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md (144 instances, 88 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_3; exhaustive for one field. Over a finite field the statement is true by KRS Thm 10.9; the content is that one bounded family suffices",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 3 --family E --certify roadmap/evidence/w3-deg2-F3",
+   "certificate": {
+    "file": "w3-deg2-F3/gap.json",
+    "sha256": "e39f80bb29059d29bb0a05fbe893fb9ba58f73780c197165d0b2c23e6144d273",
+    "kind": "gap",
+    "sha256_of_certificate_json": "4ce8c34b9e5330b9ba9e1347b825e59c6793914c420efee958d90f66ffce92af"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F3/J.json",
+     "sha256": "3cbe4129c66ba348ca9c3546627dff7eb2a010d253d43bcad6f9018b2f1276b3",
+     "rows": 87,
+     "columns": 120
+    },
+    {
+     "file": "w3-deg2-F3/S.json",
+     "sha256": "2f80feb15ab1f85a9f7aec55cc3533965256f720442c5435fb1bc3f9e6bfccc3",
+     "rows": 120,
+     "columns": 88
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F5",
+   "statement": "Weight 3 at t-degree <= 2 over F_5: on all 1560 inversion classes of nonconstant symbols of t-degree <= 2 (rank J = 640, kernel 920), the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md (7200 instances, 2260 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_5; exhaustive for one field. Over a finite field the statement is true by KRS Thm 10.9; the content is that one bounded family suffices",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 5 --family E --certify roadmap/evidence/w3-deg2-F5",
+   "certificate": {
+    "file": "w3-deg2-F5/gap.json",
+    "sha256": "c89cac385a59529a34c1e3712be5cdb28a4712aefd5748c62e2cda656adff024",
+    "kind": "gap",
+    "sha256_of_certificate_json": "dc8eba932246b169dba7cb22e53d88459368c14c081252e667a7566d7e153903"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F5/J.json",
+     "sha256": "d437d0aee47480ef7366eff884d2340d36a432c9707ab6ee7ff729ac4bd25eb2",
+     "rows": 1245,
+     "columns": 1560
+    },
+    {
+     "file": "w3-deg2-F5/S.json",
+     "sha256": "52a5a2e51993ce644d11b046c0573b062b936adc5158343490b03a1fae7019e1",
+     "rows": 1560,
+     "columns": 2260
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg3-F3-level2",
+   "statement": "Weight 3 at t-degree <= 3, level 2, over F_3: on all 324 inversion classes of nonconstant symbols f of t-degree <= 3 such that f and 1 - f have no prime of degree above 2 (rank J = 70, kernel 254), the three-term relations and all 22-term instances whose arguments are such symbols (73471 instances, 1428 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every level-2 symbol of t-degree <= 3 over F_3; exhaustive for one field. The finite-field shape of the degree reduction Gen_2 of roadmap/W3.md; true by KRS Thm 10.9, and the content is that no symbol of higher degree or with a cubic prime is needed",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 3 --maxdeg 3 --level 2 --certify roadmap/evidence/w3-deg3-F3-level2",
+   "certificate": {
+    "file": "w3-deg3-F3-level2/gap.json",
+    "sha256": "f4614c960ac1f74ffac30f2b277ef01c53ea666876c3aaec4c69d54f3fc3014a",
+    "kind": "gap",
+    "sha256_of_certificate_json": "cb68bbaaf294d622a62569d9437ad1a45eae3d763f687ba93db252d75b4a0ffa"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg3-F3-level2/J.json",
+     "sha256": "3f774a5fe4844a544c21770148b4401cd9f31a3c9aa9a5a9f472e282a8b20661",
+     "rows": 90,
+     "columns": 324
+    },
+    {
+     "file": "w3-deg3-F3-level2/S.json",
+     "sha256": "dac825cd4ba99c59bea99a9ffd78eb79bdf53c5a79d3dc863f250451d9e5fa1b",
+     "rows": 324,
+     "columns": 1428
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w2",
+   "statement": "Local (L) for Z x C2 on [0,2]. The 11 individual E columns used by the reducer span the 9-dimensional kernel of the boundary on 30 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 2 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w2",
+   "certificate": {
+    "file": "local-z-c2-w2/gap.json",
+    "sha256": "d22e83c5fd4480273ac28435fc285b3e16cdba1715a3c21d43e21e57c5641ef0",
+    "kind": "gap",
+    "sha256_of_certificate_json": "e6d29931431de91805c303ba1620c97ffff4f59c20f49bf921ff958acce9e192"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w2/J.json",
+     "sha256": "a5ae33761f60c4803d48615e93d069ef29ec30f8e4858e8580fd9ea9c9b4ca2d",
+     "rows": 36,
+     "columns": 30
+    },
+    {
+     "file": "local-z-c2-w2/S.json",
+     "sha256": "9ce9e3d45c7357d3ee909e37839be81876113492a70844bb52a62af5f1fa5a67",
+     "rows": 30,
+     "columns": 11
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w2/labels.json",
+    "sha256": "2a4571c0cb6a9f667e652a354736a40776815c1277b38879d99077f85022c203"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w3",
+   "statement": "Local (L) for Z x C2 on [0,3]. The 33 individual E columns used by the reducer span the 29-dimensional kernel of the boundary on 72 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 3 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w3",
+   "certificate": {
+    "file": "local-z-c2-w3/gap.json",
+    "sha256": "990b8862655e07fb4dc9b040440813a8db035b254e079a28dd4942bcb0f15f47",
+    "kind": "gap",
+    "sha256_of_certificate_json": "f4a5dc3bd6a7ccb56b1c9f161923b078cd005a6a102773d1a67f7dc2bf76fac2"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w3/J.json",
+     "sha256": "a558f88930dbf9dbbd1c90eda28c9202c21353d8909127508d9c4add47e93967",
+     "rows": 64,
+     "columns": 72
+    },
+    {
+     "file": "local-z-c2-w3/S.json",
+     "sha256": "9264fbb2b19d9da7bd4c45943c5d9ea6dceeceaf6b3da915af843db996cee5de",
+     "rows": 72,
+     "columns": 33
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w3/labels.json",
+    "sha256": "483713e6217c0b749e049102e0c1be3ae8809c37b4110e4690d9ace80b5c7b41"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w4",
+   "statement": "Local (L) for Z x C2 on [0,4]. The 79 individual E columns used by the reducer span the 73-dimensional kernel of the boundary on 146 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 4 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w4",
+   "certificate": {
+    "file": "local-z-c2-w4/gap.json",
+    "sha256": "9f0fc1ee3dec636d66ae9565b860e249c367dfea03e0cefa0cc714f67ba01470",
+    "kind": "gap",
+    "sha256_of_certificate_json": "3ba3d7a2027b461441cdd946bf0d2eb7a5f33213bdc83c5e0de5f355d6abdeeb"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w4/J.json",
+     "sha256": "835779ef1ffe1bfd9e60eeab3d652563b067ceb51cd2c74614570183340072d3",
+     "rows": 100,
+     "columns": 146
+    },
+    {
+     "file": "local-z-c2-w4/S.json",
+     "sha256": "1c2d82a0ac95e44425d7e49e22361b12e24375936f2427a0ca391b0cf9d2627a",
+     "rows": 146,
+     "columns": 79
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w4/labels.json",
+    "sha256": "875ff4d086a9e982d09d75109955697b24a29038579721e4a7b665b2f2f5fd98"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w6",
+   "statement": "Local (L) for Z x C2 on [0,6]. The 267 individual E columns used by the reducer span the 257-dimensional kernel of the boundary on 414 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 6 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w6",
+   "certificate": {
+    "file": "local-z-c2-w6/gap.json",
+    "sha256": "a891466600a0411874d1b318af3f5f8f956619fc688f6db16e660c3b01b71602",
+    "kind": "gap",
+    "sha256_of_certificate_json": "0d7b0ae3b6d5710ad07b257184e84a7fd3e3f9d666024bffafd0e2533af67186"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w6/J.json",
+     "sha256": "a5c1b728ba7afaa0921c7166809aee264b7c85a13c1a1f2281b8b2bef1964bf8",
+     "rows": 196,
+     "columns": 414
+    },
+    {
+     "file": "local-z-c2-w6/S.json",
+     "sha256": "02388e91693b7a1393978f81efeea85110cd5b94476614e4b6cd156cf89d2ec8",
+     "rows": 414,
+     "columns": 267
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w6/labels.json",
+    "sha256": "4e4d330797c0a13451fe94ba3803bc8e16c9e0ed44fbed6380562ea698bf9daa"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w8",
+   "statement": "Local (L) for Z x C2 on [0,8]. The 639 individual E columns used by the reducer span the 625-dimensional kernel of the boundary on 898 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 8 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w8",
+   "certificate": {
+    "file": "local-z-c2-w8/gap.json",
+    "sha256": "f0fad4e5e9ae38b80890c3fdebd280d8159b50f2ce7613384d896521fb8d3291",
+    "kind": "gap",
+    "sha256_of_certificate_json": "15efa30dd510b4c73c4bc00aab91f9cc4c1f63b16beba33bd76a334173c8d040"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w8/J.json",
+     "sha256": "c3a82da431484bcda75d5f0ea5bc9907f41729fc332712c5a7d118e7eee793f2",
+     "rows": 324,
+     "columns": 898
+    },
+    {
+     "file": "local-z-c2-w8/S.json",
+     "sha256": "424e89e94d500b6b30c2d1441c9cfc2ff63cb09334cb4a7d0124a90b7984836c",
+     "rows": 898,
+     "columns": 639
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w8/labels.json",
+    "sha256": "038bd2a3c478caacead186da36816ce94208cc607f11466e352d0ef8ede29e94"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w10",
+   "statement": "Local (L) for Z x C2 on [0,10]. The 1259 individual E columns used by the reducer span the 1241-dimensional kernel of the boundary on 1662 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w10",
+   "certificate": {
+    "file": "local-z-c2-w10/gap.json",
+    "sha256": "9eb85942aa5c3a499549f945382a55a1342a60967ffd848269c8d2889ff1c6a4",
+    "kind": "gap",
+    "sha256_of_certificate_json": "9f9bfc078715a4506038def3b915dc1c74d150d1b87e8b25d4b6203a39ee7466"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w10/J.json",
+     "sha256": "eca481c7f9dab70403d1d19d1a9d11c2ab15336492adcbed8d8088cdcb31e3eb",
+     "rows": 484,
+     "columns": 1662
+    },
+    {
+     "file": "local-z-c2-w10/S.json",
+     "sha256": "4b4096a875c599a826459cd4d9dd1557e8d3a26b92e85b2495b9f93553cf68d9",
+     "rows": 1662,
+     "columns": 1259
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w10/labels.json",
+    "sha256": "469edc6b3c5cfe073bd9eed8d9084369baa830b322a2c1f455201ed525ba3449"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-c4",
+   "statement": "Local (L) on C4. All 24 valid E instances span the 5-dimensional rational boundary kernel on 16 edges.",
+   "scope": "Entire finite group C4. Base of the rank induction in LOCAL.md.",
+   "source": "roadmap/w3_unit.py",
+   "command": ".venv/bin/python -B roadmap/w3_unit.py --engine --save roadmap/evidence",
+   "certificate": {
+    "file": "local-c4/gap.json",
+    "sha256": "9cab4dd4606ecd80b9cd73ce981676a0c98d58a6631bdd88723c9b3ef2e9d2d7",
+    "kind": "gap",
+    "sha256_of_certificate_json": "213101edeb1da913bf82f40d3502c1d610464fae09dcd2a938f74d2e0718b523"
+   },
+   "inputs": [
+    {
+     "file": "local-c4/J.json",
+     "sha256": "dadff689675dbe0de53dea2f66c24452bc767e025d6c0420773fc61734a41884",
+     "rows": 16,
+     "columns": 16
+    },
+    {
+     "file": "local-c4/S.json",
+     "sha256": "f25c1250eaf78eb94447ac9b7630a83305f8bfa03d9bfd8615c8f7db2c2b2f1c",
+     "rows": 16,
+     "columns": 24
+    }
+   ],
+   "labels": {
+    "file": "local-c4/labels.json",
+    "sha256": "c6b3c2bc09b08583b0e0b8680efec40e2db1657ad14a5c0b9dbc339c4acced52"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-c6",
+   "statement": "Local (L) on C6. All 360 valid E instances span the 26-dimensional rational boundary kernel on 54 edges.",
+   "scope": "Entire finite group C6. Base of the rank induction in LOCAL.md.",
+   "source": "roadmap/w3_unit.py",
+   "command": ".venv/bin/python -B roadmap/w3_unit.py --engine --save roadmap/evidence",
+   "certificate": {
+    "file": "local-c6/gap.json",
+    "sha256": "82955e6bff8a90a53213318cccee13fc2b0467c062f178a794d8650100dddaf5",
+    "kind": "gap",
+    "sha256_of_certificate_json": "33e34bb4a071630c8a5da7c34b88fe2c87ff97bb62251e649c4cb2515285a87f"
+   },
+   "inputs": [
+    {
+     "file": "local-c6/J.json",
+     "sha256": "39773aa847ea6af65545f15ca949f29ad5cd32f269ede9269380d6eee8e3a9a3",
+     "rows": 36,
+     "columns": 54
+    },
+    {
+     "file": "local-c6/S.json",
+     "sha256": "8b32693e9513a0705ae3c2766dd07bbed8ded9e3eedcfc77721732cddfbb82ec",
+     "rows": 54,
+     "columns": 360
+    }
+   ],
+   "labels": {
+    "file": "local-c6/labels.json",
+    "sha256": "b6898220f6e11acc22655ef5f9712014f9f185a6a1e6d10d7a9fb6f90196a660"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F2",
+   "statement": "Weight 3 over F2 at t-degree ≤2. The 9 relation columns span the 8-dimensional kernel of J on 15 inversion classes.",
+   "scope": "All degree at most two symbols. Unrestricted 22-term and three-term relations modulo constants and inversion.",
+   "source": "roadmap/w3deg2.py",
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 2 --certify roadmap/evidence/w3-deg2-F2",
+   "certificate": {
+    "file": "w3-deg2-F2/gap.json",
+    "sha256": "3d33aa657ab857e26e448fb37e09faa976b23a3ad03eb79529e30e2205e04239",
+    "kind": "gap",
+    "sha256_of_certificate_json": "84e63d7fec94c4cb18be66b1f30a0a1bc7c430b444a0bd7f47fa87c9c0a11893"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F2/J.json",
+     "sha256": "05c98fc4c9d6c57ba1c918a27e19d2287bce7f32c5951924acd62640fc8f4213",
+     "rows": 9,
+     "columns": 15
+    },
+    {
+     "file": "w3-deg2-F2/S.json",
+     "sha256": "850ae53960a84710f45798301a75588a1df07e4422260851fdee34139815ea8b",
+     "rows": 15,
+     "columns": 9
+    }
+   ],
+   "labels": {
+    "file": "w3-deg2-F2/symbols.json",
+    "sha256": "598e5e9453e8015e0f6993dc8e566760faa509269a443887f676d2740bb67177"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-cube",
+   "statement": "The second-difference tensor on the eight subset sums lies in the span of the equal-sum quadratic columns.",
+   "scope": "Free labels a,b,c. The proof of specialization and the passage to symbols are in CUBE.md.",
+   "source": "roadmap/w3_cube.py",
+   "command": ".venv/bin/python -B roadmap/w3_cube.py --generate roadmap/evidence/w3-cube",
+   "certificate": {
+    "file": "w3-cube/solve.json",
+    "sha256": "f57f5fe02e0c9176e4f1010732367e5b4ad01e304dc93aab255be2cd5f6ff44f",
+    "kind": "solve",
+    "sha256_of_certificate_json": "52db18c71bb7a431b4273d3cb60eabfadf18487a34179cd13daf0efb56bf5ee7"
+   },
+   "inputs": [
+    {
+     "file": "w3-cube/matrix.json",
+     "sha256": "e8fb63898a96bee856a245d7a475ebb0580993b77e81b48008e1a76ce1806c03",
+     "rows": 64,
+     "columns": 24
+    },
+    {
+     "file": "w3-cube/target.json",
+     "sha256": "1454c4cd3e24e4553268f427fe624fd4c1065bba18b3b2b5e7c2d8b5c614d306",
+     "length": 64
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   }
+  },
+  {
+   "id": "rank-six",
+   "statement": "At a fixed simple type-one vertex, the 1800 through-vertex apartment panel equations on 720 chambers have kernel generated by the parity vector.",
+   "scope": "Oriented coordinate apartment of the spherical link. The proof for the constructed boundary in FILLINGS.md also uses retraction. No uniform bound on arbitrary cycles.",
+   "source": "roadmap/rank_six.py",
+   "command": ".venv/bin/python -B roadmap/rank_six.py --generate \"$(mktemp -d)/rank-six\"",
+   "certificate": {
+    "file": "rank-six/gap.json",
+    "sha256": "e3e73abd5587daf86d48274c65623531afd5321326c26940c55946dbb7154f0f",
+    "kind": "gap",
+    "sha256_of_certificate_json": "ab7646cca78af629ddf020c8a65b099e570c2b8113019f6b9e2a28fa67b7d31d"
+   },
+   "inputs": [
+    {
+     "file": "rank-six/J.json",
+     "sha256": "e9904e88a55fe7d12378e5031d8998c6464c4d48f5e603c9fb329e10d40f0801",
+     "rows": 1800,
+     "columns": 720
+    },
+    {
+     "file": "rank-six/S.json",
+     "sha256": "1791f0eedbabc16be0373d72444dd94fed2f6363089a2f7e6ea64dd5e081f3ac",
+     "rows": 720,
+     "columns": 1
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "odd-sums",
+   "statement": "Integer labels -5 through 5, sums -4 through 4, odd part. The 87 columns after the first reflection equations give rank 28 under the triple boundary. The two fixed-sum differences per block give rank 58 and leave gap one.",
+   "scope": "Defect-two normal forms modulo the displayed fixed-sum fillings in SUMS.md. No claim of survival modulo arbitrary five-cubes.",
+   "source": "roadmap/elliptic_sums.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_sums.py --generate \"$(mktemp -d)/odd-sums\"",
+   "certificate": {
+    "file": "odd-sums/gap.json",
+    "sha256": "8e1a928adaab2b6fe9539d07e1fc2a618daab848d23ad23809022618cb706348",
+    "kind": "gap",
+    "sha256_of_certificate_json": "0e49700426a5e0c1a1949546dfce93036c9b3c1f525a721dcb92c0c9a2bb1b08"
+   },
+   "inputs": [
+    {
+     "file": "odd-sums/J.json",
+     "sha256": "1cffa41bc360bb4923f16cd85c5a0b858bb1c660861c32f9edccc8037ddc818a",
+     "rows": 165,
+     "columns": 87
+    },
+    {
+     "file": "odd-sums/S.json",
+     "sha256": "b5fa00d9cb794bdd1b815328737bd13c7cebb69433eaa8b407e8adfba5ee597a",
+     "rows": 87,
+     "columns": 58
+    }
+   ],
+   "expect": {
+    "gap": 1
+   }
+  },
+  {
+   "id": "pencil-solve",
+   "statement": "Five of 38 degree-three pencils give the corrected cycle in block totals with all auxiliary orbits included.",
+   "scope": "PENCILS.md, the nine-sum cycle in the rational elliptic cube model. No unrestricted vanishing claim.",
+   "source": "roadmap/elliptic_fill.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_fill.py --generate \"$(mktemp -d)/pencil-solve\"",
+   "certificate": {
+    "file": "pencil-solve/solve.json",
+    "sha256": "a2ccc9409c3f9a7ee78221284b8d9ea284c397784992dbeaa326adb0be8a4d08",
+    "kind": "solve",
+    "sha256_of_certificate_json": "81e9637e6d8ef9a17a70d5ec2c0d9223958dbe44eb86d0acdf84409a69e34d65"
+   },
+   "inputs": [
+    {
+     "file": "pencil-solve/matrix.json",
+     "sha256": "7b37e5b361a1e90bcfc3f56389e20e2b0b7d4c5e728e7917be4485ef9f5e46d2",
+     "rows": 128,
+     "columns": 38
+    },
+    {
+     "file": "pencil-solve/target.json",
+     "sha256": "b72184e733f5bbc52e12918ce7bac63dd5a9b777c7cb6e6d212b321dfcc3b399",
+     "length": 128
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   }
+  },
+  {
+   "id": "pencil-solve-full",
+   "statement": "The signed boundary of the listed 557 five-cubes equals the corrected 324-term cycle on all 1796 rows.",
+   "scope": "PENCILS.md, the nine-sum cycle in the rational elliptic cube model. No unrestricted vanishing claim.",
+   "source": "roadmap/elliptic_fill.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_fill.py --generate \"$(mktemp -d)/pencil-solve\"",
+   "certificate": {
+    "file": "pencil-solve/full/solve.json",
+    "sha256": "9a090daa12e5ba0a6d0495c703702726614d789f52e984669ba9ab0fe6b2908f",
+    "kind": "solve",
+    "sha256_of_certificate_json": "e43754cfaddb9d1433363bbef05e9f6fb25903eac3ea2a423853069ddc8c01b6"
+   },
+   "inputs": [
+    {
+     "file": "pencil-solve/full/matrix.json",
+     "sha256": "d04216b5f7273767bc23e187d49f4f1a19c56ef92a8778fbccc0fb84fec1aa90",
+     "rows": 1796,
+     "columns": 557
+    },
+    {
+     "file": "pencil-solve/full/target.json",
+     "sha256": "f866b04dee6656fcf916165c797ee729a63b92eafa86be041d0da2e123e65e96",
+     "length": 1796
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   },
+   "labels": {
+    "file": "pencil-solve/full/chain.json",
+    "sha256": "c66c46ee45ac27d44badad45dbe4600fe87f21e460ff22e7fbb50d0dec77c434"
+   }
+  },
+  {
+   "id": "pencil-switch",
+   "statement": "On the formal three-fibre graph modulo translation the odd incidence rank is 174, the selected 906 square boundaries have rank 906, and the gap in 1080 coordinates is zero.",
+   "scope": "SWITCHES.md, both vertex conditions. Does not cover a nonzero boundary at the unmarked fibre triples.",
+   "source": "roadmap/elliptic_switch.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_switch.py --generate \"$(mktemp -d)/pencil-switch\"",
+   "certificate": {
+    "file": "pencil-switch/gap.json",
+    "sha256": "1ba01149ef6d1633f190912768dc99f64dedb76b2cf5dc4e75fd409834ce8ffa",
+    "kind": "gap",
+    "sha256_of_certificate_json": "e84c0dbffeb1b92ee8ede091a300d58244b1c9f7e4ea7ea8aeb5794c32a921a6"
+   },
+   "inputs": [
+    {
+     "file": "pencil-switch/J.json",
+     "sha256": "38babda63c72b4cae8227e2ede231c0c321bab1709dcde7c0daee32c97828f64",
+     "rows": 350,
+     "columns": 1080
+    },
+    {
+     "file": "pencil-switch/S.json",
+     "sha256": "543883981ff36142a56d8dd5b2a638a41d761668326f262132bbca6b1e5b10d6",
+     "rows": 1080,
+     "columns": 906
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "quartic-four",
+   "statement": "The odd deletion and switch tests on the three exceptional E[4] models have combined rank 162 in 166 coordinates. Four lifts by quartic relations span the kernel.",
+   "scope": "QUARTIC-FOUR.md. Entire triples in translates of E[4] over the algebraic numbers. The geometric replay also checks the outside coefficients.",
+   "source": "roadmap/elliptic_quartic.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_quartic.py --generate \"$(mktemp -d)/quartic-four\"",
+   "certificate": {
+    "file": "quartic-four/gap.json",
+    "sha256": "3fedba4c21ee43eccb1363233e37f543d05366b538adac0e8d8ea4ca0a88ac68",
+    "kind": "gap",
+    "sha256_of_certificate_json": "868d90c5e0f7e615948f3934866cd3b73d17458aad188d4bd13f14bcde882f28"
+   },
+   "inputs": [
+    {
+     "file": "quartic-four/J.json",
+     "sha256": "fdc8a05819d1219342be30f4d515416ebe8c5507baa62050f732f245659134c8",
+     "rows": 579,
+     "columns": 166
+    },
+    {
+     "file": "quartic-four/S.json",
+     "sha256": "24217211f3c06f9b5c060c35a3f8622aa4f9b940cccf292a791c8df394ab6ad4",
+     "rows": 166,
+     "columns": 4
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "labels": {
+    "file": "quartic-four/lifts.json",
+    "sha256": "28a2fa8439c4e993c153a50e20d4d476a141edcc87434675cd876c9af1cd1489"
+   }
+  },
+  {
+   "id": "marked-pairs",
+   "statement": "On the formal odd three-fibre orbit the switch incidence has rank 39. The selected 501 one-row triangles span its kernel in 540 coordinates.",
+   "scope": "MARKED-PAIRS.md §3. The ranks concern changes of lift, without the requirement that a given marked-pair error can be removed.",
+   "source": "roadmap/elliptic_marked.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_marked.py --generate \"$(mktemp -d)/marked-pairs\"",
+   "certificate": {
+    "file": "marked-pairs/gap.json",
+    "sha256": "d61b7c60f1659984555486b04093e6aaeee66f0295e7adfb118319c69d7b0542",
+    "kind": "gap",
+    "sha256_of_certificate_json": "adb075573a95551735400685a5603941635522b7fc7dec7fe144332e7bec1940"
+   },
+   "inputs": [
+    {
+     "file": "marked-pairs/J.json",
+     "sha256": "1c35fbbcfbe07f82cbbba09e88684a691461e42b4e016d08a9d2b452773c9c26",
+     "rows": 40,
+     "columns": 540
+    },
+    {
+     "file": "marked-pairs/S.json",
+     "sha256": "2a3bd4ac879cb886222d99c97445fb03e9383c826ad8ff4492ab9de035f86e41",
+     "rows": 540,
+     "columns": 501
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "peak-switch",
+   "statement": "On the formal odd switch orbit a rational vector with all two-slot marginals zero can prescribe the starting switch with the other 14 maximal coordinates zero.",
+   "scope": "HIGH-SWITCHES.md §2. This checks one leading pattern, with the geometric reductions and estimates separate.",
+   "source": "roadmap/elliptic_peak.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_peak.py --generate \"$(mktemp -d)/peak-switch\"",
+   "certificate": {
+    "file": "peak-switch/solve.json",
+    "sha256": "d810a2e7c2857efb8b68c3029ff11d6f652174052213b0ad5109dcdcb68c4898",
+    "kind": "solve",
+    "sha256_of_certificate_json": "ca728351a72e2c54189c506e69ea482166e144d219360384a8e430d39936fd95"
+   },
+   "inputs": [
+    {
+     "file": "peak-switch/matrix.json",
+     "sha256": "1779fd0e8c81aab75958a2470a97622cae29d79fbfe0e7d247dccb77ed6f680b",
+     "rows": 1095,
+     "columns": 540
+    },
+    {
+     "file": "peak-switch/target.json",
+     "sha256": "4172c0e344e8665218ac293777a6a4141328f9df8bbb7dfe871cb9dac093a6d7",
+     "length": 1095
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   }
+  }
+ ]
+}

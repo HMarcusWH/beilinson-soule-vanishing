@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Projective stars and two moving letters}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\newcommand{\shortref}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/roadmap/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Two moving letters in a projective configuration complex}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{teal}{\footnotesize\bfseries ALGEBRAIC K-THEORY \hfill 29 DECEMBER 2026}
+\vspace{7mm}
+\begin{center}
+{\LARGE\color{ink}\bfseries Two moving letters in a projective\\[3pt]
+configuration complex\par}
+\vspace{4mm}
+{\small Research manuscript for review \quad$\cdot$\quad With a Lean proof of the list criterion}
+\end{center}
+
+\begin{abstract}
+Let a group act on a set. We study alternating lists with fixed entries and entries in free orbits. A cycle with one moving entry per list can be put in a common frame. We prove that, whenever the resulting chain bounds, a filling needs only one additional free orbit. Its label may be fixed, and the other labels restricted to any set of group generators and the identity. Both directions of the list criterion are formalized in Lean. For the projective action the columns admit rational fields of transcendence degree at most three. We give signed calculations on an elliptic curve in which the fixed five-lists have no partners of opposite sign. We also give a triangle filling with 87,480 field-membership witnesses on a periodic four-torus. The obstruction for arbitrary projective cycles is identified explicitly.
+\end{abstract}
+
+\section{Introduction}
+
+There is a useful distinction between two operations on a permutation module. One may form differences of translates and ask that their sum be closed. Or one may start with closed chains and only then form differences of translates. In the projective problem considered here the gap between the two spaces is precisely the homology in question.
+
+Let $X$ be a nonempty set with a left action of a group $G$. Write
+\[
+    C_j(X)=\bigwedge\nolimits^j\QQ[X],\qquad
+    JM=\langle gm-m:g\in G,\ m\in M\rangle_{\QQ},\qquad
+    P_j(X)=C_j(X)/JC_j(X).
+\]
+Here $\QQ[X]$ is the free vector space, and $M$ can be any rational $G$-module. Use the alternating deletion $\dd$ with the first sign positive. On $C_1$ this is the augmentation to $\QQ$. Put
+\begin{equation}\label{e:main}
+ B=\ker(\dd:C_4(X)\longrightarrow C_3(X)),\qquad
+ D_G(X)=\ker(\dd:P_5(X)\longrightarrow P_4(X))/\dd P_6(X).
+\end{equation}
+
+The application is $X=\PP^1(F)$, $G=\PGL_2(F)$, with $F$ of characteristic zero. In this application the comparison discussed in \cite{comparison,krs} gives
+\begin{equation}\label{e:k4}
+ D_G(X)\ \simeq\
+ \frac{H_4(G,\QQ)}{\im H_4(F^\times,\QQ)}
+ \ \simeq\ K_4^{(2)}(F)_\QQ .
+\end{equation}
+The map in the middle expression uses the diagonal torus. The precise preprint input in the second identification is \cite[Proposition 10.5(v)]{krs}. We will keep this comparison separate from the elementary theorems below. Their proofs do not use algebraic $K$-theory.
+
+Adjoin letters $g t_i$ for $g\in G$ and $i\in\mathbb N$, with $h(g t_i)=(hg)t_i$. Thus the enlarged alphabet is
+\[
+                    X^+=X\sqcup(\mathbb N\times G).
+\]
+Call an entry from $X$ fixed, even though its value in a representative can change under $G$. Call an added entry moving. Denote appending letters by brackets, extended linearly in a chain in the first position. We write $u=t_0$, $v=t_1$. For any generating set $U$ of $G$ consider the columns
+\begin{equation}\label{e:menu}
+              \dd[Q,g u,v]\quad(Q\in X^4,\ g\in U\cup\{1\}).
+\end{equation}
+All lists are alternating. In particular a repeated point makes a list zero.
+
+\begin{thm}\label{t:main}
+For $c\in B$, the following are equivalent.
+\begin{enumerate}
+\item The image of $[c,u]$ in $P_5(X^+)$ lies in $\dd P_6(X^+)$.
+\item It belongs to the span of \eqref{e:menu}.
+\item $c\in JB$.
+\item For some, equivalently every, $a\in C_5(X)$ with $\dd a=c$, the image of $a$ in $P_5(X)$ lies in $\dd P_6(X)$.
+\end{enumerate}
+The image of $[c,u]$ is a cycle if and only if $c\in JC_4(X)$. There is a natural isomorphism
+\begin{equation}\label{e:gap}
+                   D_G(X)\simeq (B\cap JC_4(X))/JB .
+\end{equation}
+\end{thm}
+
+Even the unrestricted class of fillings in the first assertion allows repeated variable indices with distinct labels. The second uses just two different indices, with identity on the second. No symmetry of $U$ is required.
+
+For the projective application, take $k=\kk\subset F$ and realize $t_i$ as independent variables over $F$. The motivation comes from a rational-field description of \eqref{e:k4} and the graph representatives of \cite{descent,web}. A term with five independent indices has two free cross ratios after normalization. Each of its five faces participates in a paired cancellation. A reduction in the supplied research brief \cite[pp.~20--23]{brief} replaces four moving entries by fixed ones. One more replacement can force a positive-genus field to occur inside a rational field. This is impossible in characteristic zero.
+
+We prove the reduction with a common last variable and an upper bound of $206M$ six-lists for an initial cycle with $M$ terms. Theorem~\ref{t:main} then identifies the exact remaining problem. Every column in \eqref{e:menu} yields a legal rational filling at the level of triangles. A given fixed primitive in part 4 can be used to calculate the obstruction without ever admitting its field as a rational patch.
+
+The tests in Sections~\ref{s:ell}--\ref{s:torus} address several possible failures of this method. In one elliptic example the projected five-lists have twelve distinct orbits with nonzero coefficients. Every orbit generates the full elliptic field. The terminal four-chain in the common frame is nonzero. We exhibit two fillings, and prove a sharp bound on their support in a specified family. The calculation does not settle the equality $B\cap JC_4(X)=JB$ for general projective input.
+
+\section{Closed chains and translation differences}\label{s:proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Prepending $p\in X$ satisfies
+\[
+                     \dd[p,w]=w-[p,\dd w].
+\]
+This identity also holds if $p$ occurs in a summand of $w$. Thus $\dd:C_5(X)\to B$ is onto, with kernel $\dd C_6(X)$. Equivariance gives $\dd(JC_5(X))=JB$. This proves the equivalence of 3 and 4. In particular the map in \eqref{e:gap} sends a representative $a$ to $\dd a$. The same facts prove its surjectivity and injectivity.
+
+To pass from 1 to 4, evaluate every moving letter $g t_i$ at $g p$. This commutes with the action, alternation and deletion. Collisions cause no problem since repeated points give zero. The evaluated class is represented by $[c,p]$, whose deletion is $c$. This proves necessity.
+
+For any $b\in B$ and letters $z,w$ we have
+\begin{equation}\label{e:relay}
+                 \dd[b,z,w]=[b,w]-[b,z].
+\end{equation}
+In coinvariants $[b,g u]=[g^{-1}b,u]$, so that
+\begin{equation}\label{e:transport}
+          [(g^{-1}-1)b,u]=\dd\big([b,u,v]-[b,g u,v]\big).
+\end{equation}
+Such differences with $g\in U$ span $JB$. Indeed
+\[
+        (gh-1)b=(g-1)hb+(h-1)b,\qquad
+        (g-1)b=-(g^{-1}-1)gb,
+\]
+and $hb,gb$ remain closed. This proves 3 implies 2. The implication from 2 to 1 is immediate. Finally, $\dd[c,u]=c$ and the inclusion of fixed lists admits the evaluation retraction. This proves the assertion about cycles.
+\end{proof}
+
+\begin{remark}
+The same calculation applies with $4$ replaced by an arbitrary $r\ge1$. Appending the last two letters introduces $(-1)^r$ on the right of \eqref{e:relay}, and the fixed primitive obtained by specialization is $(-1)^r[c,p]$. The geometric bound of three variables below is specific to $r=4$.
+\end{remark}
+
+\begin{prop}\label{p:equations}
+A combination of \eqref{e:menu} with four-list coefficients $a_g\in C_4(X)$ fills $[c,u]$ if and only if
+\begin{equation}\label{e:linear}
+      \dd a_g=0\text{ for every }g,\qquad
+      \sum_g a_g=0,\qquad -\sum_g g^{-1}a_g=c .
+\end{equation}
+The coefficients must vanish outside a finite set.
+\end{prop}
+\begin{proof}
+Place fixed entries first and the moving indices in increasing order. In a row involving $v$, normalize its label to the identity. A row containing $u$ alone is normalized in the same manner using $u$. In either case the transport is unique. Thus the rows with two indices are free alternating fixed triples, separately for each $g$. They give the first equations. The rows containing just $v$ give the second, and the rows with just $u$ give the third. There are no other rows.
+\end{proof}
+
+In particular the outside rows in a finite solve are specified without an arbitrary cutoff on the row support. Every fixed triple created by a four-list must be included, and every new four-list obtained by a transport must be included. A finite solution is conclusive. A separating functional is conclusive for that menu only.
+
+\head{A basis in the fixed frame.}
+Fix $p\in X$. The elements $b_Q=\dd[p,Q]$ for four-element subsets avoiding $p$, ordered in any one way, form a basis of $B$. Each has just one term avoiding $p$. Conversely the cone formula expresses every closed chain in these elements. This gives a second matrix formulation of \eqref{e:linear}, using the vectors $(g^{-1}-1)b_Q$ for $g\in U$. Each costs at most ten columns by \eqref{e:transport}.
+
+\head{A dual formulation.}
+Let $f$ be an arbitrary alternating function of four fixed points, with values in $\QQ$. It annihilates $JB$ if and only if $\dd^* f$ is $G$-invariant on five-lists, since $B=\dd C_5(X)$. It annihilates $B\cap JC_4(X)$ if and only if it is the sum of an invariant function and a coboundary from three-lists. In fact its restriction to $B$ then factors through the image of $B$ in $P_4(X)$. Extend linearly from this image to all of $P_4(X)$. After subtracting the invariant extension, the remaining functional factors through $\dd:C_4(X)\to C_3(X)$. The reverse implication follows immediately. No regularity is being imposed on these functions.
+
+\head{Cost of changing labels.}
+In $\PGL_2(F)$ the translations, nonzero scalings and inversion suffice. An element with $c\ne0$ has the form
+\[
+              \frac{az+b}{cz+d}
+                 =\frac ac+\frac{bc-ad}{c^2}\frac1{z+d/c}.
+\]
+Thus at most four factors are required. The construction gives a bound for presenting a known witness in $JB$ using the indicated generators. It gives no bound for finding a witness in the first place.
+
+\section{Reducing all words to a common moving entry}\label{s:move}
+
+For this section assume $X$ is infinite. An initial list contains five moving letters with distinct indices. The class of a linear combination of these lists is assumed closed already in the labelled complex. In particular any identification of two faces uses simultaneous transport, an ordering and its sign.
+
+\begin{thm}\label{t:one}
+Let $Z$ be such a cycle with $M$ signed summands. There is a chain $c\in B\cap JC_4(X)$ such that $[c,u]$ differs from $Z$ by the boundary of at most $206M$ signed six-lists. Here $u$ is a common unused letter, renamed as needed. Each of the six-lists has at most four fixed entries and all its moving indices are distinct. The chain $c$ has support of size at most $120M$.
+\end{thm}
+
+\begin{proof}
+Suppose every word has $m$ moving entries, $m\ge2$. Put the moving indices in increasing order and normalize the first moving label to the identity, carrying the sign. For each normalized moving sublist choose $p\in X$ outside the union of the fixed entries of all words with that sublist. Use the transported point $p_W$ in each original occurrence. This choice is possible by finiteness and is unambiguous because the action on a moving orbit is free.
+
+Subtract $\dd[p_W,W]$ from each signed $W$. Of the remaining terms $[p_W,\dd W]$, those deleting a fixed entry cancel globally. Their surviving moving sublists agree under the original face identifications and so do the transported points. Such a face cannot cancel with a moving deletion, which has fewer moving indices. Thus the new representative is a cycle with exactly $m-1$ moving entries in each word and at most $m$ terms per old term.
+
+Repeat for $m=5,4,3,2$. This uses at most $(1+5+20+60)M=86M$ six-lists, leaving at most $120M$ words. Put the remaining moving entry last and its label equal to the identity. Write the result as $\sum_i[c_i,t_i]$. Fixed deletion yields $\dd c_i=0$ in the free alternating space, separately for every $i$. Indeed the normalized label has trivial stabilizer. The moving deletions give $\sum_i c_i\in JC_4(X)$. With a single fresh $u$ the chain
+\[
+                        -\sum_i[c_i,t_i,u]
+\]
+has boundary $\sum_i[c_i,t_i]-[\sum_i c_i,u]$ by \eqref{e:relay}. Its cost is at most $120M$ more six-lists. Take $c=\sum_i c_i$.
+\end{proof}
+
+\begin{center}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Stage & Initial & First & Second & Third & Fourth & Common\\
+\midrule
+Moving entries & 5&4&3&2&1&1\\
+Words per input, at most & 1&5&20&60&120&120\\
+Cumulative columns, at most & 0&1&6&26&86&206\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Joint choices for several packets}
+
+A packet will mean $[b,z]$ with $b\in B$. Let $b_i\in B$ have sum zero in the fixed frame. Take a partition $I=A\sqcup D$, letters $u_i$ and fresh independent indices $v,w$. Write $r=\sum_{i\in A} b_i$. Then
+\begin{equation}\label{e:hubs}
+ \sum_i [b_i,u_i]=\dd\left(
+  -\sum_{i\in A}[b_i,u_i,v]-\sum_{i\in D}[b_i,u_i,w]-[r,v,w]\right).
+\end{equation}
+This follows by applying \eqref{e:relay} and using $\sum_{i\in D}b_i=-r$. One fresh letter suffices when it can be used at every summand. Formula \eqref{e:hubs} permits different prescribed choices. More generally on a tree of choices use as coefficient on each oriented edge the sum of the closed chains in the subtree cut off from the root, with the sign from \eqref{e:relay}. Cancellation at every nonroot vertex follows by subtracting the child sums from the parent sum. The only possible remainder is the total at the root.
+
+For $b_i=\pm\dd\alpha_i$ the criterion in \eqref{e:hubs} is cancellation of four-boundaries. Two opposite copies of one fixed $\alpha_i$ give the example in \cite[p.~23]{brief}. Distinct orbits can participate in the same cancellation. In \eqref{e:gap} even this condition is weakened to cancellation modulo differences of translates of closed chains.
+
+\subsection{Closing pieces of a transport equation}\label{s:cut}
+
+There is a useful sufficient condition for solving \eqref{e:linear} when the transports as a whole have no common fixed point. Suppose one is given
+\[
+ c=\sum_{i\in I}(g_i-1)w_i,\qquad
+       z_i=\dd w_i,\qquad \sum_i(g_i-1)z_i=0.
+\]
+Partition $I$ into parts $I_j$. For each part suppose the subgroup generated by its $g_i$ preserves a rational zero-chain $p_j$ of augmentation one. A finite orbit suffices by averaging. Put $e_j=\sum_{i\in I_j}(g_i-1)z_i$. Then
+\begin{equation}\label{e:seam}
+               c\equiv \sum_j p_j\wedge e_j\pmod{JB}.
+\end{equation}
+Indeed, $w_i-\dd[p_j,w_i]=p_j\wedge z_i$ for $i\in I_j$, and $\dd[p_j,w_i]$ is closed. Invariance of the chosen $p_j$ gives the formula. Thus zero defect $e_j$ at each part suffices.
+
+One can also route the defects without requiring individual vanishing. Take a rooted tree on the parts. On the edge leading from a nonroot $j$ to its parent $\pi(j)$ put $r_j=\sum e_l$, summed over the subtree at $j$. Since $\sum e_j=0$, the right hand side of \eqref{e:seam} equals
+\[
+              \sum_{j\ne\mathrm{root}}(p_j-p_{\pi(j)})\wedge r_j .
+\]
+Each summand is closed. Suppose $p_{\pi(j)}=h p_j$ for some $h$ fixing $r_j$ and preserving a zero-chain $p_*$ of augmentation one. Then the summand is $(1-h)((p_j-p_*)\wedge r_j)$ with closed argument. The same proof permits a finite sum of such terms for each $r_j$, using different transports and auxiliary chains. This gives a sufficient criterion on the interfaces only. It imposes no common invariant zero-chain across the tree.
+
+\subsection{Avoiding any finite list of fixed orbits}
+
+There is a useful change of primitive independent of the question of vanishing. For any five-list $\alpha$ and point $p$,
+\begin{equation}\label{e:avoid}
+                         \dd\alpha=\dd[p,\dd\alpha].
+\end{equation}
+For $G=\PGL_2(F)$ acting on the projective line over an infinite field, all five new lists on the right can avoid any prescribed finite family of five-list orbits. Indeed, for each retained quadruple and each possible ordering of a forbidden target, three retained points determine the only possible projectivity. Its inverse image of the specified remaining target point rules out at most one $p$. Also exclude the entries of $\alpha$. This proves the assertion. It supplies neither a decreasing order on the new orbits nor any rationality assertion about their fields.
+
+\section{Projective stars in the rational cover}\label{s:stars}
+
+Let $k=\kk\subset F$, let $\OO=F(t_i\mid i\in\mathbb N)$, and use the projective action above. For $k\subset L\subset\OO$ write
+\[
+ V(L)=(L^\times/k^\times)\otimes\QQ,\qquad
+ S(L)=\big\langle \delta f=[f]\wedge[1-f]\big\rangle\subset
+      \bigwedge\nolimits^2V(L).
+\]
+Here $f\in L\setminus\{0,1\}$. In the rational cover we take as vertices the purely transcendental subfields over $k$ of transcendence degree at most three. A simplex has coefficients in $S$ of the intersection of its fields, and face maps use inclusion. The orientation convention is
+\[
+       \dd\big(s[A,B,C]\big)=s[B,C]-s[A,C]+s[A,B].
+\]
+
+\subsection{The triangle formula}
+
+For each ordered four-list $Q=(a,b,c,z)$ put
+\[
+       R(Q)=\frac{(z,b)(c,a)}{(z,a)(c,b)},\qquad
+       L_Q=k(R(Q)),\qquad s_Q=\delta R(Q)
+\]
+where $(x,y)$ denotes the determinant of two homogeneous columns. Permuting a four-list changes its symbol by the sign, since the functions $x\mapsto1-x$ and $x\mapsto1/x$ each change $\delta$ by a minus sign. The alternating sum on the faces of a five-list is zero, by the classical five-term identity \cite{sus}. It also follows by expanding the two function classes in the determinant formula and
+\[
+             1-R(Q)=\frac{(z,c)(b,a)}{(z,a)(c,b)}.
+\]
+
+Write $P_W$ for the field of all ratios of a five-list $W$, and $H_Y$ for the corresponding field of a six-list $Y$. The star of $W$ is
+\[
+                   A(W)=\sum_{Q<W}[W:Q]s_Q[P_W,L_Q],
+\]
+where the numbers in square brackets before the symbols are incidence signs, starting at $+1$. The expression is alternating in $W$ and invariant under a simultaneous projectivity. Five-term balance kills the central boundary, and the leaves cancel on paired cycles. Inserting $L_Q$ in a direct edge between adjacent $P$ fields costs one triangle, since $R(Q)$ belongs to both.
+
+\begin{prop}\label{p:star}
+For a six-list $Y$ with admissible fields the boundary of the following chain is $A(\dd Y)$.
+\begin{equation}\label{e:triangle}
+        -\sum_{W<Y,\ Q<W}[Y:W][W:Q]s_Q[P_W,H_Y,L_Q].
+\end{equation}
+Every six-list in Theorems~\ref{t:one} and~\ref{t:main}, using the restricted columns \eqref{e:menu} for the latter, has admissible fields.
+\end{prop}
+\begin{proof}
+The $[P_W,H_Y]$ sides vanish by five-term balance and the $[H_Y,L_Q]$ sides by the two orders of deletion. The other sides have exactly the desired sign. The coefficient is a Steinberg symbol on the triple intersection by $L_Q\subset P_W\subset H_Y$. Repeated vertices give zero.
+
+For admissibility all moving indices are distinct in each list. With at most three fixed entries, normalize these entries and enough moving entries to $\infty,0,1$. Every remaining entry is an invertible linear fractional function of its own independent variable over the field of the normalizing data. Hence the remaining entries are algebraically independent, and generate the field of ratios over $k$. With exactly four fixed entries normalize three of them. The fourth becomes $c_0\in F$. The remaining entries are independent over $F$. Either $c_0$ lies in $k$ or it is transcendental over $k$. This proves pure transcendence for each field in \eqref{e:triangle}, with at most three parameters. The argument applies to faces as well.
+\end{proof}
+
+A fifth fixed point would require two joint ratios in $F$. If their field is the function field of a curve of positive genus, a dominantly parametrizing projective space would give a nonconstant rational map from a suitable projective line to the curve. This is impossible by properness and Riemann--Hurwitz. In particular, even if a fixed six-boundary is used to prove membership in $JB$, its field need never be admitted in \eqref{e:triangle}.
+
+\subsection{Comparison with the remaining homology}
+
+We state exactly the inputs used here. The rational descent comparison of \cite{descent} identifies the first homology of the rational cover with $D_{\PGL_2(\OO)}(\PP^1(\OO))$. On a projected cycle with admissible fields the map from the configuration presentation is the class of its stars. The construction of \cite{web} represents every class by an initial family of paired lists as in Theorem~\ref{t:one}. These comparisons are on paper.
+
+\begin{cor}\label{c:comparison}
+Under these comparisons the star of $[c,u]$, for $c\in B\cap JC_4(X)$, bounds on the full rational cover if and only if $c\in JB$. If it bounds, a filling by \eqref{e:menu} and \eqref{e:triangle} suffices.
+\end{cor}
+\begin{proof}
+Take $a$ with $\dd a=c$. The class of $[c,u]$ in the unrestricted projective complex over $\OO$ equals that of $a$ because $\dd[a,u]=[c,u]-a$. The extension of the configuration group from $F$ to $\OO$ is injective on homology. Indeed any finite relation witnessing a boundary can be specialized by assigning values in $F$ to finitely many variables, avoiding poles, collisions and zero determinants of the projectivities used. Only finitely many nonvanishing tests occur, and $F$ is infinite. Thus a vanishing star class implies that $a$ bounds over $F$. Use Theorem~\ref{t:main} and Proposition~\ref{p:star} to finish both implications.
+\end{proof}
+
+In the case $F=k(E)$ for an elliptic curve $E$, apply the degree reduction of \cite{degree} to the fixed projection of $a$. Subtracting a six-boundary changes its free four-boundary by zero. A change of fixed representatives by a projectivity is accounted for by \eqref{e:transport} applied to their four-boundary. Consequently a terminal class can be transferred by legal columns to $[\dd a',u]$ with $a'$ a projected cycle of degree at most three. Here degree bounds the degrees of the four-point ratios as maps from $E$. There is no corresponding degree bound on the auxiliary six-lists.
+
+\section{Twelve unpaired elliptic orbits}\label{s:ell}
+
+Let $E$ be $y^2=x^3-x+1$ over $k=\kk$ and $F=k(E)$. Take
+\[
+  (s_1,s_2,s_3,s_4)=(x+3,y+5,x+7,y+11),\qquad S_A=\prod_{i\in A}s_i.
+\]
+Write $P(i_1,\ldots,i_j)$ for the ordered list $1,s_{i_1},s_{i_1}s_{i_2},\ldots,S_{\{i_1,\ldots,i_j\}}$. Use actual fixed points, before any projective identification. Set
+\[
+           a=\sum_{\pi\in\sn_4}\operatorname{sgn}(\pi)P(\pi),
+                    \qquad c=\dd a .
+\]
+The 72 interior deletion terms cancel in pairs by adjacent transpositions. The 48 endpoint terms are all different in this frame. In the fixed projective quotient the 24 five-lists have twelve orbits. Reversing the permutation corresponds to $z\mapsto S_{\{1,2,3,4\}}/z$ followed by reversing the five entries. Both reversals have positive sign. Hence each of these coefficients is $2$ or $-2$. The exclusion of further identifications is detailed in Section~\ref{s:verify}.
+
+\begin{prop}\label{p:ell}
+All twelve orbits generate the full elliptic field by their cross ratios.
+\end{prop}
+\begin{proof}
+For disjoint nonempty subsets $A,B$ there is no point with $S_A=S_B=1$. Here is a finite test of this assertion, with details of the arithmetic included to specify the certificates. Write $S_A-1=a_A(x)+b_A(x)y$ and take
+\[
+                N_A=a_A^2-(x^3-x+1)b_A^2.
+\]
+Its degree is the pole order $d_A=\sum_{i\in A}d_i$ of $S_A$ at infinity, with $(d_1,d_2,d_3,d_4)=(2,3,2,3)$. This follows also from the opposite parities of the two polynomial degrees when both terms are nonzero. On reduction at the prime in Section~\ref{s:verify}, all degrees are retained. The polynomial Euclidean algorithm gives $\gcd(N_A,N_B)=1$ on all 25 unordered choices. These finite checks are implemented in \smref{elliptic\_packets.py}. A common zero in characteristic zero would force the corresponding resultant to vanish on reduction. At infinity all the functions have poles.
+
+After rescaling, each four-face is $(1,A,AB,ABC)$ with $A,B,C$ the products over three disjoint nonempty blocks. Its ratio is
+\[
+                     \frac{(BC-1)(AB-1)}{(ABC-1)(B-1)} .
+\]
+An affine zero of one numerator factor and one denominator factor would force the value 1 for two disjoint nonempty products. The pole orders of the products at infinity agree. Hence the degree of the ratio is $d_A+2d_B+d_C$, where the subscript now refers to the corresponding block. For an ordering with degrees $(i,j,h,l)$ the five degrees, by omission, are
+\[
+  j+2h+l,\quad i+j+2h+l,\quad i+2j+2h+l,\quad i+2j+h+l,\quad i+2j+h .
+\]
+Successive differences recover $i,j,-h,-l$. The common divisor of the degrees is one. The index of the joint field of ratios in $F$ divides every one of them.
+\end{proof}
+
+\subsection{Two explicit fillings}
+
+Let $g_i$ act by $z\mapsto s_i z$ and set
+\[
+  w_i=\sum_{\pi(1)=i}\operatorname{sgn}(\pi)P(\pi(2),\pi(3),\pi(4)).
+\]
+Grouping the endpoints gives $c=\sum_i(g_i-1)w_i$. In the last-end terms, moving the missing index from last to first contributes a minus sign. The $w_i$ are not individually closed. For either $p=0$ or $p=\infty$ put $b_i=\dd[p,w_i]$. Each $b_i$ is closed, and
+\[
+        \sum_i(g_i-1)b_i=\dd[p,c]=c
+\]
+since all $g_i$ fix $p$. With independent $u,v$ the actual six-chain is
+\begin{equation}\label{e:ellsol}
+                   \sum_i\big([b_i,u,v]-[b_i,u/s_i,v]\big).
+\end{equation}
+In mixed lists with a single moving coordinate $u/s_i$ put it back to $u$ by multiplying all entries by $s_i$. Thus \eqref{e:ellsol} has boundary $[c,u]$ by \eqref{e:transport}. No fixed five-list or one-variable six-list occurs in the solution. In particular all columns satisfy the rational patch test.
+
+\subsection{Sharp support in the combined family}
+
+Each $b_i$ has 18 terms. The common-label part of \eqref{e:ellsol} has 48 terms after cancellation. For either choice of $p$ there are 120 columns, 384 rows and 336 rows off the prescribed support. Their union has 192 columns and 564 rows. Use the same 564 rows for every restriction below. The outside rank is taken on the 516 rows outside the target. For a failed solve we report the number of nonzero entries in one separating row vector.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Available terms & Columns & Rank & Outside & Certificate\\
+\midrule
+First, except its last term &119&119&119&11 entries\\
+First &120&120&119&Unique solution\\
+Second &120&120&119&Unique solution\\
+Delete all common terms &144&143&143&1 entry\\
+Delete one common term &191&190&190&1 entry\\
+Delete one private to each &190&190&190&19 entries\\
+Delete one private to first &191&191&190&Unique solution\\
+Both &192&191&190&Affine line\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}
+In the union of the two families the exact minimum support is 120, attained twice.
+\end{prop}
+\begin{proof}
+The difference of the two displayed solutions spans the kernel by the last rank. They agree on the 48 common terms. The remaining 72 terms on each side are disjoint, with nonzero coefficients. Every other point of the affine line therefore has support 192.
+\end{proof}
+
+Each solution gives 3,600 weighted triangles before combining. Its star boundary has 4,320 nonzero exterior coordinates in the formal calculation below. The support assertion concerns the five-list matrix, before taking stars.
+
+\section{Two prescribed auxiliary choices}\label{s:hubs}
+
+Return to $E$ and let $\beta(\lambda)=(\infty,0,1,x,y,p_\lambda)$ with $p_\lambda=x^2+\lambda$. Take either
+\[
+              a=\dd\beta(3)\qquad\text{or}\qquad
+              a=\dd\beta(3)-\dd\beta(5)
+\]
+and cancel the common five-face in the latter. Write the signed terms as $\eps_j\alpha_j$ and take $b_j=\eps_j\dd\alpha_j$. There are six and ten terms, respectively. All fixed five-list orbits are distinct in each case. We have $\sum b_j=0$ in free chains by double deletion. The test target is
+\[
+            \sum_j[b_j,u+\sigma_j],\qquad \sigma_j=1009j^2+37j,
+\]
+where $j$ starts at one, in order of increasing $\lambda$ and then increasing omitted position. This is a single-index cycle. In the common identity frame the fixed points of each summand are translated by $-\sigma_j$.
+
+Here five of the six, or eight of the ten, fixed five-lists are prohibited as pure patches. For $\lambda=3,5$ the following checks show why. Number positions from zero and abbreviate $p_\lambda$ by $p$.
+\begin{itemize}
+\item Omitting $\infty$ leaves, among others, the ratios
+\[
+                 \frac{x(p-1)}{p(x-1)},\qquad \frac{y(p-1)}{p(y-1)} .
+\]
+They have degrees six and seven. Numerator and denominator have equal pole order at infinity. Possible affine cancellations require $x=0,p=0$ or $x=1,p=1$, and $y=0,p=0$ or $y=1,p=1$, respectively. None occurs.
+\item Omitting zero gives $(y-1)/(x-1)$ of degree two, with poles at infinity and $(1,-1)$. The second ratio $(p-1)/(x-1)$ takes different values at $(0,1)$ and $(-1,1)$, the two zeros of the first ratio. Thus it cannot lie in the first field. The index two proves generation of $F$.
+\item Omitting one gives $y/x,p/x$ of degrees three and four. Omitting $x$ gives $y,p$ of degrees three and four. Omitting $p$ gives $x,y$. The coprime degree test applies in each case.
+\item Omitting $y$ gives exactly $k(x)$, since $x$ itself remains a normalized coordinate.
+\end{itemize}
+
+Use \eqref{e:hubs}. In the first example the first three omissions go to $v$ and the other three to $w$. In the second the first two omissions of each six-list go to $v$, the other three to $w$. The coefficient $r$ on the connecting columns has nine and twelve four-lists respectively. In the second case every term of $r$ contains an auxiliary point.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Input & Target rows & Other rows & Columns & Outside rank & Hit & Triangles\\
+\midrule
+Six &30&102&39&38&1&1,170\\
+Ten &50&161&62&61&1&1,860\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both column families are independent. In each problem remove all connecting terms, or just the last one. The outside rank becomes the whole column count. The one-dimensional intersection with the target space disappears. A short separator adds the row $[Q,u+\sigma_j]$ of the spoke at $v$ for the last missing connecting quadruple $Q$ and the row $[Q,v]$. It vanishes on the retained columns and pairs to $\pm1$ with the target. Each required interior row still occurs in a column. Reduction against the span of the individual packets hits no packet separately. It hits their indicated sum.
+
+\subsection{Orbit and boundary verification}\label{s:verify}
+
+Positive equalities use permutation identities, cancellation or simultaneous scalings over the function field. For inequalities specialize the integral data at
+\begin{align*}
+   p&=1\,000\,009\,183,\quad x=85\,469\,387,\quad y=2,\\
+   u&=4\,351\,753,\quad v=78\,123\,965,\quad w=992\,840\,283.
+\end{align*}
+The programs check primality by trial division, the curve equation and the needed distinctness. For each five-list they form the pair of normalized remaining coordinates under all 120 permutations, using determinants at infinity. All 120 pairs on each list are different. The sets are disjoint between claimed distinct orbits. This test excludes equivalence even over an extension by uniqueness of the projectivity on three ordered points. Equalities in characteristic zero of the indicated rational expressions would specialize wherever the denominators are nonzero.
+
+Each construction holds on a nonempty Zariski open of its parameters. In Section~\ref{s:ell} vary the four additive constants and impose coprimality of the finitely many norms, the nonzero cross-ratio denominators and the inequalities of normalized pairs. The witnesses above prove nonemptiness. In Section~\ref{s:hubs} vary $\lambda,\mu$ and the shifts. For the degree tests avoid $0,1,2$ and the roots of $\lambda(\lambda+1)^2+1$ and likewise for $\mu$, keeping the two values distinct when both occur. Avoid coincidences of normalized pairs by imposing their nonidentity in the function field. After clearing denominators and reducing by $y^2=x^3-x+1$, an identity is a finite list of polynomial equations on the parameters. The formal formulas remain valid at exceptional values as long as each individual column remains defined and admissible. A support lower bound need not survive new identifications.
+
+For the comparison to stars in Section~\ref{s:hubs}, expand $[R]$ and $[1-R]$ in the free rational space on unordered pairs of point names by the signed determinant formulas. For Section~\ref{s:ell} one must also respect scaling. For monomial exponents $\alpha<\beta$ use the factorization
+\[
+             z^\alpha-z^\beta=z^\alpha(1-z^{\beta-\alpha}).
+\]
+The order is lexicographic on the exponents of $s_1,\ldots,s_4,u,v$. Brackets at zero and infinity are treated separately. The tag of a word in Section~\ref{s:ell} subtracts the first nonzero finite point's exponent vector from all other nonzero finite exponents and sets the first vector to zero. This identifies simultaneous scaling on single-index faces. Both expansions verify every five-term sum inside the prescribed six-lists and every coefficient of the entire boundary of \eqref{e:triangle}. Specializing the formal symbols to actual functions preserves the identities. No linear independence of those functions is needed.
+
+\section{A torus on the original projective charts}\label{s:torus}
+
+We now take $F=k(s_1,\ldots,s_4)$ with independent parameters. Consider the alternating sum $\xi$ of the 24 bar words in the four diagonal maps $z\mapsto s_i z$. Its class in $H_4(G,\QQ)$ is nonzero. Indeed, for the adjoint representation $\rho$, the cocycle $g\mapsto d\rho(g)\rho(g)^{-1}$ has fourth cup power with trace and exterior multiplication detecting
+\[
+           48\,d\log s_1\wedge d\log s_2\wedge d\log s_3\wedge d\log s_4
+\]
+on $\xi$, as in \cite{web}. Its image in the quotient \eqref{e:k4} is zero. We give an explicit filling on the periodic grid of side three proposed in \cite[pp.~4--6]{brief}.
+
+\subsection{Charts and signs}
+
+For each origin $x\in\{0,1,2\}^4$ and permutation of increments, list the five successive lattice positions $a$ and attach
+\[
+                  z_a=s^{\lfloor a/3\rfloor}t_{a\bmod 3}.
+\]
+Both operations on $a$ are coordinatewise. Sort by independent index, including the sign of the sorting permutation in addition to the sign of the increments. The 1,944 charts have 4,860 face pairs with opposite signs. The common scaling on each pair is checked. There are 4,212 pairs of identical scale, and 162 across each of the four coordinate seams. For the original increasing path, an increment survives in normalized bar words only on a wrap. Thus exactly 24 words survive with the expected signs. The use of alternating orders in passing to the configuration complex is compatible with the original bar class by the alternating comparison of \cite{web}.
+
+Choose the common fixed point $\infty$. Let $P_i$ be the field of ratios of chart $i$, $B_i$ the field after adding $\infty$, and $C_T=k(R(\infty,T))$ for a retained triple $T$. For the signed edge from $i$ to $j$ with common ordered face $Q$ and incidence sign $r$, take
+\begin{equation}\label{e:tor}
+\begin{split}
+ &r s_Q\big([P_i,P_j,B_j]-[P_i,B_i,B_j]\big)\\
+ &\hspace{12mm}{}+r\sum_{l=0}^3(-1)^l s_{(\infty,T_l)}[B_i,B_j,C_{T_l}],
+                    \qquad T_l=Q\setminus l .
+\end{split}
+\end{equation}
+The subscripts $Q$ and $(\infty,T_l)$ denote Steinberg symbols on lists, distinct from the four parameters used in the monomial expansion.
+
+\begin{lemma}
+The sum of \eqref{e:tor} gives a filling of the direct edge cycle on the $P_i$.
+\end{lemma}
+\begin{proof}
+After division by $r$ the boundary of the first line is
+\[
+ s_Q\big([P_i,P_j]-[B_i,B_j]+[P_j,B_j]-[P_i,B_i]\big).
+\]
+The coefficient of $[B_i,B_j]$ contributed by the second line is $s_Q$ by five-term balance on $(\infty,Q)$. What is left is the sum of vertical sides and legs. The former vanish by balance at each chart. At each end of an edge the legs use the same coefficient and field for a given retained triple, and the two orders of omitting the other positions have opposite signs. Thus the legs vanish by double deletion. The paired face transports preserve $\infty$, so all these comparisons take place in the same fields.
+\end{proof}
+
+\subsection{Containment certificates}
+
+The calculation verifies membership in each of the three fields for each entire symbol. For a field chart with first three columns $a,b,c$, use the normalized column
+\[
+                \phi(z)=((z,b)(c,a),(z,a)(c,b)).
+\]
+The program checks the normalizations and the polynomial identity
+\[
+           (\phi(z),\phi(w))=(b,a)(c,a)(c,b)(z,w)
+\]
+on the generic chart with and without infinity. Thus every ratio from a sublist is the indicated rational function of the normalized coordinates. For each occurrence in a triangle, its witness consists of four positions in the chart and comparison up to one common Laurent scaling. The normalized coordinates remaining in $P_i,B_i,C_T$ number two, three and one, respectively. Their algebraic independence follows as in Proposition~\ref{p:star}. Individual summands of the subsequent exterior expansion need not belong to the same three fields.
+
+For the full boundary use the four monomial generators and the binomials $t_j-s^{a-b}t_i$, $i<j$, from
+\[
+            s^b t_j-s^a t_i=s^b(t_j-s^{a-b}t_i).
+\]
+The binomials are distinct primes up to association in the Laurent ring. Taking their orders first and then using independence of the four monomials proves independence of these classes modulo constants. All 29,160 triangles and 87,480 position witnesses are saved. The calculation retains 372,360 exterior rows, 70,800 with nonzero right hand side. Removing the last triangle leaves 15 nonzero differences. Changing the scale on just one point and moving to a chart missing an index both fail the membership test.
+
+\subsection{A square system on each edge}
+
+On a triple $a<b<c$ take the wedge of the two binomial factors for $ac,bc$. In its symbol it has coefficient $\pm1$ and no other triple of $Q$ can use both factors. On each edge take the marker of $T_0$ in $(P_i,P_j)$ and $(P_i,B_j)$ and all four markers in $(B_i,B_j)$. These six rows are private to the edge since the graph is simple. The fields are distinguished by transcendence degree and by the variable indices on which their functions depend. Divide each row by the sign of its marker in the corresponding triple symbol. In the column order of \eqref{e:tor} before signing, the equations are
+\[
+          x_0=r,\qquad -x_0-x_1=0,\qquad
+                   (-1)^l x_1+x_{2+l}=0\quad(0\le l\le3).
+\]
+The unique answer is $r(1,-1,1,-1,1,-1)$. RE2 solves the common block at $r=1$ and separates the problem with the last column removed. The script checks this matrix on each of the 4,860 edges. Thus the full 29,160 columns are independent, and the complete row check proves existence as well. This gives uniqueness within the specified list of triangles.
+
+\section{Formal statements and reproducibility}
+
+\head{Lean.}
+The namespace \smref{BeilinsonSoule.Moving} uses rational finitely supported functions on ordered words, then submodules generated by adjacent swaps and simultaneous translates. It retains words with repetitions before imposing alternation. Over $\QQ$ a repeated word is zero in the alternating quotient. The end results include
+\begin{itemize}
+\item \smref{terminal\_fixed}, testing the fixed primitive obtained by prepending any point,
+\item \smref{terminal\_generators}, comparing all words with the restricted menu for any generating set,
+\item \smref{terminal\_universal}, comparing the two universal filling assertions,
+\item \smref{star\_error} and \smref{six\_triangles}, the boundary computations in arbitrary additive coordinates, and
+\item the theorems \smref{localized}, \smref{fixed\_average}, \smref{interface} and \smref{flip\_interface} give the individual closing identities of Section~\ref{s:cut}.
+\end{itemize}
+The first three permit closure modulo alternation without choosing a strictly closed representative in advance. In the last universal criterion use the sum of the four-list alternation and fixed translation spaces as the row submodule. The simultaneous choice of points in Theorem~\ref{t:one}, the rationality tests and the comparison \eqref{e:k4} are mathematical arguments outside the Lean statements.
+
+\head{Arithmetic.}
+The companion source contains \smref{elliptic\_packets.py}, \smref{unpaired\_faces.py} and \smref{torus\_triangles.py}. They use the integrated revision of \cite{re2}. These three programs regenerate 24, 24 and 4 linear certificates respectively. A separate mode disables the native producers, rebuilds every problem and compares the files after verifying the certificates. Controls include altered solutions, altered separating rows and the chart changes above. A nonzero scalar multiple of a separating vector is another valid vector. In particular a one-coordinate witness is tested by changing its row, after checking that a sign reversal alone is accepted. The exact commands and paths to the saved coefficients are supplied in \smref{roadmap/UNPAIRED-EXAMPLES.md}.
+
+\head{The outstanding equation.}
+Theorem~\ref{t:main} and the reduction in Section~\ref{s:move} show which kind of witness is sufficient. For a general closed four-chain that vanishes in projective coinvariants, one must solve \eqref{e:linear} on some finite support. In Section~\ref{s:ell} a common fixed point makes it possible to close all four arguments simultaneously. Neither a finite orbit nor such a common point is assumed to exist for general projective input. The equivalence does not prove that the two subspaces in \eqref{e:gap} agree.
+
+\head{Acknowledgments.}
+The initial reduction, the paired cancellation and the prism formula are due to the supplied brief \cite{brief}. We used the finite-chain, elementary expansion and independent checking examples of \cite{gln,cat,zeta} as methodological references.
+
+\begin{thebibliography}{99}
+\bibitem{brief} \emph{Beilinson--Soul\'e with RE2}, research brief supplied with a replay archive, 29 December 2026, pp.~4--6 and 20--23.
+\bibitem{comparison} \href{https://github.com/HMarcusWH/beilinson-soule-encabulator/blob/82de364c52b31b5dee701f2e5e9312b6f3e7c33e/campaign6/Comparison.md}{\emph{What would a universal correction prove?}} Research note, 2026, Sections 1--3.
+\bibitem{degree} \shortref{DEGREE-DESCENT.md}{\emph{Reducing elliptic five-point cycles to degree three}}, research note, 2026.
+\bibitem{descent} \emph{Two rational resolutions and moving symbols in weight two}, companion research manuscript, 2026. See also the supplied note \smref{RATIONAL-COVER.md}, Section 4.
+\bibitem{web} \emph{Exterior relations on curves and the homology of projective patches}, companion research manuscript, 2026, Sections 6--8.
+\bibitem{krs} A. Kupers, D. Rudenko and I. Sierra,
+\href{https://arxiv.org/abs/2606.23863}{The Goncharov Lie coalgebra of a field}, arXiv:2606.23863, 2026.
+\bibitem{sus} A. A. Suslin,
+\href{https://www.maths.dur.ac.uk/users/herbert.gangl/Suslin_K3_Bloch_group.pdf}{$K_3$ of a field, and the Bloch group},
+\emph{Proc. Steklov Inst. Math.} \textbf{183} (1991), 217--239.
+\bibitem{gln} \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ArtinConjecture/GaloisFields/Topology/BarycentricSubdivision/Boundary.lean}{\emph{constantterm/gln}}, subdivision boundary, revision \texttt{9924a353}.
+\bibitem{cat} \href{https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/312.md}{\emph{HMarcusWH/math}}, elementary expansions, revision \texttt{0364b3e0}.
+\bibitem{zeta} \href{https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81/research/NativeTensorStep4}{\emph{HMarcusWH/zeta-23-lean}}, NativeTensorStep4, revision \texttt{f2df1d93}.
+\bibitem{re2} \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/f90f802c2f7c275b2c979cc412bfe827d7e65563}{\emph{Riemann-Encabulator-2}}, integrated solver and verification, revision \texttt{f90f802c}, 2026.
+\end{thebibliography}
+\end{document}

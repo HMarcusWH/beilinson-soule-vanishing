@@ -1,0 +1,1040 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Rational lifts of marked configurations}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\kk}{\overline{\QQ}}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{d^{\sharp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\xor}{\mathbin{\triangle}}
+\newcommand{\pair}[1]{\left[#1\right]}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Aut}}
+\newcommand{\ad}{\mathrm{der}}
+\newcommand{\unit}{\mathcal U}
+\newcommand{\Minus}{e^-}
+\newcommand{\fmk}{\mathfrak m}
+\newcommand{\sn}{\mathfrak S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\wtpart}[1]{\langle #1\rangle}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\quad}
+\newcommand{\pfend}{\hfill$\square$}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\OO}{\Omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\smref}[1]{\texttt{\small #1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dlog}{\mathrm d\log}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\barl}{\overline\ell}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\qu}{\mathbin{\backslash}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\td}{\widetilde}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\hc}{\mathbin{/\mkern-5mu/}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cAcal}{\mathcal A}
+\newcommand{\wedgeQ}{\mathbin{\wedge}}
+\newcommand{\odq}{\mathrm{odd}}
+\newcommand{\K}{K}
+\newcommand{\anti}{\mathrm{a}}
+\newcommand{\ml}{\mathrm M}
+\newcommand{\Ind}{\mathrm{ind}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\cast}{\langle}
+\newcommand{\ec}{\rangle}
+\newcommand{\mt}{\mathsf t}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\ram}{\mathfrak r}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\suppc}{\mathfrak a}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\Edge}{\mathsf D}
+\newcommand{\mon}{\operatorname{mon}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\crr}{\operatorname{cr}}
+\hypersetup{pdftitle={Rational lifts of marked configurations in weight two}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\HHt}{\eta}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\U}{\mathcal U}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\numberwithin{equation}{section}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Rational lifts of marked configurations\\[3pt]
+in weight two\par}
+\medskip
+{\small 30 December 2026}
+\end{center}
+\begin{abstract}
+A configuration of six projective entries gives a sum of fifteen
+symbols. We study interpolation subject to the involution of the
+parameter line, with specified coincidences among these symbols.
+In characteristic zero the product on a single triangle already
+obstructs interpolation of a generic configuration of type $(2,3)$.
+We prove this by bounding an absolute Jacobian at every place of
+the line. A degree-three rational map gives dependent examples that
+do interpolate. For several configurations attached to one pentad,
+we give a classification for stars and an obstruction for spanning
+trees. For configurations of type $(4,1)$, identifying only the
+mixed labels prohibits interpolation over every field. The latter
+argument uses a quadratic calculation in characteristic two. These
+are results about marked interpolation. The problem of lifting an
+arbitrary relation of symbols remains open.
+\end{abstract}
+
+\section{Configurations and the question}
+
+Let $E$ be a field. In the rational function field $E(T)$ write
+$\bar f(T)=f(1-T)$ and put
+\[
+ L=\{f\in E(T)^\times:\bar f=f^{-1},\ f(0),f(1)\in E^\times\}.
+\]
+A lift of $a\in E^\times$ is an element of $L$ with value $a$ at $0$.
+This choice of endpoint is the substitution $T\mapsto1-T$ in
+\cite{six}. We can always lift an individual element by
+\[
+                   \ell_a(T)=\frac{a(1-T)+T}{(1-T)+aT}.
+\]
+The kernel of evaluation on $L$ has no torsion. Indeed an element
+of finite order is algebraic over $E$, hence constant, and its
+value at zero determines it.
+
+\begin{definition}
+A sextuple consists of six nonzero entries $x_i$ and a parameter $K$
+in the same multiplicative group, either $E^\times$ or $L$, with
+\begin{equation}\label{balance}
+    \prod_{i=1}^6 x_i=K^3,\qquad
+    \sum_{i=1}^6x_i=K\sum_{i=1}^6x_i^{-1}.
+\end{equation}
+Multiplying the entries by $r$ and the parameter by $r^2$ leaves
+the projective class unchanged. The labels on the edges are
+$p_{ij}=x_ix_j/K$ for $i<j$. We require them to differ from $1$
+at the endpoint. A marked lift prescribes the projective class
+at $0$ and requires specified multiplicative identities of its
+labels to hold over $E(T)$.
+\end{definition}
+
+Every perfect matching has label product $1$. Conversely, the
+edge labels determine the projective class, since
+$p_{ij}/p_{ik}=x_j/x_k$. The second identity in \eqref{balance}
+therefore constrains the labels even when the first is automatic.
+Simultaneous inversion preserves the two identities.
+
+Here is the connection with weight two. Form rational vector spaces
+on the ordered projective classes, and map each class to
+$\sum_{i<j}[p_{ij}]$ in the rational symbol space with
+$[b^{-1}]=-[b]$. Denote the two kernels by $Z_E$ and $Z_L$.
+The presentation in \cite{six}, using the comparison from
+\cite{norm}, identifies the degree-four problem over infinite
+fields with the surjectivity of
+\begin{equation}\label{target}
+                       Z_L\xrightarrow{\ \ev_0\ } Z_E .
+\end{equation}
+All results below can be read independently of this identification.
+In particular, none of the obstructions gives an element outside
+the image of \eqref{target}. In that map one may add terms whose
+specializations cancel, split a coefficient into several pieces
+or lift different occurrences of a label differently.
+
+We use two types of configurations from \cite{paired}. The first
+has an especially simple normal form. We first analyze this form
+without reference to any other configuration. Sections
+\ref{frames}--\ref{four} specify the common labels and the
+permutation conventions for both types.
+
+\section{One triangle of a sextuple}\label{one}
+
+Associate to two nonzero elements $x,y$ the triple and function
+\[
+ A(x,y)=(x,1/y,-y/x),\qquad
+ \eta(x,y)=(x+y-1)(1/x+1/y-1).
+\]
+The triple has product $-1$ and the sum of its entries and their
+inverses is $3-\eta(x,y)$. Thus
+\begin{equation}\label{special}
+      (A(x,y),-A(t,z)),\qquad K=-1
+\end{equation}
+satisfies \eqref{balance} precisely when
+$\eta(x,y)=\eta(t,z)$. Its labels are the inverses of all six
+entries of the two unsigned triples, and their nine cross products.
+
+\begin{lemma}\label{normal}
+If the three edges of a triangle have product $-1$, the sextuple
+has the form \eqref{special} after scaling and ordering the two
+triangles. This holds over $L$ as well.
+\end{lemma}
+\begin{proof}
+Write the two sets of entries as $(a,b,c)$ and $(d,e,f)$.
+Then $(abc)^2=-K^3$ and $def=-abc$. Set $r=abc/K$, so
+$r^2=-K$. Dividing all six entries by $r$ gives \eqref{special}
+with
+\[
+        x=K/(bc),\quad y=ac/K,\quad t=K/(ef),\quad z=df/K .
+\]
+These expressions belong to the same group as the entries.
+\end{proof}
+
+\begin{thm}\label{obstruct}
+Suppose $\operatorname{char}E=0$ and $u,w\in E$ are algebraically
+independent over $\QQ$. The configuration \eqref{special} for
+$(x,y,t,z)=(u,1-u,w,1-w)$ has no lift preserving the product $-1$
+on the first triangle. There is no bound on the degrees of the
+allowed rational functions or on the transcendence degree of $E$.
+\end{thm}
+
+In fact, for nonzero rational functions $x,y,t,z$ regular and
+nonzero at zero, it suffices to assume $x(0)=u$, $y(0)=1-u$,
+$t(0)=w$ and $\bar x=x^{-1}$, $\bar y=y^{-1}$. These assumptions
+alone exclude equal values of $\eta$. We next prove this stronger
+assertion.
+
+\subsection{Absolute derivatives}
+Choose two derivations $\delta_u,\delta_w$ of $E$ taking the pairs
+$(u,w)$ to $(1,0)$ and $(0,1)$ respectively. One can extend the
+given pair of elements to a transcendence basis over $\QQ$, prescribe
+zero on the remaining generators, and extend over the resulting
+separable algebraic extension. The last step follows by implicit
+differentiation of each minimal polynomial. The unique extensions
+on finite subextensions agree on overlaps. Extend both derivations
+to $E(T)$ by setting the derivative of $T$ to zero.
+Write
+\[
+  D=(\partial_T,\delta_u,\delta_w)^t,\qquad
+  L_D a=Da/a,\qquad
+  \Jc(a,b,c)=\det(L_Da,L_Db,L_Dc).
+\]
+For brevity put $L_D0=0$ and use the same zero convention in
+determinants. Define
+\[
+   P(x,y)=\frac{(1-y)(x^2+y)}{xy},\qquad
+   (p,q,r,s)=(P(x,y),P(y,x),P(t,z),P(z,t)).
+\]
+Equality of the two values of $\eta$ implies
+\begin{equation}\label{der}
+        p L_Dx+q L_Dy=r L_Dt+s L_Dz .
+\end{equation}
+When $s\ne0$, let $\theta=\Jc(x,y,t)/s$. Expansion of
+\eqref{der} gives
+\begin{equation}\label{minors}
+ \big(\Jc(x,y,t),\Jc(x,y,z),\Jc(t,z,x),\Jc(t,z,y)\big)
+             =(s,-r,-q,p)\theta .
+\end{equation}
+
+\begin{lemma}\label{local}
+With $s\ne0$, the function $\theta$ has no finite pole, and
+$T^2\theta$ is regular at infinity.
+\end{lemma}
+\begin{proof}
+Consider a closed point of the affine line with uniformizer $\pi$
+given by a monic irreducible polynomial. All three derivations
+preserve the local ring by the quotient rule. At infinity take
+$\pi=T^{-1}$ and replace the first derivation by $T^2\partial_T$,
+which takes $\pi$ to $-1$. The corresponding minors are multiplied
+by $T^2$. We use $\theta$ for the coefficient relative to the
+chosen frame in each case.
+
+Write the absolute value as $|a|=\rho^{\ord_\pi(a)}$ for
+$0<\rho<1$. Every log column of a nonzero element can be written
+$n L_D\pi+L_Db$ with $n\in\Z$ and $b$ a unit. The last column
+here is integral. Terms containing $L_D\pi$ twice vanish by
+alternation. Every determinant has at worst a simple pole, and
+determinants of unit arguments are integral.
+
+Let $M=\max(|p|,|q|,|r|,|s|)>0$. If $M>1$, divide the minor
+corresponding to a largest entry by that entry. This kills the
+possible simple pole since $M\ge\rho^{-1}$.
+
+Suppose $M\le1$. Then all four arguments are units. Otherwise,
+within one pair we can invert both arguments and interchange them
+so that $|x|>1$ and $|x|\ge |y|$. Simultaneous inversion negates
+both logarithmic partials. If $|y|=1$ the formula gives
+$|q|=|x|$. If $|y|\ne1$ then
+$|p|=|1-y||x|/|y|\ge|x|$. Both cases contradict $M\le1$.
+For $M=1$ the integral minors now give the required bound.
+
+It remains to consider $M<1$. Define
+\[
+\begin{aligned}
+ g(X)&=(X-1)(X^3+1),\\
+ A_0(X,Y)&=X^2Y+X^2-2XY-X+Y,\\
+ B_0(X,Y)&=-X^3+X^2-XY+Y-1 .
+\end{aligned}
+\]
+Two polynomial certificates, after clearing unit denominators, are
+\begin{align}
+  g(x)&=y\big(A_0(x,y)p+B_0(x,y)q\big),\label{elim}\\
+ 6&=(-4X^2-5X-6)g(X)+(X^3+X^2+X)g'(X).\label{bez}
+\end{align}
+Consequently $|g(x)|\le M$ and $|g'(x)|=1$, since the valuation
+is trivial on $E^\times$ and $6\ne0$. For any of the four arguments
+we have
+\[
+                  L_Dx=\frac{g(x)}{xg'(x)}L_Dg(x).
+\]
+This holds also for $g(x)=0$, since then $Dx=0$. Each minor
+is bounded by $M^3\rho^{-1}$, hence the coefficient by
+$M^2\rho^{-1}\le1$. This treats the places where all four
+partials vanish in the residue field.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{obstruct}]
+In the original frame, a rational function regular at every
+finite place is a polynomial. If its product with $T^2$ is regular
+at infinity it must be zero. Lemma~\ref{local} therefore gives
+$\Jc(x,y,t)=0$ when $s\ne0$. If only $r\ne0$ in the second pair,
+interchange $t,z$ and use the other minor as well. If $r=s=0$,
+\eqref{elim} gives $g(t)=0$, so $Dt=0$ by \eqref{bez}. Thus the
+same determinant vanishes in all cases.
+
+Put $h=\eta(x,y)$. Since $h(0)=0$, either $h=0$ or $h=T^m b$
+with $m>0$ and $b$ a unit at zero. In the second case
+\[
+             \Jc(x,h,t)=q\,\Jc(x,y,t)/h=0 .
+\]
+But $T L_Dh$ reduces at $0$ to $(m,0,0)^t$, while the last two
+components of $L_Dx$ and $L_Dt$ reduce to $(1/u,0)$ and
+$(0,1/w)$. This gives the nonzero residue $-m/(uw)$ for the
+coefficient of $dT$. If $h=0$, the second factor has nonzero
+residue $(u^2-u+1)/(u(1-u))$. It follows that $x+y=1$.
+Applying the involution gives $1/x+1/y=1$, which contradicts the
+same residue. This proves the stronger assertion, and
+Lemma~\ref{normal} gives the stated result.
+\end{proof}
+
+\section{A dependent family}\label{dependent}
+
+The parameter $w$ in Theorem~\ref{obstruct} cannot simply be
+replaced by any element distinct from $u$. In fact, a single
+choice of $x,y$ yields arbitrarily many pairs with common value
+of $\eta$.
+
+\begin{prop}\label{tripling}
+Let $E$ have characteristic zero and $u$ be transcendental over
+$\QQ$. Set
+\[
+        \phi(u)=\frac{3u(u-1)}{u^3-3u+1},\qquad u_j=\phi^j(u).
+\]
+There are pairs $(x_j,y_j)\in L^2$ lifting $(u_j,1-u_j)$ with
+$\eta(x_j,y_j)$ independent of $j$. For any two different indices
+these pairs give an admissible lift in \eqref{special}. Repeated
+occurrences of an entire pair can use the same lift.
+\end{prop}
+\begin{proof}
+For $x,y$ define the following polynomials, with letters local to
+this proof.
+\[
+\begin{aligned}
+ a&=x^3y+x^2y+xy^2-xy-x-y^3,\\
+ b&=x^3+x^2y^3+x^2y^2-x^2y-xy^2-y^2,\\
+ c&=x^3y^2+x^2y^2-x^2y-x^2-xy^2+y^3,\\
+ d&=x^3-x^2y-xy^3-xy^2+xy+y,\\
+ e&=x^2-xy+x+y^2+y+1,\qquad
+ f=x^2y^2+x^2y+x^2+xy^2-xy+y^2 .
+\end{aligned}
+\]
+Put
+\begin{equation}\label{cubicmap}
+                  X=-\frac{xyed}{fc},\qquad Y=\frac{db}{ac}.
+\end{equation}
+One way to find the formulas is to use the cubic
+$(x+y-1)(x+y-xy)=hxy$ and take successive third intersections
+with a tangent and chords. For a direct check, multiplication gives
+\[
+ X+Y-1=-\frac{(x+y-1)eb}{fa},\qquad
+ X+Y-XY=\frac{(x+y-xy)d^2}{c^2}.
+\]
+Multiplying and dividing by $XY$ gives $\eta(X,Y)=\eta(x,y)$.
+Under inversion of $x,y$, the six polynomials transform into
+\[
+              \frac{(-b,-a,d,c)}{(xy)^3},
+              \qquad\frac{(f,e)}{(xy)^2}
+\]
+in the indicated order, so the two outputs invert as required.
+
+At $(x,y)=(u,1-u)$ put $R=u^2-u+1$, $N=u^3-3u+1$ and
+$M=u^3-3u^2+1$. The values of $(a,b,c,d,e,f)$ are
+$(-R^2,-RM,RN,R^2,3R,R^2)$. They are nonzero and the new pair
+is $(\phi(u),1-\phi(u))$. These tests also hold for the inverses.
+Start with $(\ell_u,\ell_{1-u})$ and iterate \eqref{cubicmap}.
+The rational maps $u\mapsto u_j$ have degree $3^j$ by
+multiplicativity of the degree of maps of the line. In particular
+the nonzero tests continue to hold. Each entry of $A(u_j,1-u_j)$
+is a projectivity in $u_j$, so it is nonconstant and its degree
+is $3^j$. A cross product equal to $1$ between different indices
+would equate two such degrees. This verifies all label conditions.
+\end{proof}
+
+The proposition supplies configurations satisfying one prescribed
+product. To give a lift of a whole relation one must still arrange
+the cross products to cancel.
+
+\section{Five points and two kinds of markings}\label{frames}
+
+Use $(P_0,\ldots,P_4)=(\infty,0,1,u,v)$ with distinct entries.
+We encode a normalized pentad by the five formal variables
+\[
+      (U,V,C,D,W)\longmapsto(u,v,1-u,1-v,u-v)
+\]
+at the endpoint. To change the ordering without assuming additive
+identities among the variables, set
+\[
+ d_{0i}=1\ (i>0),\quad
+ (d_{21},d_{31},d_{41},d_{32},d_{42},d_{43})
+              =(1,U,V,-C,-D,-W),\qquad d_{ji}=-d_{ij}.
+\]
+For a word $g=abcij$ listing the images of a permutation, put
+\[
+ X(s)=\frac{d_{sb}d_{ca}}{d_{sa}d_{cb}},\qquad
+ Y(s)=\frac{d_{sc}d_{ba}}{d_{sa}d_{bc}},\qquad
+ Z(i,j)=\frac{d_{ij}d_{ca}d_{ba}}{d_{ia}d_{ja}d_{cb}}.
+\]
+Write $F_g=(X(i),X(j),Y(i),Y(j),Z(i,j))$. The five ratios
+specialize to the corresponding coordinates of the newly
+normalized pentad. Even formally these changes of coordinates
+compose. Indeed the signed array $d$ is changed by a permutation
+and by rescaling $d_{rs}$ by $\lambda\lambda_r\lambda_s$.
+All the displayed ratios are invariant under these rescalings.
+For the array in order $abcij$, take
+$\lambda=d_{cb}/(d_{ca}d_{ba})$, $\lambda_a=1$ and
+$\lambda_s=1/(\lambda d_{as})$ for $s\ne a$.
+This makes $d'_{as}=d'_{cb}=1$ and gives exactly the new entries.
+
+Take either $\pi_{23}=13402$ or $\pi_4=13240$ in the same word
+convention. Define
+\begin{equation}\label{slopes}
+      (a,d,b,c,e)=F_{g\pi}/F_g
+\end{equation}
+by coordinatewise division. The two configurations used here
+have entries
+\begin{equation}\label{six}
+       \left(a,c,\frac{acb}e,\frac{acd}e,\frac{bd}e,bd\right),
+                   \qquad K=\frac{acbd}e .
+\end{equation}
+The product identity holds formally. Subtracting $K\sum x_i^{-1}$
+from $\sum x_i$ and multiplying by a unit gives the equation
+\begin{equation}\label{J}
+        J=(e-bd)(a+c)+(ac-e)(b+d)+(bd-ac)(1+e)=0.
+\end{equation}
+At $C=1-U,D=1-V,W=U-V$ this is an identity, by substitution.
+All results assume that the configurations under consideration
+satisfy the edge conditions at the indicated endpoint.
+
+For $\pi_{23}$, write $(x,v',y,d',w')=F_g$, $t=v'/x$,
+$z=w'/x$. The list $(a,c,b,d,1,e)$ multiplied by $w'$ becomes
+$(-t,x,x/y,-y,xz,-xt/z)$. Consequently \eqref{six}, after
+scaling and reordering, has the form \eqref{special} with first
+triple on vertices $2,3,4$ and second on $1,6,5$ in one-based
+notation. The equation is $\eta(x,y)=\eta(t,z)$.
+
+There are five pairs indexed from $0$ to $4$,
+\begin{equation}\label{pairs}
+ (X_i,Y_i)_{i=0}^4 =
+ \left(\left(\frac{UD}{VC},\frac{-W}{VC}\right),
+       \left(\frac DC,\frac{-W}C\right),
+       \left(\frac VU,\frac WU\right),(V,D),(U,C)\right).
+\end{equation}
+These are the ratios of the four points left after a deletion.
+Reordering permutes the pairs up to the transformations
+$(x,y)\mapsto(y,x)$ and $(x,y)\mapsto(1/x,-y/x)$, which preserve
+$\eta$. These assertions follow by substitution in the signed
+array. Each change of a pair permutes the entries of $A$ up to
+simultaneous inversion. The two pairs for $\pi_{23}$ thus
+correspond to indices $g(4)$ and $g(2)$.
+
+\begin{definition}
+Define the fifteen \emph{single-face labels} by
+\[
+        (m_{3i+1},m_{3i+2},m_{3i+3})=(X_i,1/Y_i,-Y_i/X_i).
+\]
+In configurations of type $(2,3)$ mark all occurrences of these
+monomials and their inverses. A common marking means one lift for
+each $m_i$, with inverse values at inverted occurrences.
+
+For type $(4,1)$, delete the three occurrences of the forms
+$-m_j^{\pm1}$ and $m_j^{\pm2}$ in each configuration. The other
+twelve positions carry the \emph{mixed labels}. Mark equal mixed
+monomials up to inversion. The deleted positions are left
+entirely free.
+\end{definition}
+
+The indices refer to formal monomials even when some values
+coincide accidentally in $E$. Additional identifications at such
+special points are not imposed. The enumeration of edge positions
+has the following features.
+\begin{enumerate}
+\item For $\pi_{23}$ the $120$ words give ten configurations up to
+vertex permutation and inversion. They are indexed by the edges
+$\{g(4),g(2)\}$ of the complete graph on the five deletion indices.
+Each has nine marked edges, the two triangles and three bridges.
+Each unmarked edge completes a perfect matching with two marked
+edges.
+\item For $\pi_4$ take one representative of each of the fifteen
+lists of edge monomials up to permutation and inversion, using
+the lexicographically first word for each list. The twelve mixed
+positions per representative use sixty different labels up to
+inversion, each occurring three times.
+\end{enumerate}
+For clarity the verification of the ten configurations uses the
+six stars of five edges at a vertex. The monomials within each
+list are distinct and their six stars agree after a possible
+inversion of all labels. This verifies the incidence as well as
+the unordered lists. We use only the indicated representatives
+in the second assertion. Section~\ref{checks} describes a finite
+replay of these computations.
+
+\section{A graph of shared faces}\label{graph}
+Choose any nonempty set of the ten configurations of type $(2,3)$
+and let $G$ denote its graph on the five deletion indices.
+
+\begin{lemma}\label{matching}
+The multiplicative matching equations for the single-face labels
+force the product $-1$ on every marked triangle if $G$ has an odd
+cycle or a vertex of degree four. Otherwise they force it on no
+marked triangle. In the first case every lifted label is obtained
+by substitution of a single $(U,V,C,D,W)\in L^5$ in its formal
+monomial.
+\end{lemma}
+\begin{proof}
+A marked perfect matching gives an equation on the fifteen labels.
+Unmarked labels can be eliminated, each by a matching with two
+marked entries. The equations used below are those of the four
+wholly marked matchings per configuration. To see that these
+suffice, write relative errors in the torsion-free kernel of
+$\ev_0$ additively. For a single configuration the four equations
+on its nine marked edges have rank four. The space of possible
+label exponents in \eqref{balance} before the trace equation has
+dimension five. Indeed there are seven variables, one product
+equation and one projective scaling. The map to the nine edges
+is injective on this space. Zero on all nine forces zero also on
+the remaining edges by the indicated matchings. Consequently the
+four rows give all requirements over $\QQ$, also after gluing
+configurations along marked positions. A rational test for
+nonimplication can be realized by clearing denominators in an
+exponent vector and taking powers of a nonconstant element of
+$\ker\ev_0$ over an infinite extension. This tests matching
+equations alone.
+
+For detail on the finite ranks, put a $+1$ at $j$ for $m_j$ and
+a $-1$ for $m_j^{-1}$ and sum over a matching. Append the row
+for the product on vertices $2,3,4$ in a chosen configuration.
+The other triangle has reciprocal product by \eqref{balance}.
+Rank is unchanged precisely when the product is forced, since
+it has value $-1$ for the formal monomials. The graph types
+for which the rank increases are listed below. A string $ij$
+denotes the unordered pair $\{i,j\}$. The columns $s,r$ count
+the active labels and the original matching rank.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Edges up to permutation}&\#\text{ graphs}&s&r\\
+\midrule
+01&10&9&4\\
+01,02&30&13&7\\
+01,23&15&13&6\\
+01,02,03&20&15&9\\
+01,02,13&60&14&8\\
+01,02,34&30&15&8\\
+01,02,03,14&60&15&9\\
+01,02,13,23&15&14&8\\
+01,02,13,24&60&15&9\\
+01,02,03,14,24&60&15&9\\
+01,02,03,14,24,34&10&15&9\\
+\bottomrule
+\end{array}
+\]
+For each row every individual triangle increases rank. All
+remaining $22$ types, accounting for $653$ graphs, have $(s,r)=(15,10)$
+and no increase. This is exactly the claimed dichotomy.
+These ranks use only integer elimination. The algorithm in
+Section~\ref{checks} also specifies the row construction.
+
+In the latter case the five-dimensional nullspace is already
+accounted for by substitution in the formal monomials. Indeed
+the five entries at indices $8,10,11,13,14$ determine
+\begin{equation}\label{anchors}
+       U=m_{13},\quad V=m_{10},\quad C=1/m_{14},\quad
+       D=1/m_{11},\quad W=U/m_8 .
+\end{equation}
+Define the variables by the lifted values at those positions.
+Dividing by the resulting monomials leaves a solution of a
+full-rank system with values in the torsion-free kernel. It is
+zero in additive notation, which proves the assertion.
+\end{proof}
+
+\begin{cor}
+For $u,v$ algebraically independent over $\QQ$, common single-face
+markings are impossible for all $653$ graphs in the second group.
+\end{cor}
+\begin{proof}
+The normalized parameters of every reordered pentad are a
+birational change of $u,v$. Dividing the second by the first
+preserves algebraic independence. Apply Theorem~\ref{obstruct}
+to any one configuration.
+\end{proof}
+
+\subsection{The exceptional pentad}
+
+\begin{thm}\label{golden}
+Suppose $G$ is connected and has an odd cycle or a vertex of
+degree four. Over any field, common single-face markings admit
+a lift if and only if the underlying pentad is projectively
+equivalent, after permuting its entries, to
+\begin{equation}\label{gold}
+       (\infty,0,1,\alpha,\alpha^2),\qquad \alpha^2+\alpha=1.
+\end{equation}
+As throughout, this equivalence is for admissible inputs.
+\end{thm}
+\begin{proof}
+Lemma~\ref{matching} supplies formal variables. Connectivity
+and \eqref{special} imply equality of the five values
+$\eta_i=\eta(X_i,Y_i)$. This assertion is invariant under every
+change of frame.
+
+We first record that $p=U+C-1$ cannot vanish identically, in
+any frame. If $p=0$, all five values of $\eta$ are zero.
+For either $(x,y)=(U,C)$ or $(V,D)$ the product
+$(x+y-1)(1/x+1/y-1)$ vanishes. Applying the involution shows
+that both factors vanish, so $x^2-x+1=0$. Such $x$ is constant,
+and its norm condition gives $x^2=1$. The only possibility is
+$x=-1$ in characteristic three. This would give $u=v$.
+
+Let $H(x,y)=1/x+1/y-1$, and denote its values on pairs
+$4,3,2,1$ by $a,b,e,f$. Set $q=V+D-1$, $r=V+W-U$.
+Three of the equalities read
+\[
+             pa=qb,\qquad Upa=re,\qquad Cpa=(q-p-r)f .
+\]
+They imply $p\Delta=0$ for
+$\Delta=(a-b)ef-(Uf+Ce)ab$. Since $p\ne0$, evaluating $\Delta=0$
+gives
+\[
+   0=-\frac{\mathcal D(u,v)}{v(u-v)(v-1)},\qquad
+   \mathcal D(u,v)=(u-v-1)(u-v+1)(u+v-1).
+\]
+This holds in every frame. After interchanging $u,v$ if necessary
+one either has $v=1-u$ or $v=u+1$. In the latter case the order
+$(\infty,0,v,1,u)$ gives the complementary pair $(1/v,u/v)$.
+We may therefore suppose $v=1-u$.
+
+Apply the same test to the two new pairs
+\[
+       (1/u,1/(1-u)),\qquad
+       ((1-u)/(1-2u),1/(1-u)).
+\]
+They come from the words $10234$ and $31042$. The denominators
+are nonzero by distinctness. Clearing denominators gives
+\[
+       F(u)(u^2-u+1)=F(u)(3u^2-3u+1)=0,\qquad
+       F(u)=(u^2-3u+1)(u^2+u-1).
+\]
+Three times the first extra factor minus the second is $2$.
+In characteristic two the first extra factor divides $F$.
+Thus $F(u)=0$ in every case, and interchanging $u,1-u$ if
+needed gives \eqref{gold}.
+
+Conversely, put $\lambda=\ell_\alpha$ and take
+\[
+       (U,V,C,D,W)=(\lambda,\lambda^2,\lambda^2,\lambda,\lambda^3).
+\]
+The endpoint is correct since $\alpha-\alpha^2=\alpha^3$.
+Direct substitution in \eqref{pairs} gives all five values equal
+to $\eta(\lambda,\lambda^2)$. The formal change of frame carries
+the same construction to every ordering. Equations
+\eqref{slopes}--\eqref{six} now give the required lifts.
+\end{proof}
+
+\subsection{The remaining spanning trees}
+
+\begin{thm}\label{tree}
+Suppose $G$ is connected and bipartite, with parts of size
+two and three. Order the points so the two-element part is
+$\{0,4\}$. In the resulting coordinates, a common lift requires
+\begin{equation}\label{phi}
+        \Phi(u,v)=(u^2-2uv+v)(uv-u+v)(uv-2v+1)=0 .
+\end{equation}
+This holds in every characteristic.
+\end{thm}
+\begin{proof}
+A spanning tree uses four of the following six configurations,
+listed in the order used below.
+\[
+\begin{array}{c|c|c}
+\text{edge}&g&(\delta_1,\ldots,\delta_6)\\
+\hline
+24&01234&100101\\
+34&01324&010110\\
+14&02134&011001\\
+03&12043&110001\\
+02&13042&101100\\
+01&23041&100110
+\end{array}
+\]
+The graph calculation gives fifteen active labels and rank nine
+for every one of the twelve spanning trees. The six remaining
+coordinates have an explicit description. Keep the five variables
+in \eqref{anchors}, and multiply the fifteen monomials by powers
+of $\xi\in L$, $\xi(0)=1$, with exponent vector
+\[
+           (0,1,0,\ 0,1,0,\ 0,0,-1,\ 0,0,1,\ 0,0,1).
+\]
+To see this, multiply the $i$-th entry of \eqref{six} by
+$\xi^{\delta_i}$, and $K$ by $\xi$. The exponent on any edge
+is $\delta_i+\delta_j-1$. Substitution gives exactly the indicated
+vector at the marked occurrences, accounting for inversion.
+The product in \eqref{balance} is preserved, since each row of
+the table contains three ones. These extra exponents vanish at
+the five anchors and include a $1$ at index $2$. Given the
+lifts, take $\xi$ to be the quotient of the actual value at $2$
+by the predicted monomial. The six coordinates now account for
+every solution by the same rank argument as before.
+
+Write the new trace residual for a row of the table as
+\begin{equation}\label{twisted}
+    R=\sum_{i=1}^6 \left(x_i\xi^{\delta_i}
+                     -(K/x_i)\xi^{1-\delta_i}\right)
+\end{equation}
+where $x_i,K$ are given by \eqref{six}. Clear the Laurent
+exponents of $U,V,C,D,W$ by subtracting their respective minima
+over the twelve terms. The resulting polynomials vanish on
+\[
+                   C=1-U,\quad D=1-V,\quad W=U-V,\quad \xi=1.
+\]
+At this locus form the matrix of partials with respect to
+$C,D,W,\xi$. For the four rows of each spanning tree its
+determinant equals $\Phi(U,V)$ times a signed monomial in
+$U,V,1-U,1-V,U-V$. For example, the first four give the factor
+$[UV(1-U)(1-V)(U-V)]^2$. The remaining three choices of four
+rows are four-cycles with one unused vertex and give zero
+determinant. The calculation is integral. It is reproducible
+by differentiating each term of \eqref{twisted} and summing the
+$24$ signed products per determinant.
+
+If $\Phi(u,v)\ne0$, use as transverse variables the four deviations
+from the displayed locus. Their values at $T=0$ are all zero.
+If some is nonzero as a rational function, take the least finite
+order of these deviations. In that degree the equations reduce
+to the invertible matrix times a nonzero vector, a contradiction.
+Thus all deviations vanish identically. The argument for $U+C=1$
+and $V+D=1$ in Theorem~\ref{golden} gives the final contradiction.
+\end{proof}
+
+\begin{cor}\label{elliptic}
+Let $k$ be algebraically closed, $E/k$ an extension and
+$P=(\infty,0,1,u,v)$ as above. If $k(u,v)$ is neither $k$ nor
+a rational function field in one variable over $k$, no connected
+graph on the five indices admits the common marking. In particular
+this holds if $u,v$ generate an elliptic function field over $k$.
+\end{cor}
+\begin{proof}
+A change of frame does not change $k(u,v)$. The exceptional
+pentad of Theorem~\ref{golden} is defined over $k$.
+Each factor in \eqref{phi} gives $v$ rational in $u$ since its
+linear coefficient cannot vanish together with its constant
+coefficient for an admissible input. This proves the assertion.
+\end{proof}
+
+The corollary requires a spanning connected graph. It gives no
+obstruction for a single dependent pair such as those in
+Proposition~\ref{tripling}. It also leaves open the use of
+different lifts for different copies of a marked symbol.
+
+\section{The four-cycle with only mixed labels marked}\label{four}
+
+\begin{thm}\label{fourno}
+Over any field, the fifteen representatives of type $(4,1)$ do
+not admit a common lift of their mixed labels. This holds even
+when none of the other forty-five occurrences is marked.
+\end{thm}
+
+\subsection{The matching argument}
+
+Use $105$ coordinates, one for each of the sixty mixed labels
+and one for each of the other forty-five occurrences. For the
+mixed labels orient the monomials by choosing either of the
+reciprocal expressions consistently. Form a matrix with $225$
+rows from the fifteen perfect matchings of each of the fifteen
+representatives. Rows have a signed entry for each edge in the
+matching. This integer matrix has rank $100$ over $\QQ$.
+Adding the five coordinate rows for occurrences of
+$-m_j^{\pm1}$, $j=8,10,11,13,14$, gives rank $105$.
+The replay in Section~\ref{checks} verifies both ranks.
+
+The anchor values with the signs and inversions undone therefore
+give a single choice of $(U,V,C,D,W)$ just as in \eqref{anchors}.
+Every actual edge label must equal its monomial on this choice.
+Indeed every matching holds for those monomials, and the relative
+errors give a full-rank homogeneous system in a torsion-free
+group. In particular every equation \eqref{J} holds upon this
+same substitution. Rational rank here is used for multiplicative
+errors with endpoint one in all characteristics. The linear tests
+on the additive deviations below require separate attention to
+the characteristic.
+
+\subsection{Three transverse equations}
+
+Write $Y=(U,V,C,D,W)$ and
+\[
+  \mu(Y)=(U+C-1,V+D-1,V+W-U),\qquad \nu(Y)=\mu(Y^{-1})
+\]
+with coordinatewise inversion. Neither vector can be identically
+zero on a lift. If one vanishes the other vanishes by the
+involution, which would force $u=v$ as in
+Theorem~\ref{golden}.
+
+For each of our fifteen words $h$ let $P_h$ be the polynomial
+obtained by distributing the twelve terms of \eqref{J} and
+shifting the five minimum Laurent exponents to zero. Then $P_h$
+vanishes on $\mu=0$ and on $\nu=0$ in the torus. This follows
+for the former by substitution and for the latter by inversion of
+the entries in \eqref{balance}.
+
+At $Y=(u,v,1-u,1-v,u-v)$ take the three partials of $P_h$ with
+respect to $C,D,W$. Divide this row by the numerator of
+$1-p_{13}$ obtained from its signed monomial by separating
+positive and negative exponents before substitution. This is
+allowed by the edge test. The result is a polynomial row $R_h$
+over $\Z[u,v]$. For example, up to simultaneous sign the first
+row is
+\[
+ \begin{pmatrix}
+ -v(uv^2-2v^2+3v-2)\\
+ v(2u^2v-3uv+2v-1)\\
+ -(uv-1)(uv-v+1)
+ \end{pmatrix}^{\!t}.
+\]
+The following finite identities specify multipliers that certify
+rank three. Here $D_0=uv(u-1)(v-1)(u-v)$, $e_i$ are the three
+coordinate rows, and $d$ bounds the degree of each summand in
+a polynomial combination of the $R_h$.
+\[
+\setlength{\tabcolsep}{6pt}
+\begin{array}{ccl}
+\toprule
+\text{ring}& d & \text{rows in the span, for }i=1,2,3\\
+\midrule
+\Z &6 & 80u(u-1)(u-v)e_i\\
+\F_2 &7 & D_0(u+v+1)e_i,\quad D_0(uv+1)e_i\\
+\F_5 &11 & D_0(v+1)^2(v-2)^2(v+2)^2 e_i\\
+\bottomrule
+\end{array}
+\]
+To reproduce these certificates use all rows $u^av^bR_h$ with
+$a+b+\deg R_h\le d$ as columns in the coefficient basis.
+The first twelve $R_h$ have degree four and the last three
+degree three. At $d=6$ this gives $102$ columns and rank $72$
+over $\QQ$. Solving and clearing denominators gives multipliers
+$80,80,20$ for the three coordinates. At $d=7,11$ the modular
+ranks are $90,210$, respectively. Exact coefficient vectors and
+their direct verification are included in the replay. In
+particular, the characteristic statements do not rely on reducing
+a rational rank modulo a prime.
+
+If the specialized rows have rank three, the least-order argument
+of Theorem~\ref{tree} applied to $\mu$ forces $\mu=0$. The first
+certificate works outside characteristics $2$ and $5$. In
+characteristic five, the words $01324,01342,02314$ have
+$1-p_{13}$ numerators up to sign $v-2,2v-1,v+1$.
+These exclude all roots of $(v+1)(v-2)(v+2)$. In characteristic
+two we are left only with
+\[
+              v=1+u,\quad uv=1,\quad u^2+u+1=0.
+\]
+
+\subsection{Quadratic terms in characteristic two}
+
+Write $\alpha=u$, so $v=\alpha^2$, and let
+$Y_0=(\alpha,\alpha^2,\alpha^2,\alpha,1)$. Both $\mu$ and
+$\nu$ vanish at $Y_0$. Their linear parts in $Z=Y-Y_0$ are the
+rows of the matrices below.
+\[
+    A=\begin{pmatrix}1&0&1&0&0\\0&1&0&1&0\\1&1&0&0&1\end{pmatrix},
+      \qquad B=A\,\mathrm{diag}(\alpha,\alpha^2,\alpha^2,\alpha,1).
+\]
+The stacked matrix has rank five. The linear parts of all
+$P_h$ vanish. The quadratic parts of the fifteen polynomials span
+exactly the space generated by the nine products $(AZ)_i(BZ)_j$.
+For precision, in the basis $Z_iZ_j$, $i\le j$, the ranks over
+$\F_4$ of the two arrays and of their concatenation are $9,9,9$.
+For a term $cY^m$ the off-diagonal entry is
+$c m_i m_j Y_0^{m-e_i-e_j}$ and the diagonal one is
+$c\binom{m_i}{2}Y_0^{m-2e_i}$. These formulas give a short check
+which avoids dividing by two.
+
+We explain why this quadratic calculation rules out arcs of
+arbitrary order. Use the minimum order of entries for the order
+of a vector, and put $a=\ord_0\mu$, $b=\ord_0\nu$. Both are
+finite and positive. The stacked linear rank gives
+$\ord_0 Z=\min(a,b)$. Suppose $a\ge b$. For any $i,j$ take a
+constant linear combination $Q$ of the $P_h$ whose quadratic
+part agrees with that of $\mu_i\nu_j$. Then
+\[
+             Q-\mu_i\nu_j\in (Z)^3,\qquad
+             (Q-\mu_i\nu_j)|_{\mu=0}=0
+\]
+in the completed local ring. The parameters
+$U-u,V-v,\mu_1,\mu_2,\mu_3$ are a system of coordinates there.
+Every term has degree at least three and contains at least one
+$\mu$ factor. Its order along the arc is at least $a+2b$.
+But $Q=0$ along the arc. Choosing $i,j$ attaining the respective
+minima would give $a+b\ge a+2b$, impossible. If $b>a$, use
+inverse coordinates and the vanishing on $\nu=0$. This proves
+Theorem~\ref{fourno}.\hfill$\square$
+
+\section{Verification and scope}\label{checks}
+
+The accompanying archive contains a deterministic calculation in
+\texttt{heights.py}. We give the replay rules to make the extent of
+the finite checks explicit.
+
+\head{Monomials}
+Store the sign followed by the five integer exponents. Apply
+\eqref{slopes} and \eqref{six} to each permutation, and order the
+fifteen edges lexicographically. Sort each list of monomials
+and its reciprocal list, and use the smaller tuple as a key.
+Retain the first word for each key. Label the fifteen expressions
+from \eqref{pairs} first, recognizing also their signed powers
+with exponents $\pm1,\pm2$. Give the remaining monomials
+successive indices up to inversion. Check all perfect matchings
+by multiplying their three entries.
+
+\head{Ranks}
+For type $(2,3)$ enumerate subsets of the ten edges modulo
+$\mathfrak S_5$ and compute the ranks before and after adjoining
+triangle rows. Also append each triangle individually by integer
+elimination. For the larger type $(4,1)$ matrices, pivot first
+on sparse rows. Replace each other row with a nonzero entry there
+by the cross-multiplied difference eliminating that entry.
+Divide by the content and retain the number of pivots. These
+operations compute rational ranks. The exact linear checker of
+\cite{re2} verifies the residual ranks. The full matrices can
+be reconstructed from the monomials.
+
+\head{Polynomial certificates}
+The file \texttt{incidence.json} includes the complementary
+tree minors, the fifteen transverse rows, the coefficient vectors
+for the span tests and the quadratic arrays over $\F_4$.
+The verifier multiplies out each integer identity and checks the
+modular ones coefficientwise. The $77$ linear certificates comprise
+$66$ graph ranks, two residual ranks, five rational tests for the
+transverse rows and four for \eqref{elim}--\eqref{bez}. They
+are replayed by the Python checker. A changed input matrix is
+rejected for each certificate. The small finite-field calculations
+are separate from those rational certificates.
+
+\head{Formal coverage}
+The Lean files prove the rational-line obstruction of
+Theorem~\ref{obstruct}, including construction of the two
+coefficient derivations, local estimates, regularity at infinity
+and the endpoint calculation. They also verify the map
+\eqref{cubicmap}, the two changes of ordering in the exceptional
+case and the identities used for the exceptional lift.
+The graph and polynomial enumerations, their geometric
+interpretation, the application of the transverse equations
+to arcs and the comparison with $K$-theory are outside this
+formalization.
+
+\head{Remaining question}
+For a pentad generating a nonrational field of transcendence
+degree one over an algebraically closed field, even a tree
+connecting the five deletions is too rigid. In type $(4,1)$
+there is an independent obstruction using only the mixed
+symbols. The common assignments studied here therefore cannot
+give a general proof of \eqref{target}. The additional freedom
+of lifting a sum, in particular the possibility of extra terms
+with zero total specialization, is essential to pursue.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{norm}
+\emph{Norm-one symbols in weight two and a reduction to degree four},
+companion manuscript, 30 December 2026.
+\bibitem{paired}
+\emph{Paired configurations and two permutations in weight two},
+companion manuscript, 30 December 2026.
+\bibitem{six}
+\emph{Six entries and fifteen symbols in rational weight two},
+companion manuscript, 30 December 2026.
+\bibitem{re2}
+HMarcusWH, \emph{Riemann Encabulator 2}, exact linear checker,
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c}{revision 9f10857a}.
+\end{thebibliography}
+\endgroup
+\end{document}

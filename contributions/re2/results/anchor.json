@@ -1,0 +1,50 @@
+[
+  {
+    "model": "cube",
+    "changed_anchor": false,
+    "nodes": 32,
+    "edges": 80,
+    "nondegenerate_words": 0,
+    "triangles": 480,
+    "defects": 0,
+    "residual_terms": 0,
+    "identity": true,
+    "residual_closed": true
+  },
+  {
+    "model": "cube",
+    "changed_anchor": true,
+    "nodes": 32,
+    "edges": 80,
+    "nondegenerate_words": 0,
+    "triangles": 460,
+    "defects": 5,
+    "residual_terms": 25,
+    "identity": true,
+    "residual_closed": true
+  },
+  {
+    "model": "torus",
+    "changed_anchor": false,
+    "nodes": 1944,
+    "edges": 4860,
+    "nondegenerate_words": 24,
+    "triangles": 29160,
+    "defects": 0,
+    "residual_terms": 0,
+    "identity": true,
+    "residual_closed": true
+  },
+  {
+    "model": "torus",
+    "changed_anchor": true,
+    "nodes": 1944,
+    "edges": 4860,
+    "nondegenerate_words": 24,
+    "triangles": 29140,
+    "defects": 5,
+    "residual_terms": 25,
+    "identity": true,
+    "residual_closed": true
+  }
+]

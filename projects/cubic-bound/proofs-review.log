@@ -1,0 +1,8 @@
+both covers checked over Z, including signs and both permutations
+ab4 5 stftfstftstftsfsut minima 45 51 44 56 25
+ac4 3 sfstfutfsut minima 35 15 54
+bc4 3 utuftfutfsut minima 54 15 54
+ab23 3 sfsutuftfsut minima 34 26 54
+ac23 7 sftftstufutsfsutufutstftsufts minima 62 23 15 51 42 56 66
+bc23 5 ftuftfutftfts minima 26 34 66 54 35
+18 certificates, 26 changes of frame, 52 unique minima

@@ -1,0 +1,2 @@
+PASS  decoded a relative four-cut block, including exact sign and ordered endpoint
+PASS  decoded one high, low, transposition and repair term each, including the ten cuts

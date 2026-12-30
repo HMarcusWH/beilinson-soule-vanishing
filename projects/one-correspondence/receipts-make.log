@@ -1,0 +1,16 @@
+2x2 V 4 axis 4 full 2 ranks 3 2 0 1 gap 1 lifts 0
+2x2x2 V 8 axis 12 full 4 ranks 7 4 0 5 gap 5 lifts 0
+2x3 V 6 axis 9 full 6 ranks 5 5 2 4 gap 2 lifts 6
+3x3 V 9 axis 18 full 18 ranks 8 8 6 10 gap 4 lifts 36
+3x4 V 12 axis 30 full 36 ranks 11 11 13 19 gap 6 lifts 108
+3x3x3 V 27 axis 81 full 108 ranks 26 26 27 55 gap 28 lifts 324
+3x3x4 V 36 axis 126 full 216 ranks 35 35 51 91 gap 40 lifts 1080
+4x4x4 V 64 axis 288 full 864 ranks 63 63 144 225 gap 81 lifts 10368
+3x3x3x3 V 81 axis 324 full 648 ranks 80 80 108 244 gap 136 lifts 2592
+5x5 V 25 axis 100 full 200 ranks 24 24 60 76 gap 16 lifts 1200
+6x6 V 36 axis 180 full 450 ranks 35 35 120 145 gap 25 lifts 3600
+SL2 2 elements 48 subgroup 8 flags 6 wrong unshifted tests 0
+SL2 3 elements 648 subgroup 54 flags 12 wrong unshifted tests 0
+SL2 5 elements 15000 subgroup 500 flags 30 wrong unshifted tests 250
+SL2 7 elements 115248 subgroup 2058 flags 56 wrong unshifted tests 1372
+checked 49 certificates

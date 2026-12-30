@@ -1,0 +1,422 @@
+theorem BeilinsonSoule.Frames.correct :
+  forall {K G V B M : BeilinsonSoule.Frames.Window} (s : BeilinsonSoule.Frames.Square K G V B M)
+    (L : BeilinsonSoule.Frames.Window.mid V) (b : BeilinsonSoule.Frames.Window.top B),
+  Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.e V) L) (OfNat.ofNat 0) → Eq
+      (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.aug s)) L) (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.d B) b)
+      (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.change s)) L) →
+  Exists
+    (fun (z : BeilinsonSoule.Frames.Window.mid K) =>
+    Exists
+      (fun (v : BeilinsonSoule.Frames.Window.top G) =>
+      Exists
+        (fun (u : BeilinsonSoule.Frames.Window.top V) =>
+        And (BeilinsonSoule.Frames.Input s z v)
+          (And
+            (Eq
+              (DFunLike.coe (BeilinsonSoule.Frames.Window.d M)
+                (DFunLike.coe (BeilinsonSoule.Frames.Arrow.top (BeilinsonSoule.Frames.Square.aug s)) u))
+              (Neg.neg (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.stab s)) z)))
+            (Eq
+              (DFunLike.coe (BeilinsonSoule.Frames.Window.d B)
+                (HSub.hSub
+                  (HSub.hSub b
+                    (DFunLike.coe (BeilinsonSoule.Frames.Arrow.top (BeilinsonSoule.Frames.Square.change s)) u))
+                  (DFunLike.coe (BeilinsonSoule.Frames.Arrow.top (BeilinsonSoule.Frames.Square.i s)) v)))
+              (OfNat.ofNat 0)))))) :=
+  _
+
+theorem BeilinsonSoule.Frames.vertex_zero :
+  forall {K G V B M : BeilinsonSoule.Frames.Window} (s : BeilinsonSoule.Frames.Square K G V B M) {T : Type 0}
+    [inst._@.Research.IncidenceCone.396616935._hygCtx._hyg.16 : AddCommGroup T]
+    (f : BeilinsonSoule.Frames.Projection s T) (v : BeilinsonSoule.Frames.Window.top G),
+  Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.d G) v) (OfNat.ofNat 0) → Eq
+    (DFunLike.coe (BeilinsonSoule.Frames.Projection.group f) v) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Frames.independent :
+  forall {K G V B M : BeilinsonSoule.Frames.Window} (s : BeilinsonSoule.Frames.Square K G V B M) {T : Type 0}
+    [inst._@.Research.IncidenceCone.1859393351._hygCtx._hyg.16 : AddCommGroup T]
+    (f : BeilinsonSoule.Frames.Projection s T) {z z' : BeilinsonSoule.Frames.Window.mid K}
+    {v v' : BeilinsonSoule.Frames.Window.top G},
+  BeilinsonSoule.Frames.Input s z v → BeilinsonSoule.Frames.Input s z' v' → (forall (w :
+      BeilinsonSoule.Frames.Window.top K),
+  Eq (HSub.hSub z z') (DFunLike.coe (BeilinsonSoule.Frames.Window.d K) w) → Eq (BeilinsonSoule.Frames.value s f z v)
+    (BeilinsonSoule.Frames.value s f z' v')) :=
+  _
+
+theorem BeilinsonSoule.Frames.represent :
+  forall {K G V B M : BeilinsonSoule.Frames.Window} (s : BeilinsonSoule.Frames.Square K G V B M) {T : Type 0}
+    [inst._@.Research.IncidenceCone.3929696508._hygCtx._hyg.16 : AddCommGroup T]
+    (f : BeilinsonSoule.Frames.Projection s T) (L : BeilinsonSoule.Frames.Window.mid V)
+    (b : BeilinsonSoule.Frames.Window.top B),
+  Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.e V) L) (OfNat.ofNat 0) → Eq
+      (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.aug s)) L) (OfNat.ofNat 0) →
+  Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.d B) b)
+      (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.change s)) L) →
+  Exists
+    (fun (z : BeilinsonSoule.Frames.Window.mid K) =>
+    Exists
+      (fun (v : BeilinsonSoule.Frames.Window.top G) =>
+      And (BeilinsonSoule.Frames.Input s z v)
+        (Eq (BeilinsonSoule.Frames.value s f z v) (DFunLike.coe (BeilinsonSoule.Frames.Projection.frame f) b)))) :=
+  _
+
+theorem BeilinsonSoule.Frames.surjective :
+  forall {K G V B M : BeilinsonSoule.Frames.Window} (s : BeilinsonSoule.Frames.Square K G V B M) {T : Type 0}
+    [inst._@.Research.IncidenceCone.2081456820._hygCtx._hyg.16 : AddCommGroup T]
+    (f : BeilinsonSoule.Frames.Projection s T),
+  (forall (x : T),
+    Exists
+      (fun (L : BeilinsonSoule.Frames.Window.mid V) =>
+      Exists
+        (fun (b : BeilinsonSoule.Frames.Window.top B) =>
+        And (Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.e V) L) (OfNat.ofNat 0))
+          (And
+            (Eq (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.aug s)) L) (OfNat.ofNat 0))
+            (And
+              (Eq (DFunLike.coe (BeilinsonSoule.Frames.Window.d B) b)
+                (DFunLike.coe (BeilinsonSoule.Frames.Arrow.mid (BeilinsonSoule.Frames.Square.change s)) L))
+              (Eq (DFunLike.coe (BeilinsonSoule.Frames.Projection.frame f) b) x)))))) →
+  (forall (x : T),
+  Exists
+    (fun (z : BeilinsonSoule.Frames.Window.mid K) =>
+    Exists
+      (fun (v : BeilinsonSoule.Frames.Window.top G) =>
+      And (BeilinsonSoule.Frames.Input s z v) (Eq (BeilinsonSoule.Frames.value s f z v) x)))) :=
+  _
+
+theorem BeilinsonSoule.Star.mem_cycles :
+  forall {k C F L R : Type 0} [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.13 : Module k C]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.17 : AddCommGroup F]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.20 : Module k F]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.24 : AddCommGroup L]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.27 : Module k L]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.31 : AddCommGroup R]
+    [inst._@.Research.IncidenceStar.4212635760._hygCtx._hyg.34 : Module k R] (face : LinearMap (RingHom.id k) C F)
+    (left : LinearMap (RingHom.id k) C L) (right : LinearMap (RingHom.id k) C R) (c : C),
+  Iff (Membership.mem (BeilinsonSoule.Star.cycles face left right) c)
+    (And (Eq (DFunLike.coe face c) (OfNat.ofNat 0))
+      (And (Eq (DFunLike.coe left c) (OfNat.ofNat 0)) (Eq (DFunLike.coe right c) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Star.top_ker :
+  forall {k C F L R : Type 0} [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.13 : Module k C]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.17 : AddCommGroup F]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.20 : Module k F]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.24 : AddCommGroup L]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.27 : Module k L]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.31 : AddCommGroup R]
+    [inst._@.Research.IncidenceStar.1718485667._hygCtx._hyg.34 : Module k R] (face : LinearMap (RingHom.id k) C F)
+    (left : LinearMap (RingHom.id k) C L) (right : LinearMap (RingHom.id k) C R),
+  Eq (LinearMap.ker (BeilinsonSoule.Star.top face left right)) (BeilinsonSoule.Star.cycles face left right) :=
+  _
+
+theorem BeilinsonSoule.Star.marked_iff :
+  forall {k C F L R : Type 0} [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.13 : Module k C]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.17 : AddCommGroup F]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.20 : Module k F]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.24 : AddCommGroup L]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.27 : Module k L]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.31 : AddCommGroup R]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.34 : Module k R] (face : LinearMap (RingHom.id k) C F)
+    (left : LinearMap (RingHom.id k) C L) (right : LinearMap (RingHom.id k) C R) {B : Type 0}
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.66 : AddCommGroup B]
+    [inst._@.Research.IncidenceStar.1904980366._hygCtx._hyg.69 : Module k B] (proj : LinearMap (RingHom.id k) B C)
+    (swap : LinearMap (RingHom.id k) B B),
+  (forall (b : B), Eq (DFunLike.coe face (DFunLike.coe proj b)) (OfNat.ofNat 0)) → (forall (b : B),
+    Eq (DFunLike.coe right (DFunLike.coe proj (DFunLike.coe swap b))) (DFunLike.coe right (DFunLike.coe proj b))) →
+  (forall (b : B),
+  Iff
+    (Membership.mem (BeilinsonSoule.Star.cycles face left right) (DFunLike.coe (BeilinsonSoule.Star.mark proj swap) b))
+    (Eq (DFunLike.coe left (DFunLike.coe proj (DFunLike.coe swap b))) (DFunLike.coe left (DFunLike.coe proj b)))) :=
+  _
+
+theorem BeilinsonSoule.Star.remove :
+  forall {k C F : Type 0} [inst._@.Research.IncidenceStar.2381677269._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.2381677269._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.2381677269._hygCtx._hyg.13 : Module k C]
+    [inst._@.Research.IncidenceStar.2381677269._hygCtx._hyg.17 : AddCommGroup F]
+    [inst._@.Research.IncidenceStar.2381677269._hygCtx._hyg.20 : Module k F] (S : Submodule k C)
+    (D : LinearMap (RingHom.id k) C F),
+  LE.le S (LinearMap.ker D) → Exists
+    (fun (f : LinearMap (RingHom.id k) (HasQuotient.Quotient C S) F) =>
+    forall (c : C),
+    Eq (DFunLike.coe f (Submodule.Quotient.mk c)) (DFunLike.coe D c)) :=
+  _
+
+theorem BeilinsonSoule.Star.through_split :
+  forall {k C F R : Type 0} [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.13 : Module k C]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.17 : AddCommGroup F]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.20 : Module k F]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.31 : AddCommGroup R]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.34 : Module k R] {B : Type 0}
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.66 : AddCommGroup B]
+    [inst._@.Research.IncidenceStar.1147516476._hygCtx._hyg.69 : Module k B] (S : Submodule k C)
+    (D : LinearMap (RingHom.id k) C F),
+  LE.le S (LinearMap.ker D) → (forall (c : LinearMap (RingHom.id k) B C) (g : LinearMap (RingHom.id k) B R),
+  (forall (b : B), Eq (DFunLike.coe D (DFunLike.coe c b)) (OfNat.ofNat 0) → Eq (DFunLike.coe g b) (OfNat.ofNat 0)) →
+  Exists
+    (fun (f : LinearMap (RingHom.id k) (HasQuotient.Quotient B (Submodule.comap c S)) R) =>
+    forall (b : B),
+    Eq (DFunLike.coe f (Submodule.Quotient.mk b)) (DFunLike.coe g b))) :=
+  _
+
+theorem BeilinsonSoule.Star.product_zero :
+  forall {k C F : Type 0} [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.13 : Module k C]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.17 : AddCommGroup F]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.20 : Module k F] {J X Y : Type 0}
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.94 : AddCommGroup J]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.97 : Module k J]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.101 : AddCommGroup X]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.104 : Module k X]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.108 : AddCommGroup Y]
+    [inst._@.Research.IncidenceStar.1520720994._hygCtx._hyg.111 : Module k Y] (D : LinearMap (RingHom.id k) C F)
+    (incl : LinearMap (RingHom.id k) J C) (p : LinearMap (RingHom.id k) J X) (q : LinearMap (RingHom.id k) J Y)
+    (a : LinearMap (RingHom.id k) X F) (b : LinearMap (RingHom.id k) Y F),
+  (forall (z : J),
+    Eq (DFunLike.coe D (DFunLike.coe incl z))
+      (HAdd.hAdd (DFunLike.coe a (DFunLike.coe p z)) (DFunLike.coe b (DFunLike.coe q z)))) →
+  (forall (z : J), Eq (DFunLike.coe p z) (OfNat.ofNat 0)) → (forall (z : J),
+    Eq (DFunLike.coe q z) (OfNat.ofNat 0)) →
+  LE.le (LinearMap.range incl) (LinearMap.ker D) :=
+  _
+
+theorem BeilinsonSoule.Star.mixed_detects :
+  forall {k : Type 0} [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.7 : Field k] {V M T N : Type 0}
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.42 : AddCommGroup V]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.45 : Module k V]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.49 : AddCommGroup M]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.52 : Module k M]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.56 : AddCommGroup T]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.59 : Module k T]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.63 : AddCommGroup N]
+    [inst._@.Research.IncidenceStar.1412794169._hygCtx._hyg.66 : Module k N] (d : LinearMap (RingHom.id k) V (Prod M T))
+    (aug : LinearMap (RingHom.id k) (Prod M T) N),
+  (forall (z : V), Eq (DFunLike.coe aug (DFunLike.coe d z)) (OfNat.ofNat 0)) → (forall (x : M),
+    Eq (DFunLike.coe aug (Prod.mk x (OfNat.ofNat 0))) (OfNat.ofNat 0) → Eq x (OfNat.ofNat 0)) →
+  (forall {z : V},
+  Eq (Prod.snd (DFunLike.coe d z)) (OfNat.ofNat 0) → Eq (DFunLike.coe d z) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Star.crossed :
+  forall {k L R : Type 0} [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.24 : AddCommGroup L]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.27 : Module k L]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.31 : AddCommGroup R]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.34 : Module k R] {V M T : Type 0}
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.42 : AddCommGroup V]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.45 : Module k V]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.49 : AddCommGroup M]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.52 : Module k M]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.56 : AddCommGroup T]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.59 : Module k T] {W : Type 0}
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.71 : AddCommGroup W]
+    [inst._@.Research.IncidenceStar.2020033516._hygCtx._hyg.74 : Module k W] (d : LinearMap (RingHom.id k) V (Prod M T))
+    (e : LinearMap (RingHom.id k) W (Prod L R)) (a : LinearMap (RingHom.id k) (Prod M T) (Prod L R))
+    (u : LinearMap (RingHom.id k) V W),
+  Function.Surjective (DFunLike.coe u) → (forall (x : V),
+    Eq (DFunLike.coe e (DFunLike.coe u x)) (DFunLike.coe a (DFunLike.coe d x))) →
+  (forall (t : Prod M T), Eq (Prod.snd (DFunLike.coe a t)) (OfNat.ofNat 0) → Eq (Prod.snd t) (OfNat.ofNat 0)) →
+  (forall (x : V), Eq (Prod.snd (DFunLike.coe d x)) (OfNat.ofNat 0) → Eq (DFunLike.coe d x) (OfNat.ofNat 0)) →
+  (forall {w : W},
+  Eq (Prod.snd (DFunLike.coe e w)) (OfNat.ofNat 0) → And (Eq (DFunLike.coe e w) (OfNat.ofNat 0))
+    (Exists (fun (x : V) => And (Eq (DFunLike.coe u x) w) (Eq (DFunLike.coe d x) (OfNat.ofNat 0))))) :=
+  _
+
+theorem BeilinsonSoule.Star.remove_square :
+  forall {k C : Type 0} [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.13 : Module k C] {S T : Type 0}
+    [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.40 : AddCommGroup S]
+    [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.43 : Module k S]
+    [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.47 : AddCommGroup T]
+    [inst._@.Research.IncidenceStar.2885489698._hygCtx._hyg.50 : Module k T] (g : LinearMap (RingHom.id k) C S)
+    (f : LinearMap (RingHom.id k) C T) (A : Submodule k C),
+  (forall (s : S),
+    Exists
+      (fun (c : C) =>
+      And (Membership.mem A c) (And (Eq (DFunLike.coe g c) s) (Eq (DFunLike.coe f c) (OfNat.ofNat 0))))) →
+  (forall (c : C),
+  Exists
+    (fun (c' : C) =>
+    And (Membership.mem A (HSub.hSub c c'))
+      (And (Eq (DFunLike.coe g c') (OfNat.ofNat 0)) (Eq (DFunLike.coe f c') (DFunLike.coe f c))))) :=
+  _
+
+theorem BeilinsonSoule.Star.onto_kernel :
+  forall {k C : Type 0} [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.7 : Field k]
+    [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.10 : AddCommGroup C]
+    [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.13 : Module k C] {S T : Type 0}
+    [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.40 : AddCommGroup S]
+    [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.43 : Module k S]
+    [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.47 : AddCommGroup T]
+    [inst._@.Research.IncidenceStar.2394935744._hygCtx._hyg.50 : Module k T] (g : LinearMap (RingHom.id k) C S)
+    (f : LinearMap (RingHom.id k) C T) (A : Submodule k C),
+  (forall (s : S),
+    Exists
+      (fun (c : C) =>
+      And (Membership.mem A c) (And (Eq (DFunLike.coe g c) s) (Eq (DFunLike.coe f c) (OfNat.ofNat 0))))) →
+  Function.Surjective (DFunLike.coe f) → Function.Surjective
+    (DFunLike.coe (LinearMap.comp f (Submodule.subtype (LinearMap.ker g)))) :=
+  _
+
+theorem BeilinsonSoule.Star.replace_triangle :
+  forall {X T : Type 0} [inst._@.Research.IncidenceStar.1086938945._hygCtx._hyg.40 : AddCommGroup T]
+    (edge : X → X → T) (c x y w : X),
+  Eq (BeilinsonSoule.Star.boundary edge c x y)
+    (HAdd.hAdd (HSub.hSub (BeilinsonSoule.Star.boundary edge w x y) (BeilinsonSoule.Star.boundary edge w c y))
+      (BeilinsonSoule.Star.boundary edge w c x)) :=
+  _
+
+theorem BeilinsonSoule.Star.two_links :
+  forall {X T : Type 0} [inst._@.Research.IncidenceStar.3191976585._hygCtx._hyg.40 : AddCommGroup T]
+    (edge : X → X → T) (c v a b : X),
+  Eq (HSub.hSub (BeilinsonSoule.Star.boundary edge c v a) (BeilinsonSoule.Star.boundary edge c v b))
+    (HSub.hSub (HSub.hSub (edge v a) (edge c a)) (HSub.hSub (edge v b) (edge c b))) :=
+  _
+
+theorem BeilinsonSoule.Lines.affine :
+  forall {ι k : Type 0} [inst._@.Research.IncidenceLines.4003880915._hygCtx._hyg.4 : Field k] (b x : ι → k)
+    (s : Finset ι) (u : k),
+  Eq (BeilinsonSoule.Lines.move b x s u)
+    (HSub.hSub (HMul.hMul (Finset.sum s (fun (j : ι) => b j)) u)
+      (Finset.sum s (fun (j : ι) => HMul.hMul (b j) (x j)))) :=
+  _
+
+theorem BeilinsonSoule.Lines.fixed :
+  forall {ι k : Type 0} [inst._@.Research.IncidenceLines.2623006395._hygCtx._hyg.4 : Field k] {s : Finset ι} {i : ι},
+  Not (Membership.mem s i) → (forall (b x : ι → k),
+  Eq (BeilinsonSoule.Lines.move b x (Insert.insert i s) (x i)) (BeilinsonSoule.Lines.move b x s (x i))) :=
+  _
+
+theorem BeilinsonSoule.Lines.good_exists :
+  forall {ι : Type 0} (k : Type 0) [inst._@.Research.IncidenceLines.4028158890._hygCtx._hyg.8 : Field k]
+    [inst._@.Research.IncidenceLines.4028158890._hygCtx._hyg.11 : Infinite k] (I : Finset ι),
+  Exists (fun (b : ι → k) => BeilinsonSoule.Lines.Good I b) :=
+  _
+
+theorem BeilinsonSoule.Lines.cancel :
+  forall {ι k : Type 0} [inst._@.Research.IncidenceLines.3894934053._hygCtx._hyg.4 : Field k] {D M : Type 0}
+    [inst._@.Research.IncidenceLines.3894934053._hygCtx._hyg.9 : Field D]
+    [inst._@.Research.IncidenceLines.3894934053._hygCtx._hyg.12 : AddCommGroup M]
+    [inst._@.Research.IncidenceLines.3894934053._hygCtx._hyg.15 : Module D M] (I : Finset ι) {i : ι},
+  Membership.mem I i → (forall (b x : ι → k) (v : k → M),
+  Eq
+    (Finset.sum (Finset.powerset I)
+      (fun (s : Finset ι) =>
+      HSMul.hSMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Finset.card s)) (v (BeilinsonSoule.Lines.move b x s (x i)))))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Lines.extract :
+  forall {ι k : Type 0} [inst._@.Research.IncidenceLines.1895423239._hygCtx._hyg.4 : Field k] {D M : Type 0}
+    [inst._@.Research.IncidenceLines.1895423239._hygCtx._hyg.9 : Field D]
+    [inst._@.Research.IncidenceLines.1895423239._hygCtx._hyg.12 : AddCommGroup M]
+    [inst._@.Research.IncidenceLines.1895423239._hygCtx._hyg.15 : Module D M] (I : Finset ι) (b : ι → k)
+    (x : ι → k) (v : k → M) (a : ι → D),
+  Eq (HSMul.hSMul (Finset.sum I (fun (i : ι) => a i)) (v (OfNat.ofNat 0)))
+    (Neg.neg
+      (Finset.sum (Finset.erase (Finset.powerset I) EmptyCollection.emptyCollection)
+        (fun (s : Finset ι) =>
+        HSMul.hSMul (HPow.hPow (Neg.neg (OfNat.ofNat 1)) (Finset.card s))
+          (Finset.sum I (fun (i : ι) => HSMul.hSMul (a i) (v (BeilinsonSoule.Lines.move b x s (x i)))))))) :=
+  _
+
+theorem BeilinsonSoule.Lines.row_apply :
+  forall {ι k D M : Type 0} [inst._@.Research.IncidenceLines.2995831727._hygCtx._hyg.9 : Field D]
+    [inst._@.Research.IncidenceLines.2995831727._hygCtx._hyg.12 : AddCommGroup M]
+    [inst._@.Research.IncidenceLines.2995831727._hygCtx._hyg.15 : Module D M] {N : Type 0}
+    [inst._@.Research.IncidenceLines.2995831727._hygCtx._hyg.20 : AddCommGroup N]
+    [inst._@.Research.IncidenceLines.2995831727._hygCtx._hyg.23 : Module D N] (L : k → LinearMap (RingHom.id D) M N)
+    (I : Finset ι) (x : ι → k) (a : ι → D) (v : M),
+  Eq (DFunLike.coe (BeilinsonSoule.Lines.row L I x a) v)
+    (Finset.sum I (fun (i : ι) => HSMul.hSMul (a i) (DFunLike.coe (L (x i)) v))) :=
+  _
+
+theorem BeilinsonSoule.Lines.prescribed :
+  forall {ι k : Type 0} [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.4 : Field k] {D M : Type 0}
+    [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.9 : Field D]
+    [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.12 : AddCommGroup M]
+    [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.15 : Module D M] {N : Type 0}
+    [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.20 : AddCommGroup N]
+    [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.23 : Module D N] (L : k → LinearMap (RingHom.id D) M N)
+    [inst._@.Research.IncidenceLines.463625698._hygCtx._hyg.38 : Infinite k],
+  BeilinsonSoule.Lines.Transport L → (forall (I : Finset ι) (x : ι → k) (a : ι → D),
+  Ne (Finset.sum I (fun (i : ι) => a i)) (OfNat.ofNat 0) → Eq (LinearMap.range (BeilinsonSoule.Lines.row L I x a))
+    (LinearMap.range (L (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Lines.collapse :
+  forall {k : Type 0} [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.7 : Infinite k] {D M N : Type 0}
+    [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.13 : Field D]
+    [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.16 : AddCommGroup M]
+    [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.19 : Module D M]
+    [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.23 : AddCommGroup N]
+    [inst._@.Research.IncidencePrescribe.1200890646._hygCtx._hyg.26 : Module D N]
+    (L : Option k → LinearMap (RingHom.id D) M N),
+  BeilinsonSoule.Lines.AffineAction L → (forall (I : Finset k),
+  Finset.Nonempty I → (forall (v : M),
+  Exists
+    (fun (w : M) =>
+    And (Eq (DFunLike.coe (L Option.none) w) (DFunLike.coe (L Option.none) v))
+      (forall (i : k),
+      Membership.mem I i → Eq (DFunLike.coe (L (Option.some i)) w)
+        (DFunLike.coe (L (Option.some (OfNat.ofNat 0))) v))))) :=
+  _
+
+theorem BeilinsonSoule.Lines.isolate :
+  forall {k : Type 0} [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.7 : Infinite k] {D M N : Type 0}
+    [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.13 : Field D]
+    [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.16 : AddCommGroup M]
+    [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.19 : Module D M]
+    [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.23 : AddCommGroup N]
+    [inst._@.Research.IncidencePrescribe.833704384._hygCtx._hyg.26 : Module D N]
+    (L : Option k → LinearMap (RingHom.id D) M N),
+  BeilinsonSoule.Lines.AffineAction L → BeilinsonSoule.Lines.Charts L → (forall (J : Finset (Option k)),
+  Finset.Nonempty J → (forall (pole : Option k),
+  Not (Membership.mem J pole) → (forall (v : M),
+  Exists
+    (fun (w : M) =>
+    And (Eq (DFunLike.coe (L pole) w) (DFunLike.coe (L Option.none) v))
+      (forall (x : Option k),
+      Membership.mem J x → Eq (DFunLike.coe (L x) w) (DFunLike.coe (L (Option.some (OfNat.ofNat 0))) v)))))) :=
+  _
+
+theorem BeilinsonSoule.Lines.simultaneous :
+  forall {k : Type 0} [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.7 : Infinite k] {D M N : Type 0}
+    [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.13 : Field D]
+    [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.16 : AddCommGroup M]
+    [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.19 : Module D M]
+    [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.23 : AddCommGroup N]
+    [inst._@.Research.IncidencePrescribe.1172774416._hygCtx._hyg.26 : Module D N]
+    (L : Option k → LinearMap (RingHom.id D) M N),
+  BeilinsonSoule.Lines.AffineAction L → BeilinsonSoule.Lines.Charts L → (forall (I : Finset (Option k))
+    (base : Option k),
+  Not (Membership.mem I base) → (forall (v : Option k → M),
+  Exists
+    (fun (w : M) =>
+    forall (i : Option k),
+    Membership.mem I i → Eq (HSub.hSub (DFunLike.coe (L i) w) (DFunLike.coe (L base) w))
+      (HSub.hSub (DFunLike.coe (L Option.none) (v i)) (DFunLike.coe (L (Option.some (OfNat.ofNat 0))) (v i)))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

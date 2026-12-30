@@ -1,0 +1,39 @@
+{
+  "assumptions": [],
+  "conclusion": {
+    "basis": [
+      "orientation*x0",
+      "orientation*x1",
+      "orientation*x2",
+      "orientation*x3",
+      "orientation*x4",
+      "orientation*x5",
+      "orientation*x6"
+    ],
+    "decision": {
+      "denominator": "1",
+      "numerators": [
+        "2",
+        "-7",
+        "0",
+        "-36",
+        "0",
+        "0",
+        "0"
+      ],
+      "status": "certified"
+    },
+    "predicate": "common_tensor_exists",
+    "ring": "Z",
+    "source_sha256": "16872dc87bbe292522dba57e82ffc3a7817aa15849fbe07e2638966f5b7fb112",
+    "system_sha256": "19075ad78432b16dbd0b0d4ba890dd5afb00bd5bdec4e3ea9193ca4ed7da5e2f"
+  },
+  "formal": true,
+  "format": "encabulator/composition-check-v1",
+  "objective_met": true,
+  "proof_sha256": "472f9a98f4464b28d69d70e22696240fb4169babd3427f16b84dcc4b0a3118a8",
+  "request_sha256": "6ac791f05736f9f7fcef01752786dbb8f15c8b3df36aea2fa9b314bf1bbc5574",
+  "rule": "joint_tensor_lift_v1",
+  "scope": "graded_cyclic_presentations",
+  "status": "verified"
+}

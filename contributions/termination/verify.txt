@@ -1,0 +1,14 @@
+PASS  all 1440 ordered endpoint pairs and signs agree with the archived CSV
+PASS  all 30 fixed-face classes have coefficient 20
+PASS  class-function constraint matrix 346 by 7, rank 6 , weights [17, 9, 1, 5, -3, 1, -3]
+PASS  4 times odd weights, inversion pairs, endpoint expansion coefficients
+PASS  disjoint cross-ratio orbits for all 315 mixed or auxiliary four-sets
+PASS  boxes by difference order [(3, 7200), (4, 3600), (5, 720)] , raw corners = 16588800
+PASS  active face occurrences = 62208000 , inactive = 20736000
+PASS  moved face keys = 3600 , fixed face keys = 450 , signed residual = 0
+PASS  virtual corners omitted = 1296 , actual high terms after merging unused auxiliary assignments = 9769824
+PASS  lower terms = 950400 , all signed fiber sums zero
+PASS  even paired inverses and odd simultaneous reordering corrections
+PASS  affine transposition residual rows before repair = 540
+PASS  transposition repair pairs = 360 , exact residual rows after repair = 0
+PASS  ordered repair endpoint zero and common baseline returned exactly

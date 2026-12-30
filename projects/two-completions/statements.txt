@@ -1,0 +1,746 @@
+theorem BeilinsonSoule.Marks.skew :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.1883221391._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.1883221391._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.1883221391._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (u v : V),
+  Eq (DFunLike.coe (DFunLike.coe «ω» v) u) (Neg.neg (DFunLike.coe (DFunLike.coe «ω» u) v))) :=
+  _
+
+theorem BeilinsonSoule.Marks.same :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.1420590243._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.1420590243._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.1420590243._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (u v : Prod V V),
+  Iff (Eq (BeilinsonSoule.Marks.label «ω» u) (BeilinsonSoule.Marks.label «ω» v))
+    (And (Eq (Prod.fst u) (Prod.fst v)) (Eq (BeilinsonSoule.Marks.first «ω» u v) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Marks.first_invariant :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.4058224199._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.4058224199._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.4058224199._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)) {T A : LinearMap (RingHom.id k) V V},
+  (forall (v w : V),
+    Eq (DFunLike.coe (DFunLike.coe «ω» (DFunLike.coe T v)) (DFunLike.coe T w))
+      (DFunLike.coe (DFunLike.coe «ω» v) w)) →
+  (forall (v w : V),
+    Eq
+      (HAdd.hAdd (DFunLike.coe (DFunLike.coe «ω» (DFunLike.coe T v)) (DFunLike.coe A w))
+        (DFunLike.coe (DFunLike.coe «ω» (DFunLike.coe A v)) (DFunLike.coe T w))) (OfNat.ofNat 0)) →
+  (forall (u v : Prod V V),
+  Eq (BeilinsonSoule.Marks.first «ω» (BeilinsonSoule.Marks.act T A u) (BeilinsonSoule.Marks.act T A v))
+    (BeilinsonSoule.Marks.first «ω» u v)) :=
+  _
+
+theorem BeilinsonSoule.Marks.label_transport :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.1775736217._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.1775736217._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.1775736217._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)) {T : LinearMap (RingHom.id k) V V},
+  (forall (v w : V),
+    Eq (DFunLike.coe (DFunLike.coe «ω» (DFunLike.coe T v)) (DFunLike.coe T w))
+      (DFunLike.coe (DFunLike.coe «ω» v) w)) →
+  (forall (A : LinearMap (RingHom.id k) V V) (u : Prod V V),
+  Eq (BeilinsonSoule.Marks.label «ω» (BeilinsonSoule.Marks.act T A u))
+    (Prod.mk (DFunLike.coe T (Prod.fst u))
+      (HAdd.hAdd (Prod.snd (BeilinsonSoule.Marks.label «ω» u))
+        (DFunLike.coe (DFunLike.coe «ω» (DFunLike.coe T (Prod.fst u))) (DFunLike.coe A (Prod.fst u)))))) :=
+  _
+
+theorem BeilinsonSoule.Marks.label_equiv :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.1639553031._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.1639553031._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.1639553031._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)) {T : LinearMap (RingHom.id k) V V},
+  (forall (v w : V),
+    Eq (DFunLike.coe (DFunLike.coe «ω» (DFunLike.coe T v)) (DFunLike.coe T w))
+      (DFunLike.coe (DFunLike.coe «ω» v) w)) →
+  Function.Injective (DFunLike.coe T) → (forall (A : LinearMap (RingHom.id k) V V) (u v : Prod V V),
+  Iff
+    (Eq (BeilinsonSoule.Marks.label «ω» (BeilinsonSoule.Marks.act T A u))
+      (BeilinsonSoule.Marks.label «ω» (BeilinsonSoule.Marks.act T A v)))
+    (Eq (BeilinsonSoule.Marks.label «ω» u) (BeilinsonSoule.Marks.label «ω» v))) :=
+  _
+
+theorem BeilinsonSoule.Marks.realizes :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.2147491060._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.2147491060._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.2147491060._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)) (v w : V),
+  Eq (DFunLike.coe (DFunLike.coe «ω» v) w) (OfNat.ofNat 1) → (forall (c : k),
+  Eq (BeilinsonSoule.Marks.label «ω» (Prod.mk v (HSMul.hSMul c w))) (Prod.mk v c)) :=
+  _
+
+theorem BeilinsonSoule.Marks.translate :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.4108921369._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.4108921369._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.4108921369._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)) (v d w : V),
+  Eq (DFunLike.coe (DFunLike.coe «ω» v) w) (OfNat.ofNat 1) → (forall (c : k),
+  Eq (BeilinsonSoule.Marks.label «ω» (Prod.mk v (HSub.hSub d (HSMul.hSMul c w))))
+    (Prod.mk v (HSub.hSub (DFunLike.coe (DFunLike.coe «ω» v) d) c))) :=
+  _
+
+theorem BeilinsonSoule.Marks.symplectic :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.2251301916._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.2251301916._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.2251301916._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (e : V) (r : k) (v w : V),
+  Eq
+    (DFunLike.coe (DFunLike.coe «ω» (BeilinsonSoule.Marks.shear «ω» e r v))
+      (BeilinsonSoule.Marks.shear «ω» e r w)) (DFunLike.coe (DFunLike.coe «ω» v) w)) :=
+  _
+
+theorem BeilinsonSoule.Marks.derivative :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.48645508._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.48645508._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.48645508._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (e v d : V) (r : k),
+  Eq
+    (BeilinsonSoule.Marks.label «ω»
+      (Prod.mk v (HAdd.hAdd d (HSMul.hSMul (HMul.hMul r (DFunLike.coe (DFunLike.coe «ω» e) v)) e))))
+    (Prod.mk v
+      (HSub.hSub (DFunLike.coe (DFunLike.coe «ω» v) d)
+        (HMul.hMul r (HPow.hPow (DFunLike.coe (DFunLike.coe «ω» e) v) (OfNat.ofNat 2)))))) :=
+  _
+
+theorem BeilinsonSoule.Marks.arbitrary :
+  forall {k V : Type 0} [inst._@.Research.ProductMarks.3653345683._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.ProductMarks.3653345683._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.ProductMarks.3653345683._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (e v d : V) (c : k),
+  Ne (DFunLike.coe (DFunLike.coe «ω» e) v) (OfNat.ofNat 0) → Exists
+    (fun (r : k) =>
+    Eq
+      (BeilinsonSoule.Marks.label «ω»
+        (Prod.mk v (HAdd.hAdd d (HSMul.hSMul (HMul.hMul r (DFunLike.coe (DFunLike.coe «ω» e) v)) e))))
+      (Prod.mk v c))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.product :
+  forall {k V : Type 0} [inst._@.Research.Exchange.2303367490._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.2303367490._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.2303367490._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (v z x : V) (t b : k),
+  Eq
+    (DFunLike.coe (DFunLike.coe «ω» (HAdd.hAdd v (HSMul.hSMul t z)))
+      (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv (Neg.neg b) t) x))
+    (HAdd.hAdd
+      (HAdd.hAdd (DFunLike.coe (DFunLike.coe «ω» v) x) (HMul.hMul t (DFunLike.coe (DFunLike.coe «ω» z) x)))
+      (HMul.hMul (HMul.hMul (HMul.hMul (HDiv.hDiv b t) t) (DFunLike.coe (DFunLike.coe «ω» v) z))
+        (DFunLike.coe (DFunLike.coe «ω» v) x)))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.clear :
+  forall {k V : Type 0} [inst._@.Research.Exchange.4058991520._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.4058991520._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.4058991520._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (v z x : V) (t a b c r : k),
+  Ne t (OfNat.ofNat 0) → Eq (DFunLike.coe (DFunLike.coe «ω» v) z) (HAdd.hAdd c (HMul.hMul t r)) → Eq
+      (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c))) a →
+  Eq
+    (BeilinsonSoule.Marks.shear «ω» (HAdd.hAdd v (HSMul.hSMul t z)) (HDiv.hDiv a t)
+      (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv (Neg.neg b) t) x))
+    (HAdd.hAdd
+      (HAdd.hAdd x
+        (HSMul.hSMul
+          (HAdd.hAdd (HMul.hMul a (DFunLike.coe (DFunLike.coe «ω» z) x))
+            (HMul.hMul (HMul.hMul (HMul.hMul a b) r) (DFunLike.coe (DFunLike.coe «ω» v) x))) v))
+      (HSMul.hSMul
+        (HMul.hMul a
+          (HAdd.hAdd
+            (HAdd.hAdd (DFunLike.coe (DFunLike.coe «ω» v) x) (HMul.hMul t (DFunLike.coe (DFunLike.coe «ω» z) x)))
+            (HMul.hMul (HMul.hMul b (DFunLike.coe (DFunLike.coe «ω» v) z))
+              (DFunLike.coe (DFunLike.coe «ω» v) x)))) z))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.unique :
+  forall {k : Type 0} [inst._@.Research.Exchange.607357091._hygCtx._hyg.4 : Field k] (a b c : k),
+  Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c)) (OfNat.ofNat 0) → Iff
+    (Eq (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c))) a)
+    (Eq b (HDiv.hDiv a (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c)))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.impossible :
+  forall {k : Type 0} [inst._@.Research.Exchange.54064852._hygCtx._hyg.4 : Field k] (a b c : k),
+  Eq (HMul.hMul a c) (OfNat.ofNat 1) → Ne (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c))) a :=
+  _
+
+theorem BeilinsonSoule.Exchange.updated :
+  forall {k V : Type 0} [inst._@.Research.Exchange.901003172._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.901003172._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.901003172._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (v z : V) (t b : k),
+  Ne t (OfNat.ofNat 0) → Eq (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv b t) (HAdd.hAdd v (HSMul.hSMul t z)))
+    (HAdd.hAdd (HSMul.hSMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b (DFunLike.coe (DFunLike.coe «ω» v) z))) v)
+      (HSMul.hSMul t z))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.leading :
+  forall {k : Type 0} [inst._@.Research.Exchange.1383424813._hygCtx._hyg.4 : Field k] (a b c : k),
+  Eq (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c))) a → Eq
+    (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b c)) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c)))
+    (OfNat.ofNat 1) :=
+  _
+
+theorem BeilinsonSoule.Exchange.active :
+  forall {k V : Type 0} [inst._@.Research.Exchange.3079721238._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.3079721238._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.3079721238._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (v z : V) (b r : k),
+  Eq
+    (BeilinsonSoule.Marks.label «ω»
+      (Prod.mk (HSMul.hSMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b (DFunLike.coe (DFunLike.coe «ω» v) z))) v)
+        (HAdd.hAdd z (HSMul.hSMul r v))))
+    (Prod.mk (HSMul.hSMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b (DFunLike.coe (DFunLike.coe «ω» v) z))) v)
+      (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b (DFunLike.coe (DFunLike.coe «ω» v) z)))
+        (DFunLike.coe (DFunLike.coe «ω» v) z)))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.active_frac :
+  forall {k : Type 0} [inst._@.Research.Exchange.235450579._hygCtx._hyg.4 : Field k] (a b c : k),
+  Ne (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c)) (OfNat.ofNat 0) → Eq
+      (HMul.hMul b (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c))) a →
+  And
+    (Eq (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b c))
+      (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c))))
+    (Eq (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul b c)) c)
+      (HDiv.hDiv c (HSub.hSub (OfNat.ofNat 1) (HMul.hMul a c)))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.other :
+  forall {k V : Type 0} [inst._@.Research.Exchange.2847138062._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.2847138062._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.2847138062._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (v u w : V) (t b : k),
+  Eq
+    (BeilinsonSoule.Marks.label «ω»
+      (Prod.mk (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv b t) u)
+        (HSub.hSub (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv b t) w)
+          (HSMul.hSMul (HMul.hMul (HDiv.hDiv b (HPow.hPow t (OfNat.ofNat 2))) (DFunLike.coe (DFunLike.coe «ω» v) u))
+            v))))
+    (Prod.mk (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv b t) u)
+      (HAdd.hAdd (DFunLike.coe (DFunLike.coe «ω» u) w)
+        (HMul.hMul b (HPow.hPow (HDiv.hDiv (DFunLike.coe (DFunLike.coe «ω» v) u) t) (OfNat.ofNat 2)))))) :=
+  _
+
+theorem BeilinsonSoule.Exchange.w_special :
+  forall {k : Type 0} [inst._@.Research.Exchange.4195715612._hygCtx._hyg.4 : Field k] (c : k),
+  Ne c (OfNat.ofNat 0) → And
+    (Eq (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (OfNat.ofNat 1) (HAdd.hAdd c (OfNat.ofNat 1))))
+      (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c))
+    (Eq
+      (HAdd.hAdd (HDiv.hDiv (HAdd.hAdd c (OfNat.ofNat 1)) (HSub.hSub (OfNat.ofNat 1) (HAdd.hAdd c (OfNat.ofNat 1))))
+        (OfNat.ofNat 1)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c)) :=
+  _
+
+theorem BeilinsonSoule.Exchange.twice :
+  forall {k : Type 0} [inst._@.Research.Exchange.2215747205._hygCtx._hyg.4 : Field k] (c : k),
+  Eq (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c)) c :=
+  _
+
+theorem BeilinsonSoule.Exchange.generic_flip :
+  forall {k V : Type 0} [inst._@.Research.Exchange.2218629288._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.2218629288._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.2218629288._hygCtx._hyg.10 : Module k V]
+    («ω» : LinearMap (RingHom.id k) V (LinearMap (RingHom.id k) V k)),
+  (forall (u : V), Eq (DFunLike.coe (DFunLike.coe «ω» u) u) (OfNat.ofNat 0)) → (forall (v u : V) (t c : k),
+  Ne c (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.Marks.shear «ω» (HSMul.hSMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c) v)
+      (HDiv.hDiv (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c)) t)
+      (BeilinsonSoule.Marks.shear «ω» v (HDiv.hDiv (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c) t) u)) u) :=
+  _
+
+theorem BeilinsonSoule.Exchange.flip_at :
+  forall {k V : Type 0} [inst._@.Research.Exchange.730518782._hygCtx._hyg.4 : Field k]
+    [inst._@.Research.Exchange.730518782._hygCtx._hyg.7 : AddCommGroup V]
+    [inst._@.Research.Exchange.730518782._hygCtx._hyg.10 : Module k V] (v : V) (c : k),
+  Ne c (OfNat.ofNat 0) → Eq
+    (HSMul.hSMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c))
+      (HSMul.hSMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c) v)) (Neg.neg v) :=
+  _
+
+theorem BeilinsonSoule.Exchange.flip_derivative :
+  forall {k : Type 0} [inst._@.Research.Exchange.3730098823._hygCtx._hyg.4 : Field k] (c w t : k),
+  Ne c (OfNat.ofNat 0) → Eq
+    (HAdd.hAdd (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c) (HPow.hPow (HDiv.hDiv w t) (OfNat.ofNat 2)))
+      (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c))
+        (HPow.hPow (HDiv.hDiv (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) c) w) t) (OfNat.ofNat 2))))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.inverse :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.1648136297._hygCtx._hyg.3 : Field k] (t : k),
+  Ne t (OfNat.ofNat 0) → (forall (v : BeilinsonSoule.SpecialChamber.Vec k),
+  And (Eq (BeilinsonSoule.SpecialChamber.undil t (BeilinsonSoule.SpecialChamber.dil t v)) v)
+    (Eq (BeilinsonSoule.SpecialChamber.dil t (BeilinsonSoule.SpecialChamber.undil t v)) v)) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.symplectic :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.2251301916._hygCtx._hyg.3 : Field k] (t : k),
+  Ne t (OfNat.ofNat 0) → (forall (u v : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.pair (BeilinsonSoule.SpecialChamber.dil t u) (BeilinsonSoule.SpecialChamber.dil t v))
+    (BeilinsonSoule.SpecialChamber.pair u v)) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.preserves :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.439784647._hygCtx._hyg.3 : Field k] (i : Fin (OfNat.ofNat 4))
+    (v w : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.pair (BeilinsonSoule.SpecialChamber.turn i v)
+      (BeilinsonSoule.SpecialChamber.turn i w)) (BeilinsonSoule.SpecialChamber.pair v w) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.first :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.1810816117._hygCtx._hyg.3 : Field k] (t a : k),
+  Ne t (OfNat.ofNat 0) → (forall (u : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq (BeilinsonSoule.SpecialChamber.undil t (BeilinsonSoule.SpecialChamber.src t a u))
+    (BeilinsonSoule.SpecialChamber.dst t a u)) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.initial :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.2788272877._hygCtx._hyg.3 : Field k] (a : k)
+    (u : BeilinsonSoule.SpecialChamber.Vec k),
+  And
+    (Eq (BeilinsonSoule.SpecialChamber.src (OfNat.ofNat 0) a u)
+      (BeilinsonSoule.SpecialChamber.Vec.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 1)))
+    (Eq (BeilinsonSoule.SpecialChamber.dst (OfNat.ofNat 0) a u)
+      (BeilinsonSoule.SpecialChamber.Vec.mk (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) a) (OfNat.ofNat 0) (OfNat.ofNat 0)
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.local_pair :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.2710162636._hygCtx._hyg.3 : Field k] (t a : k),
+  Ne t (OfNat.ofNat 0) → (forall (u v : BeilinsonSoule.SpecialChamber.Vec k),
+  And
+    (Eq
+      (BeilinsonSoule.SpecialChamber.pair (BeilinsonSoule.SpecialChamber.src t a u)
+        (BeilinsonSoule.SpecialChamber.dil t v)) (BeilinsonSoule.SpecialChamber.g t a u v))
+    (Eq (BeilinsonSoule.SpecialChamber.pair (BeilinsonSoule.SpecialChamber.dst t a u) v)
+      (BeilinsonSoule.SpecialChamber.g t a u v))) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.forward :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.17524638._hygCtx._hyg.3 : Field k] (t a : k),
+  Ne t (OfNat.ofNat 0) → Ne a (OfNat.ofNat 0) → (forall (u v : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.step (BeilinsonSoule.SpecialChamber.src t a u) (HDiv.hDiv a t)
+      (BeilinsonSoule.SpecialChamber.dil t v))
+    (BeilinsonSoule.SpecialChamber.Vec.mk
+      (HAdd.hAdd (HMul.hMul t (BeilinsonSoule.SpecialChamber.Vec.x v))
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.g t a u v))
+          (HAdd.hAdd (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) a) (HMul.hMul t (BeilinsonSoule.SpecialChamber.Vec.x u)))))
+      (HAdd.hAdd (BeilinsonSoule.SpecialChamber.Vec.y v)
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.g t a u v)) (BeilinsonSoule.SpecialChamber.Vec.y u)))
+      (HAdd.hAdd (BeilinsonSoule.SpecialChamber.Vec.z v)
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.g t a u v)) (BeilinsonSoule.SpecialChamber.Vec.z u)))
+      (HAdd.hAdd
+        (HMul.hMul a
+          (HSub.hSub
+            (HSub.hSub
+              (HAdd.hAdd (HMul.hMul (BeilinsonSoule.SpecialChamber.Vec.x u) (BeilinsonSoule.SpecialChamber.Vec.h v))
+                (HMul.hMul (BeilinsonSoule.SpecialChamber.Vec.y u) (BeilinsonSoule.SpecialChamber.Vec.z v)))
+              (HMul.hMul (BeilinsonSoule.SpecialChamber.Vec.z u) (BeilinsonSoule.SpecialChamber.Vec.y v)))
+            (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul t (BeilinsonSoule.SpecialChamber.Vec.h u)))
+              (BeilinsonSoule.SpecialChamber.Vec.x v))))
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.g t a u v))
+          (BeilinsonSoule.SpecialChamber.Vec.h u))))) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.inv_pair :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.1896847260._hygCtx._hyg.3 : Field k] (t a : k),
+  Ne t (OfNat.ofNat 0) → (forall (u v : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.pair (BeilinsonSoule.SpecialChamber.dst t a u)
+      (BeilinsonSoule.SpecialChamber.undil t v)) (BeilinsonSoule.SpecialChamber.back t a u v)) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.backward :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.1565577668._hygCtx._hyg.3 : Field k] (t a : k),
+  Ne t (OfNat.ofNat 0) → Ne a (OfNat.ofNat 0) → (forall (u v : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.step (BeilinsonSoule.SpecialChamber.dst t a u) (HDiv.hDiv (Neg.neg a) t)
+      (BeilinsonSoule.SpecialChamber.undil t v))
+    (BeilinsonSoule.SpecialChamber.Vec.mk
+      (HSub.hSub (BeilinsonSoule.SpecialChamber.tail t a u v)
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.back t a u v)) (BeilinsonSoule.SpecialChamber.Vec.x u)))
+      (HSub.hSub (BeilinsonSoule.SpecialChamber.Vec.y v)
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.back t a u v)) (BeilinsonSoule.SpecialChamber.Vec.y u)))
+      (HSub.hSub (BeilinsonSoule.SpecialChamber.Vec.z v)
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.back t a u v)) (BeilinsonSoule.SpecialChamber.Vec.z u)))
+      (HSub.hSub (HMul.hMul t (BeilinsonSoule.SpecialChamber.Vec.h v))
+        (HMul.hMul (HMul.hMul a (BeilinsonSoule.SpecialChamber.back t a u v))
+          (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul t (BeilinsonSoule.SpecialChamber.Vec.h u))))))) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.change :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.3750073487._hygCtx._hyg.3 : Field k] (t d : k),
+  Ne t (OfNat.ofNat 0) → (forall (v w : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.pair (BeilinsonSoule.SpecialChamber.jet t d v)
+      (BeilinsonSoule.SpecialChamber.slope t d v w))
+    (HAdd.hAdd
+      (HAdd.hAdd (BeilinsonSoule.SpecialChamber.pair v w)
+        (HDiv.hDiv
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (BeilinsonSoule.SpecialChamber.Vec.x v))
+            (BeilinsonSoule.SpecialChamber.Vec.h v)) t))
+      (HMul.hMul d (HPow.hPow (BeilinsonSoule.SpecialChamber.Vec.h v) (OfNat.ofNat 2))))) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.retune :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.2063325280._hygCtx._hyg.3 : Field k] (t d : k)
+    (v : BeilinsonSoule.SpecialChamber.Vec k),
+  Ne t (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.SpecialChamber.undil t
+      (BeilinsonSoule.SpecialChamber.step
+        (BeilinsonSoule.SpecialChamber.Vec.mk (OfNat.ofNat 1) (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0))
+        (HMul.hMul t d) v)) (BeilinsonSoule.SpecialChamber.jet t d v) :=
+  _
+
+theorem BeilinsonSoule.SpecialChamber.source_shift :
+  forall {k : Type 0} [inst._@.Research.SpecialChamber.3228953110._hygCtx._hyg.3 : Field k] (d : k)
+    (w : BeilinsonSoule.SpecialChamber.Vec k),
+  Eq
+    (BeilinsonSoule.SpecialChamber.pair
+      (BeilinsonSoule.SpecialChamber.Vec.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (BeilinsonSoule.SpecialChamber.Vec.mk (HAdd.hAdd (BeilinsonSoule.SpecialChamber.Vec.x w) d)
+        (BeilinsonSoule.SpecialChamber.Vec.y w) (BeilinsonSoule.SpecialChamber.Vec.z w)
+        (BeilinsonSoule.SpecialChamber.Vec.h w)))
+    (HSub.hSub
+      (BeilinsonSoule.SpecialChamber.pair
+        (BeilinsonSoule.SpecialChamber.Vec.mk (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 1)) w) d) :=
+  _
+
+theorem BeilinsonSoule.Triple.independence :
+  forall {k : Type 0} [inst._@.Research.Triple.3784244847._hygCtx._hyg.3 : Field k] (s t X Y H K d : k),
+  Eq
+    (BeilinsonSoule.Triple.cross (HSub.hSub (HMul.hMul s X) (HMul.hMul d H)) (HSub.hSub (HMul.hMul t Y) (HMul.hMul d K))
+      H K) (BeilinsonSoule.Triple.offset s t X Y H K) :=
+  _
+
+theorem BeilinsonSoule.Triple.scale :
+  forall {k : Type 0} [inst._@.Research.Triple.3239802890._hygCtx._hyg.3 : Field k] (s t X Y H K r : k),
+  Eq (BeilinsonSoule.Triple.offset s t (HAdd.hAdd X (HMul.hMul r H)) (HAdd.hAdd Y (HMul.hMul r K)) H K)
+    (HAdd.hAdd (BeilinsonSoule.Triple.offset s t X Y H K) (HMul.hMul (HMul.hMul (HMul.hMul (HSub.hSub s t) H) K) r)) :=
+  _
+
+theorem BeilinsonSoule.Triple.move :
+  forall {k : Type 0} [inst._@.Research.Triple.3144290443._hygCtx._hyg.3 : Field k] (s t X Y H K d : k),
+  Eq
+    (BeilinsonSoule.Triple.cross (HAdd.hAdd H (HSub.hSub (HMul.hMul s X) (HMul.hMul d H)))
+      (HAdd.hAdd K (HSub.hSub (HMul.hMul t Y) (HMul.hMul d K))) H K) (BeilinsonSoule.Triple.offset s t X Y H K) :=
+  _
+
+theorem BeilinsonSoule.Triple.lift :
+  forall {k : Type 0} [inst._@.Research.Triple.1136412005._hygCtx._hyg.3 : Field k] (s H X d : k),
+  Ne s (OfNat.ofNat 0) → And
+    (Eq (HAdd.hAdd (HDiv.hDiv (HSub.hSub (HMul.hMul s X) (HMul.hMul d H)) s) (HMul.hMul d (HDiv.hDiv H s))) X)
+    (Eq (HMul.hMul s (HDiv.hDiv H s)) H) :=
+  _
+
+theorem BeilinsonSoule.Triple.row_relation :
+  forall {k : Type 0} [inst._@.Research.Triple.2446135769._hygCtx._hyg.3 : Field k] (X Y H K : k),
+  Or (Ne H (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) → Iff (Eq (BeilinsonSoule.Triple.cross X Y H K) (OfNat.ofNat 0))
+    (Exists (fun (r : k) => And (Eq X (HMul.hMul r H)) (Eq Y (HMul.hMul r K)))) :=
+  _
+
+theorem BeilinsonSoule.Triple.good :
+  forall {k : Type 0} [inst._@.Research.Triple.319113671._hygCtx._hyg.3 : Field k] (s t X Y H K d : k),
+  Or (Ne H (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) → Ne (BeilinsonSoule.Triple.offset s t X Y H K) (OfNat.ofNat 0) →
+  Not
+    (Exists
+      (fun (r : k) =>
+      And (Eq (HAdd.hAdd H (HSub.hSub (HMul.hMul s X) (HMul.hMul d H))) (HMul.hMul r H))
+        (Eq (HAdd.hAdd K (HSub.hSub (HMul.hMul t Y) (HMul.hMul d K))) (HMul.hMul r K)))) :=
+  _
+
+theorem BeilinsonSoule.Triple.parallel :
+  forall {k : Type 0} [inst._@.Research.Triple.722904840._hygCtx._hyg.3 : Field k] (s t X Y H K : k),
+  Ne s t → Ne K (OfNat.ofNat 0) → Eq (BeilinsonSoule.Triple.cross X Y H K) (OfNat.ofNat 0) → Ne X
+      (OfNat.ofNat 0) →
+  Ne (BeilinsonSoule.Triple.offset s t X Y H K) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Triple.pivot :
+  forall {k : Type 0} [inst._@.Research.Triple.3525103226._hygCtx._hyg.3 : Field k] (s t X Y H K : k),
+  Ne s (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Or (Ne X (OfNat.ofNat 0)) (Ne H (OfNat.ofNat 0)) → Or
+      (Ne Y (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) →
+  Or (Ne H (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) → Eq (BeilinsonSoule.Triple.offset s t X Y H K) (OfNat.ofNat 0) →
+  And (Ne H (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Triple.exceptional :
+  forall {k : Type 0} [inst._@.Research.Triple.607866009._hygCtx._hyg.3 : Field k] (s t X Y H K : k),
+  Ne s (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Or (Ne X (OfNat.ofNat 0)) (Ne H (OfNat.ofNat 0)) → Or
+      (Ne Y (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) →
+  Or (Ne H (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) → Eq (BeilinsonSoule.Triple.offset s t X Y H K) (OfNat.ofNat 0) →
+  And (Ne H (OfNat.ofNat 0))
+    (And (Ne K (OfNat.ofNat 0))
+      (Exists (fun (b : k) => And (Eq X (HDiv.hDiv (HMul.hMul b H) s)) (Eq Y (HDiv.hDiv (HMul.hMul b K) t))))) :=
+  _
+
+theorem BeilinsonSoule.Triple.unique :
+  forall {k : Type 0} [inst._@.Research.Triple.607357091._hygCtx._hyg.3 : Field k] (s X H : k),
+  Ne s (OfNat.ofNat 0) → Ne H (OfNat.ofNat 0) → (forall {a b : k},
+  Eq X (HDiv.hDiv (HMul.hMul a H) s) → Eq X (HDiv.hDiv (HMul.hMul b H) s) → Eq a b) :=
+  _
+
+theorem BeilinsonSoule.Triple.three_lines :
+  forall {k : Type 0} [inst._@.Research.Triple.3388335525._hygCtx._hyg.3 : Field k] (s t b H K : k),
+  Ne s (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Ne s t → Ne H (OfNat.ofNat 0) → Ne K (OfNat.ofNat 0) → Ne b
+      (OfNat.ofNat 0) →
+  Ne (BeilinsonSoule.Triple.cross (HDiv.hDiv (HMul.hMul b H) s) (HDiv.hDiv (HMul.hMul b K) t) H K) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Triple.second :
+  forall {k : Type 0} [inst._@.Research.Triple.4188321489._hygCtx._hyg.3 : Field k] (b H t : k),
+  Ne b (OfNat.ofNat 0) → And
+    (Eq (HMul.hMul (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (Neg.neg b)) (Neg.neg b)) (Neg.neg (OfNat.ofNat 1)))
+    (And (Eq (HMul.hMul (HMul.hMul b H) (HDiv.hDiv (OfNat.ofNat 1) b)) H)
+      (Eq (HMul.hMul (HDiv.hDiv (HMul.hMul b H) (HMul.hMul (Neg.neg b) t)) (Neg.neg b))
+        (HDiv.hDiv (HMul.hMul b H) t))) :=
+  _
+
+theorem BeilinsonSoule.Triple.collapse :
+  forall {k : Type 0} [inst._@.Research.Triple.1200890646._hygCtx._hyg.3 : Field k] (X Y H K : k),
+  Eq (BeilinsonSoule.Triple.cross X Y H K) (OfNat.ofNat 0) → Eq X (OfNat.ofNat 0) → Ne H (OfNat.ofNat 0) → Eq Y
+    (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Triple.collapsed :
+  forall {k : Type 0} [inst._@.Research.Triple.668482361._hygCtx._hyg.3 : Field k] (s t H K : k),
+  Ne s t → Ne H (OfNat.ofNat 0) → Ne K (OfNat.ofNat 0) → Ne (BeilinsonSoule.Triple.offset s t H K H K)
+    (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Defect.slide :
+  forall {k : Type 0} [inst._@.Research.Defect.1201667499._hygCtx._hyg.3 : Field k] (x y H K a b r : k),
+  Eq (BeilinsonSoule.Triple.cross (HAdd.hAdd a (HMul.hMul r x)) (HAdd.hAdd b (HMul.hMul r y)) H K)
+    (HAdd.hAdd (BeilinsonSoule.Triple.cross a b H K) (HMul.hMul r (BeilinsonSoule.Triple.cross x y H K))) :=
+  _
+
+theorem BeilinsonSoule.Defect.same_test :
+  forall {k : Type 0} [inst._@.Research.Defect.1459313389._hygCtx._hyg.3 : Field k] (s t X Y H K d a b r : k),
+  Eq (BeilinsonSoule.Triple.offset s t X Y H K) (OfNat.ofNat 0) → Eq
+    (BeilinsonSoule.Triple.cross (HAdd.hAdd a (HMul.hMul r (HSub.hSub (HMul.hMul s X) (HMul.hMul d H))))
+      (HAdd.hAdd b (HMul.hMul r (HSub.hSub (HMul.hMul t Y) (HMul.hMul d K)))) H K)
+    (BeilinsonSoule.Triple.cross a b H K) :=
+  _
+
+theorem BeilinsonSoule.Defect.constant :
+  forall {k : Type 0} [inst._@.Research.Defect.180284922._hygCtx._hyg.3 : Field k] (s t X Y H K d a b r : k),
+  Or (Ne H (OfNat.ofNat 0)) (Ne K (OfNat.ofNat 0)) → Eq (BeilinsonSoule.Triple.offset s t X Y H K) (OfNat.ofNat 0) →
+  Iff
+    (Exists
+      (fun (q : k) =>
+      And (Eq (HAdd.hAdd a (HMul.hMul r (HSub.hSub (HMul.hMul s X) (HMul.hMul d H)))) (HMul.hMul q H))
+        (Eq (HAdd.hAdd b (HMul.hMul r (HSub.hSub (HMul.hMul t Y) (HMul.hMul d K)))) (HMul.hMul q K))))
+    (Exists (fun (q : k) => And (Eq a (HMul.hMul q H)) (Eq b (HMul.hMul q K)))) :=
+  _
+
+theorem BeilinsonSoule.Defect.distinct :
+  forall {k : Type 0} [inst._@.Research.Defect.493078243._hygCtx._hyg.3 : Field k] (s t H K u : k),
+  Ne s (OfNat.ofNat 0) → Ne t (OfNat.ofNat 0) → Ne s t → Ne H (OfNat.ofNat 0) → Ne K (OfNat.ofNat 0) → Ne u
+      (OfNat.ofNat 0) →
+  And (Ne (HMul.hMul u H) (OfNat.ofNat 0))
+    (And (Ne (HMul.hMul u K) (OfNat.ofNat 0))
+      (Ne (BeilinsonSoule.Triple.cross (HMul.hMul u H) (HMul.hMul u K) (HDiv.hDiv H s) (HDiv.hDiv K t))
+        (OfNat.ofNat 0))) :=
+  _
+
+theorem BeilinsonSoule.Defect.cancel :
+  forall {I V : Type 0} [inst._@.Research.Defect.3894934053._hygCtx._hyg.9 : AddCommGroup V]
+    [inst._@.Research.Defect.3894934053._hygCtx._hyg.12 : Module Rat V] (S : Finset I) (z : I → Rat) (w : I → V)
+    (x : V),
+  (forall (i : I), Membership.mem S i → Eq (w i) x) → Eq (Finset.sum S (fun (u : I) => z u)) (OfNat.ofNat 0) → Eq
+    (Finset.sum S (fun (i : I) => HSMul.hSMul (z i) (w i))) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Defect.center :
+  forall {I V : Type 0} [inst._@.Research.Defect.3049796509._hygCtx._hyg.9 : AddCommGroup V]
+    [inst._@.Research.Defect.3049796509._hygCtx._hyg.12 : Module Rat V] (S : Finset I) (z : I → Rat) (w : I → V)
+    (x : V),
+  Eq (Finset.sum S (fun (i : I) => z i)) (OfNat.ofNat 0) → Eq
+    (Finset.sum S (fun (i : I) => HSMul.hSMul (z i) (HSub.hSub (w i) x)))
+    (Finset.sum S (fun (i : I) => HSMul.hSMul (z i) (w i))) :=
+  _
+
+theorem BeilinsonSoule.Defect.replace :
+  forall {V W : Type 0} [inst._@.Research.Defect.3749943694._hygCtx._hyg.9 : AddCommGroup V]
+    [inst._@.Research.Defect.3749943694._hygCtx._hyg.12 : Module Rat V]
+    [inst._@.Research.Defect.3749943694._hygCtx._hyg.18 : AddCommGroup W]
+    [inst._@.Research.Defect.3749943694._hygCtx._hyg.21 : Module Rat W] (δ : LinearMap (RingHom.id Rat) V W)
+    (B : Submodule Rat V),
+  LE.le (LinearMap.ker δ) B → (forall (a : V),
+  Membership.mem (Submodule.map δ B) (DFunLike.coe δ a) → Membership.mem B a) :=
+  _
+
+theorem BeilinsonSoule.Defect.choices :
+  forall {I V W : Type 0} [inst._@.Research.Defect.2222858398._hygCtx._hyg.9 : AddCommGroup V]
+    [inst._@.Research.Defect.2222858398._hygCtx._hyg.12 : Module Rat V]
+    [inst._@.Research.Defect.2222858398._hygCtx._hyg.18 : AddCommGroup W]
+    [inst._@.Research.Defect.2222858398._hygCtx._hyg.21 : Module Rat W] (δ : LinearMap (RingHom.id Rat) V W)
+    (B : Submodule Rat V),
+  LE.le (LinearMap.ker δ) B → (forall (a : V) (S : Finset I) (z : I → Rat) (w : I → W) (x : W),
+  Eq (Finset.sum S (fun (i : I) => z i)) (OfNat.ofNat 0) → Eq (DFunLike.coe δ a)
+      (Finset.sum S (fun (i : I) => HSMul.hSMul (z i) (w i))) →
+  (forall (i : I), Membership.mem S i → Membership.mem (Submodule.map δ B) (HSub.hSub (w i) x)) → Membership.mem B
+    a) :=
+  _
+
+theorem BeilinsonSoule.Defect.second :
+  forall {V : Type 0} [inst._@.Research.Defect.4188321489._hygCtx._hyg.9 : AddCommGroup V]
+    [inst._@.Research.Defect.4188321489._hygCtx._hyg.12 : Module Rat V] (B : Submodule Rat V)
+    (source boundary residual : V),
+  Membership.mem B source → Membership.mem B residual → Eq source (HAdd.hAdd boundary residual) → Membership.mem B
+    boundary :=
+  _
+
+theorem BeilinsonSoule.Defect.other_base :
+  forall {V : Type 0} [inst._@.Research.Defect.864789930._hygCtx._hyg.9 : AddCommGroup V]
+    [inst._@.Research.Defect.864789930._hygCtx._hyg.12 : Module Rat V] (B : Submodule Rat V) (v w x : V),
+  Membership.mem B (HSub.hSub v x) → Membership.mem B (HSub.hSub w x) → Membership.mem B (HSub.hSub v w) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.unit :
+  forall {A G : Type 0} [inst._@.Research.ThreeChanges.46841144._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.46841144._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.46841144._hygCtx._hyg.18 : DistribMulAction G A] (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff (OfNat.ofNat 1) x) (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.mul :
+  forall {A G : Type 0} [inst._@.Research.ThreeChanges.2075127268._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.2075127268._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.2075127268._hygCtx._hyg.18 : DistribMulAction G A] (a b : G) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff (HMul.hMul a b) x)
+    (HAdd.hAdd (HSMul.hSMul a (BeilinsonSoule.ThreeChanges.diff b x)) (BeilinsonSoule.ThreeChanges.diff a x)) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.fixed :
+  forall {A G : Type 0} [inst._@.Research.ThreeChanges.2623006395._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.2623006395._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.2623006395._hygCtx._hyg.18 : DistribMulAction G A] (g : G) (x : A),
+  Iff (Eq (BeilinsonSoule.ThreeChanges.diff g x) (OfNat.ofNat 0)) (Eq (HSMul.hSMul g x) x) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.conj :
+  forall {A G : Type 0} [inst._@.Research.ThreeChanges.1461087409._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.1461087409._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.1461087409._hygCtx._hyg.18 : DistribMulAction G A] (a b : G) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff (HMul.hMul (HMul.hMul a b) (Inv.inv a)) x)
+    (HSMul.hSMul a (BeilinsonSoule.ThreeChanges.diff b (HSMul.hSMul (Inv.inv a) x))) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.equiv :
+  forall {A G H : Type 0} [inst._@.Research.ThreeChanges.2046334364._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.2046334364._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.2046334364._hygCtx._hyg.12 : Group H]
+    [inst._@.Research.ThreeChanges.2046334364._hygCtx._hyg.18 : DistribMulAction G A]
+    [inst._@.Research.ThreeChanges.2046334364._hygCtx._hyg.22 : DistribMulAction H A]
+    [inst._@.Research.ThreeChanges.2046334364._hygCtx._hyg.30 : SMulCommClass G H A] (g : G) (h : H) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff h (HSMul.hSMul g x)) (HSMul.hSMul g (BeilinsonSoule.ThreeChanges.diff h x)) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.swap :
+  forall {A G H : Type 0} [inst._@.Research.ThreeChanges.2605673588._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.2605673588._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.2605673588._hygCtx._hyg.12 : Group H]
+    [inst._@.Research.ThreeChanges.2605673588._hygCtx._hyg.18 : DistribMulAction G A]
+    [inst._@.Research.ThreeChanges.2605673588._hygCtx._hyg.22 : DistribMulAction H A]
+    [inst._@.Research.ThreeChanges.2605673588._hygCtx._hyg.30 : SMulCommClass G H A] (g : G) (h : H) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h x))
+    (BeilinsonSoule.ThreeChanges.diff h (BeilinsonSoule.ThreeChanges.diff g x)) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.extend :
+  forall {A G : Type 0} [inst._@.Research.ThreeChanges.3283744990._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.3283744990._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.3283744990._hygCtx._hyg.18 : DistribMulAction G A] (U : Set G),
+  BeilinsonSoule.ThreeChanges.Generated U → (forall (T : A → A),
+  (forall (g : G) (x : A), Eq (T (HSMul.hSMul g x)) (HSMul.hSMul g (T x))) → (forall (g : G),
+    Membership.mem U g → (forall (x : A),
+    Eq (BeilinsonSoule.ThreeChanges.diff g (T x)) (OfNat.ofNat 0))) →
+  (forall (g : G) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff g (T x)) (OfNat.ofNat 0))) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.first :
+  forall {A G H J : Type 0} [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.12 : Group H]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.15 : Group J]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.18 : DistribMulAction G A]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.22 : DistribMulAction H A]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.26 : DistribMulAction J A]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.30 : SMulCommClass G H A]
+    [inst._@.Research.ThreeChanges.1810816117._hygCtx._hyg.35 : SMulCommClass G J A] (U : Set G),
+  BeilinsonSoule.ThreeChanges.Generated U → (forall (h : H) (j : J),
+  (forall (g : G),
+    Membership.mem U g → (forall (x : A),
+    Eq (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h (BeilinsonSoule.ThreeChanges.diff j x)))
+      (OfNat.ofNat 0))) →
+  (forall (g : G) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h (BeilinsonSoule.ThreeChanges.diff j x)))
+    (OfNat.ofNat 0))) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.mixed :
+  forall {A G H J : Type 0} [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.12 : Group H]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.15 : Group J]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.18 : DistribMulAction G A]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.22 : DistribMulAction H A]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.26 : DistribMulAction J A]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.30 : SMulCommClass G H A]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.35 : SMulCommClass G J A]
+    [inst._@.Research.ThreeChanges.1791895795._hygCtx._hyg.40 : SMulCommClass H J A] (U : Set G) (V : Set H)
+    (W : Set J),
+  BeilinsonSoule.ThreeChanges.Generated U → BeilinsonSoule.ThreeChanges.Generated V →
+  BeilinsonSoule.ThreeChanges.Generated W → (forall (g : G),
+    Membership.mem U g → (forall (h : H),
+    Membership.mem V h → (forall (j : J),
+    Membership.mem W j → (forall (x : A),
+    Eq (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h (BeilinsonSoule.ThreeChanges.diff j x)))
+      (OfNat.ofNat 0))))) →
+  (forall (g : G) (h : H) (j : J) (x : A),
+  Eq (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h (BeilinsonSoule.ThreeChanges.diff j x)))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.ThreeChanges.filtered :
+  forall {A G H J : Type 0} [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.6 : AddCommGroup A]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.9 : Group G]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.12 : Group H]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.15 : Group J]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.18 : DistribMulAction G A]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.22 : DistribMulAction H A]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.26 : DistribMulAction J A]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.35 : SMulCommClass G J A]
+    [inst._@.Research.ThreeChanges.2051616994._hygCtx._hyg.40 : SMulCommClass H J A] (g : G) (h : H) (x : A),
+  (forall (j : J) (y : A),
+    Eq (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h (BeilinsonSoule.ThreeChanges.diff j y)))
+      (OfNat.ofNat 0)) →
+  (forall (j : J),
+  Eq (HSMul.hSMul j (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h x)))
+    (BeilinsonSoule.ThreeChanges.diff g (BeilinsonSoule.ThreeChanges.diff h x))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

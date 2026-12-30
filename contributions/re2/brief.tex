@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=18mm,bottom=22mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tabularx,fontspec,hyperref}
+\setmainfont{Lato}
+\setsansfont{IBM Plex Sans}
+\setmonofont[Scale=0.82]{DejaVu Sans Mono}
+\definecolor{nav}{HTML}{102B40}\definecolor{sea}{HTML}{006B66}
+\definecolor{mut}{HTML}{486276}\definecolor{ice}{HTML}{E8F4F1}
+\definecolor{line}{HTML}{BDD0D1}\definecolor{rust}{HTML}{9B4126}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={RE2 research brief},pdftitle={Beilinson--Soulé with RE2 | The finite filling problem}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\newcommand{\K}{K_4^{(2)}}\newcommand{\Q}{\mathbb Q}\newcommand{\kb}{\overline{\mathbb Q}}\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}\newcommand{\U}{\mathcal U}\newcommand{\Pp}{\mathcal P}
+\newcommand{\im}{\operatorname{im}}\newcommand{\rk}{\operatorname{rk}}\newcommand{\tr}{\operatorname{trdeg}}
+\newcommand{\Cech}{\v Cech}\newcommand{\link}[2]{\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/blob/f90f802c2f7c275b2c979cc412bfe827d7e65563/#1}{#2}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{sea}\fontsize{9}{11}\selectfont #1}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pg\thepage}\lab{RE2\hspace{7pt}/\hspace{7pt}#1}\hfill{\sffamily\small\color{mut}BEILINSON--SOULÉ\hspace{7pt}/\hspace{7pt}RESEARCH BRIEF}\par\vspace{5pt}{\color{line}\hrule height .9pt}\vspace{9pt}{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{nav}#2\par}\vspace{1pt}}
+\newcommand{\st}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{14}{16}\selectfont\color{sea}#1\par}\nopagebreak\vspace{0pt}}
+\newcommand{\ft}[1]{\par\vfill{\color{line}\hrule height .75pt}\vspace{5pt}\noindent\begin{minipage}[t]{.936\linewidth}{\sffamily\raggedright\fontsize{9.2}{11}\selectfont\color{mut}#1}\end{minipage}\hfill{\sffamily\bfseries\color{sea}\thepage}}
+\newcommand{\call}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-20pt\relax}{\raggedright\color{nav}#1}}\endgroup\par}
+\newcommand{\warn}[1]{{\color{rust}\bfseries #1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\T}{\textbf}
+\newcommand{\row}[1]{\textbf{\color{nav}#1}}
+\newcommand{\sm}{\fontsize{11.0}{13.5}\selectfont}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\raggedright
+\begin{document}\color{nav}\fontsize{12.2}{16.7}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[1]{The research decision}{cover}
+\lab{MATHEMATICS\hspace{8pt}/\hspace{8pt}RESEARCH PROGRAMME}\hfill{\sffamily\small 29 DECEMBER 2026}
+\par\vspace{6pt}{\color{sea}\hrule height 2pt}
+\vspace{24pt}
+{\sffamily\bfseries\fontsize{35}{39}\selectfont Beilinson--Soulé with RE2\par}
+{\sffamily\fontsize{20}{24}\selectfont\color{sea}How to turn a weight-two cycle\\into a finite, checkable filling\par}
+\vspace{13pt}
+{\fontsize{13}{17}\selectfont Four replacements reduce the paired input to one moving variable. The next step can force two functions to live together on a nonrational curve. That is where I would concentrate the next RE2 search.\par}
+\vspace{7pt}
+\call{\T{The first target is $\K(F)_{\Q}=0$ in characteristic zero.} The manuscripts reduce it to several concrete questions. The most direct one asks for a finite sum of triangles with the right coefficients on their triple intersections. The unrestricted existence of such a sum remains open.}
+\st{What this investigation adds}
+\T{A reduction to test first.} Pages 20--23 give a proposed general reduction and a legal way around one elliptic obstruction. The remaining problem is to eliminate fixed faces that cannot be paired. The reduced input can be larger, but its field data are simpler.
+
+\T{A constructive move.} For compatible choices of a point in each local projective coordinate system, six triangles per edge suffice. A second identity cuts along a five-face interface. The five-cube calculation recovers 480 triangle coefficients and rejects a missing term.
+
+\T{A finite elliptic result.} In the marked two-atlas model all 15 joint directions come from signed pentad combinations. Gluing another pair at a common pentad on each side raises the count to 29. All 29 are covered. A relative calculation explains the increment.
+
+\T{An independent test of the new machinery.} The merged RE2 tree reproduced 63 saved problems. I reconstructed the exterior-web example, tested 28 filtered integral blocks, and reviewed two composed proofs with Lean. The accompanying kit contains inputs, code, exact witnesses and controls.
+\vspace{5pt}
+
+{\color{mut}\small Prepared for Marcus Hermansson\hfill Riemann Encabulator 2\quad / \quad \texttt{f90f802c}}
+\ft{Decision brief and mathematical working notes. Results are classified by their actual proof scope throughout. The research question remains open.}
+
+\pg{01\quad SCOPE}{Which result would solve what?}
+Use rational coefficients throughout. In the strong form the target is
+\[
+ H^i_M(F,\Q(q))=K_{2q-i}^{(q)}(F)_\Q=0
+ \qquad(q>0,\ i\leq 0,\ F\text{ any field}).
+\]
+Weight one is the base case. Weight two starts with $n=4$ and continues through every $n\geq4$. The $n=4$ question alone already ranges over fields of arbitrary transcendence degree. A result for one elliptic curve has two more restrictions, genus and base field.
+
+\st{Four levels of success}
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}Y@{}}\toprule
+\row{Goal}&\row{What would earn it}\\\midrule
+A single class dies & A chain with the exact original boundary in a justified presentation. A single finite witness can finish this job.\\
+Every elliptic class dies & A theorem for arbitrary mixed pencils on every elliptic curve over $\kb$, plus the comparison, moving and lift arguments used to reach those pencils.\\
+Degree zero in weight two & For every field in scope, a filling of every graph representing a class, or the corresponding uniform generation theorem in the formal weight-three model.\\
+Strong vanishing & A proof quantified over all positive weights, relevant degrees and characteristics. The genuine residue argument on p.\ 18 or the induction on p.\ 16 explains how to reach this level.\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+\st{Reading order}
+\T{Pages 3--7} give the main attack, the explicit triangle identities, and a hard test for any proposed extension. \T{Pages 8--11} isolate the elliptic obstruction and prove exactly what the finite matrices establish. \T{Pages 12--14} connect the jet, compression and completion calculations. \T{Pages 15--18} cover other routes and their quantifiers. \T{Pages 19--23} give the exact cube test, the proposed one-variable reduction and the elliptic bypass. \T{Pages 24--27} give the implementation plan, acceptance tests and source ledger.
+
+\call{\T{Evidence convention.} A manuscript result is a statement in a supplied research draft, with the hypotheses indicated. A calculation here was run on the supplied data or reconstructed inputs. A working lemma has a written argument in this brief. An open task needs a new proof. No one of these designations implies the others.}
+\ft{Sources \quad Research archive, \code{source/target.md}, \code{HANDOVER.md}, \code{roadmap/VANISHING.md}. The page references above refer to this brief.}
+
+\pg{02\quad MAIN ATTACK}{The exact object RE2 should fill}
+Take $k=\kb$, $F\supset k$, $\Omega=F(t_i\mid i\in\mathbb N)$ with independent variables, and $G=\mathrm{PGL}_2(F)$ discrete. For characteristic-zero fields one can work after adjoining the algebraic constants, using rational restriction and finite transfer. Write
+\[
+ V(L)=(L^\times/k^\times)\otimes\Q,\qquad
+ S(L)=\langle \delta f=[f]\wedge[1-f]\rangle_\Q\ \subseteq\ \bigwedge^2 V(L).
+\]
+Let $\U_{\le b}$ be the purely transcendental subfields over $k$ of transcendence degree at most $b$ in $\Omega$. The coefficient space on a simplex of fields is $S$ of their intersection. Inclusion gives the face maps. Write $s[A,B]$ for an oriented edge and
+\[
+ d\big(s[A,B,C]\big)=s[B,C]-s[A,C]+s[A,B].
+\]
+Repeated vertices contribute zero. Chains have finite support. One must exhibit a Steinberg expression in the triple intersection for each triangle.
+
+\st{Why the newest paper changes the search}
+Rational descent identifies $\K(F)$ with $H_1(\U,S)$ after pure extension and shows that $\U_{\le3}$ suffices in characteristic zero. Exterior webs supplies a much smaller family of inputs. For labeled variables $z_i=g_i t_i$, let $R$ be the fourth coordinate after normalizing the first three to $\infty,0,1$. Use the field of all cross ratios of a five-list for a vertex $P_v$. It has two independent parameters. All group homology here uses rational coefficients. An oriented shared four-face $Q$ supplies $s_Q=\delta R(z_Q)$. At a vertex the five entries satisfy the alternating five-term identity.
+
+The draft obtains a simple five-regular bipartite graph, with one parameter per connected component of balanced arrays. In that initial family every triple intersection is $k$. More strongly, for its entire projective family $\Pp$ the map
+\[
+ H_4(G,\Q)\longrightarrow H_1(\Pp,S)
+\]
+is split injective. The composite into $H_1(\U,S)$ is onto with kernel the diagonal torus image. The torus example on p.\ 6 is a nonzero class in this kernel. Thus the group formulation asks whether every class in $H_4(G,\Q)$ comes from the diagonal torus.
+
+\call{\T{Design consequence.} Extra projective points alone can never implement a universal filling algorithm. Allow rational fields using an actual point of $\PP^1(F)$ as a reference. The next page constructs these fields explicitly.}
+\ft{Manuscripts \quad Rational descent, Thm.\ 1.2 and Prop.\ 7.3. Exterior webs, Thms.\ 1.1--1.3, §§6--8. External comparison \quad \href{https://arxiv.org/pdf/2606.23863\#page=102}{Kupers--Rudenko--Sierra, Prop.\ 10.5(v)}.}
+
+
+\pg{03\quad WORKING LEMMA}{Six triangles per compatible edge}
+Use a representative built from paired four-faces as in Exterior §8. On an edge $e:v\to w$ the same ordered face $Q$ occurs in two charts. There is a simultaneous projectivity $h_{wv}$ carrying its four labeled points in the first chart to those in the second. Absorb reordering into the sign $c_e$, chosen by the boundary orientation at $v$. Put $z=\sum_e c_e s_Q[P_v,P_w]$. Choose $p_v\in\PP^1(F)$ at every vertex.
+
+\call{\T{Claim.} If $p_w=h_{wv}p_v$ on every paired face, $z$ bounds on $\U_{\le3}$. Its filling uses at most $6|E|$ weighted triangles. Here the entries of the five-list come from independent variables, as in the paired construction.}
+\st{Construct the patch fields}
+Let $B_v$ be generated over $k$ by the cross ratios of $p_v$ and the five points at $v$. It contains $P_v$. Normalizing $p_v$ and two points leaves three free coordinates. They are algebraically independent, since over $F$ and the two normalizing variables each of the other three is an invertible fractional linear change of its own variable. Thus $B_v$ is rational over $k$ even if $p_v$ is not defined over $k$.
+
+For an ordered triple $T$ at $v$ set $C_{v,T}=k(R(p_v,z_T))$ and $u_{v,T}=\delta R(p_v,z_T)$. This field is rational of degree one in the sense of transcendence degree. Across a compatible $Q$ the two values and fields agree for $T\subset Q$. Write them as $u_T,C_T$. By applying the five-term identity to $(p_v,z_Q)$,
+\[
+ s_Q=\sum_{i=0}^3(-1)^i u_{Q\setminus i}.
+\]
+\st{Write the chain}
+For each edge take $c_e$ times the following expression, where $T_i=Q\setminus i$.
+\[
+ \begin{aligned}
+ &s_Q\big([P_v,P_w,B_w]-[P_v,B_v,B_w]\big)\\
+ &\qquad+\sum_{i=0}^3(-1)^i u_{T_i}[B_v,B_w,C_{T_i}].
+ \end{aligned}
+\]
+The two first coefficients are valid because the cross ratio belongs to both incident vertex fields. Each remaining coefficient belongs to the displayed triple intersection by construction. The cancellation is verified on p.\ 5.
+\ft{Working argument developed for this brief. It uses the alternating cross-ratio identity and paired-face hypotheses of Exterior webs, §§7--8. The fields added here are allowed in the full rational family.}
+
+\pg{04\quad WORKING LEMMA}{Where the failure is supported}
+Write $Z_e=s_Q[P_v,P_w]$, $Y_e=s_Q[B_v,B_w]$ and $V_e=s_Q([P_w,B_w]-[P_v,B_v])$. The boundary of the first two triangles on p.\ 4 is $Z_e+V_e-Y_e$. This remains true for \emph{arbitrary} local points. Vertex balance gives $\sum c_e V_e=0$.
+
+For every edge define the chain of endpoint terms
+\[
+ L_e=\sum_i(-1)^i\!\left(
+ u_{w,T_i}[B_w,C_{w,T_i}]-u_{v,T_i}[B_v,C_{v,T_i}]\right).
+\]
+On a compatible edge the four remaining triangles have boundary $Y_e+L_e$. For any assignment of local points, $\sum c_e L_e=0$. Indeed, at each fixed vertex every retained triple occurs from the two orders of deleting the other two positions. They give the same coefficient and field with opposite signs. This calculation uses the actual ordered faces, with the sign transported if reordered.
+
+\st{The residual identity}
+Form $T$ with the first two triangles on all edges and the last four only on compatible edges. Then
+\[
+ \boxed{\quad z-dT=\sum_{e:\,p_w\ne h_{wv}p_v}c_e(Y_e+L_e).\quad}
+\]
+This proves p.\ 4 and gives a smaller target when there are incompatible edges. The right side has at most nine written terms per exceptional edge before combining repetitions. It is closed as a \emph{sum}. A single summand need not be a cycle.
+
+\st{How to choose points}
+Pick one root per connected component and propagate a point along a spanning tree. Only non-tree edges can remain exceptional. Transport around each return gives a fractional linear transformation of the root line. A common fixed point over $F$ is exactly the compatibility test. A finite orbit also suffices by averaging over the propagated choices. The averaging takes place on chains, with rational weights.
+
+\call{\T{What remains open.} A group generated by the return maps need not preserve a finite set. The residual identity gives no strictly decreasing complexity measure once the exceptional edges have been isolated. A new move must address that case.}
+\ft{Companion \quad \code{anchor.py} checks the two cancellations in finite models. \code{Reduction.lean} proves the additive bookkeeping for integer coordinates assuming balance and double deletion. Rational coefficients can be cleared first.}
+
+\pg{05\quad NONTRIVIAL CONTROL}{A class that resists projective filling}
+Set $F=k(s_1,s_2,s_3,s_4)$, $a_i=\operatorname{diag}(s_i,1)$. Exterior Prop.\ 7.5 constructs
+\[
+ \xi=\sum_{\pi\in S_4}\operatorname{sgn}(\pi)
+ [a_{\pi(1)}|a_{\pi(2)}|a_{\pi(3)}|a_{\pi(4)}].
+\]
+The draft detects it in $H_4(G,\Q)$ by the adjoint logarithmic derivative. Pairing its fourth cup power and taking trace gives $48\,d\log s_1\wedge\cdots\wedge d\log s_4\ne0$. Thus the projective splitting protects it. Evaluation at the common fixed point kills its image in the full family. The construction on p.\ 4 supplies an explicit chain realizing that death.
+
+\st{A reproducible signed model}
+Triangulate the periodic four-dimensional grid of side three. At each of the $3^4$ origins take the 24 monotone simplices obtained by increasing the coordinates in permutation order. Give a lifted vertex $x$ the projective label $\prod_i a_i^{\lfloor x_i/3\rfloor}$ and its residue class modulo three as independent index. Orient by permutation sign.
+
+A matched facet has a common label shift and opposite boundary sign. After passing to successive ratios in the normalized bar complex, a simplex survives only when all four increments wrap, so only the origin $(2,2,2,2)$ contributes. Its 24 signs and words match $\xi$. All transitions fix $0$ and $\infty$.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+\row{Incidence check}&\row{Vertices}&\row{Edges}&\row{Bad}&\row{Triangles}&\row{Residual}\\\midrule
+Five-cube, identity labels &32&80&0&480&0\\
+Change one local point &32&80&5&460&25\\
+Periodic four-torus &1,944&4,860&0&29,160&0\\
+Change one local point &1,944&4,860&5&29,140&25\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+\T{What was measured.} These are signed formal incidence counts before any unintended equalities of fields. The residual counts combine identical written terms. In both perturbations the residual is closed and the identity on p.\ 5 holds. Resetting the changed point fills it. The program checks the formal five-term expansion, facet pairings, shifts and coefficients. Nonvanishing of the regulator and the projective comparison remain manuscript arguments.
+\ft{Sources \quad Exterior webs, Prop.\ 7.5 and §8. Companion \quad \code{anchor.py}, \code{results/anchor.json}. The periodic triangulation gives a paired representative. It need not use the barycentric coloring of Thm.\ 1.3.}
+
+\pg{06\quad SECOND MOVE}{Cut along five matching faces}
+A single global choice of points is stronger than necessary. Suppose two groups of simplices meet along five faces that form the complete oriented boundary of one labeled five-list, with the opposite orientation on the other side. Require common index identifications and projective agreement face by face with that one list. Its cross-ratio field $P_*$ has transcendence degree two.
+
+\st{A cut with an exact correction}
+For a crossing edge from $v$ to $w$, insert the field $P_*$ between the endpoints. This is a legitimate operation since $s_Q$ belongs to all three fields. With orientation carried by $c_e$,
+\[
+ s_Q\big([P_v,P_*]+[P_*,P_w]-[P_v,P_w]\big)
+       =d\big(s_Q[P_v,P_*,P_w]\big).
+\]
+The five new legs on each side balance by the five-term identity at the cap. Write $T_*$ for these five correction triangles. If the capped pieces have fillings $T_1,T_2$, a filling of the original is $T_1+T_2-T_*$. For an honest split into two smaller capped pieces this gives a terminating recursive operation on that decomposition. Check strict size decrease after adding caps.
+
+\st{A connected example with no compatible point}
+Take two copies of p.\ 6 with opposite orientation. In the second conjugate every label by $\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$. Delete the origin simplex of identity labels in each and identify its five vertices in order. Away from the cut keep the index sets disjoint. The two sides have return maps with nonzero exponent vector $(-1,-1,-1,-1)$. Their fixed sets in the common cap frame are $\{0,\infty\}$ and $\{1,\tfrac12\}$. Across the cut each side transports its fixed set unchanged to the cap frame. A common point is impossible.
+
+The program checked 3,886 vertices, 9,715 paired faces, the five crossings and the full signed difference. Restoring the two caps bounds the construction by $2\cdot29{,}160+5=58{,}325$ triangles. This number is an upper bound from the formulas.
+
+\call{\T{Use as a regression test.} A search requiring one point everywhere will reject this fillable example. A procedure that accepts arbitrary five-edge cuts without reconstructing the common five-list can accept invalid chains. Both errors matter.}
+\ft{Working lemma and constructed example \quad \code{seam.py}, \code{results/seam.json}. The example is deliberately decomposable. It does not show that arbitrary noncommuting label systems admit such a cut.}
+
+
+\pg{07\quad ELLIPTIC ROUTE}{Which elliptic equation is still open?}
+Let $E/k$ be elliptic with $k=\kb$. Use rational alternating fibre lists with translations identified and inversion acting by the specified sign. In a complete cubic triple select a point in each fibre, leaving effective pairs $U_i$ of sums $p_i$. A switch compares the completions $U_i+[b-p_i]$ at $b=m,n$, with $m+n=p_1+p_2+p_3$. The rows must actually lie in their pencils. Keep all marks until performing the indicated projections.
+
+\st{Separate three different operations}
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}Y@{}}\toprule
+\row{Map}&\row{Meaning in this section}\\\midrule
+$\partial,\pi$ & Delete a fibre, or take the quotient by switch differences, on unmarked triples. The source of interest is $K=\ker\partial\cap\ker\pi$.\\
+$\delta,\rho$ & A switch produces a difference of complete triples and a signed sum of six marked pairs, respectively. Forgetting the marks intertwines the boundaries. This $\delta$ is distinct from the Steinberg symbol on p.\ 3.\\
+$\theta,r$ & A pentad gives ten signed switches with $\rho\theta=0$. The projection $r$ keeps the signed residual and end sums as actual group data.\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+\st{What the reductions buy}
+\T{Quartic fillings.} On a separated cube 16 quartics sum to zero and any 15 span the simultaneous kernel. For a general collection of $n$ fibres at a noncyclic root the relevant first-switch model has $81\binom n4$ basis columns. Moving each complete triple to an open set does not impose the joint conditions required by this basis theorem.
+
+\T{Finite marked lifts.} Under the §2 inputs, Thm.\ 1.1 gives $b=\delta h$ with $\rho h=0$ for every $b\in K$. Its functional argument chooses a common general domain after fixing the functional. Specialization by continuity would invalidate the argument.
+
+\T{Companion defect.} The separate roadmap argument proposes changing $h$ by $\theta w+n$ with $n\in N=\ker\rho\cap\ker\delta$ until $rh=0$. Even granting all three reductions, the following inclusion still needs proof.
+\[
+ \boxed{\quad\ker\rho\cap\ker r\ \subseteq\ \im\theta+N.\quad}
+\]
+\ft{Sources \quad Quartic fillings, Thms.\ 3.2--3.3, 5.1, 7.1, 8.1 and §9. Finite marked lifts, Thm.\ 1.1, §§2, 13--14. Research archive, \code{roadmap/COMPANION-DEFECT.md}, especially §6.}
+
+\pg{08\quad DIRECT ALTERNATIVE}{Kill the reflected cycle itself}
+There is a reason to run a second elliptic search. Full quartic generation is sufficient for the proposed comparison, but the image of the obstruction could vanish in the projective target by additional identities. The reflection formula makes this weaker goal explicit.
+
+\st{Retain the omitted centre}
+For every involved pencil choose a common auxiliary fibre disjoint from the indicated fibres. Make compatible choices across orbits, with the finite averaging prescribed in the draft. Let $f^b_{jk}$ have zero fibre $G^b_j$, pole fibre $G^b_k$ and unit fibre the chosen auxiliary fibre. Define
+\[
+ \begin{aligned}
+ \sigma_p(x)&=p-x,\qquad
+ R_p(f)=\tfrac12[0,\infty,1,f,f\circ\sigma_p],\\
+ J(s)&=\sum_{(i,j,k)\ \mathrm{cyclic}}\big(R_{p_i}(f^m_{jk})-R_{p_i}(f^n_{jk})\big).
+ \end{aligned}
+\]
+For $\rho h=rh=0$, Angles Prop.\ 8.1 identifies the indicated projective representative with $-\tfrac13 J(h)$ modulo signed six-boundaries. The identification with a class in $\K(k(E))$ still uses degree descent, the projective comparison and the variation argument. The equation applies to the whole weighted cycle.
+
+\st{The finite experiment to run next}
+\T{1.} Compute a basis $H$ of the actual joint kernel. First divide out all combinations already covered by pentads and zero-output lifts. Keep the corresponding lifts of a complementary basis. These are the only inputs needed for the second search.
+
+\T{2.} Expand their reflected five-lists as exact functions on $E$. Use a normalized field representation and exact projective equivalence. Two occurrences can agree on the retained pairs yet use different omitted centres. Equality of the underlying rows alone does not justify equality of the terms.
+
+\T{3.} Generate actual six-lists using the auxiliary fibre, the reflected entry and the circle identity. Form every alternating deletion and project with signs. Solve $D_6X=J(H)$ with zero exterior coordinates. Re-expand every solution in the original functions.
+
+\call{\T{Failure mode.} The fixed-centre normalization kills low rows and cubic rows through the distinguished fibre. The quartic comparison requires a common splitting. It does not give simultaneous normalization across all centres.}
+\ft{Sources \quad Angles and reflections, Thm.\ 1.2, Lemma 2.1, Prop.\ 8.1. Research archive, \code{REFLECTION.md}, \code{CUBIC-CIRCUITS.md} §5, \code{DEGREE-DESCENT.md}, \code{CUBIC-ROWS.md}.}
+
+\pg{09\quad NEW COMPUTATION}{All 29 marked directions are covered}
+I used the supplied curve $y^2=x^3-x+1$ and the reduction at $1{,}000{,}009{,}183$. The first two atlases are the example and its slope-595 companion. For each of them I built a second atlas at the same initial pentad, replacing the auxiliary point $(131,470250014)$ by $(5214,490964058)$. Distinct labels and pencil equations are checked in that reduction. All matrix ranks below are over $\Q$.
+
+\st{What was actually compared}
+Pair reversed occurrences within each atlas after checking the actual retained pairs, the order of the ends and the signed marked, evaluation and projected columns. Across atlases identify only identical retained triples with the same unordered ends, carrying the orientation sign. Write $A=\rho$, $C=r$, and $T$ for the signed pentad columns in those raw coordinates. Check $AT=0$ and all sample evaluation cancellations before taking ranks.
+\[
+ \dim K_*=\#\text{switches}-\rk\binom AC,\qquad
+ \dim(\im T\cap\ker C)=\rk T-\rk(CT).
+\]
+The second space is contained in $K_*$. Equality of these two numbers proves coverage.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}\toprule
+\row{Model}&\row{Cols.}&$\rk A$&$\rk \binom AC$&$\rk T$&$\rk CT$&\row{Need}&\row{Hit}\\\midrule
+Two matched atlases&160&130&145&30&15&15&15\\
+Remove moves 0 and 1&160&130&145&29&15&15&14\\
+One side, two auxiliaries&150&121&150&29&29&0&0\\
+Both sides, two auxiliaries&300&242&271&58&29&29&29\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+The last row has 580 marked rows and 64 supplied moves. The rank on the first row closes the specific 15-dimensional question on the marked reflection array. The earlier unmarked 160-position calculation is a different matrix. In both full marked models $\rk T=\dim\ker A$, a stronger finite statement than the joint test.
+
+\call{\T{Scope.} These are exact answers for the listed signed incidence models. Reduction can separate lifts, but equality in a residue field alone cannot identify characteristic-zero points. Actual quotient identifications may create additional cycles. Sampled function values do not prove a function identity.}
+\ft{Companion \quad \code{pentads.py}, \code{results/pentads.json}, \code{results/reflect.txt}. Original generators \quad \code{source/roadmap/reflection.py} and \code{mixed_curve.py}. Move numbers are zero-based in generator order.}
+
+\pg{10\quad GLUING CRITERION}{Why the increment is fourteen}
+Here is a reusable test for attaching a marked panel. Separate the old switch columns from the fresh ones. On genuinely new marked rows the old columns vanish. Let $A_f$ be the restriction to those rows and fresh columns. Let $T_f$ project the proposed closed moves onto the fresh switch coordinates. In the template on p.\ 10 the common root consists of ten switches and thirty marked rows.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\row{Restriction}&\row{Rows}&\row{Switches}&\row{Row rank}&\row{Move rank}\\\midrule
+Common root&30&10&9&1\\
+Entire single atlas&160&80&65&15\\
+Fresh rows and columns&130&70&56&14\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+\st{Conditional attachment lemma}
+If $AT=0$ and $\im T_f=\ker A_f$, every marked-closed chain reduces to a marked-closed old chain by subtracting moves. Indeed $A_f x_f=0$ for a closed $x$. Solve $T_fw=x_f$. Then $x-Tw$ is old and remains closed. Conversely the projected closed moves realize every vector of $\ker A_f$, so the increase in closed dimension is exactly $\dim\ker A_f$.
+
+For the checked pattern $70-56=14$. Starting from a single atlas and repeating this pattern $j$ times gives $15+14j$ closed dimensions per side, provided each attachment really has these new rows and projected moves. In two disjoint copies with identical point-sum projection, injective on the closed subspace of each, the joint kernel is the signed difference of the copies. This explains $15+14=29$ in the tested case.
+
+\st{What to do when rows collide}
+Take the disjoint formal presentation $D_0$, the signed column identification $p$ and the row identification $J_0$ with $J_0D_0=D p$. Quartic §9 gives
+\[
+ \frac{\ker D\cap\im p}{p(\ker D_0)}
+ \ \simeq\ \frac{\im D_0\cap\ker J_0}{D_0(\ker p)}.
+\]
+For $px\in\ker D$ solve $pk=0$, $D_0k=D_0x$ after finite enlargement. On failure retain the separating functional and seek an admissible new identification on which it is nonzero. This is the first place to look for a genuinely new elliptic relation.
+\ft{Working marked attachment argument. Companion \quad \code{relative.py}, \code{results/relative.json}, \code{Reduction.lean}. Compare the unmarked relative theorem in Quartic §3 and the exact quotient in §9, equations (19)--(20).}
+
+
+\pg{11\quad JET CALCULATION}{Detect the first failed extension}
+The exterior-web rigidity theorem gives a way to reject false local relations before trying to glue them. For pairwise independent curve directions, write $d=p(p+1)/2$. The map from the direct sum of exterior powers into the ambient exterior power is injective for fewer than $d+2$ directions. At equality the algebraic logarithms still give injectivity for $p\ge3$. At $p=2$ five directions can have one relation, necessarily of five-term type. This is a local classification.
+
+\st{A reconstruction from the printed formulas}
+Use $x=2+U$, $y=3+U+V$ and the five arguments
+\[
+ x,\quad y,\quad x/y,\quad (1-x)/(1-y),\quad
+ x(1-y)/(y(1-x))+\lambda U^2.
+\]
+Subtract the constant of each to get $h_i$. At order $N$ take $h_i^a\wedge h_i^b$ for $1\le a<b$, $a+b\le N$. Rows are pairs of distinct nonconstant monomials of combined degree at most $N$. Each entry is a two-by-two determinant of Taylor coefficients. I generated the matrices independently and submitted the sparse rationals to RE2.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+\row{Total order}&\row{Rows}&\row{Columns}&\row{$\lambda=0$}&\row{$\lambda=1$}&\row{$-1,\ 1/36,\ 2$}\\\midrule
+3&7&5&4&4&4\\
+4&18&10&9&10&10\\
+5&40&20&19&20&20\\
+6&73&30&29&30&30\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+At order three the kernel is generated by $c=(36,-4,-2916,2304,729)^t$. Order four has block form $\left(\begin{smallmatrix}B&0\\ U_0+\lambda V_0&D_0\end{smallmatrix}\right)$. RE2 returns a solution of $D_0x=-(U_0+\lambda V_0)c$ at zero and a separating functional at one. Thus it identifies the failed lift of the same leading vector.
+
+\st{How to use it on a new row}
+Keep the candidate leading kernel as a subspace, along with the map to the next quotient. Eliminate a direction only if the failed extension is necessary for the actual relation. A passing jet condition merely retains the candidate. A theorem such as Exterior Thm.\ 1.1 is needed to classify full formal solutions and then recover algebraic fields.
+\ft{Manuscript \quad Exterior webs, Thm.\ 1.1, Cor.\ 3.2 and §9. Companion \quad \code{web.py}, \code{results/web.json}. The last column reports the common outcome of three additional specializations.}
+
+\pg{12\quad FINITE SHTUKA CALCULATION}{What survives Schur compression}
+In the chart of Exterior §9, adjoin coordinate columns to $D_0$ outside zero-based rows $0,1,2,3,7$. In that basis the last six coordinates of the constant obstruction vanish. The variation in those coordinates is $36(0,-2,8,0,-1,4)^t$. The first coordinate changes from 36 by $-72\lambda$. Removing eight invertible pairs and retaining the indicated target direction gives
+\[
+ M_n=\begin{pmatrix}1&36-2n\\0&n\end{pmatrix},
+ \qquad n=36\lambda,\qquad
+ \text{source levels }(e,0),\quad\text{target levels }(e,e).
+\]
+There are also eight unused target lines in the full order-four matrix. This two-term block isolates the obstruction. The transformation to the block is rational.
+
+\st{Twenty-eight checked specializations}
+I ran the seven values $0,\pm1,\pm2,36,72$ at each $e=1,3,5,16$. A unit pivot cancels on page zero. The remaining differential is multiplication by $n$ across a gap of $e$. For the chosen integer lattice the right-hand side is $(0,1)^t$.
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\row{Case}&\row{First stable}&\row{Survivors}&\row{Cokernel}&\row{Integral lift}\\\midrule
+$n=0$ &1&2&$\Z$&No\\
+$|n|=1$ &$e+1$&0&0&Yes\\
+$|n|>1$ &$e+1$&0&$\Z/|n|$&No\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+For $n=36$, $e=3$ and $16$, I ran \code{compose}, then \code{review} with the native producer disabled. Both the original and compressed schedules were checked. They stabilize at 4 and 17 respectively. Projection and inclusion were also checked at the active page and its successor. The reviewer rejected a reversed membership bit in every case.
+
+\call{\T{Use the distinction.} A support path of length one can hide a delay of sixteen pages. A rational lift can coexist with an integral obstruction of order 36 in the selected coordinates. Neither the lattice nor a claim of motivic torsion follows from this chart. The returned assembly convergence field is unset.}
+\ft{Companion \quad \code{pages.py}, \code{results/pages.json}. RE2 \quad \link{docs/INTEGRATED-48.md}{integration index}, items 7--16, 25--31 and 44. The selected integral-block interface rejected a requested gap of 17 as outside its filtration support.}
+
+\pg{13\quad LOCAL DESCENT}{What would make completion decisive?}
+Write $F=K[T]/(f)$ for a finite separable presentation over a rational base over the algebraic closure of the prime field. Put
+\[
+ A_m=\big(K[T,x_0,\ldots,x_m]/(\textstyle\sum_i x_i-f(T))\big)_{(x_0,\ldots,x_m)},
+ \quad B_m=A_m/(x_0\cdots x_m).
+\]
+Let $Z_{m,2}$ consist of Milnor sums zero on every coordinate face. Let $M_{m,2}$ be spanned by individual unit symbols for which on every face at least one entry is congruent to 1. The entry may depend on the face. Rational descent Thm.\ 1.1 identifies for $m\ge2$
+\[
+ K_{m+2}^{(2)}(F)_\Q\simeq Z_{m,2}/M_{m,2}
+ \simeq\ker\big(K_2^M(B_m)_\Q\longrightarrow K_2^M(\widehat B_m)_\Q\big).
+\]
+At $m=2$, $f=T^2-(x^3-x+1)$ gives a concrete test. Simultaneous compatibility at the triple point is the unresolved injectivity problem for this presentation. Generic double checks and agreement to arbitrary finite precision leave that kernel possible.
+
+\st{What a useful bound would control}
+The moving theorem for a fixed one-cycle gives a fixed patch family and at most $12N$ simple wedges at every prescribed depth $b$. Entries may vary. In characteristic zero at one discrete $k$-valued place the filtration $W_b$ of deep units has zero intersection. With $S_b=S\cap\bigwedge^2W_b$, the draft identifies $\K(\Omega)$ with the \emph{image} of $H_1(\U_{\le4},S_b)\to H_1(\U_{\le5},S_b)$ when $\tr_k\Omega\ge5$.
+
+\T{A sufficient test for the moving algorithm.} For each written wedge seek one slot $f/g$ with $f,g$ in an additive finite-dimensional $k$-space $D$ whose spread of valuations on nonzero vectors is less than $b$. If $f\ne g$, then
+\[
+ b\le v(f/g-1)=v(f-g)-v(g)\le\max v(D^\times)-\min v(D^\times),
+\]
+a contradiction. Here $D^\times=D\setminus\{0\}$. The extrema exist by the valuation filtration on a finite-dimensional space. It suffices to do this at a single depth for every wedge in the chosen representative. No such bound is supplied.
+
+\warn{Control.} The single entry $1+t^b$ at $t=0$ explains why merely bounding the number of entries or the dimension of a varying space cannot supply that spread estimate.
+\ft{Manuscript \quad Rational descent, Thms.\ 1.1--1.3, Prop.\ 9.3, Cor.\ 10.3 and p.\ 21. The spread inequality is a sufficient criterion for a chosen presentation. It is not a degree estimate for arbitrary rational functions.}
+
+\pg{14\quad CURVE-WIDE STRATEGY}{Trade vanishing for finite dimension}
+Semisimple detection offers a useful change of goal. Over $k=\kb$ its Cor.\ 1.3 identifies the following three assertions as equivalent.
+\[
+ \begin{aligned}
+ &\K(k(X))=0\quad\text{for every smooth projective integral curve } X/k,\\
+ &\dim_\Q H_7(D^3(k(t)))<\infty,\\
+ &H_7(D^3(k(t)))=0.
+ \end{aligned}
+\]
+For an elliptic double cover with function field $E$ and deck involution, the proposed injection is $U(E)^-\otimes\K(E)\hookrightarrow H_7(D^3(k(t)))$, where $U(E)=E^\times\otimes\Q$. Independent unit directions would amplify a single nonzero class. A finite-dimensional upper bound would therefore be enough for the entire curve statement.
+
+\st{What an implementation must preserve}
+A degree-$N$ generator is a list of $N$ arrows, with alternating deletion and the negative projection under exchange of the two vertices. For a finite sum take the \emph{joint} representation in the product of general linear groups. Pass to the connected part, its appropriate reductive quotient and the derived group. Test the sum of the degree-$q$ weight polynomials on a common maximal torus. The character weights remain integral even in positive characteristic. Different list sizes are allowed.
+
+Using separate closures would erase correlations. An example already appears for equal representations in two components. On the diagonal their moments agree, whereas two independently varying torus coordinates generally give different polynomials. A checker should reconstruct the joint restriction data from a proved presentation or record it as an assumption.
+
+\st{A manageable research objective}
+Build an exhaustion by finite chain subcomplexes $C_i$, retaining maps on homology. Seek a fixed finite set of normal forms or a number $B$ such that for every $i$ there is $j\ge i$ with
+\[
+ \rk\big(H_7(C_i)\longrightarrow H_7(C_j)\big)\le B.
+\]
+This suffices by filtered colimits. Conversely, if the full homology has dimension $B$, a finite basis of the kernel at each stage dies at some common later stage. This gives a precise search target even if the dimensions of the individual stages diverge. For a noncountable indexing family use the same argument over the directed set of finite subcomplexes.
+\ft{Manuscript \quad Semisimple detection, Thm.\ 1.2, Cor.\ 1.3, §§3, 5--7. The eventual-image criterion is a linear algebra consequence. Its quantitative bound is an open research task.}
+
+
+\pg{15\quad ALL WEIGHTS}{Where induction could enter}
+The semisimple manuscript supplies a second route to higher weights. Fix the characteristic and suppose the target is established in all smaller positive weights. Over algebraically closed $F$ and $n\ge2q$, it identifies $K_n^{(q)}(F)$ with $H_{n+1}(D^q(F))$. In the next weight it proposes the exact sequence
+\[
+ 0\to\frac{K_{n+2}^{(q+1)}}{U K_{n+1}^{(q)}}\to H_{n+3}(D^{q+1}(F))
+ \to \ker\big(U\otimes K_n^{(q)}\to K_{n+1}^{(q+1)}\big)\to0 .
+\]
+Here $U=F^\times\otimes\Q$ and multiplication is in $K$-theory. At $(q,n)=(2,4)$ the possible differentials in this argument are $d_2$ and $d_5$. The first removes unit products in a list algebra. The last measures the kernel of multiplication in $K$-theory. The two maps need separate mathematical identifications.
+
+\st{The quantifier that makes this useful}
+Let $k$ be the algebraic closure of the prime field. Thm.\ 1.2 says that to handle transcendence degree up to $d$, it suffices to show
+\[
+ \dim_\Q H_{n+3}\big(D^{q+1}(k(t_1,\dots,t_r))\big)<\infty
+ \quad(1\le r\le d,\ n\ge2q)
+\]
+under the same lower-weight hypothesis. A separate bound for each fixed $r,n,q$ suffices. Matrix sizes, rational-function degrees and the number of proposed filling terms cannot be fixed in advance without an argument that the restriction is exhaustive.
+
+\st{How to keep the computation small}
+At the first stage use seven-arrow cycles and eight-arrow boundaries over $k(t)$. Track face order, supported functions and the restriction maps on character lattices. RE2 can solve the rational matrix that results once these data are certified. Rank identities in the two allowed bidegrees test the proposed calculation. They cannot establish that the comparison with motivic groups has been constructed.
+
+\call{\T{Proof target.} Prove a normal-form theorem for the \emph{image} of every finite collection of cycles after suitable enlargement. Allow the enlargement to depend on the input. A common upper bound on the number of surviving generators is the substantive part.}
+\ft{Manuscript \quad Semisimple detection, Thm.\ 1.2, Cor.\ 5.3, Thm.\ 6.1 and Rem.\ 6.2. Read §8 for the specific formal statements. The spectral sequence and field comparisons are research proofs on paper.}
+
+\pg{16\quad REPRESENTATION ROUTE}{One simplex and a bounded-rank filling}
+\T{Compress the input.} One relative simplex Thm.\ 1.2 replaces a normalized rational $n$-cycle $z$ by a simplex $Y$ in a finite permutation wreath product. A corrected absolute cycle $C$ satisfies
+\[
+ [\mathrm{Tr}\, C]=(-1)^{n+1}c[z],\qquad |J|\le 2^{n-1}\|cz\|_1
+\]
+for a cleared multiple. Proper faces are finite up to translation. Retain the correction and transfer signs. Neither the number of sheets nor the dimension of a filling is bounded just by $n$.
+
+\st{Make the uniform problem explicit}
+Fix $n\ge 2q,\ q\ge2$, matrix dimension $e$ and a bound $M$ on proper-face loop group orders. For $n+1$ arrows take $L=M!$ and solve $\sum_{j=1}^n c_j j^i=[i=q]$ for $1\le i\le n$. With vertex exchange $\iota$ the input is
+\[
+ f_Y=\tfrac12(1-\iota)\sum_{j=1}^n c_j\big(\psi^{Lj}[Y]-e[1]\big).
+\]
+The powers kill the restrictions after subtracting the dimension. The projection extracts $L^q$ times the required weight in the comparison. The first experiment is $n=4,q=2$ with five old letters, one new letter and the smallest nonzero admissible trace input.
+
+\T{At a proposed rank $R$.} In characteristic zero take $R$ at least the old Hankel rank. Index the unknown values by words through length $2R$. Impose $h(iw)=-h(wi)$ and $h(uiiv)=h(uv)$, retaining the old values and zeroing words missing any old letter. Require all order-$R+1$ minors of $H_R=(h(uv))_{|u|,|v|\le R}$ to vanish. Signed words Thm.\ 2.2 proves sufficiency via the first flat truncation. The minor constraints are nonlinear. RE2 can reduce the linear identities and verify a proposed realization.
+
+\T{Uniformity.} For signed trace inputs over an algebraically closed field of characteristic zero, the minimum rank is four times the minimum sum of squares of representation dimensions in the indicated support. Thm.\ 6.2 requires one cost bound per $(n,q,e,M)$ across the prescribed inputs. Finite-field pointwise existence leaves this open. For characteristic zero the test uses $\kb$ instead. The degree-one family warns that uniform bounds can fail outside the target range.
+\ft{Manuscripts \quad One relative simplex, Thm.\ 1.2 and formal scope. Signed words, Thms.\ 2.2, 3.1, 6.2 and §6.3. The link to all-field vanishing assumes the representation comparison and lower weights.}
+
+\pg{17\quad RESIDUE ROUTE}{A rank test for the full conjecture}
+Use actual motivic groups $H^i_m=K_{2m-i}^{(m)}(-)_\Q$. Take a prime field $k_0$, $R=k_0(x_1,\ldots,x_d)$ and $m\ge3$. For a finite-dimensional $V\subset H^1_m(R(t))$ put $\bar V=V\bmod H^1_m(R)$. With a fresh variable $u$ take the $a$ translates $t\mapsto t+u^j$, $1\le j\le a$.
+
+\st{Obtain a lower and upper bound on the same classes}
+The archive gives the disjoint-residues argument. Finite primes stay irreducible on pure extension. Two roots algebraic over $R$ cannot differ by $u^i-u^j$ for $i\ne j$. Thus support from distinct copies is disjoint. With localization and injectivity under extension, the translated classes modulo $H^1_m(R(u))$ span dimension $a\dim\bar V$.
+
+Choose a genuine chain model with verified base maps and pullbacks. Let $T_a$ contain the translated closed inputs. Let $A$ contain verified boundaries and closed base chains, in the same complete coordinates. Then
+\[
+ a\dim\bar V\ \le\ r_a=\rk[A\mid T_a]-\rk A.
+\]
+\call{\T{The useful certificate is $r_a<a$.} It forces $\bar V=0$. One way to exhibit it is $T_a=AX+LY$ with $L$ having at most $a-1$ columns. A single nontrivial dependence suffices for one input. For several inputs it could involve only those already from the base.}
+If such certificates exist for every $V$ and all $m,R$, affine-line localization forces $H^0_{m-1}$ to vanish at each finite residue field. Every finitely generated field arises by a separating transcendence basis and one further generator. Continuity and iterating the linear residues $H^0_{q+s}(F(t_1,\ldots,t_s))\twoheadrightarrow H^{-s}_q(F)$ finish the reduction.
+
+\st{Where to start at weight two}
+The separate formal G3 problem seeks generation of the kernel of $[f]\mapsto(D_t f\wedge D_t(1-f))\otimes D_t f$ by base symbols and the prescribed relations. The archive reports degree at most two and split cubic inputs. Keep the constant corrections, even inversion and all temporary symbols. The unrestricted generation proof is missing. Formal G3 evidence cannot be substituted for genuine residues in higher weights.
+\ft{Research archive \quad \code{roadmap/CLOSURE.md} §3, \code{VANISHING.md} §1, \code{DEGREE-TWO.md}, \code{CUBIC.md}, \code{campaign22/PLAN.md} §3. Companion \quad \code{translateGate} proves only the closing numerical implication.}
+
+
+\pg{18\quad EXACT CERTIFICATE}{A 1,600-row filling RE2 can replay}
+For the five-cube choose the anchor $\infty$ and label the ten independent variables by the indices $0,\ldots,9$. Represent the symbol of a triple by $u_{ijk}=\delta((t_k-t_i)/(t_j-t_i))$. In the ambient exterior square write $e_{ij}=[t_i-t_j]$. Then
+\[
+ u_{ijk}=(e_{ik}-e_{ij})\wedge(e_{jk}-e_{ij}).
+\]
+Distinct difference factors are independent modulo constants by their divisors. Each displayed wedge of two factors determines the unordered triple. In particular these $u$ coordinates with one prescribed order per triple are independent. The four-face symbol has exactly the four signed coordinates obtained by deletion.
+
+\st{Encode coefficients after checking admissibility}
+In each triangle first keep its full symbol as on p.\ 4. Expand its boundary into pairs of fields with $u$ coordinates for comparison. An individual expanded coordinate need not itself be available as a coefficient on the original intersection. Each extra edge with zero target must still appear in the system.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\row{Candidate menu}&\row{Rows}&\row{Nonzeros}&\row{Rank}&\row{Decision}\\\midrule
+All 480 triangles&1,600&2,880&480&Solvable\\
+Last cone triangle withheld&1,600&2,877&479&Inconsistent\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+The computed solution equals the signed formula term for term. For the restricted problem the solver returned a four-coordinate separator. There is also a short direct check. On the affected edge $v\to w$ read the same omitted-triple coordinate in
+\[
+ [P_v,P_w],\qquad [P_v,B_w],\qquad [B_v,B_w]
+\]
+and add with these orientations. The two prism columns contribute opposite pairs. All other cone columns miss that coordinate. The requested cycle gives $\pm1$. The kit verifies this three-row functional on every remaining column.
+
+\call{\T{Conclusion.} The specified 480 columns are independent and necessary within this menu. A different triangle, a new patch or a new coefficient could invalidate the separator. There is no lower bound here on the size of an unrestricted filling.}
+\ft{Companion \quad \code{cube_solve.py} and \code{results/cube.json}. Evidence includes row labels, column descriptions, raw sparse matrices, exact solve and rank proofs, and both separators.}
+
+\pg{19\quad GENERAL REDUCTION}{Four replacements leave one variable}
+\T{Working proposition.} A paired representative from p.\ 3 with $M$ signed five-lists can be replaced, within $\U_{\le3}$, by at most $120M$ five-lists with four points of $\PP^1(F)$ and one labeled variable. This does not require compatible points around loops. The claim concerns representatives of this kind and uses the following chain argument.
+
+\st{Send paired lists to edges}
+For a five-list $X$ put $P_X=k(\text{cross ratios of }X)$. For its four-faces $Q_i$ put $L_i=k(R(Q_i))$ and $s_i=\delta R(Q_i)$. Form the star
+\[
+ A(X)=\sum_i(-1)^i s_i[P_X,L_i].
+\]
+The central boundary cancels by the five-term identity. The leaf boundaries cancel on a paired cycle. Replacing a direct edge by the two legs through its four-face field costs one triangle. For a six-list $Y$ with rational cross-ratio field $H$ of transcendence degree at most three, $A(\partial Y)$ bounds. For each five-face use the triangles $[P_X,H,L_i]$ with the negative of its signed coefficients. The $[P_X,H]$ terms cancel by balance, and the $[H,L_i]$ terms by double deletion.
+
+\st{Choose by the surviving variables}
+Suppose every term of a cycle $Z$ has $m$ variable entries. Group the ordered variable sublists up to simultaneous projectivity, retaining their indices and labels. For each group choose a point of $\PP^1(F)$ in a representative frame. Transport it to each occurrence. A label $g_i$ fixes the transport uniquely. Avoid the finitely many existing constant points after transport. For each list $X$ prepend its point $p_X$.
+
+In $\partial[p_X,X]=X-[p_X,\partial X]$, terms deleting an existing constant cancel in the total, since their surviving variable sublists are unchanged and matched faces use compatible choices. What remains is $Z-Z'$ with $Z'$ a cycle having $m-1$ variable entries, at most $m$ terms per input. The ordered paired presentation keeps signs consistent.
+
+Apply this for $m=5,4,3,2$. With at most three fixed points normalize them and enough variables to $\infty,0,1$. With four fixed points the six-list field is $k(c,u,v)$ for a single cross ratio $c\in F$ and two independent variable coordinates. Either $c\in k$ or $c$ is transcendental over $k$. All required fields are rational, including those of the faces.
+\ft{Working proof for review. The replacements use $1+5+20+60=86$ six-lists per initial term at most. Each six-list requires at most 30 triangles by the star identity. \code{replaceOne} checks the local deletion formula in Lean. Equivariance, the star comparison and the field arguments remain on paper.}
+
+\pg{20\quad CRITICAL GEOMETRY}{The first possible failure is point five}
+After four replacements a list normalizes to $(\infty,0,1,c,u)$, with $c\in F$ and $u=h(t_i)$ for $h\in G$. Its centre is $k(c,u)$. One leaf is the constant-in-$t_i$ field $k(c)$ and four are fields $k(h_j(t_i))$. If $c\in k$, the first symbol vanishes. A genuine mixed problem is now visible in an array of rational lines and surfaces.
+
+\st{Test the fifth point before admitting the column}
+A further point in $\PP^1(F)$ produces, after normalization, the two ratios $c,d\in F$ and the remaining variable. The desired six-list field is $k(c,d,u)$. Independent ratios work. A rational common parametrization also works. If $k(c,d)$ is the function field of a positive-genus curve, no purely transcendental overfield over $k$ can contain it. A dominant rational map from projective space to that curve would restrict on a suitable line to a nonconstant rational map from $\PP^1$, impossible by properness and Riemann--Hurwitz in characteristic zero.
+
+\T{A concrete rejection test.} Take $(\infty,0,1,x,y,u)$ with $y^2=x^3-x+1$. The two ratios generate the elliptic function field itself. More generally on an elliptic curve, relatively prime degrees of two nonconstant functions force them to generate the full field, since the common subextension index divides both degrees. By contrast $d=c^2$ gives a rational common parameter when the points are distinct.
+
+\st{A fifth step would still require an endpoint}
+Even if every required fifth step is legal, the resulting all-fixed five-lists form a cycle in $F$. One must fill its star image as well. If the original labels lie in a common rational field $L/k$ of transcendence degree at most two, choose all points there. Then all final stars cone through $L$. In general there is no such common field.
+
+\call{\T{Why the elliptic work matters.} For a one-variable function field, two nonconstant ratios are dependent. Their joint curve can carry precisely the geometry excluded by the rational patch rule. An alternate local identity could bypass a forbidden simultaneous field. Merely adding the forbidden field would change the problem.}
+\ft{Working reduction and proposed test. For the curve argument see the Stacks Project, \href{https://stacks.math.columbia.edu/tag/0BXX}{Curves and function fields, §53.2} and \href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz, §53.12}. A rejected column does not give a nonzero motivic class.}
+
+\pg{21\quad PRIORITY EXPERIMENT}{Turn the last step into a joint solve}
+The replacement calculation was checked on three signed models. Variable labels are recorded in an ordered common frame. New points have formal names determined by the surviving variables. For the cut example a free product of the two label groups certifies the required identifications without assuming additional matrix relations.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+\row{Lists by variable count}&\row{5}&\row{4}&\row{3}&\row{2}&\row{1}\\\midrule
+Five-cube&32&160&640&1,920&3,840\\
+Torus&1,944&9,720&38,880&116,640&233,280\\
+Two punctured tori&3,886&19,430&77,720&233,160&466,320\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+At each step the program recalculates both the boundary of the six-lists and the boundary of the new cycle. These are combinatorial checks of the replacements. The argument for rationality on p.\ 20 and the actual existence of suitable field elements are separate.
+
+\st{Search for combinations of choices}
+For a terminal cycle $Z$ and a proposed point $p$ on one occurrence $X$, keep the column
+\[
+ X-[p,\partial X]=\partial[p,X].
+\]
+Allow it only after certifying a rational ambient patch for its star comparison. Distinct choices may be used at adjacent occurrences. Put every resulting five-list with its sign in a common row space. Add columns for verified further relations and for cycles of fixed lists that already have a filling. Ask whether this enlarged matrix spans $Z$. This permits cancellation between choices even when no single choice works globally.
+
+\T{First geometries.} Use $c=x,d=x^2$ for a legal move, then $c=x,d=y$ for a forbidden direct move. Page 23 resolves a paired example. Next put both patterns into cycles from a group boundary, keeping the known filling separately. Hold out the original filling and add transformed points, alternate normalizations and new rational subfields. Require any new identity to hold over a parameter family.
+
+\T{Control growth.} Apply compatible points and five-face cuts before the universal replacement. Stream surviving orbits, intern ordered sublists and retain signs. Equal counts after reindexing are insufficient. Compare the full boundary in the original coordinates.
+\ft{Companion \quad \code{descent.py}, \code{results/descent.json}. Page 23 gives a first bypass for two opposite terms. A solver for general fifth-stage combinations remains to be built.}
+
+
+\pg{22\quad ELLIPTIC BYPASS}{Two forbidden terms can cancel}
+\T{Working lemma.} Let $\alpha=(a_0,\ldots,a_4)$ be five distinct fixed points in one frame over $F$. Suppose $u,v$ are independent variable coordinates over $F$. In the formal list complex set
+\[
+ Z=\partial[\alpha,u]-\partial[\alpha,v].
+\]
+The two pure $\alpha$ faces cancel before passing to patches. Even when the field of $\alpha$ is a positive-genus function field, the remaining ten mixed faces are admissible and their star cycle bounds in $\U_{\le3}$.
+
+\st{Proof by a seven-entry identity}
+Use the formal identity $\partial^2[\alpha,u,v]=0$. Collect the two terms deleting a variable separately. It gives
+\[
+ Z=\sum_{i=0}^4 (-1)^{i+1}\partial[\alpha\setminus i,u,v].
+\]
+No patch for the seven-list or either forbidden six-list is required. Each six-list on the right has four fixed points, so its field is $k(c_i,u_i,v_i)$ in normalized coordinates. These are allowed by p.\ 20. Apply the star comparison separately to the five terms. If the two variable coordinates are dependent but individually transcendental over $F$, pass through a fresh independent $w$ by telescoping the two differences.
+
+\st{The elliptic calculation}
+Take $\alpha=(\infty,0,1,x,y)$ on $y^2=x^3-x+1$. The available parameters in the five columns are
+\[
+ \frac{x(y-1)}{y(x-1)},\qquad \frac{y-1}{x-1},\qquad y/x,\qquad y,\qquad x.
+\]
+RE2 solved the 20-row matrix including all ten extra rows that must cancel. Its rank is five. The answer is $(-1,1,-1,1,-1)$. Removing the last column drops the rank to four and leaves the target inconsistent with that menu. This checks the signed list equation. The field argument above supplies the geometric justification.
+
+\call{\T{Use as a rule.} Group forbidden fixed faces up to projectivity and orientation. Match opposite coefficients, splitting rational multiplicities if needed. Replace every matched pair by legal columns before invoking the patch checker. The unpaired balance on each orbit is what this rule cannot remove.}
+\ft{Companion \quad \code{bridge.py}, \code{results/bridge.json}. \code{Reduction.lean} proves the coefficient identity as \code{bypass}. Each actual filling column admits a rational field, despite the prohibited intermediate field.}
+
+\pg{23\quad IMPLEMENTATION}{How to wire it into the merged RE2}
+The computations here call the installed MCP tool functions in process. Production should add a domain-specific encoder and checker around the existing Rust and Python operations. The finite absolute shtuka implementation supplies filtered linear models, proof composition and review. Turning a field presentation into one of those models is a separate mathematical obligation.
+
+\st{Build the following boundary between geometry and RE2}
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}Y@{}}\toprule
+\row{Component}&\row{Required behavior and existing operations}\\\midrule
+Geometric input & Record base, function field, independent variable IDs, projective matrices, ordered points, stabilizers and cleared coefficients. Prove each needed containment by substitution. Never infer rationality from a dimension count.\\
+Boundary encoder & Intern ordered cells with orientation. Keep provenance from every face to its source. Verify $d^2=0$, balance and support. For a symbol in a triple intersection supply its expression in each patch.\\
+Exact decision & Use \code{linear_rank}, \code{linear_solve} and \code{linear_reduce}. Keep kernels, combinations and dual witnesses. Compare all candidate columns and the original targets in one row space. Reuse prepared systems for many targets.\\
+Search & Use \code{linear_affine_support} for supported cost questions. Use \code{select_candidates} for listed models meeting its contract. Track missed indices. The supported symbolic laws in \code{symbolic_conditions} require a proved encoding of the family.\\
+Compression & For graded blocks use \code{pivot_plan}, \code{integral_pages} and \code{transport_page}. Check inclusion, projection, correction and the original residual. For repeated independent pieces use \code{block_window}.\\
+Review & Retain the request, evidence and objective separately. With \code{shtuka}, use \code{solve} and \code{check} for finite data. Use \code{compose}, \code{review} and \code{evaluate} for supported joins. Record unmet premises and negative decisions.\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+\T{Performance rule.} A chart at a different basis, parameter, field or filtration is a new object until a verified transport map identifies it. Share unchanged subproblems and keep the uncovered cases. In a proof-directed search, a fast unknown cannot be counted as a zero.
+\ft{RE2 \quad \link{docs/INTEGRATED-48.md}{48-item implementation index}, \link{companions/mcp/src/encabulator_mcp/linear.py}{linear MCP contracts}, \link{companions/mcp/src/encabulator_mcp/shtuka.py}{shtuka dispatcher}. The proposed geometry encoder is future work.}
+
+\pg{24\quad VERIFICATION}{Keep the rows that could refute the claim}
+Let $W$ be the original coordinate window, $B$ a collection of verified marked-closed moves in a larger space, and $B_{\rm out}$ its exterior rows. Include known zero-output lifts as columns when appropriate. For the marked question on p.\ 8 the part of $\im B$ supported inside $W$ and killed by $r$ has dimension
+\[
+ \mathrm{hit}=\rk B-\rk\binom{B_{\rm out}}{rB},\qquad
+ \mathrm{need}=|W|-\rk\binom{\rho|_W}{r|_W}.
+\]
+Indeed restrict the coefficient space to the kernel of the stacked conditions and divide by $\ker B$. Verify $\rho B=0$ on all rows first. A zero gap certifies coverage in that window. In the unmarked image problem use the relevant exterior projection and keep the entire unmarked target.
+
+\st{A sensitivity test from the supplied source}
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\row{Mixed-lift replay}&\row{Columns}&\row{Rank}&\row{Outside rank}&\row{Hit}\\\midrule
+Top and singletons absent&85&85&85&0\\
+Original pentad withheld&86&86&85&1\\
+Restored&91&90&89&1\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+The middle replay finds a 31-term correction without the original column. The manuscript's sign control reverses a single coefficient. The target still agrees internally while twenty exterior entries fail. This explains why the full reconstruction belongs after every compression or change of support.
+
+\st{Use Boardman only after identifying the tower}
+With a directed union of finite chain subcomplexes the relevant question can be whether a given cycle eventually bounds. Inverse limits of jet quotients address a different problem. Specify the actual transition maps, filtration direction, direct sum or product, target and convergence obstruction. Prove any indexed model agrees with that system before applying a supported Boardman theorem.
+
+For the coordinate calibration in Rational Prop.\ 11.1, with nonzero form, $r$ coordinates, degree $d$, $a$ nonzero coefficients and scale $e$, the only possible positive differential is $d_e$, of rank $0$ for $a=1$ and $\binom{d-1}{r-a}$ otherwise. This finite law does not identify a Milnor completion tower.
+\ft{Sources \quad Quartic §4 and §9, Rational §§9--11, \link{docs/BOARDMAN-LIMITATIONS.md}{Boardman limitations}. Companion \quad \code{results/mixed.txt}. The saved 85-column separator has seven entries. Quartic §4.2 separately constructs a six-row test.}
+
+\pg{25\quad RESEARCH ORDER}{What to prove next, in order}
+\st{1\quad Formalize the admissible replacement calculus}
+Start with signed deletion, paired faces, star subdivision and the lift from a legal six-list to triangles. Formalize the choice by variable frame, unequal anchor avoidance and the four rationality cases. Keep an abstract field interface until the containment lemmas are proved. The first release criterion is a replayed torus filling from the original labels, checking field membership as well as balance.
+
+\st{2\quad Attack the unpaired fixed faces}
+Compile the p.\ 23 bypass for an entire terminal cycle. Retain the quotient of fixed-face coefficients after all allowed choices and balanced pairs. For each survivor return the smallest support found and a dual witness. Test genuine elliptic functions of degrees two and three on $y^2=x^3-x+1$, including a second auxiliary fibre. Seek a replacement with nonzero pairing against that witness. Extend any successful identity over an open family and handle exceptions explicitly.
+
+\st{3\quad Force the marked test beyond clean attachments}
+Generate overlapping diagrams with extra identified pair rows, nontrivial switch stabilizers and mixed marking choices. Preserve the outside coordinates. Test the p.\ 11 quotient and then the reflected six-boundary target on p.\ 9. A comparison from terminal projective lists to this marked complex must be established on actual chains. The present results do not supply that map automatically.
+
+\st{4\quad Demand a termination proof}
+A sufficient pattern is a well-founded order on unresolved configurations, with each rule replacing one maximal term by strictly smaller ones and preserving a proved identity. Record ties, degeneracies and moves that increase support. If an order fails on a cycle of moves, retain that cycle as a counterexample to the order. The alternative is a proof of the eventual image bound on p.\ 15.
+
+\st{5\quad Expand the scope deliberately}
+A theorem for elliptic curves still leaves arbitrary curves and higher transcendence degree. After the curve test, pursue the rational function tests of pp.\ 16--18. As an independent characteristic-zero check, the archive's six-unit-label route asks whether every admissible four-term pencil functional is a pair moment $\sum_{i<j}h(x_i x_j)$ for odd $h$ under inversion. No continuity is available.
+\ft{Proposed programme. The first mathematical milestone is a rule that removes a previously unpaired orbit without introducing an equivalent one. Research archive \quad \code{roadmap/SIX-LABELS.md}, §§1, 5--6.}
+
+\pg{26\quad SOURCE LEDGER}{What was read and what was checked}
+The supplied set contains 167 pages in eight manuscripts and two source archives. Seven papers match copies in the research archive. The separate Exterior webs PDF describes additional code and formal modules absent from these two archives.
+
+{\vspace{3pt}\sm\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.385\linewidth}rY@{}}\toprule
+\row{Uploaded manuscript}&\row{Pages}&\row{Main use here}\\\midrule
+Rational-descent(2)&24&Local rings, rational patches, depths\\
+Exterior-webs(1)&17&Five directions, splitting, graphs, jets\\
+Quartic-fillings(6)&31&Marked geometry, gluing, moving\\
+Finite-marked-lifts(5)&41&Conditional first marked test\\
+Angles-and-reflections(5)&12&Fixed centres and reflection cycles\\
+Semisimple-detection(5)&21&Curve detection and higher weights\\
+One-relative-simplex(5)&7&Transfer and proper-face finiteness\\
+Signed-words-and-finite-rank(4)&14&Hankel test and uniform costs\\\bottomrule
+\end{tabularx}}\par\vspace{5pt}
+\T{Archive integrity.} I verified the listed SHA-256 contents of 3,076 and 155 files respectively in Research-source-and-certificates(6) and Lean-incidence(6). Both name base \code{82de364c} and staged tree \code{ae340cd2}. All 140 supplied Lean sources agree across copies. The 1,170 named entries include results with overlapping dependencies. The supplied Lean 4.35.0 log reports paranoid and Nanoda checks. I did not rebuild that mathlib project.
+
+\T{Fresh replay.} The 63 archived requests in \code{as-coordinates} and \code{as-depth} comprise 42 page ranks, 18 joint flags and three relation batches. The native solver reproduced all objectives and the same canonical evidence. All 63 altered proofs failed review. The separate kit runs 56 new linear certificate checks, 28 integral cases, four page transports and two composed reviews. Its own \code{Reduction.lean} compiled with Lean 4.37.1. A clean regeneration reproduced all ten JSON files byte for byte.
+
+\T{Scope of the record.} The separate web-jet scripts and seven named Web and Projective Lean modules were unavailable in these copies. I reconstructed the calculation from the paper. Neither this replay nor the supplied formal work proves the comparison theorems, the first marked test in full or general vanishing.
+
+\ft{RE2 \quad \href{https://github.com/HMarcusWH/Riemann-Encabulator-2/commit/f90f802c2f7c275b2c979cc412bfe827d7e65563}{merge f90f802c}, tree \code{a1d55d5d}, MCP \code{0.10.0.dev0}. The tested checkout \code{c5e55acc} has the identical Git tree. Full input hashes, reproduction commands and proof scopes accompany the brief.}
+
+\end{document}

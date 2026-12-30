@@ -1,0 +1,1138 @@
+{
+  "points": [
+    "oo",
+    "0",
+    "1",
+    "-1",
+    "2",
+    "1/2",
+    "-2",
+    "-1/2",
+    "3",
+    "1/3"
+  ],
+  "target": [
+    {
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "coefficient": "-2"
+    },
+    {
+      "indices": [
+        0,
+        1,
+        8
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        0,
+        2,
+        4
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        0,
+        2,
+        6
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        0,
+        4,
+        9
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        0,
+        6,
+        8
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        1,
+        2,
+        5
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        1,
+        2,
+        7
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        1,
+        5,
+        8
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        1,
+        7,
+        9
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        2,
+        4,
+        7
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        2,
+        5,
+        6
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        4,
+        7,
+        9
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        5,
+        6,
+        8
+      ],
+      "coefficient": "1"
+    }
+  ],
+  "original_separator": [
+    {
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "coefficient": "-1/2"
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "coefficient": "-1/2"
+    },
+    {
+      "indices": [
+        0,
+        1,
+        4
+      ],
+      "coefficient": "-1/2"
+    },
+    {
+      "indices": [
+        0,
+        2,
+        4
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "indices": [
+        0,
+        2,
+        6
+      ],
+      "coefficient": "3/2"
+    },
+    {
+      "indices": [
+        0,
+        2,
+        7
+      ],
+      "coefficient": "-1/2"
+    },
+    {
+      "indices": [
+        0,
+        2,
+        8
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        0,
+        3,
+        4
+      ],
+      "coefficient": "-1/2"
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        0,
+        3,
+        6
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "indices": [
+        0,
+        3,
+        8
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        0,
+        4,
+        5
+      ],
+      "coefficient": "3/2"
+    },
+    {
+      "indices": [
+        0,
+        4,
+        6
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        0,
+        4,
+        7
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "indices": [
+        0,
+        4,
+        8
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "coefficient": "-1/2"
+    },
+    {
+      "indices": [
+        0,
+        5,
+        8
+      ],
+      "coefficient": "1/2"
+    },
+    {
+      "indices": [
+        2,
+        3,
+        4
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        2,
+        3,
+        6
+      ],
+      "coefficient": "-1"
+    },
+    {
+      "indices": [
+        2,
+        4,
+        5
+      ],
+      "coefficient": "1"
+    },
+    {
+      "indices": [
+        2,
+        4,
+        7
+      ],
+      "coefficient": "2"
+    },
+    {
+      "indices": [
+        2,
+        6,
+        7
+      ],
+      "coefficient": "1"
+    }
+  ],
+  "base_target_dimension": 31,
+  "base_image_rank": 30,
+  "extensions": {
+    "-3": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "-3",
+        "-1/3"
+      ],
+      "new_target_dimension": 71,
+      "new_image_rank": 69,
+      "old_gap_remaining": 1
+    },
+    "4": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "4",
+        "1/4"
+      ],
+      "new_target_dimension": 59,
+      "new_image_rank": 57,
+      "old_gap_remaining": 1
+    },
+    "5": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "5",
+        "1/5"
+      ],
+      "new_target_dimension": 54,
+      "new_image_rank": 52,
+      "old_gap_remaining": 0,
+      "lift": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coefficient": "2"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            6
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            7,
+            9
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            3,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            3,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            4,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            5,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        }
+      ],
+      "lift_support": 17
+    },
+    "-5": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "-5",
+        "-1/5"
+      ],
+      "new_target_dimension": 55,
+      "new_image_rank": 54,
+      "old_gap_remaining": 0,
+      "lift": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "coefficient": "-2"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            6
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            7,
+            9
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            3,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            3,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            4,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            3,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            5,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        }
+      ],
+      "lift_support": 17
+    },
+    "5/2": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "5/2",
+        "2/5"
+      ],
+      "new_target_dimension": 56,
+      "new_image_rank": 55,
+      "old_gap_remaining": 0,
+      "lift": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "coefficient": "2"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "coefficient": "2"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            4,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            4,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            5,
+            6
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            5,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            7,
+            9
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            4,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            5,
+            6
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            5,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            4,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            4,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            5,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            5,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        }
+      ],
+      "lift_support": 18
+    },
+    "-5/2": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "-5/2",
+        "-2/5"
+      ],
+      "new_target_dimension": 52,
+      "new_image_rank": 51,
+      "old_gap_remaining": 0,
+      "lift": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            3,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            4,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            5,
+            6
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            6,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            7,
+            9
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            1,
+            7,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            0,
+            2,
+            5,
+            6
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            3,
+            6,
+            10
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            3,
+            7,
+            11
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "coefficient": "-1"
+        },
+        {
+          "indices": [
+            1,
+            2,
+            4,
+            7
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            3,
+            6,
+            10
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            3,
+            7,
+            11
+          ],
+          "coefficient": "1"
+        },
+        {
+          "indices": [
+            1,
+            5,
+            6,
+            8
+          ],
+          "coefficient": "1"
+        }
+      ],
+      "lift_support": 20
+    },
+    "3/2": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "3/2",
+        "2/3"
+      ],
+      "new_target_dimension": 69,
+      "new_image_rank": 68,
+      "old_gap_remaining": 1
+    },
+    "6": {
+      "points": [
+        "oo",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "1/2",
+        "-2",
+        "-1/2",
+        "3",
+        "1/3",
+        "6",
+        "1/6"
+      ],
+      "new_target_dimension": 54,
+      "new_image_rank": 52,
+      "old_gap_remaining": 1
+    }
+  }
+}

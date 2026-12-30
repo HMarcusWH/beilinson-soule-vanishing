@@ -1,0 +1,2 @@
+PASS  rational orbit tests for finite, fixed-point, invariant-pair and no-finite-orbit groups
+PASS  six separately reframed pentads, 15 face pairs, five tree edges and ten trivialized loops

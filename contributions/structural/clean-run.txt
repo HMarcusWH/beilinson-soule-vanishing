@@ -1,0 +1,14 @@
+PASS  paired
+PASS  residual
+PASS  obstructions
+PASS  allframes
+PASS  verify_frames
+PASS  escape
+PASS  replay
+PASS  solve
+PASS  projectors
+MATCH paired-endpoints.csv
+MATCH paired-residual.csv
+MATCH affine-pivots.csv
+MATCH frame-pivots.csv
+All computational checks reproduced. See check_sources.py for the separate donor check.
