@@ -11,6 +11,8 @@ $$
 
 [Current handover](HANDOVER.md) · [27 manuscripts and TeX sources](papers/README.md) · [18 Lean projects](projects/README.md) · [Reproduction guide](REPRODUCING.md) · [Contributing](CONTRIBUTING.md)
 
+[Latest working note on three places](ongoing/three-places/README.md) · [Verification logs from the public checkout](checks/2026-12-30/README.md)
+
 ## Latest result
 
 **Exactly 56 additional relations suffice for the specified 192-pentad test.** The lower bound comes from a rational rank defect. The upper bound absorbs one relation into nine others using involutions. The construction retains all 480 generator slots and 422 starting relations. It settles the unrestricted minimum for the offset-zero input. The [57-relation solution](contributions/BS-Higher-Incidence.md) is much shorter in total word length.

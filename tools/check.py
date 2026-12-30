@@ -108,7 +108,8 @@ def check_reading_list():
     print(len(lean), "Lake project entries checked")
     for doc in [*ROOT.glob("*.md"), ROOT/"papers"/"README.md",
                 ROOT/"contributions"/"README.md", ROOT/"projects"/"README.md",
-                ROOT/"ongoing"/"binary-pencils"/"README.md"]:
+                *sorted((ROOT/"ongoing").glob("*/README.md")),
+                *sorted((ROOT/"checks").glob("*/README.md"))]:
         for href in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)",
                                doc.read_text(encoding="utf-8")):
             if href.startswith(("http://", "https://", "#", "mailto:")):

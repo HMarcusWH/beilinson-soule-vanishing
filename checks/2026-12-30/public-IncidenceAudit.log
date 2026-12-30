@@ -1,0 +1,36 @@
+✔ [1234/1240] Built Research.FaceValue (17s)
+✔ [1235/1240] Built Research.FaceDescent (17s)
+✔ [1236/1240] Built Research.BridgeMerge (18s)
+✔ [1237/1240] Built Research.PrefixWords (18s)
+✔ [1238/1240] Built Research.MergeCertificate (20s)
+ℹ [1239/1240] Built IncidenceAudit (18s)
+info: IncidenceAudit.lean:9:0: 'BeilinsonSoule.Relations.switch_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:10:0: 'BeilinsonSoule.Relations.switch_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:11:0: 'BeilinsonSoule.Relations.switch_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:12:0: 'BeilinsonSoule.Relations.change_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:13:0: 'BeilinsonSoule.Relations.five_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:14:0: 'BeilinsonSoule.Relations.cross_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:15:0: 'BeilinsonSoule.Relations.cross_three_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:16:0: 'BeilinsonSoule.Relations.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:17:0: 'BeilinsonSoule.Relations.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:18:0: 'BeilinsonSoule.Relations.detect' depends on axioms: [propext]
+info: IncidenceAudit.lean:19:0: 'BeilinsonSoule.Relations.closed_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:20:0: 'BeilinsonSoule.Relations.transform_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:21:0: 'BeilinsonSoule.Relations.unchanged' depends on axioms: [propext]
+info: IncidenceAudit.lean:22:0: 'BeilinsonSoule.Relations.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:23:0: 'BeilinsonSoule.Relations.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:24:0: 'BeilinsonSoule.Relations.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:25:0: 'BeilinsonSoule.Relations.local_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:26:0: 'BeilinsonSoule.Relations.carrier_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:27:0: 'BeilinsonSoule.Relations.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:28:0: 'BeilinsonSoule.Relations.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:29:0: 'BeilinsonSoule.Relations.product_join' depends on axioms: [propext]
+info: IncidenceAudit.lean:30:0: 'BeilinsonSoule.Relations.fox_join' depends on axioms: [propext, Quot.sound]
+info: IncidenceAudit.lean:31:0: 'BeilinsonSoule.Relations.fox_repeat' depends on axioms: [propext, Quot.sound]
+info: IncidenceAudit.lean:32:0: 'BeilinsonSoule.Relations.fox_rotate' depends on axioms: [propext, Quot.sound]
+info: IncidenceAudit.lean:33:0: 'BeilinsonSoule.Relations.fox_translate' depends on axioms: [propext, Quot.sound]
+info: IncidenceAudit.lean:34:0: 'BeilinsonSoule.Relations.prefix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:35:0: 'BeilinsonSoule.Relations.prefix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:36:0: 'BeilinsonSoule.Relations.factor_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncidenceAudit.lean:37:0: 'BeilinsonSoule.Relations.compress_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1240 jobs).

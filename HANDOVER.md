@@ -2,6 +2,8 @@
 
 **Status on 30 December 2026.** The general field statement and the elliptic weight-two case are open in this work. The manuscripts are research drafts. The most recent completed calculation is an exact minimum for a specified relation problem.
 
+**Resume here.** Run `python -IB tools/check.py --replay` from the repository root and compare the [published checkout logs](checks/2026-12-30/README.md). The latest unfinished argument is in [Three places and the graph of point orbits](ongoing/three-places/README.md). First check the height comparison for a subgroup without a common opposite, then derive the signed map for a graph cycle. Keep the 56-relation input as a regression test.
+
 ## The target
 
 For every field $F$, every integer $q>0$ and every $n\ge 2q$, prove $K_n(F)^{(q)}_{\mathbb Q}=0$. The intended weight is the rational Adams eigenspace. The [target sheet](foundation/source/target.md) gives the reindexing with motivic cohomology. The immediate test case is $K_4^{(2)}(\overline{\mathbb Q}(X))_{\mathbb Q}$ for an arbitrary elliptic curve over the algebraic closure of the rationals. A theorem about all curves of this kind would still leave other fields, degrees and weights to consider.
@@ -37,6 +39,8 @@ $$
 Here $Y$ is the ordinary quotient of the restricted product of local lattice trees by the projective linear group. This is a paper argument for review. The [comparison note](foundation/source/campaign6/Comparison.md) explains the external K-theoretic input. The open question is whether every four-cycle in this quotient is generated in homology by apartment cycles. The cases with few places constrain the possible obstruction. They do not prove the surjectivity statement for arbitrary holonomy.
 
 **Notation warning.** The tree paper indexes chains by dimension, so pentads have degree four. The relation paper indexes by the number of entries, so the same pentads belong to the fifth exterior power. The signed input lists use application order. The group-ring formulas use ordinary matrix products.
+
+**Independent approaches.** The [rank filtration](foundation/source/roadmap/ORBIT.md), [terminal differential](foundation/source/roadmap/TERMINAL-DIFFERENTIAL.md), [rational cover](foundation/source/roadmap/RATIONAL-COVER.md), [four-patch calculation](foundation/source/roadmap/FOUR-PATCHES.md) and [five-regular reduction](foundation/source/roadmap/FIVE-REGULAR.md) provide other starting points. Check the hypotheses on flags, overlaps and homology before combining these arguments.
 
 ### C. The original marked problem
 
