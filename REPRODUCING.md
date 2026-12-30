@@ -2,16 +2,41 @@
 
 ## Start with a clean checkout
 
-Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. The first command is read-only and requires only the standard library. The second runs the newest exact calculations and their controls.
+Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. The first command is read-only and requires only the standard library. The second runs the original 56-word verification and its controls. The third checks the two subsequent contributions.
 
 ```sh
 python -IB tools/check.py
 python -IB tools/check.py --replay
+python -IB tools/replay_contributions.py
 ```
 
-The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 25 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in both catalogues. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
+The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 27 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in both catalogues. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
 
 The replay option checks exact projectivities and closed coefficients, the input recovered from the original pentads, both short counterexamples, five deliberately damaged inputs, the word decoder, both certificate generators and the binary pencil example. It rechecks all snapshot hashes afterwards. It does not install dependencies, access the network, run Lean or verify the general conjecture.
+
+## Three places and five bridges
+
+[The additional driver](tools/replay_contributions.py) verifies both supplied manifests, compares all 15 bridge inputs and the source table to [the earlier packet](projects/fifty-six/), runs the graph and formal slab tests, checks the earlier loop packet and regenerates the five-bridge correction in a temporary directory. It compares the result byte for byte and decodes the changed words. The default uses the standard library. The loop packet check compares names and logs, without invoking Lean.
+
+For full regeneration use Python 3.12 with assertions enabled in a separate environment. On Windows use the corresponding executable under `.venv-followup\Scripts`.
+
+```sh
+python -m venv .venv-followup
+.venv-followup/bin/python -m pip install numpy==2.3.5 sympy==1.14.0
+.venv-followup/bin/python -IB tools/replay_contributions.py --full
+```
+
+The full run includes the 27,472,200 ordered deletions, the row-16 recovery, the original nine-bridge program, the five-bridge program and the shorter spelling of the original correction. To run just the bridge part add `--bridges-only`. The original inputs and expected files are never edited. For the Windows full replay the driver specifies LF in the text-mode JSON writer in a temporary copy. This avoids CRLF differences in byte comparisons. It leaves the mathematical calculations and expected digests intact.
+
+For the optional source and RE2 checks use the pinned checkouts in [provenance](PROVENANCE.md). The three source arguments below are local Git working directories. The companion dependencies must be available to the Python interpreter running the last command.
+
+```sh
+python -IB projects/loop-gluing/verify_sources.py path/to/zeta-23-lean path/to/math path/to/gln
+python -IB projects/fifty-six/verify_sources.py path/to/zeta-23-lean path/to/math path/to/gln
+python -X utf8 -B contributions/three-place/check_packet.py projects/loop-gluing --engine path/to/RE2
+```
+
+See the [three-place methods](contributions/three-place/README.md), [five-bridge methods](contributions/five-bridges/README.md) and [record of checks](checks/2026-12-30/README.md). The graph solver requires orbit data. Formal examples do not decide equivalence under an arbitrary arithmetic group.
 
 ## The original research checks
 

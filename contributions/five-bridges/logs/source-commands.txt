@@ -1,0 +1,12 @@
+set -eu
+python -IB verify_files.py
+python -IB verify_sources.py ../donors/zeta-23-lean ../donors/math ../donors/gln
+python -B compare_input.py ../inc/kit
+python -IB check56.py
+python -B controls.py
+python -IB decode.py
+python -IB decode.py --word 11 --start -16 --count 16
+python -B central.py
+python -B programs.py
+python -X utf8 -IB ranks.py --engine ../lg/engine --out proofs --replay
+python -IB verify_files.py

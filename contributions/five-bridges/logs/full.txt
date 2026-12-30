@@ -1,0 +1,182 @@
+Initial extraction workspace ['files.py', 'gluing.py', 'loop.py', 'pentads.csv', 'relators.py', 'solve.py', 'stress.py']
+RUN row.py
+original 192 pentads 480 rows 422 words. Support rule leaves 384 terms.
+zero-based core rows [16, 132, 260, 379] multiplicities {16: 24, 132: 24, 260: 24, 379: 24}
+additional isolated involutions 0
+ineligible old words [50, 161] pivots 36 unused eligible 0
+bridge relations 56 {4: 50, 2: 6}
+core residual sizes [80, 80, 80, 80]
+cyclically reduced relations with first letter fixed 2
+parabolic inverse 80 triangles 40 orbits max span 1 output 40
+recovered from row 16 (-380, -261, 133, 17, -133, -17, 380, 261) full residual zero
+MATCH solution.json 1745ce4657e50c8fc19e34cd59528e1d2f63d4bae9823d0de13e616956636dd6
+RUN solve.py
+original 192 pentads 480 rows 422 words. Support rule leaves 384 terms.
+zero-based core rows [16, 132, 260, 379] multiplicities {16: 24, 132: 24, 260: 24, 379: 24}
+additional isolated involutions 0
+ineligible old words [50, 161] pivots 36 unused eligible 0
+bridge relations 56 {4: 50, 2: 6}
+core residual sizes [80, 80, 80, 80]
+core words 1 lengths [8] boundary sizes [0] errors 0
+PASS all 480 row equations and 479 edge equations. Extra words 57
+RUN cyclic.py
+PASS cyclic Fox example, true word lengths [16, 34, 66] row widths [12, 8, 10] nonzero boundary and nonzero target
+MATCH solution.json 1745ce4657e50c8fc19e34cd59528e1d2f63d4bae9823d0de13e616956636dd6
+RUN obstruction.py
+PASS determinant expansion and alternation, 24 permutations
+PASS row 57 429930/385567 b(2,11) = 1, all signed counts zero
+PASS rows [1, 6, 11, 39] b(2,3) = 6, all signed counts sum to zero
+projected rows [1, 6, 11, 16, 20, 22, 26, 30, 34, 39, 43, 44, 47, 50, 53, 57, 61, 62, 64, 66, 68, 71, 74, 75] P ['1', '17229/2065', '-1044/2065', '5197/2065'] N ['1', '31971/48838', '14547/48838', '10111/48838']
+projected F0 1 ['-38806/52991', '-261248/373025', '-503912/722153', '-2101450/3020579'] cr 2093/1224 last row {48: -1, 57: -1, 69: -2}
+PASS 96 rows. ranks A, B, joined [36, 92, 92] lower bound 56
+PASS 97 rows. ranks A, B, joined [36, 93, 93] lower bound 57
+PASS split matrix 576 x 518 {2: 384, 3: 192} summed obstruction survives
+RUN check_rank.py
+PASS independent modular lower bounds 92 and 93
+RUN verify.py
+PASS direct point action. Verified 479 boundaries and 480 rows on 8226 triangle terms
+PASS omitting the last word leaves 320 nonzero terms on four rows
+PASS 56 added words. Scalar rank 92, projected rank 92 required 93
+PASS 57 added words. Scalar rank 92, projected rank 93 required 93
+PASS downstream chain equality with 16808 six-tuples and 20867 transported pentad terms
+RUN compare_input.py
+matched 192 pentads 480 slots 422 words and coefficients
+11520 arcs 4836 ordered circuits
+RUN central.py
+surface 2673 tokens 118 initial 2673
+left {}
+macro letters 390 cycles 2880 translations 4337 changes 8505
+length 634408
+RUN programs.py
+dilation parameter 3400737615721749223470196790970016991461502548758812348634496119028407175656340783923682128350291296310618754871976243770669348800 bits 431
+old group uses 7 slopes, seed 82079712976790551/542806307118778979054400
+scaled commutators coprime. all prime factors covered. 412 23
+SLP 412 1024 macros 390 involutions 9
+length 169128
+RUN controls.py
+obstruction 5 6 7 36 25 actual chain identity
+trivalent 15 11 12 36 41 actual chain identity
+stress 480 422 515 3024 2624 actual chain identity
+PASS 5 modified conjugator, spelling, cycle, coefficient and triangle controls
+VARIANT original
+RUN check56.py
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 412 1024 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9438 triangles
+PASS 56 new words. No new generators.
+MATCH correction56.json 6b44f4398b8dac8e99102d8f0e12389c3d781e1ca6bec6c53377a3c5e9eeeec9
+RUN decode.py
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+3 length bit count 10301 decimal digits 3101
+4 length bit count 12040 decimal digits 3625
+11 length bit count 10301 decimal digits 3101
+12 length bit count 12040 decimal digits 3625
+13 length bit count 12040 decimal digits 3625
+42 length bit count 8318 decimal digits 2504
+47 length bit count 8318 decimal digits 2504
+52 length bit count 12040 decimal digits 3625
+53 length bit count 8318 decimal digits 2504
+PASS 56 words
+RUN extra.py original
+156 signed power checks
+right-coset test {16: (10, -27, 3, -8), 132: (1, -3, 0, 1), 260: (7087, 12288, -243, 3631), 379: (26483, -100467, 10092, -37201)}
+determinant binary rank 50 unique sign subset [42, 47, 53]
+original letter counts by changed index in program order
+11 3101 digits
+12 3625 digits
+3 3101 digits
+4 3625 digits
+13 3625 digits
+52 3625 digits
+42 2504 digits
+47 2504 digits
+53 2504 digits
+largest length digits 3625
+P1 prime 59 point 3 rank 9 leading minor mod 1009 429
+P1 prime 73 point 3 rank 9 leading minor mod 1009 73
+P1 prime 151 point 3 rank 9 leading minor mod 1009 610
+PASS original
+MATCH original-results.json 8a2c885995330906efb4287c1b24c4d0cb72f448a6edbbddfb6915fc5be92ffd
+VARIANT five
+RUN five.py
+old group uses 6 slopes, seed 82079712976790551/542806307118778979054400
+five slots [53, 11, 42, 47, 12] N bits 269
+used nodes 532 2426
+MATCH five.json 421696b0f4d6cb84f6dd6269843dd3fbb445d11eb9ac207eabfe9411239756bf
+RUN check56.py
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 532 2426 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9118 triangles
+PASS 56 new words. No new generators.
+MATCH correction5.json 7945eeddcedfa00ae326c55fdcd4f2244ad569774ce81795ff62106a9b862b0b
+RUN decode.py
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+11 length bit count 189 decimal digits 57
+12 length bit count 189 decimal digits 57
+42 length bit count 189 decimal digits 57
+47 length bit count 189 decimal digits 57
+53 length bit count 185 decimal digits 56
+PASS 56 words
+RUN extra.py five
+156 signed power checks
+right-coset test {16: (10, -27, 3, -8), 132: (1, -3, 0, 1), 260: (7087, 12288, -243, 3631), 379: (26483, -100467, 10092, -37201)}
+determinant binary rank 50 unique sign subset [42, 47, 53]
+original letter counts by changed index in program order
+53 35057624223863919057285763094739878601453200550683910428
+11 581644150253506110056273045760937210448567971629216732508
+42 581644150234477289357276527997972674971510986839625608780
+47 581644150234477289357276527997972674971510976113083229412
+12 546586526029664074806153895052549458247830772068663311364
+largest length digits 57
+P1 prime 59 point 3 rank 5 leading minor mod 1009 547
+PASS five
+MATCH five-results.json 9aea81c465f364ac04a8fb6ad036af5e94ccc4345a5283f6ed1b16ba6d6a19e6
+VARIANT short
+RUN shorten.py
+upper requests 411 common denominator 1785182747542148681712137402173574094717721492881408
+dilation parameter 3400737615721749223470196790970016991461502548758812348634496119028407175656340783923682128350291296310618754871976243770669348800 bits 431
+old group uses 7 slopes, seed 82079712976790551/542806307118778979054400
+scaled commutators coprime. all prime factors covered. 504 23
+SLP 504 7200 macros 390 involutions 9
+used nodes 504 7195
+MATCH short.json 38fb89d94e72302ccd1106e5f0782c1de301ed11bd793412199bedfb4294445f
+RUN check56.py
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 504 7195 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9438 triangles
+PASS 56 new words. No new generators.
+MATCH correction56.json 6b44f4398b8dac8e99102d8f0e12389c3d781e1ca6bec6c53377a3c5e9eeeec9
+RUN decode.py
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+3 length bit count 198 decimal digits 60
+4 length bit count 202 decimal digits 61
+11 length bit count 198 decimal digits 60
+12 length bit count 202 decimal digits 61
+13 length bit count 202 decimal digits 61
+42 length bit count 132 decimal digits 40
+47 length bit count 132 decimal digits 40
+52 length bit count 202 decimal digits 61
+53 length bit count 132 decimal digits 40
+PASS 56 words
+RUN extra.py short
+156 signed power checks
+right-coset test {16: (10, -27, 3, -8), 132: (1, -3, 0, 1), 260: (7087, 12288, -243, 3631), 379: (26483, -100467, 10092, -37201)}
+determinant binary rank 50 unique sign subset [42, 47, 53]
+original letter counts by changed index in program order
+11 203550254985339695683201966712844755360480607782970869076500
+12 3516759358777461033985980756531532363383231665698492003867452
+3 203550254985337029098369598410302375179657190195999575507396
+4 3516759358767658648755513979807361271231458480190505781837332
+13 3313209103792123819253599928129481822875976958928186959392748
+52 3313209103782321619657144381452582383014433821735132792953876
+42 5050517317757745777362447367765204042052
+47 5050517317757745777362447367765204031900
+53 5050517317757745777362447367765204021748
+largest length digits 61
+P1 prime 59 point 3 rank 9 leading minor mod 1009 713
+PASS short
+MATCH short-results.json 015eef754d02e80fc315f48901983fa23e517db99d31154acc83a86bba250c5c
+PASS all variants

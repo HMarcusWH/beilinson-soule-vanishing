@@ -1,6 +1,6 @@
 # Reading guide
 
-These 27 manuscripts are research drafts. The entries link to reading copies, the TeX source and the project that records the evidence. The separate [bibliographic table](index.csv) gives repository-relative paths and the locations of the identical archived PDFs. For the six supplied notes and replays see [contributions](../contributions/README.md).
+These 29 manuscripts are research drafts. The entries link to reading copies, the TeX source and the project that records the evidence. The separate [bibliographic table](index.csv) gives repository-relative paths and the locations of the identical archived PDFs. For the eight supplied notes and replays see [contributions](../contributions/README.md).
 
 For the inherited weight-two manuscript and its source see [the foundation paper](../foundation/source/paper/weight-two.pdf) and [the original TeX](../foundation/source/paper/weight-two.tex). The foundation also includes the [campaign reports](../foundation/source/CAMPAIGNS.md).
 
@@ -8,6 +8,8 @@ For the inherited weight-two manuscript and its source see [the foundation paper
 
 | Manuscript | Files |
 | --- | --- |
+| [Five changes suffice for fifty-six relations](BS-Five-Bridges.pdf) | [TeX](../contributions/five-bridges/paper.tex) · [Supplied replay](../contributions/five-bridges/README.md) |
+| [Three places and the graph of projective pairs](BS-Three-Place-Descent.pdf) | [TeX](../contributions/three-place/BS-Three-Place-Descent.tex) · [Supplied replay](../contributions/three-place/README.md) |
 | [A minimum of 56 new relations for a fixed 192-pentad input](Fifty-six.pdf) | [TeX](../projects/fifty-six/main.tex) · [Project](../projects/fifty-six/README.md) |
 | [Holonomy, product of local trees and the apartment map](Loop-gluing.pdf) | [TeX](../projects/loop-gluing/main.tex) · [Project](../projects/loop-gluing/README.md) |
 | [Two cancellations and signed lifts in rational weight two](Signed-lifts.pdf) | [TeX](../projects/structural-replay-iii/main.tex) · [Project](../projects/structural-replay-iii/README.md) |

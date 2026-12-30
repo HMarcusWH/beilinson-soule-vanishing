@@ -1,0 +1,4 @@
+PASS 128 independent recoveries, 64 nonzero obstructions and cancellations, 8 open faces rejected
+PASS 3002 labelled multigraphs, 37 forests, including isolated vertices in the component count
+PASS two matching test and torsion control
+PASS 45 formal periodic slab checks. Zero incidence can leave a nonzero projected cube cycle.

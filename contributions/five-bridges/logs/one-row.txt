@@ -1,0 +1,9 @@
+original 192 pentads 480 rows 422 words. Support rule leaves 384 terms.
+zero-based core rows [16, 132, 260, 379] multiplicities {16: 24, 132: 24, 260: 24, 379: 24}
+additional isolated involutions 0
+ineligible old words [50, 161] pivots 36 unused eligible 0
+bridge relations 56 {4: 50, 2: 6}
+core residual sizes [80, 80, 80, 80]
+cyclically reduced relations with first letter fixed 2
+parabolic inverse 80 triangles 40 orbits max span 1 output 40
+recovered from row 16 (-380, -261, 133, 17, -133, -17, 380, 261) full residual zero

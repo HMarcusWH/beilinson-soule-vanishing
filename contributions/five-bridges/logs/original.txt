@@ -1,0 +1,18 @@
+156 signed power checks
+right-coset test {16: (10, -27, 3, -8), 132: (1, -3, 0, 1), 260: (7087, 12288, -243, 3631), 379: (26483, -100467, 10092, -37201)}
+determinant binary rank 50 unique sign subset [42, 47, 53]
+original letter counts by changed index in program order
+11 3101 digits
+12 3625 digits
+3 3101 digits
+4 3625 digits
+13 3625 digits
+52 3625 digits
+42 2504 digits
+47 2504 digits
+53 2504 digits
+largest length digits 3625
+P1 prime 59 point 3 rank 9 leading minor mod 1009 429
+P1 prime 73 point 3 rank 9 leading minor mod 1009 73
+P1 prime 151 point 3 rank 9 leading minor mod 1009 610
+PASS original

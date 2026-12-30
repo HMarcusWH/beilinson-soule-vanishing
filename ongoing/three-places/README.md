@@ -1,5 +1,7 @@
 # Three places and the graph of point orbits
 
+**Update.** The [supplied three-place note](../../contributions/three-place/BS-Three-Place-Descent.md) derives the graph formula, constructs the cubical map and gives an exact kernel statement for the full stabilizer of the outside vertices. Read that note first. The text below preserves an earlier approach and its original questions. See the [current handover](../../HANDOVER.md) for what remains.
+
 **Working note, 30 December 2026.** This is an argument to review, beyond the [loop paper](../../papers/Loop-gluing.pdf). There is no Lean verification of this note. The conjecture and even the general three-place question remain unsettled here.
 
 ## Where to restart

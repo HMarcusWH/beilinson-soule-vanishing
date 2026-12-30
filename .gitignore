@@ -1,6 +1,7 @@
 # Local toolchains, compilers and caches
 .lake/
 .venv/
+.venv-followup/
 __pycache__/
 *.pyc
 .pytest_cache/

@@ -1,4 +1,10 @@
 {
+  "contributions/five-bridges": {
+    "count": 50,
+    "file": "BS-Five-Bridges-Replay.zip",
+    "members": "c3c7c46dfba3fd46f0f522193226238ce20d0164ca3277d48684595f5090ae04",
+    "sha256": "d8a81bbb167fb844033479c39cff02a1aa4f9f03e3c853f138828bd3bedad840"
+  },
   "contributions/higher-incidence": {
     "count": 22,
     "file": "BS-Higher-Incidence-Replay.zip",
@@ -28,6 +34,12 @@
     "file": "BS-Termination-Replay.zip",
     "members": "654c5c67ebc4d26718ece1f5ca8cf3088a189e53722ca16e41f5c63042009e1d",
     "sha256": "8bc880b45055b830d8f2be2493a3e8f9de43d98cb2e7f6ac3f0894d5d90a5d61"
+  },
+  "contributions/three-place": {
+    "count": 11,
+    "file": "BS-Three-Place-Replay.zip",
+    "members": "f3ed38ffb639fe43fb7785f6c6818fa82e260f31261beb6a42b79f4e8f4fbdd4",
+    "sha256": "59ede2e86292250490b6ea6c7b34c050eabbdb11712de768e4099ab4d3623b2f"
   },
   "contributions/transfer": {
     "count": 21,

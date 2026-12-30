@@ -1,0 +1,21 @@
+69 file digests passed
+PASS 90 names across Lean sources, audit target, statement listing and axiom log. Static check only.
+PASS 15 companion digests
+input 1440 ordered terms, every CSV field equal
+affine rows 5400 all coefficients and labels agree
+transpositions {'pentads': 720, 'occurrences': 10800, 'inputs': 720, 'distinct': 135, 'rows': 0, 'example': [((1, 0, 0, 0, 0, -1, 0, 0, 0, 0), (1, 0, 0, 0, 0, -1, 0, -1, 0, 0))]}
+input with transpositions, signed orbits 360
+high 1911960 raw ordered face residual 0 remaining endpoint entries 76320
+low 33120 raw ordered face residual 0 remaining endpoint entries 72000
+plus 1209600 raw ordered face residual 0 remaining endpoint entries 72000
+raw payload SHA256 8a7ef133b743015e9f149bff71892b372896546347859ddf802831fec5b80322
+minus 2339760 raw ordered face residual 0 remaining endpoint entries 0
+verified {'counts': {'high': 1911960, 'low': 33120, 'plus': 1209600, 'minus': 2339760}, 'pairs': 5494440, 'faces': 27472200, 'signed': 360, 'ordered': 1440, 'remaining': {'high': 76320, 'low': 72000, 'plus': 72000, 'minus': 0}, 'normalized': 24605, 'first_sets': 1307}
+separate repair {'crossing': 4500, 'full': 5400, 'discrepancy': 5400, 'fibers': 495, 'beta': '3', 'parameters': [2, 3], 'blocks': 12318, 'ordered': 49272, 'maximum_labels': (15, 14), 'atoms': 719}
+input with transpositions, signed orbits 360
+high 1911960 raw ordered face residual 5 remaining endpoint entries 76321
+rejected sign change inside the first family
+rejected altered original endpoint
+verified crossing correction and rejected reversed block {'crossing': 4500, 'full': 5400, 'discrepancy': 5400, 'fibers': 495, 'beta': '3', 'parameters': [2, 3], 'blocks': 12318, 'ordered': 49272, 'maximum_labels': (15, 14), 'atoms': 719}
+QQ(T) affine, transposition, raw lift, all ten cuts and pointwise faces passed
+QQ(T) four cuts, endpoints, full sum, crossed sum and signs passed
