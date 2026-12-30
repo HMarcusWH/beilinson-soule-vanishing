@@ -1,0 +1,12 @@
+1 M35InvariantSplit.lean PASS
+2 M35InvariantSplit.lean PASS
+3 ProjectionGeometry.lean PASS
+4 GreedyGeometry.lean PASS
+5 FiniteIndexTrace.lean PASS
+6 RationalFiniteCoinvariants.lean PASS
+7 DoubleComplexComparison.lean PASS
+8 DoubleComplexComparison.lean PASS
+9 OrbitShapiro.lean PASS
+10 DimensionShift.lean PASS
+11 DirectSum.lean PASS
+12 GeneralTransfer.lean PASS

@@ -1,0 +1,5 @@
+functions 256 old cells, 4096 marked rows, 16384 sign checks, depth 6
+rational augmentation ranks 14 17 difference 3
+gaussian 480 old cells, 7680 marked rows, 30720 sign checks, depth 4
+rational augmentation ranks 21 23 difference 2
+PASS marked energy hypotheses and rational augmentation ranks

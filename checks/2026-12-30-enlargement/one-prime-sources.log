@@ -1,0 +1,14 @@
+1 LogTailBound.lean PASS
+2 SignedBoundaryTail.lean PASS
+3 ResidueQuantization.lean PASS
+4 WeightedMixing.lean PASS
+5 BoundedReturnCompactSupport.lean PASS
+6 RelativeCohomologyEq.lean PASS
+7 DoubleComplexComparison.lean PASS
+8 FiniteIndexTrace.lean PASS
+9 GeneralLinearFiniteVolume.lean PASS
+10 SiegelSetVolume.lean PASS
+11 CompactAverage.lean PASS
+12 GeneralTransfer.lean PASS
+13 main.tex PASS
+14 main.tex PASS

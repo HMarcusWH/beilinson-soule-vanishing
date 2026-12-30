@@ -1,0 +1,29 @@
+✔ [1679/1686] Built Research.ConnectingPairs (20s)
+✔ [1680/1686] Built Research.ColumnLabels (20s)
+✔ [1681/1686] Built Research.CyclePrism (21s)
+✔ [1682/1686] Built Research.MarkedEnergy (21s)
+✔ [1683/1686] Built Research.PrismFill (18s)
+✔ [1684/1686] Built Research.TransferEnergy (20s)
+ℹ [1685/1686] Built EnlargementAudit (24s)
+info: EnlargementAudit.lean:10:0: 'BeilinsonSoule.Enlargement.square_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:11:0: 'BeilinsonSoule.Enlargement.permutation_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:12:0: 'BeilinsonSoule.Enlargement.harmonic_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:13:0: 'BeilinsonSoule.Enlargement.invariant_linked' depends on axioms: [Quot.sound]
+info: EnlargementAudit.lean:14:0: 'BeilinsonSoule.Enlargement.signed_harmonic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:15:0: 'BeilinsonSoule.Enlargement.signed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:16:0: 'BeilinsonSoule.Enlargement.cycle_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:17:0: 'BeilinsonSoule.Enlargement.prism_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:18:0: 'BeilinsonSoule.Enlargement.prism_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:19:0: 'BeilinsonSoule.Enlargement.signed_prism_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:20:0: 'BeilinsonSoule.Enlargement.killed_of_prism' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:21:0: 'BeilinsonSoule.Enlargement.add_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:22:0: 'BeilinsonSoule.Enlargement.replace_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:23:0: 'BeilinsonSoule.Enlargement.kill_by_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:24:0: 'BeilinsonSoule.Enlargement.connecting_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:25:0: 'BeilinsonSoule.Enlargement.connecting_kernel' depends on axioms: [propext]
+info: EnlargementAudit.lean:26:0: 'BeilinsonSoule.Enlargement.target_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:27:0: 'BeilinsonSoule.Enlargement.lift_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:28:0: 'BeilinsonSoule.Enlargement.reversed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:29:0: 'BeilinsonSoule.Enlargement.labeled_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnlargementAudit.lean:30:0: 'BeilinsonSoule.Enlargement.label_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1686 jobs).

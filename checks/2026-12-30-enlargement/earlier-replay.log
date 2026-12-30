@@ -1,0 +1,52 @@
+5537 snapshot files verified
+29 archives with 5476 members verified
+49 inner manifests with 5792 digest entries verified
+31 reading copies match their sources
+19 Lake project entries checked
+Guide links verified
+Running projects/fifty-six/check56.py
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 412 1024 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9438 triangles
+PASS 56 new words. No new generators.
+Running projects/fifty-six/compare_input.py ../../contributions/higher-incidence
+matched 192 pentads 480 slots 422 words and coefficients
+11520 arcs 4836 ordered circuits
+Running projects/fifty-six/controls.py
+obstruction 5 6 7 36 25 actual chain identity
+trivalent 15 11 12 36 41 actual chain identity
+stress 480 422 515 3024 2624 actual chain identity
+PASS 5 modified conjugator, spelling, cycle, coefficient and triangle controls
+Running projects/fifty-six/decode.py
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+3 length bit count 10301 decimal digits 3101
+4 length bit count 12040 decimal digits 3625
+11 length bit count 10301 decimal digits 3101
+12 length bit count 12040 decimal digits 3625
+13 length bit count 12040 decimal digits 3625
+42 length bit count 8318 decimal digits 2504
+47 length bit count 8318 decimal digits 2504
+52 length bit count 12040 decimal digits 3625
+53 length bit count 8318 decimal digits 2504
+PASS 56 words
+Running projects/fifty-six/central.py
+surface 2673 tokens 118 initial 2673
+left {}
+macro letters 390 cycles 2880 translations 4337 changes 8505
+length 634408
+Running projects/fifty-six/programs.py
+dilation parameter 3400737615721749223470196790970016991461502548758812348634496119028407175656340783923682128350291296310618754871976243770669348800 bits 431
+old group uses 7 slopes, seed 82079712976790551/542806307118778979054400
+scaled commutators coprime. all prime factors covered. 412 23
+SLP 412 1024 macros 390 involutions 9
+length 169128
+Running ongoing/binary-pencils/examples.py
+parameter 0 pencil ranks 3 3 22 ranks of powers 3 1 0
+parameter 1 pencil ranks 3 3 22 ranks of powers 3 1 0
+parameter 1/2 pencil ranks 5 5 24 ranks of powers 4 2 0
+parameter 2 pencil ranks 5 5 24 ranks of powers 4 2 0
+parameter -1 pencil ranks 5 5 24 ranks of powers 4 2 0
+PASS exact sequences, splittings and three rank jumps
+5537 snapshot files verified
+PASS

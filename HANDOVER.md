@@ -1,10 +1,58 @@
 # Handover for continuing the proof
 
-**Status on 30 December 2026.** The general field statement and the elliptic weight-two case are open in this work. The manuscripts are research drafts. The latest construction attains the exact minimum for the 192-pentad example with five changed bridges.
+**30 December 2026 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The latest two packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
 
-**Resume here.** Start with [Five changes suffice](papers/BS-Five-Bridges.pdf), pages 2 and 6, and [Three places and the graph of projective pairs](contributions/three-place/BS-Three-Place-Descent.md), Sections 3–6. Run `python -IB tools/replay_contributions.py` from the repository root. Read the [reproduction guide](REPRODUCING.md) for regeneration and the [verification record](checks/2026-12-30/README.md) for the scope of the runs.
+## Resume here
 
-**Next mathematical tasks.** Test the class of $dT$ for normalized transport groups beyond the virtually free case. On the curve side, determine which graph cycles survive the three-dimensional cubical map, then control the additional quotient cycles that occur at four places. These tasks have different hypotheses. A smaller word program for one input does not establish a general generation theorem.
+1. Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, and the [support and verification notes](ongoing/one-prime/README.md). The principal open estimate is below.
+2. Run `python -IB tools/check.py --enlargement` from a clean checkout with Python 3.12. This uses the standard library. See [the run record](checks/2026-12-30-enlargement/README.md) for what passed and [reproduction](REPRODUCING.md) to regenerate the inputs or run the Lean audit.
+3. To continue the algebraic approach, read [Finite enlargement](papers/BS-Finite-Enlargement.pdf), pages 7–10, then the [seven-column proof](ongoing/finite-enlargement/Seven-columns.md) and [21 exported Lean statements](ongoing/finite-enlargement/statements.txt). The full earlier development is indexed below.
+
+## First open problem for the next researcher
+
+For an integral cycle of at most $n$ signed pentads over $\mathbb F_q$, count the fewest six-point terms in a rational filling over **the algebraic closure**. Let $B_n(q)$ be the worst of these minima. The proposed sufficient condition for degree-four diagonal generation is
+
+$$
+ \text{for every fixed } n,\qquad
+ B_n(q)=o\!\left(\frac{\log q}{\log\log q}\right)
+ \quad\text{as }q\to\infty\text{ through prime powers}.
+$$
+
+The elementary upper bound is $n(q+1)$. The estimate above is **unproved**. The first useful experiment is to search over several six-tuples together and allow their new faces to cancel across tuples. Record the signed orbit partition, extension field, projective realizations and rational coefficients. An algorithm that forces a common distribution across all normalized charts can require at least $p$ points even for [a boundary filled by one term](contributions/one-prime/chart.py).
+
+For $m$ proposed columns, an integral target and total residual strictly below $6^{-m}$, the minor argument on page 13 forces membership in the rational span. Charge **every** new row. Reconstruct the coefficients exactly and verify the full boundary. This test certifies a candidate. A proof still needs uniform control over inputs and field sizes.
+
+The [review notes](ongoing/one-prime/README.md) trace the proposed implications through bounded diagrams, specialization and the projective comparison. With $G=\mathrm{PGL}_2(F)$ the immediate quotient is
+
+$$
+ D(F)=H_4(G,\mathbb Q)/\operatorname{im}H_4(F^\times,\mathbb Q).
+$$
+
+The growth test first treats algebraically closed fields. For descent to arbitrary fields the manuscript uses the natural comparison with $K_4^{(2)}$, [Exterior webs, Lemma 7.2](papers/Exterior-webs.pdf) and rational transfer. Even a proof for all fields in this bidegree would leave the higher-weight and higher-degree obligations below.
+
+## What enlargement now covers
+
+| Situation | Conclusion in the supplied arguments | Limit |
+| --- | --- | --- |
+| Two explicit quaternionic lattices | Each old image of dimension 80 or 134 dies after adding one generator. The independent solver starts from old cycles. | Exact finite computations, with geometric interpretation supplied by the [paper](papers/BS-Finite-Enlargement.pdf). |
+| Global quaternion division algebra $A/k$, projective group $P=A^\times/k^\times$ compact at every archimedean place | In a splitting field the paper argues $H_4(P,\mathbb Q)=H_2(P,Z_2)=0$. Any finite list of such obstruction classes from one subgroup dies in a common finite enlargement inside $P$. | No uniform generator count. Review finite covers, orientation reversal, stabilizers and the compactness input in [Conrad, Theorem 5.1.1(ii)](https://math.stanford.edu/~conrad/papers/cosetfinite.pdf#page=29). |
+| Suitable global $S$-integers, $\Gamma=\mathrm{GL}_2(\mathcal O_S)/\mathcal O_S^\times$ | For any prime element $\pi$, adjoining $\mathrm{diag}(\pi,1)$ reduces the old image to that of the old diagonal units, according to the [paper](papers/BS-One-Prime.pdf). | Count from $\Gamma$. The torus can contribute. Check the cusp, smoothing and transfer steps. |
+| Nine rational function field examples | All 40 directions in the four-place arithmetic groups have verified five-place primitives. The torus here has rank three. | A [case-by-case calculation](checks/2026-12-30-enlargement/one-prime-cases.csv), separate from the quantitative conjecture on finite-field pentads. |
+| Normal Noetherian domain, each height-one local ring having infinite residue field | The intersection $U$ of the height-one integral projective groups is its own commensurator in $\mathrm{PGL}_2(F)$. | This blocks external finite-index correspondences of $U$. It leaves direct chain constructions open. |
+
+For the split global statement $S$ is finite, nonempty and contains all archimedean places. The ring must be principal, the units must realize all real sign patterns, and $2$ must be a unit in characteristic zero. The proposed source decomposition is $H_4(\Gamma)=\operatorname{im}H_4(T_S)+(1-A_\pi)H_4(\Gamma)$ with **normalized** $A_\pi$. In inclusion coinvariants $A_\pi$ acts as the identity. The [operator check](tools/verify_hecke.py) uses the **unnormalized** neighbour matrix of the nine supplied files. It also checks the primitive differences and rejects altered operators.
+
+### Two distinct minima
+
+The new [seven-column certificates](ongoing/finite-enlargement/README.md) replace 157 and 417 supplied square columns by seven each, retaining 312 and 1,705 old relations respectively. Seven is minimal for **integral generation of every supplied square column with the given slots and old words fixed**. The expanded solutions pass direct matrix verification. Fewer relation words cost more triangle terms. For rational column generation the lower bounds from augmentation are three and two. The minimum for solving one rational input is separate. The earlier **56**-relation minimum concerns the 192-pentad test below.
+
+### Formalization queue
+
+The [new Lean audit](ongoing/finite-enlargement/lean/EnlargementAudit.lean) covers conditional energy, signed prism, exactness, transfer and label arguments. Its [kernel audit](ongoing/finite-enlargement/audit.log) checks 21 named theorems. To connect it to the examples, construct the lattice actions, induce the marked coordinates, prove the cellular and Fox comparisons and certify the finite tables. The one-prime cochain argument, its specialization bounds and the comparison with Quillen K-theory remain unformalized. The [19 project roots](projects/README.md) have different scopes and overlapping names.
+
+## Earlier work and complementary approaches
+
+The [five-bridge note](papers/BS-Five-Bridges.pdf) and [three-place descent](contributions/three-place/BS-Three-Place-Descent.md) address the fixed matrix and small-place geometry. Run `python -IB tools/replay_contributions.py` and see the [earlier checks](checks/2026-12-30/README.md). These approaches are useful when the transport subgroup lies outside the arithmetic hypotheses above.
 
 ## The target
 
@@ -17,7 +65,7 @@ For every field $F$, every integer $q>0$ and every $n\ge 2q$, prove $K_n(F)^{(q)
 3. For the original mixed example read [Quartic fillings](papers/Quartic-fillings.pdf), [the explicit witness](foundation/source/roadmap/mixed-lifts-witness.json) and [the cyclic audit](foundation/source/roadmap/CYCLIC-AUDIT.md). The [archived foundation handover](foundation/source/HANDOVER.md) and [plan](foundation/source/roadmap/PLAN.md) refer to that earlier stage.
 4. For a method independent of projective configurations, read [Stable weights](papers/Stable-weights.pdf) and [the binary complex tests](ongoing/binary-pencils/README.md).
 
-## Which conclusion can be used where?
+## Fixed matrices and three places
 
 | Input available | Conclusion under the paper hypotheses | Further obligation |
 | --- | --- | --- |
@@ -30,7 +78,7 @@ For every field $F$, every integer $q>0$ and every $n\ge 2q$, prove $K_n(F)^{(q)
 
 For example, the last two rows cannot be used to claim that the original Fox matrix admits a correction. Passing from a subgroup to $J$ may introduce new generators. Converting a bounding chain to a correction may add relations. Conversely, a group that fails the virtually free test may still have a vanishing obstruction for the particular input.
 
-## Current results and unresolved steps
+## Detailed results and unresolved steps
 
 ### A. The exact relation problem
 
@@ -38,7 +86,7 @@ An ordered triple circulation gives $DT=dF$, where $D$ is a matrix of Fox column
 
 The [short construction](contributions/higher-incidence/README.md) uses 57 new words. The [compressed construction](projects/fifty-six/README.md) changes nine of the bridges and uses 56 new words. All 480 generator slots and 422 initial relation columns stay in place. The proof uses a translated-difference identity in the cycle space of a Cayley graph. It verifies a relation count. The words are exceptionally long and the decoder handles them as finite products with powers.
 
-The [new construction](contributions/five-bridges/README.md) changes indices 53, 11, 42, 47 and 12, numbered from zero in the list of 56 bridges. It reduces the longest raw length from a 3,625-digit integer to a 57-digit integer. The number of triangle terms falls from 9,438 to 9,118. A separate derivation reconstructs the earlier four-row residual from row 16 using 40 translation orbits. The lower bound of three changed bridges applies to this merge method for the given word.
+The [five-bridge construction](contributions/five-bridges/README.md) changes indices 53, 11, 42, 47 and 12, numbered from zero in the list of 56 bridges. It reduces the longest raw length from a 3,625-digit integer to a 57-digit integer. The number of triangle terms falls from 9,438 to 9,118. A separate derivation reconstructs the earlier four-row residual from row 16 using 40 translation orbits. The lower bound of three changed bridges applies to this merge method for the given word.
 
 **Where an initial solution can be avoided.** Normalize each connected block of the row and column incidence graph along a spanning tree. If every resulting label group is virtually free, the supplied [section argument](contributions/five-bridges/paper.tex) gives $Q$ directly for arbitrary row widths with $DdT=0$. For a free group the exceptional pair coordinates form a matching. Deleting them embeds the closed pairs in a free module. The tree resolution gives projectivity, and a finite-index average supplies the virtually free case. This is a sufficient condition for the fixed matrix. It has not been shown for general cycle inputs.
 

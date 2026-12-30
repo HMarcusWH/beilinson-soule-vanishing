@@ -1,6 +1,6 @@
 # Lean and computational projects
 
-The projects are independent Lake roots. Some carry the same module names and different snapshots. Use a single root at a time. Each links to its own statement, dependencies and check commands. The number in the last column counts explicit axiom queries in the named audit file. Repeated statements occur in several projects. These numbers must not be added as a count of distinct results.
+The 19 projects are independent Lake roots. Some carry the same module names and different snapshots. Use a single root at a time. Each links to its own statement, dependencies and check commands. The number in the last column counts explicit axiom queries in the named audit file. Repeated statements occur in several projects. These numbers must not be added as a count of distinct results.
 
 [Machine-readable list](../tools/lean-projects.csv) · [Reading guide](../papers/README.md) · [Reproduction guide](../REPRODUCING.md)
 
@@ -24,9 +24,11 @@ The projects are independent Lake roots. Some carry the same module names and di
 | [symplectic-flags](../projects/symplectic-flags/README.md) | [StarAudit.lean](../projects/symplectic-flags/lean/StarAudit.lean) | 27 |
 | [two-completions](../projects/two-completions/README.md) | [ExchangeAudit.lean](../projects/two-completions/lean/ExchangeAudit.lean) | 70 |
 | [binary-pencils](../ongoing/binary-pencils/README.md) | [PencilAudit.lean](../ongoing/binary-pencils/lean/PencilAudit.lean) | 41 |
+| [finite-enlargement](../ongoing/finite-enlargement/README.md) | [EnlargementAudit.lean](../ongoing/finite-enlargement/lean/EnlargementAudit.lean) | 21 |
 
 ## Which entry should I use?
 
+* For the latest arithmetic work, read the [21 statements](../ongoing/finite-enlargement/statements.txt) on marked energy, prisms, transfer, exactness and integral labels. The concrete lattice actions, the one-prime argument and the quantitative bound remain outside this Lean project.
 * For the original campaigns and mixed lifts, start at [foundation/source](../foundation/source/README.md). The [standalone incidence release](lean-incidence/README.md) is a smaller snapshot. The full foundation includes additional files.
 * For the rational all-fields statement, start at [WeightProof](lean-k-theory/README.md). The universal proposition is defined. The paper explains the external comparison with Quillen K-theory.
 * For the exact relation bound, start at [Fifty-six](fifty-six/README.md) and continue to [Five bridges](../contributions/five-bridges/README.md). For the geometric route see [Loop gluing](loop-gluing/README.md) and [Three-place descent](../contributions/three-place/BS-Three-Place-Descent.md). The two follow-ups add written arguments and computational checks. Neither adds a Lake root.
@@ -38,4 +40,4 @@ The projects are independent Lake roots. Some carry the same module names and di
 * [Exterior relations](exterior-relations/README.md) contains exact search data and a paper.
 * The three [structural transfer](../notes/Structural-transfers.md), [second pass](../notes/Structural-transfers-II.md) and [third pass](../notes/Structural-transfers-III.md) notes identify techniques and the hypotheses needed to apply them. Each has a corresponding Lean and replay package in the table.
 
-The standalone Lean files supplied with the [RE2 brief](../contributions/re2/README.md) and [transfer map](../contributions/transfer/BS-Transfer-Map.md) use the instructions in those directories. They are outside the 18 Lake roots.
+The standalone Lean files supplied with the [RE2 brief](../contributions/re2/README.md) and [transfer map](../contributions/transfer/BS-Transfer-Map.md) use the instructions in those directories. They are outside the 19 Lake roots.

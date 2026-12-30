@@ -1,0 +1,10 @@
+q 5 old rows 624 nullity 1 det 8 common denominator 8 active 176 height 3 flips 1440 faces 520 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 7 old rows 656 nullity 2 det 72 common denominator 72 active 248 height 3 flips 1800 faces 572 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 11 old rows 720 nullity 3 det 2000 common denominator 1000 active 440 height 3 flips 2760 faces 700 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 13 old rows 752 nullity 4 det 36864 common denominator 144 active 560 height 3 flips 3360 faces 776 outside flips 80 deleted-orbit errors [137, 24, 20, 24, 20]
+q 17 old rows 816 nullity 4 det 80384 common denominator 40192 active 848 height 3 flips 4800 faces 952 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 19 old rows 848 nullity 5 det 3141504 common denominator 261792 active 1016 height 3 flips 5640 faces 1052 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 23 old rows 912 nullity 6 det 170116320 common denominator 21264540 active 1400 height 3 flips 7560 faces 1276 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 29 old rows 1008 nullity 7 det 18515721728 common denominator 41329736 active 2096 height 3 flips 11040 faces 1672 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 31 old rows 1040 nullity 8 det 1044773445600 common denominator 87064453800 active 2360 height 3 flips 12360 faces 1820 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+PASS all nine noncompact examples

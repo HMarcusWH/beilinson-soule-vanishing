@@ -1,0 +1,11 @@
+functions 640 cube orbits, 7 seeds, 150 pivots
+MATCH functions.json
+gaussian 2456 cube orbits, 7 seeds, 410 pivots
+MATCH gaussian.json
+functions old 312 retained [2, 4, 115, 29, 3, 89, 106] independent Fox identities 150
+raw squares 160 marked cubes 5120 cube rank 131 with old words 150 with seven 157
+PASS signed corruption rejected and all seven omissions detected
+gaussian old 1705 retained [0, 227, 301, 31, 404, 189, 87] independent Fox identities 410
+raw squares 428 marked cubes 19648 cube rank 382 with old words 410 with seven 417
+PASS signed corruption rejected and all seven omissions detected
+PASS integral column generation, both inputs

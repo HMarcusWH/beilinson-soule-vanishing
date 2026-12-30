@@ -17,3 +17,4 @@ structural-replay-iii,projects/structural-replay-iii/lean,GridAudit.lean,leanpro
 symplectic-flags,projects/symplectic-flags/lean,StarAudit.lean,leanprover/lean4:v4.35.0,27,projects/symplectic-flags/README.md
 two-completions,projects/two-completions/lean,ExchangeAudit.lean,leanprover/lean4:v4.35.0,70,projects/two-completions/README.md
 binary-pencils,ongoing/binary-pencils/lean,PencilAudit.lean,leanprover/lean4:v4.35.0,41,ongoing/binary-pencils/README.md
+finite-enlargement,ongoing/finite-enlargement/lean,EnlargementAudit.lean,leanprover/lean4:v4.35.0,21,ongoing/finite-enlargement/README.md

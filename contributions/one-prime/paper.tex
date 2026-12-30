@@ -1,0 +1,337 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\pagestyle{empty}
+\definecolor{navy}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\newcommand{\titleline}[1]{{\fontsize{20}{24}\selectfont\bfseries\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\operatorname{PGL}_2}
+\newcommand{\txt}[1]{\texttt{\small #1}}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\ck}{\mathcal C}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\titleline{One extra prime for split projective groups}
+{\color{teal}\sffamily\small RESEARCH NOTE\quad / \quad 30 DECEMBER 2026\quad / \quad RATIONAL HOMOLOGY}
+\medskip
+
+Can a fourth homology class be made diagonal by passing to a larger group? There is a direct argument in the noncompact global-field case. It isolates a precise obstruction to applying the same argument over fields of higher transcendence degree.
+
+\sub{One-prime theorem}
+Let $k$ be a global field. Take a nonempty finite set $S$ containing the archimedean places and write $R=O_S$. Suppose $R$ is principal and its units realize all sign patterns at the real places. In characteristic zero also invert $2$. Any finite set of matrices can be accommodated by enlarging $S$ to meet these conditions. Set
+\[
+ \Gamma=\mathrm{GL}_2(R)/R^\times,\qquad
+ T_S=\{\operatorname{diag}(u,1):u\in R^\times\}.
+\]
+For \emph{any} prime element $\pi$ of $R$ put $d=\operatorname{diag}(\pi,1)$ and $J=\langle\Gamma,d\rangle$. Then
+\[
+ \boxed{\quad\im(H_4(\Gamma)\to H_4(J))=
+                 \im(H_4(T_S)\to H_4(J)).\quad}
+\]
+The right side uses the old diagonal units. The generator count is relative to the integral group $\Gamma$, which can be much larger than the original finite input subgroup. The proof does not assume a primitive for the input class. Already in $H_4(\Gamma)$ the torus and the differences from one normalized Hecke operator span the whole space.
+
+\sub{Consequences and evidence}
+Passing to finite supports gives torus generation for $\G(k)$ and for directed unions of global fields. Global-field vanishing is known by other methods [3]. The intermediate group and the specified single correspondence are the focus here.
+
+Nine noncompact tree quotients supply explicit certificates. In the largest test eight independent nonzero classes die together. A second verifier takes both faces of each unmarked five-cell with its exact stabilizer weight.
+
+\sub{The arbitrary-field question}
+Pages 10--13 prove a limitation of finite-index transfer and a separate quantitative reduction. A counterexample over an algebraically closed field would force the shortest solutions for certain bounded-size cycles over finite fields to use at least a constant times $\log q/\log\log q$ six-point terms, even allowing points over the algebraic closure. No bound ruling this out is proved here.
+\newpage
+\titleline{1\quad One finite correspondence}
+Use trivial rational coefficients unless otherwise specified. All group homology is for discrete groups. Give
+\[
+ L=\prod_{v\in S}\G(k_v)
+\]
+its local topology. The subgroup $\Gamma$ is discrete in $L$. For example, the faithful conjugation representation on $2$ by $2$ matrices takes $\Gamma$ into matrices over the discrete additive lattice $R\subset k_S=\prod_{v\in S}k_v$. We use the standard global-field facts that $R$ is cocompact additively, its class group is finite and the logarithms of $R^\times$ form a lattice in the product-formula hyperplane. To choose $S$, invert the needed primes, generators for the class group and the divisors of elements realizing the desired signs by weak approximation.
+
+\sub{The operator on the source}
+Let $K=\Gamma\cap d^{-1}\Gamma d$. The index $b=[\Gamma:K]$ is $|R/\pi|+1$. Indeed the lower-left entry must vanish modulo $\pi$ and the elementary matrices act transitively on the projective line there. Conjugation by the coordinate exchange takes $d$ to $d^{-1}$ projectively. Thus $dKd^{-1}$ has the same index.
+
+Use the homogeneous bar model on the vertex set $L$, considered here simply as a set. Finite tuples with deletion faces give a free resolution for every subgroup of $L$, by the free diagonal action and ordinary coning. For representatives $r$ of $K\backslash\Gamma$ define
+\[
+ A[z]=b^{-1}\sum_{r}[d r z]\quad\text{in the $\Gamma$-coinvariants.}
+\]
+The sum is well defined by reindexing. It commutes with deletion and becomes the identity in the $J$-coinvariants. Likewise $A^*f(x)=b^{-1}\sum_r f(d r x)$ on invariant cochains, using simultaneous left translation.
+
+\sub{What must be shown}
+We prove $H_4(\Gamma)=\im H_4(T_S)+(1-A)H_4(\Gamma)$. Otherwise a nonzero real-valued linear functional $\lambda$ on rational homology vanishes on the right. Such a functional exists even in infinite dimension by extension of a basis. It satisfies $\lambda A=\lambda$. By the universal coefficient theorem take a real homogeneous cocycle representing it.
+
+The key is to prove that $\lambda$ has a representative of finite weighted norm for which $A^*$ is a contraction. Finite covolume alone would not ensure integrability of an arbitrary representative.
+\newpage
+\titleline{2\quad Exact vanishing in the cusps}
+Let $B$ be the upper triangular subgroup of $\Gamma$. Its rational homology is that of $T_S$. In positive characteristic the additive radical is locally finite. In characteristic zero its $j$th rational homology is an exterior power, on which the central torus element $2$ acts by $2^j$. The extension spectral sequence has zero terms in positive radical degrees, since the same central element acts as the identity on homology with coefficients. Thus the restriction of the cocycle to $B$ is a coboundary. Extend a primitive equivariantly to tuples in one left coset of $B$ and by zero on the other tuples. Subtract its coboundary. The resulting cocycle $c$ on $\Gamma$ vanishes on every tuple in one left coset of $B$.
+
+\sub{One short line}
+Use normalized absolute values. Take the sup norm at finite places and the Euclidean norm at real places, squared at complex places. Write $N_v$ for these functions. For a primitive column $a\in R^2$ put
+\[
+ h_g(a)=\prod_{v\in S}\frac{N_v(g_v^{-1}a)}{|\det(g_v^{-1})|_v^{1/2}}.
+\]
+It is independent of local scalar choices and of multiplication of $a$ by a unit. Independent primitive columns satisfy $h_g(a)h_g(a')\ge1$ by the determinant inequality and the product formula. Thus below height one there is at most one line. The line transforms equivariantly under $\Gamma$.
+
+\sub{Compactness away from that line}
+The locus $\inf_a h_g(a)\ge\epsilon>0$ has relatively compact image modulo $\Gamma$. Scale local lifts so their determinant norms are bounded above and below by fixed positive constants. A uniform box of sufficiently large additive volume contains a nonzero vector of $g^{-1}R^2$, by applying the lattice pigeonhole argument to a smaller box and taking a difference. Divide the corresponding column by its common divisor, which cannot increase the product of the norms. Its height now lies between $\epsilon$ and a fixed constant.
+
+Multiply by a unit to balance the local norms, using the logarithmic unit lattice. The first column is now bounded above and away from zero at each place. Complete the primitive vector to a determinant-one basis over $R$. Locally subtract a multiple of the first column from the second to make the second bounded, using a largest coordinate and the determinant bound. Approximate these multiples simultaneously within a fixed compact error by a single element of $R$, using additive cocompactness. The resulting matrices lie in a fixed compact set of invertibles. This proves the assertion.
+\newpage
+\titleline{3\quad A Hilbert space with exact tests}
+Choose a measurable $\Gamma$-equivariant map $s:L\to\Gamma$ sending $\infty$ to the unique short line whenever $\inf h_g<1/2$, meaning $s(g)\infty$ is that line. Such a map can have finite range on each compact set. Indeed take a locally bounded Borel section of $\Gamma\backslash L$ from a countable locally finite cover by relatively compact local charts. On the section use one fixed matrix per short line and the identity elsewhere. Every line has a primitive column since $R$ is principal. On a compact set there are finitely many short lines, by balancing their upper bounds with units and using discreteness. Extend equivariantly.
+
+Pull back $c$ from page 3 along $s$ at each vertex, obtaining $f_0$. Write tuples as $(x,xh_1,\ldots,xh_4)$. If the $h_i$ lie in a compact set $D$, the change in height of any given column is bounded by a fixed multiplicative constant. Sufficiently far out, all five points therefore select the same line. Then $f_0=0$ exactly. On the rest of the strip $f_0$ is bounded modulo $\Gamma$, by the compactness just proved and local finiteness of $s$.
+
+\sub{Choosing the norm}
+Exhaust $L^4$ by nested compact sets $D_j$ whose interiors cover it. On the successive differences choose positive constant weights $w$ small enough that
+\[
+ \|f\|^2=\int_{\Gamma\backslash L}\int_{L^4}
+ |f(x,xh_1,\ldots,xh_4)|^2w(h)\,dh\,dx
+\]
+is finite for $f_0$. Each strip has finite integral before weighting, so give the $j$th at most $2^{-j}$. The weight is bounded below on every compact set. All integrals use Haar measure and its quotient by a discrete subgroup.
+
+\sub{Why point tests are legitimate}
+Choose a continuous compactly supported probability density $\rho$ on $L$. Smooth each vertex independently on the right.
+\[
+ (Sf)(x_0,\ldots,x_4)=\int f(x_0u_0,\ldots,x_4u_4)\prod_i\rho(u_i)\,du_i .
+\]
+This function is continuous, commutes with simultaneous left translation, and each point evaluation is bounded in the chosen Hilbert norm. Indeed on a compact box in $L^5$ the pullback is locally square integrable with a fixed norm bound by properness of the discrete action and the lower weight bound. Apply Cauchy--Schwarz to the translated densities. This step avoids evaluating a bare $L^2$ class at individual points.
+\newpage
+\titleline{4\quad The equality case of transfer}
+Impose all the affine conditions
+\[
+             (Sf)(z)=\lambda([z])
+\]
+for finite rational four-cycles $z$ in the $\Gamma$-coinvariant tuple complex on $L$. These conditions are closed, and include vanishing on all boundaries. They hold for $f_0$. In fact the map on vertices $x\mapsto\int[s(xu)]\rho(u)\,du$ is an equivariant augmentation-preserving map to finite real combinations of vertices of $\Gamma$. Extend by independent products. The resulting chain map of real resolutions induces the canonical comparison, by uniqueness up to chain homotopy. Evaluating $c$ gives exactly $Sf_0$. Hence there is a unique minimum norm member $f$ of the closed affine set.
+
+\sub{No loss under averaging}
+The set is preserved by $A^*$ since $S$ commutes with translation and $\lambda A=\lambda$. For fixed differences $h$ the integral of the average of the squared summands over $\Gamma\backslash L$ equals the original integral. Indeed, summing over the $r$ unfolds the integral to $K\backslash L$. Multiplication by $d$ identifies it with the integral over $dKd^{-1}\backslash L$, of degree $b$. The weight is unchanged because only the left coordinate moves. Thus
+\[
+ \|f\|^2-\|A^*f\|^2=
+ \frac1{2b^2}\sum_{r,s}\int\!\left|f(d r x_\bullet)-f(d s x_\bullet)\right|^2 w .
+\]
+Here each summand is integrated on one common fundamental domain in the first variable, with the other variables given by the differences. Minimality and uniqueness imply $A^*f=f$. Equality forces every translated value to equal $f$ almost everywhere. The conclusion holds upstairs since changing the domain permutes the cosets and $\Gamma$ is countable. Include $r=1$. Smoothing yields an everywhere $d$-invariant continuous cocycle $Sf$. Thus it is invariant under the closure of $J$.
+
+\sub{How large is the closure?}
+The group $J$ contains both elementary root subgroups with entries in $R[1/\pi]$, by conjugation. This ring is dense in $k_S$. Indeed choose an $S\cup\{(\pi)\}$-unit of absolute value below one at every place in $S$ by the unit lattice theorem. Its powers shrink a compact additive fundamental set for $R$ to zero. Consequently the closure contains $L_0=\prod_{v\in S}\mathrm{PSL}_2(k_v)$ by elementary generation.
+\newpage
+\titleline{5\quad The continuous class in degree four}
+Restrict $Sf$ to $L_0$. Its continuous cohomology class is invariant under conjugation by $\Gamma$. Indeed on the restricted tuples conjugation by $\gamma$ changes the evaluation only by right translation by $\gamma^{-1}$, by left invariance. The two maps from $L_0$ to $L$ are continuously homotopic on the homogeneous bar complex by the ordinary prism inserting both images of each successive vertex. This is equivariant for left $L_0$-translation even when the image of the second map leaves $L_0$.
+
+\sub{Removing the finite places}
+Continuous cohomology here is computed by continuous homogeneous cochains. The projection from $L_0$ to the product $M$ of the archimedean factors induces an isomorphism with real trivial coefficients. For detail, use the product $Y$ of the finite-place trees and the double complex of invariant cochains on tuples in $L_0^{a+1}$ and oriented $b$-cubes in $Y$, continuous on the tuple variables. In the cube direction the augmentation is a quasi-isomorphism. Use an ordinary cellular contraction to a base vertex transported by the first tuple entry. The tree action is locally constant on each cell, so this preserves continuity.
+
+In the other direction, a single cube orbit gives the cohomology of its stabilizer, a product of $M$ with compact open local stabilizers. This follows by restriction to the stabilizer and a continuous equivariant retraction of the group onto it using discrete coset representatives, with the tuple prism for the homotopy. Compact factors are removed by independently averaging vertices over them, again using the prism. The identifications are natural via the common projection to $M$. Each finite-place $\mathrm{PSL}_2$ has two vertex orbits and one edge orbit, preserving types. This follows from lattice bases and the transitive $\mathrm{SL}_2$ action on residue lines. The quotient is a product of intervals with constant cohomology coefficients. Only cube degree zero survives.
+
+\sub{The real signs}
+By the van Est theorem the archimedean calculation uses invariant forms on the product of hyperbolic planes and three-spaces. The rotation groups leave only constants and volume in each factor. In degree four this gives products of the area forms of two distinct real factors. A negative determinant at just one of these places reverses the sign. All sign patterns occur in $\Gamma$, so the invariant part vanishes.
+
+Finally the image of $\mathrm{SL}_2(R)$ has finite index in $\Gamma$ by the determinant modulo squares and finite generation of the unit group. It lies in $L_0$. Transfer makes restriction injective over $\mathbb R$. Hence $\lambda=0$, a contradiction. This proves the one-prime theorem.
+\newpage
+\titleline{6\quad A noncompact calculation}
+Take $k=\ff_q(t)$ for the nine primes in the table, with $S=\{0,1,2,3\}$ as places on $\PP^1$ and extra place $4$. Use $\pi=(t-4)/t$. Here $R$ is a localization of $\ff_q[1/t]$. The old diagonal units have rational rank three, so $H_4(T_S)=0$. Thus the theorem predicts that every old fourth class dies. The following construction gives the actual five-chains.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & $\dim H_4(\Gamma)$ & $\det((q+1)I-T)$ & Old orbits & New orbits\\
+\midrule
+5 & 1 & 8 & 3 & 8\\
+7 & 2 & 72 & 4 & 11\\
+11 & 3 & 2,000 & 5 & 20\\
+13 & 4 & 36,864 & 6 & 23\\
+17 & 4 & 80,384 & 6 & 32\\
+19 & 5 & 3,141,504 & 7 & 40\\
+23 & 6 & 170,116,320 & 8 & 53\\
+29 & 7 & 18,515,721,728 & 9 & 74\\
+31 & 8 & 1,044,773,445,600 & 10 & 85\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns count the union of nonzero unoriented cell orbits in the old basis and the returned primitives. $T$ is the unnormalized extra-place neighbor sum. Dimensions refer to the old arithmetic groups before enlargement.
+
+\sub{The quotient used by the calculation}
+The product of the local trees is contractible with finite cell stabilizers in $\Gamma$. Oriented cellular chains are a projective rational resolution by averaging over finite stabilizers. We use coinvariants, including the orientation sign. The same applies after adding the fifth place. The group $J$ is the full new integral group. Indeed it is transitive on the fifth tree since it moves one edge and the old group is transitive on its neighbors. The stabilizer of the standard vertex in the full new group is $\Gamma$, by clearing a power of $\pi$. The old slice is the map induced by inclusion.
+
+A vertex orbit is a rank-two bundle on $\PP^1$ up to line twist. Glue the local lattices to the trivial bundle off the marked places. Conversely every bundle is free there since $R$ is principal. Homotheties supply the twists, since the divisor of one rational point generates the Picard group. By splitting on $\PP^1$ the normal form is $E_n=O(n)\oplus O$, $n\ge0$. Fixing the vertex gives precisely its bundle automorphisms modulo scalars, by adjusting local scalar choices with a rational function supported at the marked places. Such an adjustment exists since the divisor has degree zero, as seen from the determinant.
+\newpage
+\titleline{7\quad Every incidence, including the tail}
+A marked cube at $E_n$ specifies a line $a_i\in\PP^1(\ff_q)$ in each active fibre, written as $(a_i,1)$ or $(1,0)$. At $n=0$ quotient by simultaneous projectivities. At $n>0$ quotient by $a_i\mapsto c a_i+P(i)$, for $c\ne0$ and $\deg P\le n$, fixing infinity. These are exactly the automorphisms above.
+
+\sub{Changing the marked corner}
+At place $i$ replace the lattice by the inverse image of the chosen line. With $x=a_i$ and $y=a_j$ the new height, return flag and other flags are
+\[
+\begin{array}{c|c|c|c}
+\text{condition}&n'&a'_i&a'_j\ (j\ne i)\\\hline
+x=\infty &n+1&0&(j-i)y\\
+x\ne\infty,\ n>0 &n-1&\infty&(y-x)/(j-i)\\
+x\ne\infty,\ n=0 &1&0&(j-i)/(y-x)
+\end{array}
+\]
+Use projective fractions. The inclusion matrices before twisting are respectively $\operatorname{diag}(1,t-i)$, $\left(\begin{smallmatrix}t-i&x\\0&1\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}x&t-i\\1&0\end{smallmatrix}\right)$. Their kernels on the modified fibre give the reverse lines. Inverse images of the other lines give the table.
+
+\sub{Chains and the infinite end}
+Write $f$ for the signed weight on marked cubes, changing sign on each flip. The ordinary coefficient per oriented orbit is $f/|\operatorname{Stab}(\text{cube})|$ using the full setwise stabilizer. Odd stabilizers force zero. For direction $i$ counted from one, boundary in these weights is $(-1)^i\sum_{a_i} f$. Indeed summing incidences at a fixed face multiplies each face-orbit contribution by the index of its incident stabilizer in the face stabilizer. This is the orbit--stabilizer formula with the two induced orientations.
+
+For $r$ active directions and $n\ge r-1$, $n>0$, interpolation makes the orbit depend only on which labels are infinite. A top cycle has zero sum in each flag. Replacing a finite flag by infinity therefore multiplies its weight by $-q$. Flipping that infinite flag gives a finite one at $n+1$. If $u_n$ is the all-finite weight, $u_{n+1}=q u_n$. Finite support forces every such weight to vanish. The replay retains the first zero layer and checks the crossing equations. No truncation hypothesis enters this argument.
+\newpage
+\titleline{8\quad Recovering the primitive}
+Represent an old top cycle by its signed function $z$. For each of the $q+1$ flags at the new place let $c'$ be the old marked four-cube obtained by changing the new corner and forgetting the new direction. Write $c$ for the original old cube. The operator $T$ adds the values at all $c'$. The replay computes its restriction to the full old cycle space and verifies that $L=(q+1)I-T$ is invertible there. Given just $z$ solve $Lx=z$ and put
+\[
+               h(c,a_5)=x(c')-x(c).
+\]
+The two evaluations swap on the fifth flip. Old flips commute with modification at the new place and reverse the sign. Summation over any one old direction vanishes because the transformed flags run once over its projective line, with the other transformed data fixed. The fifth boundary is
+\[
+              -\sum_{a_5}h(c,a_5)=Lx(c)=z(c).
+\]
+The old cycle weights vanish for $n\ge3$. The five-chain vanishes for $n\ge4$ since the new height differs by one. This gives an explicit finite chain with no untested incidence at infinity.
+
+\sub{Two checks}
+\txt{replay.py} constructs the old cycle equations from the marked orbits. It computes a rational kernel basis, the neighbor matrix and all primitive columns. The face tests include every possible partially marked orbit. For $n>0$ just insert infinity in the missing slot. For $n=0$ one may repeat the first existing flag there before normalizing. All five types are checked, including the added direction.
+
+\txt{quotient.py} independently normalizes flags by Lagrange interpolation, assembles unmarked orbits, divides by stabilizer sizes and takes the ordinary upper-minus-lower boundary of every cell. It never uses the neighbor matrix. At $n=0$ the rooted stabilizer fixes the distinct labels. At $n>0$ it has order
+\[
+ q^{\max(0,n+1-l)}\times
+ \begin{cases}q-1&\text{if the finite flags interpolate in degree }n,\\
+               1&\text{otherwise},\end{cases}
+\]
+where $l$ counts finite flags. The extra factor from changing the root is $2^r$ divided by the number of rooted orbits of that cube. Rank lower bounds for the old equations and kernel vectors modulo 1009 add up to the number of columns. Since the cycle identities hold over the integers, the dimensions are exact. Deleting a whole active five-cell orbit produced errors in all five types in every test.
+\newpage
+\titleline{9\quad A limit on finite correspondences}
+Suppose $R$ is a normal Noetherian domain with fraction field $F$, and every height-one prime has infinite residue field in its local ring. Consider the integral subgroup
+\[
+ U=\bigcap_{\operatorname{ht}\mathfrak p=1}
+         \G(R_{\mathfrak p})\ \subseteq\ \G(F).
+\]
+Here the local group consists of classes with an invertible integral representative. Then
+\[
+      \operatorname{Comm}_{\G(F)}(U)=U .
+\]
+In fact even finite index of $U\cap g^{-1}Ug$ in $U$ implies $g\in U$.
+
+\sub{Proof}
+At each height-one prime, the local ring is a discrete valuation ring. In the corresponding tree $U$ fixes the standard vertex $v$. If $g$ is nonintegral there, the intersection also fixes $g^{-1}v\ne v$ and hence fixes the first edge towards it. But the $U$-orbit of any such edge is infinite. On the residue projective line the upper translations by $R$ have infinite orbit on every finite point, since $R/\mathfrak p$ is infinite. Coordinate exchange moves infinity to a finite point. Thus the index is infinite. Apply this at every prime.
+
+For a factorial ring the group above equals $\mathrm{GL}_2(R)/R^\times$. Indeed clear denominators and remove the common divisor of the entries. At every height-one prime a primitive lift has a unit entry, so integrality forces its determinant to be a unit there. Unique factorization makes it a unit in $R$.
+
+\sub{Consequences}
+On these integral groups every finite double-coset operator coming from $\G(F)$ is internal. It acts as the identity on ordinary group homology. In particular no positive average of these differences can generate a missing class. This obstruction persists after localizing at finitely many elements. It applies to affine curves over infinite fields and to normal affine varieties of dimension at least two over a finite field.
+
+For example, over $R=k[t]$ with $k$ infinite, $\operatorname{diag}(t,1)$ has infinitely many neighbors indexed by the residue projective line. Giving equal positive weight to every point cannot produce a probability distribution there. The proof on page 2 loses its first finite sum.
+
+This rules out a method for those integral groups. It provides no counterexample to torus generation. Other subgroups, infinite-index constructions and different chain arguments are still possible.
+\newpage
+\titleline{10\quad A finite-field growth test}
+For a field $F$ let $P_j(F)$ be the $\G(F)$-coinvariants of $\bigwedge^j\Q[\PP^1(F)]$ and $D(F)=\ker(d:P_5\to P_4)/dP_6$. There is an identification
+\[
+ D(F)=H_4(\G(F),\Q)/\im H_4(F^\times,\Q).
+\]
+Indeed, set $I=\ker(\Q[\PP^1]\to\Q)$. The alternating resolution from length three onwards is projective by finite stabilizers, with target $\bigwedge^2 I$. Apply the two connecting maps as in \txt{BS-Finite-Enlargement.pdf}, page 9. The point stabilizer has the homology of the torus. The signed pair stabilizer is the torus extended by inversion, acting by $(-1)^{j+1}$ in degree $j$. Thus its degree two vanishes and its degree three maps isomorphically to the point term by $\pm2$. This gives the quotient above.
+
+\sub{A finite quantity}
+For a cycle over $\ff_q$ count the minimum number of six-point terms in a rational primitive over $\overline{\ff}_q$. Let $B_n(q)$ be the largest such minimum for integral cycles written as at most $n$ signed pentads. Use zero for the empty cycle. Only finitely many inputs occur. Averaging the ordinary cone over the $q+1$ points is equivariant, so $B_n(q)\le n(q+1)$. The ability to take a finite extension for the output is important.
+
+\textbf{Growth test.} If for every fixed $n$ one has
+\[
+                B_n(q)=o(\log q/\log\log q)
+                \qquad(q\to\infty\text{ through prime powers}),
+\]
+then $D(F)=0$ for every algebraically closed field. Conversely, vanishing on all algebraically closed fields implies that $B_n(q)$ is bounded independently of $q$ for each fixed $n$.
+
+For the converse, a bounded-length certificate uses only one of finitely many diagrams on page 12. Existence for each bound is a first-order field condition, as is being a cycle. If there is no uniform bound, an ultraproduct of algebraic closures with minimal lengths tending to infinity has a cycle with no finite certificate, by Łoś's theorem. Fix the list length and signs on a subsequence first.
+
+\sub{Passage to general fields}
+For that passage we use the natural comparison $D(F)\simeq K_4^{(2)}(F)_\Q$ from [1, Proposition 10.5(v)], with the rank-two module identification in \txt{Exterior-webs.pdf}, Lemma 7.2. The apartment squares span the symmetric tensors by polarization in any characteristic of $F$, since the coefficients are rational. Rational $K$-theory injects under algebraic extension by restriction and transfer followed by continuity. The growth test for algebraically closed fields itself uses no such comparison.
+\newpage
+\titleline{11\quad Why a slow bound suffices}
+Suppose an integral cycle of length $n$ survives over an algebraically closed field. Normalize each list by its first three entries. Its coordinates and witnesses for the signed face cancellations are defined over a finitely generated field $K$ over the prime field. It still survives over $\overline K$. Write $t$ for a transcendence basis. After localizing the polynomial ring in $t$ over $\Z$ or $\ff_p$ at one nonzero polynomial, all data live in an integral finite free algebra of fixed rank $e$ with fraction field $K$. Indeed clear the denominators of a multiplication table in a field basis, including $1$, the data and all required inverses. This preserves the cycle condition on every fibre.
+
+\sub{Diagrams of length at most $m$}
+Partition the $n+6j$ pentads from the input and the faces of $j\le m$ candidate six-tuples into blocks. For each member record a permutation identifying it projectively with its block representative. Optionally require an odd stabilizer of that representative by specifying a permutation. On blocks without such a flag require the signed coefficient sum to vanish, a rational linear consistency test independent of the field. Keep all consistent diagrams. Extra identifications can only preserve the certified equality. Every actual solution yields one of these diagrams by taking its true orbits and flagging the zero ones.
+
+There are at most $\exp(6m\log m+O_n(m))$ diagrams, by assigning block labels and bounded permutation data. Use matrix variables for the projectivities and scalar proportionality variables, enforcing nonzero determinants and distinct points by auxiliary inverses. Include the fixed multiplication table as equations for the specialized basis elements with $1$ fixed. This uses $O(m+1)$ variables and equations of bounded degrees and coefficient heights depending only on the original model. Every system is empty over the algebraic closure of the parameter fraction field, since all embeddings of $K$ are conjugate there.
+
+\sub{Counting the exceptional specializations}
+By [2, Theorems 4.11 and 4.28] each system forces a nonzero parameter polynomial to vanish, with degree and, over $\Z$, logarithmic height at most $\exp(O(m+1))$. Apply the theorem to affine space, adding dummy variables so that the equation count is at most dimension plus one. Discard zero equations and use any nonzero parameter-only equation directly. Bounded input degrees give the stated growth by the product-of-degrees bound.
+
+Multiply these polynomials and the fixed localization denominator. The product has degree and logarithmic height at most $\exp(6m\log m+O(m+1))$, using the coefficient one-norm. The constants can depend on the input. All specializations with a certificate of length at most $m$ lie in its zero set.
+\newpage
+\titleline{12\quad The quantitative obstruction}
+Take $m=\lfloor c\log Q/\log\log Q\rfloor$ with $0<c<1/6$. The product on page 12 has degree and logarithmic height at most $Q^{6c+o(1)}$.
+
+In fixed positive characteristic use the base field of size $Q$ tending to infinity through powers of that characteristic. In characteristic zero take a prime $p$ between $Q$ and $2Q$ at which the product stays nonzero. A single nonzero coefficient excludes at most $O(Q^{6c+o(1)})$ primes by its logarithmic height, fewer than the number available by the prime number theorem. Use the base field of size $p$.
+
+The total degree is less than the size of the base field. Thus the product is nonzero at some parameter by the elementary polynomial grid bound. This includes the case of no parameters, when it is simply a nonzero constant. The finite free fibre has dimension $e$ and a residue field of degree at most $e$. Its cycle is defined over a field of size $q$ between $Q$ and $(2Q)^e$. No diagram of the prescribed length is possible even over the algebraic closure, by construction. Consequently along an unbounded sequence
+\[
+       B_n(q) > m \ \ge\ (c/e-o(1))\,\log q/\log\log q .
+\]
+This proves the growth test. In particular any counterexample would require genuine growth in the number of six-point terms, even allowing unbounded algebraic extensions, rational denominators and coefficient sizes.
+
+\sub{A test that charges every residual coefficient}
+In the free basis of nonzero oriented pentad orbits a six-point boundary has integer coefficients of $\ell^1$ norm at most six. For an integral target $z$ and any $m$ candidate columns $A$, either $z$ is in their rational span or
+\[
+                  \|z-Ax\|_1\ge6^{-m}
+                  \quad\text{for every real vector }x .
+\]
+Choose $r$ independent columns and $r+1$ rows giving a nonsingular minor with $z$. Its absolute determinant is at least one. Replace $z$ by the residual and expand along that column. Each cofactor has absolute value at most $6^r$ by Hadamard. This proves the claim even for $r=0$.
+
+The inequality uses every row on the union of supports. An error on a newly introduced pentad is charged at the same rate as one on the original target. The test does not produce a uniform estimate. Neither the finite-field cone nor the one-prime theorem supplies the required slow growth.
+\newpage
+\titleline{13\quad Why a common average is too costly}
+Here is a test of a particular attempted way to obtain short solutions. Normalize each pentad independently by taking the first three entries to $\infty,0,1$. Use the same signed distribution $\mu$ of total mass one for the cone vertex in every chart. Require the distribution to match on each individual shared face under its prescribed transition, before deleting repeats or combining different faces.
+
+Consider the ordered six points
+\[
+                        Y=(\infty,0,1,3,8,27)
+\]
+and the six signed pentads $z=dY$. They are already bounded by one term. They give a nonzero chain in pentad coinvariants over $\Q$ and over every prime field with $p>1439$. To check this normalize each of the $6\cdot120$ ordered deletion lists and record the last two entries. All 720 pairs are distinct. The replay computes exceptional primes by taking the prime divisors of the gcd of the two difference numerators for every pair of records, excluding point collisions first.
+
+\sub{The cost of synchronizing the charts}
+Three deletions use the identity. The other three normalizations are
+\[
+             x/3,\qquad (x-1)/2,\qquad 3(x-1)/(2x).
+\]
+Since each pair of deletions shares a face, the stated rule forces invariance under all three maps. The first two affine maps have different fixed points. Their two compositions in opposite orders differ by a nonzero translation, so the generated group contains that translation. Over $\Q$ this gives every finite point an infinite orbit. The last map moves infinity to a finite point. No invariant finitely supported distribution of mass one exists.
+
+Over $\ff_p$ the translation acts transitively on the affine line. The last map adds infinity, so an invariant distribution on the prime line requires all $p+1$ points. Allowing the algebraic closure still costs at least $p$ points since every nonempty orbit meets the affine line. Signed coefficients do not help, as invariance forces a constant coefficient along each orbit.
+
+\sub{What this distinguishes}
+This is a lower bound for the common-distribution rule only. The actual minimum for these cycles is exactly one. No lower bound on $B_6(q)$ growing with $q$ follows. A strategy for page 11 must allow the six-point terms to change together. Matching one auxiliary probability distribution across every normalized chart can use arbitrarily more support than an exact solution.
+\newpage
+\titleline{14\quad Sources and proof boundaries}
+\sub{Source comparison}
+\txt{HMarcusWH/zeta-23-lean}\quad \txt{f2df1d937f1d}\\
+\emph{SignedBoundaryTail} bounds the entire signed boundary beyond a cutoff, and \emph{ResidueQuantization} gives a gap after normalization. In this problem the infinite end is controlled by an exact recurrence on page 8. The integer minor argument on page 13 gives a separate gap depending on the support budget.
+
+\txt{HMarcusWH/math}\quad \txt{0364b3e06d1c}\\
+\emph{BoundedReturnCompactSupport} needs a uniform return bound. The relative cohomology and comparison files keep support and boundary reflection separate. Here a short line puts all vertices of a tuple of bounded relative displacement into one cusp, where the adjusted cochain vanishes.
+
+\txt{constantterm/gln}\quad \txt{9924a353b78b}\\
+\emph{GeneralLinearFiniteVolume} treats the totally real setting in the selected file. \emph{CompactAverage} uses finite double cosets. The one-prime argument proves finiteness by reduction on a residue line. Equality of the two covering degrees gives the exact averaging identity, even with no global bound on a cochain.
+
+\txt{openai/math}\quad BSD manuscript of 19 December 2026\\
+The proof text uses second-moment control before passing to a limit of truncated forms, and separately bounds a specialization discrepancy by summable cokernel lengths. The GitHub source matched the copy in the math repository. The present argument does not depend on the BSD result. It replaces the tail estimate by vanishing on each bounded strip outside a compact set.
+
+\sub{References and scope}
+[1] A. Kupers, D. Rudenko and I. Sierra, \emph{The Goncharov Lie coalgebra of a field}, arXiv:2606.23863, \S10, especially Proposition 10.5(v).
+
+[2] C. D'Andrea, T. Krick and M. Sombra, \emph{Heights of varieties in multiprojective spaces and arithmetic Nullstellensätze}, arXiv:1103.4561v2, Theorems 4.11 and 4.28.
+
+[3] F. Déglise, \emph{Generic motives and motivic cohomology of fields}, discussion of Kronecker dimension at most one. For the standard tools see A. Weil, \emph{Basic Number Theory}, on global fields, and A. Borel and N. Wallach, \emph{Continuous Cohomology, Discrete Subgroups, and Representations of Reductive Groups}, on the van Est comparison.
+
+The replay checks finite arithmetic. The general proofs are on paper and have not been formalized in Lean. The growth estimate remains open in this work, as do higher degrees and weights.
+\end{document}

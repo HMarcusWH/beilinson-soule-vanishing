@@ -1,0 +1,280 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\pagestyle{empty}
+\definecolor{navy}{HTML}{14314A}
+\definecolor{teal}{HTML}{006A68}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\newcommand{\titleline}[1]{{\fontsize{20}{24}\selectfont\bfseries\color{navy}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\operatorname{PGL}_2}
+\newcommand{\txt}[1]{\texttt{\small #1}}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\ck}{\mathcal C}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\titleline{Killing projective classes by adjoining\\one generator}
+{\color{teal}\sffamily\small RESEARCH NOTE\quad / \quad 30 DECEMBER 2026\quad / \quad RATIONAL COEFFICIENTS}
+\medskip
+
+\textbf{Result.} There are explicit finitely generated $H\le\G(F)$ and single projectivities $u$ for which the source of
+\[
+ H_2(H,Z_2)\ \longrightarrow\ H_2(\langle H,u\rangle,Z_2)
+\]
+has dimension 80 or 134 and the map is zero. Here $Z_2$ denotes finite rational cycles on pairs of projective points. These are nonzero classes even after using every true relation in the old group. A finite list of relations in the enlarged group suffices for every old input on the specified slots.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Function field & Number field\\
+\midrule
+$F$ & $\ff_{49}(t)$ & $\Q(i)$\\
+Old generator slots & 16 & 22\\
+New generator slots & 1 & 1\\
+Old four-cells & 256 & 480\\
+Rank of old top differential & 176 & 346\\
+Dimension killed & \textbf{80} & \textbf{134}\\
+Fixed additional square words & 157 & 417\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why the construction stops}
+For each old four-cube, sum the five-dimensional prisms in every direction of a new tree. On a cycle, all lateral faces cancel by reindexing. The two remaining ends give a finite operator on the \emph{old} cycle space. A connected graph calculation proves it invertible there. Given a cycle, first invert that operator, then take the prisms. The only input to this inverse is the old cycle and the transport table.
+
+\sub{Scope}
+The two explicit groups are quaternionic lattices from Rungtanapirom, Stix and Vdovina [1]. The chain construction and finite calculations below use their presentations. Pages 7--10 give a broader theorem. Let a quaternion division algebra over a global field have compact projective group at every archimedean place. Any finite list of classes from a subgroup of this projective group dies after finite enlargement inside it, over any splitting field. The enlargement here may depend on the list. This includes groups with nontrivial point stabilizers. The general split case and Beilinson--Soulé vanishing remain open in this work.
+
+\newpage
+\titleline{1\quad Which obstruction has to die?}
+Let $X=\PP^1(F)$ and $\ck_j=\bigwedge^j\Q[X]$, with deletion differential $d$. Set $Z_2=\ker(d:\ck_2\to\ck_1)$. Indices count entries, so pentads have configuration degree four. Terms with repeated entries vanish. The action is diagonal. For generator slots $g_i$ and true relation words $r$, put
+\[
+ \Delta F=\sum_i(g_i-1)F_i,\qquad
+ \D(s_i)=e_i,\qquad \D(ab)=\D(a)\bar b+\D(b).
+\]
+Here bars are projective values and $D$ has columns $\D(r)$. Then $\Delta D=0$. Consider $C\in\ck_5$, a vector $F$ of four-point chains and a vector $T$ of triangles with $dC=\Delta F$ and $DT=dF$. We use $F$ also for the ground field when context is clear.
+
+\sub{The obstruction is intrinsic to the group}
+Coning from a point proves exactness of the alternating simplex complex. Since a projectivity fixing three distinct points is the identity, the stabilizer of any finite subset of size at least three is finite. Thus $\ck_j$ for $j\ge3$ is projective over $\Q[H]$, by orbit decomposition with the orientation character. Consequently
+\[
+ H_2(H,Z_2)=H\big((\ck_6)_H\longrightarrow(\ck_5)_H
+                       \longrightarrow(\ck_4)_H\big).
+\]
+Coinvariants identify $gc$ and $c$. The class of $C$ in this group is the obstruction after all old relations are allowed. The resolution works naturally under inclusion of groups, since its terms remain projective on restriction.
+
+Indeed, append words, pad $T$ by zeros, and suppose $dQ=dT^+$ and $D^+Q=0$. Then $V=T^+-Q$ is closed and $D^+V=dF$. Choose $U$ with $dU=V$ by the ordinary cone. Cone $F-D^+U$ to get $B$ with $dB=F-D^+U$. Now $C-\Delta B$ is closed, hence an ordinary boundary. This proves necessity even for unlimited old relations. Page 5 proves sufficiency constructively once a class is killed.
+
+\sub{A special simplification in the examples}
+If $H$ acts freely on $X$ and is torsion-free, every nonempty finite subset has trivial stabilizer. The entire augmented complex with $\ck_1$ in degree zero is a free resolution of $\Q$. In particular $H_2(H,Z_2)\cong H_4(H,\Q)$. The same identification holds for the two enlarged groups here. All maps are induced by actual subgroup inclusions.
+
+\newpage
+\titleline{2\quad Four old trees and one new tree}
+Use a one-vertex product-of-trees lattice with five colours of oriented directions. Its subgroup $H$ generated by the first four acts simply transitively on the vertices of the corresponding product of four trees. It fixes the base vertex of the fifth tree. The enlarged group $J$ acts simply transitively on the fivefold product. Both actions are free on cells. These properties come from [1, Corollary 2.23 and Theorem 2.27, or Proposition 3.14 and Theorem 3.15]. The old slice gives an inclusion on quotient cellular chains. The universal covers are contractible.
+
+\sub{Function field}
+Let $i^2=-1$ in $\ff_{49}$, $\bar a=a^7$. Directions of colour $n=1,2,3,4,5$ are
+\[
+ g_a=\begin{pmatrix}1&at\\ \bar a&1\end{pmatrix},
+ \qquad a\bar a=n.
+\]
+There are eight per colour, inverses paired by $a\mapsto-a$. The corresponding place in [1] is $t=1/n$. Use $u=g_{2+i}$. The square exchange follows from multiplication in the algebra with $j^2=t$, $ja=\bar a j$. A product has the form $A+Bj$ with polynomial coefficients over $\ff_{49}$. The determinant $A\bar A-tB\bar B$ is a product of the linear factors $1-nt$. This algebra is a division algebra, since the two nonzero norm terms have different valuation parity at zero.
+
+If a nonidentity element fixes a rational projective point, its eigenvalues lie in $\ff_{49}(t)$. A nonscalar in the division algebra has irreducible quadratic minimal polynomial over $\ff_7(t)$, hence those eigenvalues are conjugate. They are integral away from infinity. At each determinant zero and at infinity the valuations of the conjugate roots agree because the places are rational. Elsewhere both are units. Their ratio is constant and thus has finite order. Separability and torsion-freeness exclude this.
+
+\sub{Number field}
+Use the projective Hamilton quaternion $a+bi+cj+dk$ represented by
+\[
+ \begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix}.
+\]
+Take norm $p=3,7,11,19,23$ respectively, with $a>0$ odd, $b$ even and $c,d$ odd. This is the choice $A'_p=A_p i$ of [1] up to scalar sign. Use $u=1-2i-3j-3k$. There are $p+1$ directions per prime. A fixed point over $\Q(i)$ would give conjugate Gaussian integer eigenvalues for a product of these representatives. Every norm prime is inert, so their ratio is a Gaussian unit, again impossible. In both examples inverses may be represented integrally up to scalars. The free point action holds for both groups.
+
+\newpage
+\titleline{3\quad An inverse with no lateral residual}
+Mark a cube at a corner and list its outgoing directions $c=(a_1,\ldots,a_k)$ in colour order. For distinct colours let $T_d(a)$ be the opposite edge label seen after moving through $d$. Equivalently, refactor $g_d^{-1}g_a$ with the colour of $a$ first. Write $T_d c$ for simultaneous transport. Flipping corner $i$ replaces $a_i$ by its inverse, transports the other entries across $a_i$, and reverses the orientation. Thus each unmarked $k$-cell has $2^k$ markings. The cubical boundary is
+\[
+ \partial[c]=\sum_i(-1)^{i-1}
+ \big([T_{a_i}c_{\hat i}]-[c_{\hat i}]\big).
+\]
+Let $\ee$ be the new directions and $m=|\ee|$. Define on old cubes
+\[
+ P_k[c]=\sum_{d\in\ee}[c,d],
+ \qquad L_k[c]=m[c]-\sum_{d\in\ee}[T_dc].
+\]
+Changing the old corner permutes the new directions by the square rule. Thus $P_k$ respects signs. Its boundary, computed in the full five-colour complex, is
+\[
+ \boxed{\quad\partial P_k=P_{k-1}\partial+(-1)^{k+1}L_k.\quad}
+\]
+Indeed the opposite side at colour $i$ carries the direction $T_{a_i}d$. This runs once through $\ee$ as $d$ does. The displayed equality accounts for all lateral faces and also proves that $L$ is well defined and commutes with $\partial$.
+
+\sub{Why inversion is legitimate}
+Identify oriented cellular coefficients with functions on marked tuples that change sign on corner flips. On marked tuples $T_{d^{-1}}=T_d^{-1}$. The sum of transports preserves the signed subspace by the same reindexing, or by the adjoint of the quotient map. Up to the common factor from the number of markings,
+\[
+ \langle f,L_4f\rangle=\tfrac12\sum_{c,d}|f(c)-f(T_d c)|^2 .
+\]
+The graph with edges $c\leftrightarrow T_dc$ is connected in both cases. Breadth-first search from one tuple reaches $4096=8^4$ and $7680=4\cdot8\cdot12\cdot20$ vertices, at maximum distances six and four. A kernel vector would be constant and change sign on each flip. It is zero.
+
+Since $L_4$ preserves the finite-dimensional cycle space and is injective, it is invertible there over $\Q$. For any old cycle $z$, solve $L_4x=z$ there. Then $\partial(-P_4x)=z$ exactly. All lateral coefficients are zero. No degree-five filling was assumed.
+
+\sub{A test with only the old cycle as input}
+The separate \txt{solve.py} takes the first old kernel vector in each basis directly, without applying $L_4$ to select the input. It uses exact conjugate gradients in the old cycle space. The successive nonzero search directions are orthogonal in the positive form $\langle p,L_4q\rangle$, so at most 80 or 134 are needed. The runs terminated after 23 and 44 steps respectively. The resulting rational primitives have 988 and 5,660 nonzero five-cells. After clearing the common denominator the full integer boundaries agreed with the two inputs times that denominator.
+\newpage
+\titleline{4\quad Returning to the original equations}
+\sub{From the cubical cycle to the projective one}
+On the universal cover choose the standard corner of each orbit representative. Map the base vertex to $\infty$ and extend equivariantly. Recursively send a representative cell $b$ to $[\infty]\wedge f(\partial b)$ and extend equivariantly. This is a chain map by the cone identity. It lifts the identity on the augmentation. Restricted to the old slice it is the old map if the same representatives are used. Since both complexes are augmented free resolutions, it induces an isomorphism on homology. In detail, lift the identity back through the other exact resolution on basis elements. Lift each difference of a composite from the identity one degree higher by the same induction to obtain a homotopy.
+
+The input for each worked example is the nonzero old cycle $z=L_4x$ for a small nonzero basis vector $x$. This choice keeps the witness small. The full-space calculation proves surjectivity on cycles independently of this choice. Since there are no old five-cells, $z$ represents a nonzero class. Thus even infinitely many old relations cannot already dispose of its pentad image.
+
+\sub{Recovering an actual finite correction}
+First compute the old data without the new generator. Lift $z$ to the universal cover, and write its boundary as a finite sum of differences by the old slots. This gives $F$ after applying $f$. Extract $DT=dF$ by the circuit operation below. For an arbitrary given old pentad representative, a comparison lift and homotopy as above also account for any difference of representatives.
+
+The computed prism gives $C=dL+\Delta B$ on actual configurations. Indeed lift the prism, take the difference upstairs, and write its zero coinvariant projection as finitely many transported differences by expanding words into generator steps. Pad $F$ by a zero for the new slot. Then $G=F^+-dB$ has $\Delta G=0$. Draw a directed arc from $v$ to $g_i v$ for each term in $G_i$, reversing negative terms. A finite circulation splits by subtracting the minimum weight around each selected circuit. Each step deletes at least one arc. Use ordered tuples with alternating averaging, or the freely acted-on cubical cells before applying $f$, as in the replay. A return fixes a free object, hence the recorded word is a genuine relation.
+
+The resulting extra Fox columns $A$ satisfy $AU=G$. With $T^+=(T,0)$ and $D^+=[D\ A]$, set $Q=(T,-dU)$. Then
+\[
+ dQ=dT^+,\qquad D^+Q=dF^+-dG=0 .
+\]
+This includes the new row. For an action with stabilizers, use the alternating section into ordered distinct four-tuples, dividing by $4!$. It is equivariant and returns the original chain under the wedge map. An ordered tuple still has trivial stabilizer. Finite enlargement means adding finitely many generators and words. The index of the old group in the new one can be infinite.
+
+\newpage
+\titleline{5\quad A uniform finite list of words}
+For each pair of colours the square rule interchanges adjacent letters of distinct colours, keeping the projective product fixed. Use both letters and their inverses. A word can be sorted by colour with inverse cancellation. A swap decreases the colour inversion count and cancellation decreases length. The resulting monochromatic blocks are reduced paths in individual trees. A word equal to the identity must reduce to the empty word, since the path in each factor has to return. Thus the square words suffice.
+
+Every new direction has a spelling in the old slots and $u$ alone. The direction $u$ and its inverse take one letter each. The other six or 22 directions respectively take three letters, by solving one square with $u$ or its inverse on one side. This is checked for each direction. Choose inverse-compatible spellings and substitute them into the full square list. The resulting nonempty words generate all relation columns over the right group ring. Indeed each exchange contributes the square derivative multiplied by the value of the already traversed prefix. For an inverse exchange change the sign. Rotating a relation also gives a right translate. This rewrites $AU$ using the fixed list, with $d$ commuting with every transported coefficient.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Worked certificate & $\ff_{49}(t)$ & $\Q(i)$\\
+\midrule
+Old cycle support in four-cells & 68 & 304\\
+New prism support in five-cells & 72 & 650\\
+Pentads before taking coinvariants & 1,935 & 8,654\\
+Original word columns & 312 & 1,705\\
+Additional circuit words & 672 & 5,154\\
+All square orbits & 160 & 428\\
+Nonempty words after substitution & 157 & 417\\
+Boundary equations after substitution & 469 & 2,122\\
+Transport equations including new slot & 17 & 23\\
+Raw contributions on new row, square version & 21,472 & 176,248\\
+Residual coefficients, all rows & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One extra generator is optimal for a nonzero survivor by page 2. Minimality of the word counts is open. The smaller column counts increase the number of literal triangle terms. Both versions are supplied. The independent matrix verifier visits every occurrence. Dropping one closed square coefficient preserves $dQ$ and leaves 360 and 1,152 terms respectively on the new row. Dropping one prism cell creates eight lateral faces in each test. The negative controls show why projection to old rows is insufficient.
+
+\newpage
+\titleline{6\quad Finite enlargement by transfers}
+Here is a separate sufficient criterion, useful even with more than four trees. Let $H$ act freely, cellularly and cocompactly on a contractible locally finite cubical complex $B$, with no inversions. Let $H$ and finitely many $g$ act through a common group of projectivities acting on $B$. Suppose each $g$ acts by cubical automorphisms and commensurates $H$. Write $Y=H\backslash B$ and let $J$ be generated by $H$ and these elements. Assume every four-cell orbit has a lift reversed in orientation and preserved setwise by at least one of the chosen $g$.
+
+\textbf{Claim.} The inclusion $H_4(H,\Q)\to H_4(J,\Q)$ is zero. Consequently the image of the natural double connecting map $H_4(H,\Q)\to H_2(H,Z_2)$ dies in $J$. This includes the whole group when the old point action is free and torsion-free.
+
+\sub{Proof}
+Take $K=H\cap g^{-1}Hg$ and the two finite covers $p,q:K\backslash B\to Y$, with $p$ induced by identity and $q$ by $g$. Their degrees are equal, say $n_g$, by counting vertices. On cellular chains write
+\[
+ T_g=n_g^{-1}q_*p^!,
+\]
+where $p^!$ sums lifts. On homology both maps from $K$ into $J$ agree up to inner conjugation. Hence $i_*T_g=i_*$ for inclusion $i:H\to J$. This uses the ordinary homology transfer, and $J$ need not act freely on $B$. To see conjugacy invariance directly, view groups as one-object categories. The conjugating element gives a natural transformation, hence a homotopy of the induced maps on nerves.
+
+Give the oriented cells the orthonormal metric and represent homology by cycles perpendicular to boundaries. In degree four $T_g$ has norm at most one, since $p^!/\sqrt{n_g}$ and $q^!/\sqrt{n_g}$ are isometries and $q_*$ is the adjoint of $q^!$. Orthogonal projection to harmonic representatives keeps the bound. If a harmonic $v$ is fixed by the projected operator, then
+\[
+ \Vert p^!v-q^!v\Vert^2
+  =2n_g(\Vert v\Vert^2-\langle T_gv,v\rangle)=0.
+\]
+Thus the lifted coefficients agree under $g$. At a reversed cell the coefficient must vanish. The only simultaneous fixed vector is zero. A fixed vector of the average would give equality for every summand, hence also be zero. Therefore $1-\operatorname{avg}_g T_g$ is invertible on finite-dimensional homology. This map is rational and its image dies in $J$, proving the claim. If there are no four-cells there is nothing to prove.
+
+\newpage
+\titleline{7\quad The global quaternionic case}
+Let $k$ be a global field, $A$ a quaternion division algebra over $k$, and $P=A^\times/k^\times$. Suppose $P$ is compact at every archimedean place. This condition is empty for global function fields. Let $F/k$ be any field splitting $A$ and regard $P$ as a subgroup of $\G(F)$ using that splitting. All coefficients are rational and groups in homology are discrete.
+
+\textbf{Theorem.} $H_4(P,\Q)=0$ and $H_2(P,Z_2)=0$. For any subgroup of $P$, any finite list of classes of the latter kind dies in a common subgroup obtained by adjoining finitely many elements of $P$.
+
+\sub{Proof of the first assertion}
+Take a finite bar cycle in $P$. Let $S$ contain the finite split places at which one of its entries fails to fix the standard vertex, using integral models almost everywhere. Include at least one split place. Let $\Gamma$ be the subgroup integral outside $S$, using vertex stabilizers at other finite split places and the full compact groups at ramified and archimedean places. It contains every entry of the cycle.
+
+Write $B$ for the product of the Bruhat--Tits trees at $S$. The group $\Gamma$ acts cocompactly on $B$ with finite vertex stabilizers. In detail the algebraic group $\mathbf P=\operatorname{PGL}_1(A)$ is anisotropic since $A$ is division. Thus $P\backslash\mathbf P(\mathbb A_k)$ is compact by [2, Theorem 5.1.1(ii)]. If $U$ is the compact open product of our outside groups, the quotient of $\prod_{v\in S}\mathbf P(k_v)\times U$ by its intersection with $P$ is a clopen part of that compact quotient. Its projection gives the compact quotient at $S$. Stabilizers intersect a compact set in the discrete closed diagonal group, hence are finite.
+
+Take a finite-index normal subgroup $H$ free on cells. Indeed there are finitely many cell orbits with finite stabilizers. Exclude all nonidentity elements of the representative stabilizers by a simultaneous reduction of the faithful conjugation representation on $A$ at a good finite place outside $S$. The kernel is normal. Such a reduction exists because all elements preserve the local order there and only finitely many nonzero entries of the differences from the identity need to stay nonzero. After the ordinary finite-index transfer the original homology class is an image of one in $H_4(H,\Q)$, since transfer followed by inclusion multiplies by the index.
+
+Every $g\in P$ commensurates $\Gamma$ by intersecting the two outside compact open groups, hence commensurates $H$. At each chosen four-cell reverse one edge and fix all other factors locally. The standard edge is reversed by the matrix with rows $(0,1)$ and $(\pi_v,0)$ for a uniformizer $\pi_v$. The conditions are open. Weak approximation on the four coordinates of $A$ gives a single $g\in P$ for that cell. Apply page 7 to one lift per orbit. This kills the transferred class inside $P$ and proves the assertion.
+\newpage
+\titleline{8\quad Removing the stabilizer terms}
+\sub{A criterion in two degrees}
+For any projective group $G$ put $I=\ker(\ck_1\to\Q)$. The two sequences
+\[
+ 0\to I\to\ck_1\to\Q\to0,\qquad
+ 0\to Z_2\to\ck_2\longrightarrow I\to0
+\]
+give a surjection $H_4(G,\Q)\to H_2(G,Z_2)$ if
+\[
+ H_2(G,\ck_2)=0,\qquad H_3(G,\ck_2)\to H_3(G,\ck_1)
+       \text{ is onto}.
+\]
+Indeed lift to $H_3(G,I)$ using the first condition. Subtract an image from $H_3(G,\ck_2)$ so that the lift maps to zero in $H_3(G,\ck_1)$. Now lift from $H_4(G,\Q)$. The kernel is precisely the image of $H_4(G,\ck_1)$ if the displayed degree-three map is also injective.
+
+\sub{Why both conditions hold for $P$}
+Decompose the point and signed pair modules by orbits. By Shapiro's lemma each summand contributes the homology of its stabilizer, with a sign for exchanging the points of a pair. This works for infinitely many orbits since bar chains have finite support.
+
+If a point has nontrivial stabilizer, choose a nonscalar representative $a$ fixing its line. Any other such representative $b$ commutes with $a$. Indeed their matrices are simultaneously triangular in a basis starting with this line. The additive commutator is singular and hence zero in a division algebra. The centralizer is the quadratic field $L=k[a]$ by the two-dimensional matrix centralizer of a nonscalar. The point stabilizer is $T=L^\times/k^\times$. In the inseparable case it has exponent two and contributes no positive rational homology.
+
+Otherwise the two eigenlines $x,y$ of $a$ lie over $F$ and have this same stabilizer. A nonzero element of $A$ intertwining the two embeddings of $L$ into $A$ exists by linear algebra. The intertwining equations over $k$ have a nonzero solution after splitting and diagonalizing, hence over $k$. It is invertible, exchanges the lines, and inverts $T$ modulo scalars. Thus the unordered stabilizer is an extension of $C_2$ by $T$. Pairs with trivial pointwise stabilizer have finite stabilizer.
+
+Since $H_j(T,\Q)=\bigwedge^j(T\otimes\Q)$, the signed action on it is $(-1)^{j+1}$. Taking rational coinvariants kills degree two and preserves degree three. The two endpoints in the same point orbit give the difference of identity and inversion, hence $\pm2$ in degree three. This covers every contributing point orbit. Each such line has a unique partner, so the corresponding pair orbit is unique. The criterion and page 8 now prove $H_2(P,Z_2)=0$.
+
+\newpage
+\titleline{9\quad Finite support and the split case}
+\sub{From the ambient theorem to finite enlargement}
+Take classes in $H_2(H,Z_2)$ for any $H\le P$. Compute them by the bar complex with coefficients in $Z_2$. Their images in $P$ vanish by pages 8--9. The finitely many bounding bar chains therefore involve only finitely many new group elements. Adjoin these to $H$. This proves the claimed finite enlargement. Tracing the finite sums in transfer and in the two exact sequences gives the same conclusion. This step uses the independently proved vanishing for $P$.
+
+For finite old slots the alternating resolution on page 2 then gives $C=dL+\Delta B$ in the enlarged group. Every coinvariant difference can be expanded along finitely many generator steps. The circulation construction on page 5 produces actual words and the required correction on all rows. With effective field arithmetic and an enumeration of $P$, one can also enumerate finite sets of extra generators, true words and finite supports of triangle coefficients in parallel and test the two equations by rational elimination. The theorem guarantees termination in this case. If the field is larger than the enumerable data, use the subfield generated by the input coordinates and the matrices of $P$. Include entries of the splitting matrices for a $k$-basis of $A$ so that the theorem applies over this subfield.
+
+There are three different quantifiers. In the two computed examples one element and a fixed word list work for the whole old space. The transfer argument gives a common finite enlargement for the entire image from $H_4$ of any one lattice as on page 7 with the stated reversals. The theorem on page 8 gives one enlargement per finite list for arbitrary subgroups of $P$. No uniform word bound is asserted there.
+
+\sub{What remains for a general field}
+Let $G=\G(F)$ and let $T$ now denote the split diagonal torus. The stabilizer calculation in \txt{Exterior-webs.pdf}, \S7.2, yields
+\[
+ \boxed{\quad H_2(G,Z_2)\ \simeq\
+ H_4(G,\Q)\big/\im\big(H_4(T,\Q)\to H_4(G,\Q)\big).\quad}
+\]
+Indeed the point stabilizer has the rational homology of $T$. In positive characteristic the additive radical is locally finite. In characteristic zero conjugation by the scalar dilation $2$ acts by $2^j$ on its $j$th rational homology, so all positive rows vanish by centrality on the torus. The signed pair calculation is the same as on page 9, with just one orbit. Apply the criterion there, including its kernel assertion.
+
+Thus universal finite enlargement for individual classes is equivalent to generation of this fourth homology by the torus. In one direction use finite support as above. Conversely every ambient cycle uses finitely many group entries. A surviving ambient class could never die by enlarging those entries. The compact quotient argument on page 8 does not apply to the split group. Local exactness alone gives no such generation result.
+\newpage
+\titleline{10\quad Evidence and dependencies}
+\sub{What the repository arguments contribute}
+\txt{HMarcusWH/zeta-23-lean}\quad \txt{f2df1d937f1d}\\
+\emph{GreedyGeometry} and \emph{ProjectionGeometry} use a coverage bound. \emph{M35InvariantSplit} treats an invariant complement in a candidate argument. On page 4 the requisite coverage follows from a connected graph on marked cubes. On page 7 equality in the transfer norm forces a coefficient to agree with its negative.
+
+\txt{HMarcusWH/math}\quad \txt{0364b3e06d1c}\\
+\emph{FiniteIndexTrace} and \emph{RationalFiniteCoinvariants} motivate normalizing by the degree on an actual finite cover. \emph{DoubleComplexComparison} separates lifting a cycle from reflecting a boundary. The contractible tree product and alternating resolution supply both steps for the worked examples.
+
+\txt{constantterm/gln}\quad \txt{9924a353b78b}\\
+\emph{OrbitShapiro}, \emph{DimensionShift} and \emph{DirectSum} suggest computing the stabilizer terms and tracking finite support. \emph{GeneralTransfer} requires compatibility with the chain maps. The prism identity checks the lateral terms explicitly.
+
+The replay records twelve source ranges and file hashes in \txt{donors.csv}. These are methodological sources. The arguments here are mathematical proofs with exact computational checks for the two specified inputs. No Lean proof of this note is claimed.
+
+\sub{How to check the ranks}
+For the old top matrix with $N$ columns let $r$ be its rank modulo 1009. The replay supplies $N-r$ integer vectors $x_i$ killed exactly and independent modulo 1009. This proves equality of the rational and modular ranks. It also checks that the $L_4x_i$ remain independent modulo 1009 and that $\partial(-P_4x_i)=L_4x_i$ over the integers. This proves the assertion for every old cycle even without the connectivity calculation. The separate projective verifier evaluates both choices of word list in each field by matrices. Run \txt{python3 -B run.py} in the extracted replay. Add \txt{--rebuild} to regenerate the data with SymPy.
+
+\sub{References}
+[1] N. Rungtanapirom, J. Stix and A. Vdovina, \emph{Infinite series of quaternionic 1-vertex cube complexes, the doubling construction, and explicit cubical Ramanujan complexes}, \S\S2--3. \txt{https://arxiv.org/abs/1808.03290}
+
+[2] B. Conrad, \emph{Finiteness theorems for algebraic groups over function fields}, Theorem 5.1.1(ii). \txt{https://math.stanford.edu/\textasciitilde conrad/papers/cosetfinite.pdf}
+
+Project sources include \txt{Exterior-webs.pdf} (\S7.2), \emph{Fifty-six relations suffice} and \emph{Five changes suffice for fifty-six relations} (p.~6). The new test inputs are independent of the earlier 192-pentad certificate.
+\end{document}

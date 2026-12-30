@@ -1,13 +1,17 @@
 # Reading guide
 
-These 29 manuscripts are research drafts. The entries link to reading copies, the TeX source and the project that records the evidence. The separate [bibliographic table](index.csv) gives repository-relative paths and the locations of the identical archived PDFs. For the eight supplied notes and replays see [contributions](../contributions/README.md).
+These 31 manuscripts are research drafts. The entries link to reading copies, the TeX source and the project that records the evidence. The separate [bibliographic table](index.csv) gives repository-relative paths and the locations of the identical archived PDFs. For the ten supplied notes and replays see [contributions](../contributions/README.md).
 
 For the inherited weight-two manuscript and its source see [the foundation paper](../foundation/source/paper/weight-two.pdf) and [the original TeX](../foundation/source/paper/weight-two.tex). The foundation also includes the [campaign reports](../foundation/source/CAMPAIGNS.md).
 
 ## Current question
 
+For a review of the latest proofs, see [the one-prime argument and support estimate](../ongoing/one-prime/README.md) and [the seven-column reduction](../ongoing/finite-enlargement/Seven-columns.md). The [replay record](../checks/2026-12-30-enlargement/README.md) lists the exact tests and their limits.
+
 | Manuscript | Files |
 | --- | --- |
+| [One extra prime for split projective groups](BS-One-Prime.pdf) | [TeX](../contributions/one-prime/paper.tex) · [Supplied replay](../contributions/one-prime/README.md) |
+| [Killing projective classes by adjoining one generator](BS-Finite-Enlargement.pdf) | [TeX](../contributions/finite-enlargement/paper.tex) · [Supplied replay](../contributions/finite-enlargement/README.md) |
 | [Five changes suffice for fifty-six relations](BS-Five-Bridges.pdf) | [TeX](../contributions/five-bridges/paper.tex) · [Supplied replay](../contributions/five-bridges/README.md) |
 | [Three places and the graph of projective pairs](BS-Three-Place-Descent.pdf) | [TeX](../contributions/three-place/BS-Three-Place-Descent.tex) · [Supplied replay](../contributions/three-place/README.md) |
 | [A minimum of 56 new relations for a fixed 192-pentad input](Fifty-six.pdf) | [TeX](../projects/fifty-six/main.tex) · [Project](../projects/fifty-six/README.md) |

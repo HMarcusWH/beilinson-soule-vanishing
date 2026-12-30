@@ -1,0 +1,30 @@
+[
+  [
+    "HMarcusWH/zeta-23-lean",
+    "Zeta23/Step4Compression/Weighted/S2/ResidueQuantization.lean",
+    "f2df1d937f1da73bd216174cf21344da90aeea81",
+    "7f2a6e78f43244226dacb4ef21da430d6d795479",
+    true
+  ],
+  [
+    "HMarcusWH/math",
+    "lean/OAI/NumberTheory/DukePrimeDegree/Dynamics/BoundedReturnCompactSupport.lean",
+    "0364b3e06d1c3b91010358658966a9ae79491f15",
+    "34dffccc334998c200418d562dfca1558bfa72eb",
+    true
+  ],
+  [
+    "constantterm/gln",
+    "AutomorphicForms/GeneralLinear/Proofs/EigenvectorFromZeros/HeckeOperators/CompactAverage.lean",
+    "9924a353b78b2920c20fdf585ae0e302d6206451",
+    "7bdfdcd201261fc6b6087fa996256d8303bda502",
+    true
+  ],
+  [
+    "openai/math",
+    "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex",
+    "main",
+    "04e0b4a41be2fdc88596c83f35bddeaec91e2a3f",
+    true
+  ]
+]

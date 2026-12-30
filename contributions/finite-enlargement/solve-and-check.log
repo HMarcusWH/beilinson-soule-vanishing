@@ -1,0 +1,24 @@
+tmp88lf5gfs whole.py
+neighbour spellings [(1, 2), (3, 6)]
+marked cubes reached 4096 depth from first 6
+C4 256 boundary rank 176 exact H4 dimension 80
+full-rank images mod 1009 80 exact zero side residuals for every basis vector
+old witness 68 cells, solution seed 12 prism support 72 drop one prism cell gives 8 new faces
+PASS both pentad witnesses encode the same nonzero cubical class and same old input
+rational whole.py
+neighbour spellings [(1, 2), (3, 22)]
+marked cubes reached 7680 depth from first 4
+C4 480 boundary rank 346 exact H4 dimension 134
+full-rank images mod 1009 134 exact zero side residuals for every basis vector
+old witness 304 cells, solution seed 30 prism support 650 drop one prism cell gives 8 new faces
+PASS both pentad witnesses encode the same nonzero cubical class and same old input
+tmp88lf5gfs direct.py
+PASS direct functions points visited 5758 relations 984 transport rows 17 perturbed boundary rejected, omitted column 312 leaves 40 terms on added row
+PASS direct gaussian points visited 38332 relations 6859 transport rows 23 perturbed boundary rejected, omitted column 1705 leaves 24 terms on added row
+PASS direct functions points visited 10259 relations 469 transport rows 17 perturbed boundary rejected, omitted column 315 leaves 360 terms on added row
+PASS direct gaussian points visited 70349 relations 2122 transport rows 23 perturbed boundary rejected, omitted column 1735 leaves 1152 terms on added row
+functions 17 input cells, 23 steps, denominator 327457212987744 support 988 complete boundary verified
+MATCH solved-function.json e799a855fffdd6abe3edd51689c8d1e4a11538cc2f0813cf8d41eb52354d6d87
+gaussian 44 input cells, 44 steps, denominator 1836460386735888918277575089311088280638816640 support 5660 complete boundary verified
+MATCH solved-gaussian.json 2d0eed060cc221035571b161a695cc63724096300180601ce247d341474b2c96
+PASS all four Fox certificates and both exact cycle solves

@@ -1,4 +1,10 @@
 {
+  "contributions/finite-enlargement": {
+    "count": 33,
+    "file": "BS-Finite-Enlargement-Replay.zip",
+    "members": "07c95fbc9f275941f6c10cce58715c796884884664a35867f0f163738533fc13",
+    "sha256": "14df7304c90996524bce59c06fd336327f93464779c1e3fcfb59ec6da317f1ea"
+  },
   "contributions/five-bridges": {
     "count": 50,
     "file": "BS-Five-Bridges-Replay.zip",
@@ -16,6 +22,12 @@
     "file": "BS-Loop-Replay.zip",
     "members": "0dcf3d94cc15c4692d7917b7d446c9d17eb90b91501ffb88f06a24b85ee96dbe",
     "sha256": "b89aa9f01cd39027ce2992eeeb8cabe0960f4e0228941eb3238baed20a68721d"
+  },
+  "contributions/one-prime": {
+    "count": 26,
+    "file": "BS-One-Prime-Replay.zip",
+    "members": "ec2b2fe66f413acea3008590bf90d7b2a8a5e5b10752e13da5581dc69c6fcf3d",
+    "sha256": "85c03126235a28c9529464adabbb859779caae938beb18aea44e726aef3a1426"
   },
   "contributions/re2": {
     "count": 31,

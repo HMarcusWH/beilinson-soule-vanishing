@@ -1,0 +1,25 @@
+11 rank 3 nonzero old orbits 5 five-cell orbits 20 full quotient boundary PASS
+13 rank 4 nonzero old orbits 6 five-cell orbits 23 full quotient boundary PASS
+17 rank 4 nonzero old orbits 6 five-cell orbits 32 full quotient boundary PASS
+19 rank 5 nonzero old orbits 7 five-cell orbits 40 full quotient boundary PASS
+23 rank 6 nonzero old orbits 8 five-cell orbits 53 full quotient boundary PASS
+29 rank 7 nonzero old orbits 9 five-cell orbits 74 full quotient boundary PASS
+31 rank 8 nonzero old orbits 10 five-cell orbits 85 full quotient boundary PASS
+5 rank 1 nonzero old orbits 3 five-cell orbits 8 full quotient boundary PASS
+7 rank 2 nonzero old orbits 4 five-cell orbits 11 full quotient boundary PASS
+All 720 pairs distinct over Q. Exceptions mod p: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 89, 97, 103, 107, 113, 127, 151, 163, 173, 181, 197, 263, 293, 331, 509, 641, 661, 683, 1249, 1439]
+101 720 pairs, same-chart support at least 102 on the prime line
+1009 720 pairs, same-chart support at least 1010 on the prime line
+10007 720 pairs, same-chart support at least 10008 on the prime line
+65537 720 pairs, same-chart support at least 65538 on the prime line
+q 5 old rows 624 nullity 1 det 8 common denominator 8 active 176 height 3 flips 1440 faces 520 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 7 old rows 656 nullity 2 det 72 common denominator 72 active 248 height 3 flips 1800 faces 572 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 11 old rows 720 nullity 3 det 2000 common denominator 1000 active 440 height 3 flips 2760 faces 700 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 13 old rows 752 nullity 4 det 36864 common denominator 144 active 560 height 3 flips 3360 faces 776 outside flips 80 deleted-orbit errors [137, 24, 20, 24, 20]
+q 17 old rows 816 nullity 4 det 80384 common denominator 40192 active 848 height 3 flips 4800 faces 952 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 19 old rows 848 nullity 5 det 3141504 common denominator 261792 active 1016 height 3 flips 5640 faces 1052 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 23 old rows 912 nullity 6 det 170116320 common denominator 21264540 active 1400 height 3 flips 7560 faces 1276 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 29 old rows 1008 nullity 7 det 18515721728 common denominator 41329736 active 2096 height 3 flips 11040 faces 1672 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+q 31 old rows 1040 nullity 8 det 1044773445600 common denominator 87064453800 active 2360 height 3 flips 12360 faces 1820 outside flips 80 deleted-orbit errors [38, 24, 24, 24, 24]
+PASS all nine noncompact examples
+PASS checksums and replay

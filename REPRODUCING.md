@@ -2,17 +2,54 @@
 
 ## Start with a clean checkout
 
-Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. The first command is read-only and requires only the standard library. The second runs the original 56-word verification and its controls. The third checks the two subsequent contributions.
+Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. All four commands use the standard library. Run them with assertions enabled. They check the preserved files, the arithmetic enlargements, the original 56-word calculation and the three-place and five-bridge contributions, respectively.
 
 ```sh
 python -IB tools/check.py
+python -IB tools/check.py --enlargement
 python -IB tools/check.py --replay
 python -IB tools/replay_contributions.py
 ```
 
-The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 27 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in both catalogues. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
+The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 29 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in both catalogues. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
 
-The replay option checks exact projectivities and closed coefficients, the input recovered from the original pentads, both short counterexamples, five deliberately damaged inputs, the word decoder, both certificate generators and the binary pencil example. It rechecks all snapshot hashes afterwards. It does not install dependencies, access the network, run Lean or verify the general conjecture.
+The `--replay` option checks exact projectivities and closed coefficients, the input recovered from the original pentads, both short counterexamples, five deliberately damaged inputs, the word decoder, both certificate generators and the binary pencil example. It rechecks all snapshot hashes afterwards. It does not install dependencies, access the network, run Lean or verify the general conjecture.
+
+## Finite enlargement and one extra prime
+
+The `--enlargement` option checks the archived and standalone PDF pairs, the supplied [finite-enlargement replay](contributions/finite-enlargement/README.md) and [one-prime replay](contributions/one-prime/README.md), the seven-word generator, the independent signed identities and lower bounds, the marked corner and rank checks, and the [Hecke operators](tools/verify_hecke.py). It then rechecks the snapshot. See the [run record](checks/2026-12-30-enlargement/README.md).
+
+For quick independent checks after `python -IB tools/check.py`, use
+
+```sh
+python -IB ongoing/finite-enlargement/verify_seven.py
+python -IB tools/verify_hecke.py
+```
+
+The operator check uses [quotient.py](contributions/one-prime/quotient.py) for the action on marked cells. It sums all $q+1$ neighbours at the new place, compares the action on the basis with the stored matrix and checks the preimages in cell and basis coordinates. It recomputes the determinant of $(q+1)I-T$, the first zero layers, crossings and every primitive difference. A modified matrix must fail even when the primitive is unchanged. The separate quotient replay verifies both faces with stabilizer weights and checks rank and orbit deletion.
+
+### Regeneration
+
+For fresh basis and certificate generation use Python 3.12 and SymPy 1.14.0. The Python interpreter under a Windows virtual environment is `.venv-followup\Scripts\python.exe`. A clean environment can be prepared with `python -m venv .venv-followup`.
+
+```sh
+.venv-followup/bin/python -m pip install sympy==1.14.0
+.venv-followup/bin/python -IB contributions/finite-enlargement/run.py --rebuild
+.venv-followup/bin/python -IB contributions/one-prime/run.py --full
+```
+
+The first replay uses temporary files. The second regenerates all nine JSON documents in memory. Both compare to the original files. The following optional expansion uses only the standard library. Use a fresh destination outside the repository. It creates about 160 MB of JSON and may require several GB of RAM. The [compact programs](ongoing/finite-enlargement/Seven-columns.md) suffice for checking the column identities.
+
+```sh
+python -IB ongoing/finite-enlargement/expand.py --out ../seven-output
+```
+
+For the additional source comparisons the parent directory must contain Git clones named `zeta-23-lean`, `math` and `gln` with the referenced commits. These checks use the local Git objects and compare file and line-range hashes. The BSD passages are checked against the pinned copy under `math`. See the [record of upstream objects](contributions/one-prime/github-blobs.json).
+
+```sh
+python -IB contributions/finite-enlargement/source_check.py /path/to/parent
+python -IB contributions/one-prime/source_check.py /path/to/parent
+```
 
 ## Three places and five bridges
 
@@ -53,7 +90,16 @@ The last Python command runs the four foundation audits, exhaustive enumeration 
 
 ## Lean
 
-Pick a project in [the project index](projects/README.md). Each Lake root has a toolchain and a dependency file. The primary roots use Lean 4.35.0. With Elan, Git, Lake and the required network or cached dependencies available, the latest audit is built as follows.
+Pick a project in [the project index](projects/README.md). Each Lake root has a toolchain and a dependency file. The primary roots use Lean 4.35.0. With Elan, Git, Lake and the required network or cached dependencies available, the [enlargement audit](ongoing/finite-enlargement/README.md) builds as follows.
+
+```sh
+cd ongoing/finite-enlargement/lean
+lake exe cache get
+lake build EnlargementAudit
+lake env lean EnlargementAudit.lean
+```
+
+From that same directory, `python -IB check_enlargement.py ../../../../enlargement-export` also checks the closed export with the three tools listed below. See the [21 statements](ongoing/finite-enlargement/statements.txt) and [results](ongoing/finite-enlargement/audit.log). The exported dependencies use only `propext`, `Classical.choice` and `Quot.sound` as permitted axioms. The earlier incidence audit is a separate build. Start again at the repository root.
 
 ```sh
 cd projects/fifty-six/lean
@@ -72,7 +118,7 @@ Use the [foundation build instructions](foundation/README.md) for the larger pro
 
 ## RE2 and the three source repositories
 
-The latest certificates use [RE2 alpha.12 at 9f10857a](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c). Follow its instructions for the Python companion dependencies. Older packets specify their own revisions. For the latest work, from the root run the following with the actual paths to the four checkouts.
+The 56-relation and three-place certificates use [RE2 alpha.12 at 9f10857a](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c). Follow its instructions for the Python companion dependencies. Older packets specify their own revisions. For the 56-relation proof, from the root run the following with the actual paths to the four checkouts.
 
 ```sh
 cd projects/fifty-six

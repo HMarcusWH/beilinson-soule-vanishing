@@ -1,6 +1,6 @@
 """Verify the frozen research packages, then optionally replay selected calculations.
 
-Run python -IB tools/check.py [--replay] [--foundation] from any directory.
+Run python -IB tools/check.py [--replay] [--enlargement] [--foundation] from any directory.
 The default check needs Python 3.12 and no third-party packages.
 """
 from argparse import ArgumentParser
@@ -108,7 +108,7 @@ def check_reading_list():
     print(len(lean), "Lake project entries checked")
     for doc in [*ROOT.glob("*.md"), ROOT/"papers"/"README.md",
                 ROOT/"contributions"/"README.md", ROOT/"projects"/"README.md",
-                *sorted((ROOT/"ongoing").glob("*/README.md")),
+                *sorted((ROOT/"ongoing").glob("*/*.md")),
                 *sorted((ROOT/"checks").glob("*/README.md"))]:
         for href in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)",
                                doc.read_text(encoding="utf-8")):
@@ -131,6 +131,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true",
                         help="Also run the 56-word checks and rank-jump example")
+    parser.add_argument("--enlargement", action="store_true",
+                        help="Also check the two enlargements, seven words and nine one-prime cases")
     parser.add_argument("--foundation", action="store_true",
                         help="Also run the six foundation checks with pinned packages")
     options = parser.parse_args()
@@ -148,13 +150,24 @@ def main():
         run(root, "central.py")
         run(root, "programs.py")
         run("ongoing/binary-pencils", "examples.py", isolated=True)
+    if options.enlargement:
+        for folder, title in [("finite-enlargement", "BS-Finite-Enlargement"),
+                              ("one-prime", "BS-One-Prime")]:
+            source = ROOT/"contributions"
+            filename = title+".pdf"
+            require((source/filename).read_bytes().startswith((source/folder/filename).read_bytes()),
+                    f"Archived PDF is not the prefix of {filename}")
+            run("contributions/"+folder, "run.py", isolated=True)
+        for script in ["derive.py", "verify_seven.py", "check_markings.py"]:
+            run("ongoing/finite-enlargement", script, isolated=True)
+        run("tools", "verify_hecke.py", isolated=True)
     if options.foundation:
         root = "foundation/source"
         for name in ["audit_claims", "test_workspace", "test_roadmap", "test_links"]:
             run(root, f"tests/{name}.py", isolated=True)
         run(root, "verify.py", "--enumerate")
         run(root, "tests/test_plan.py")
-    if options.replay or options.foundation:
+    if options.replay or options.foundation or options.enlargement:
         require(recorded == manifest(), "Snapshot changed during replay")
     print("PASS")
 

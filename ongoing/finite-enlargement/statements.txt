@@ -1,0 +1,349 @@
+theorem BeilinsonSoule.Enlargement.square_sum_zero.{u_2} :
+  forall {I : Type u_2} [inst._@.Research.MarkedEnergy.2217235829._hygCtx._hyg.4 : Fintype I] (v : I → Rat),
+  Eq (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (v i) (OfNat.ofNat 2))) (OfNat.ofNat 0) → (forall (i : I),
+  Eq (v i) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.permutation_energy.{u_1} :
+  forall {C : Type u_1} [inst._@.Research.MarkedEnergy.3583678897._hygCtx._hyg.4 : Fintype C] (s : Equiv C C)
+    (f : C → Rat),
+  Eq (Finset.sum Finset.univ (fun (c : C) => HPow.hPow (HSub.hSub (f c) (f (DFunLike.coe s c))) (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 2)
+      (Finset.sum Finset.univ (fun (c : C) => HMul.hMul (f c) (HSub.hSub (f c) (f (DFunLike.coe s c)))))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.harmonic_invariant.{u_1 u_2} :
+  forall {C : Type u_1} {I : Type u_2} [inst._@.Research.MarkedEnergy.2461413333._hygCtx._hyg.4 : Fintype C]
+    [inst._@.Research.MarkedEnergy.2461413333._hygCtx._hyg.7 : Fintype I] (s : I → Equiv C C) (f : C → Rat),
+  (forall (c : C),
+    Eq (Finset.sum Finset.univ (fun (i : I) => HSub.hSub (f c) (f (DFunLike.coe (s i) c)))) (OfNat.ofNat 0)) →
+  (forall (i : I) (c : C),
+  Eq (f c) (f (DFunLike.coe (s i) c))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.invariant_linked.{u_1 u_2} :
+  forall {C : Type u_1} {I : Type u_2} (s : I → Equiv C C) (f : C → Rat),
+  (forall (i : I) (c : C), Eq (f c) (f (DFunLike.coe (s i) c))) → (forall {a b : C},
+  BeilinsonSoule.Enlargement.Linked s a b → Eq (f a) (f b)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.signed_harmonic_zero.{u_1 u_2} :
+  forall {C : Type u_1} {I : Type u_2} [inst._@.Research.MarkedEnergy.829966145._hygCtx._hyg.4 : Fintype C]
+    [inst._@.Research.MarkedEnergy.829966145._hygCtx._hyg.7 : Fintype I] (s : I → Equiv C C) (f : C → Rat),
+  (forall (c : C),
+    Eq (Finset.sum Finset.univ (fun (i : I) => HSub.hSub (f c) (f (DFunLike.coe (s i) c)))) (OfNat.ofNat 0)) →
+  (forall (c : C), Exists (fun (b : C) => And (BeilinsonSoule.Enlargement.Linked s c b) (Eq (f b) (Neg.neg (f c))))) →
+  Eq f (OfNat.ofNat 0) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.signed_injective.{u_1 u_2 u_3} :
+  forall {C : Type u_1} {I : Type u_2} {V : Type u_3}
+    [inst._@.Research.MarkedEnergy.179895037._hygCtx._hyg.5 : AddCommGroup V]
+    [inst._@.Research.MarkedEnergy.179895037._hygCtx._hyg.8 : Module Rat V]
+    [inst._@.Research.MarkedEnergy.179895037._hygCtx._hyg.14 : Fintype C]
+    [inst._@.Research.MarkedEnergy.179895037._hygCtx._hyg.17 : Fintype I] (s : I → Equiv C C)
+    (coeff : LinearMap (RingHom.id Rat) V (C → Rat)),
+  Function.Injective (DFunLike.coe coeff) → (forall (L : LinearMap (RingHom.id Rat) V V),
+  (forall (v : V) (c : C),
+    Eq (DFunLike.coe coeff (DFunLike.coe L v) c)
+      (Finset.sum Finset.univ
+        (fun (i : I) => HSub.hSub (DFunLike.coe coeff v c) (DFunLike.coe coeff v (DFunLike.coe (s i) c))))) →
+  (forall (c : C),
+    Exists
+      (fun (b : C) =>
+      And (BeilinsonSoule.Enlargement.Linked s c b)
+        (forall (v : V), Eq (DFunLike.coe coeff v b) (Neg.neg (DFunLike.coe coeff v c))))) →
+  Function.Injective (DFunLike.coe L)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.cycle_preimage.{u_1 u_2} :
+  forall {V : Type u_1} {W : Type u_2} [inst._@.Research.CyclePrism.924453413._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.CyclePrism.924453413._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.CyclePrism.924453413._hygCtx._hyg.15 : AddCommGroup W]
+    [inst._@.Research.CyclePrism.924453413._hygCtx._hyg.18 : Module Rat W] (d : LinearMap (RingHom.id Rat) V W)
+    [inst._@.Research.CyclePrism.924453413._hygCtx._hyg.53 :
+      FiniteDimensional Rat (Subtype (fun (x : V) => Membership.mem (LinearMap.ker d) x))]
+    (L : LinearMap (RingHom.id Rat) V V),
+  (forall (v : V), Eq (DFunLike.coe d v) (OfNat.ofNat 0) → Eq (DFunLike.coe d (DFunLike.coe L v)) (OfNat.ofNat 0)) →
+  (forall (v : V),
+    Eq (DFunLike.coe d v) (OfNat.ofNat 0) → Eq (DFunLike.coe L v) (OfNat.ofNat 0) → Eq v (OfNat.ofNat 0)) →
+  (forall (z : V),
+  Eq (DFunLike.coe d z) (OfNat.ofNat 0) → Exists
+    (fun (x : V) => And (Eq (DFunLike.coe d x) (OfNat.ofNat 0)) (Eq (DFunLike.coe L x) z))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.prism_fill.{u_1 u_2 u_3 u_4} :
+  forall {V : Type u_1} {W : Type u_2} {E : Type u_3} {U : Type u_4}
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.15 : AddCommGroup W]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.18 : Module Rat W]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.24 : AddCommGroup E]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.27 : Module Rat E]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.33 : AddCommGroup U]
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.36 : Module Rat U] (d : LinearMap (RingHom.id Rat) V W)
+    [inst._@.Research.CyclePrism.988347765._hygCtx._hyg.53 :
+      FiniteDimensional Rat (Subtype (fun (x : V) => Membership.mem (LinearMap.ker d) x))]
+    (D : LinearMap (RingHom.id Rat) E U) (includeOld : LinearMap (RingHom.id Rat) V U)
+    (P₄ : LinearMap (RingHom.id Rat) V E) (P₃ : LinearMap (RingHom.id Rat) W U)
+    (L : LinearMap (RingHom.id Rat) V V),
+  (forall (v : V),
+    Eq (DFunLike.coe D (DFunLike.coe P₄ v))
+      (HSub.hSub (DFunLike.coe P₃ (DFunLike.coe d v)) (DFunLike.coe includeOld (DFunLike.coe L v)))) →
+  (forall (v : V), Eq (DFunLike.coe d v) (OfNat.ofNat 0) → Eq (DFunLike.coe d (DFunLike.coe L v)) (OfNat.ofNat 0)) →
+  (forall (v : V),
+    Eq (DFunLike.coe d v) (OfNat.ofNat 0) → Eq (DFunLike.coe L v) (OfNat.ofNat 0) → Eq v (OfNat.ofNat 0)) →
+  (forall (z : V),
+  Eq (DFunLike.coe d z) (OfNat.ofNat 0) → Exists
+    (fun (x : V) =>
+    And (Eq (DFunLike.coe d x) (OfNat.ofNat 0))
+      (And (Eq (DFunLike.coe L x) z)
+        (Eq (DFunLike.coe D (Neg.neg (DFunLike.coe P₄ x))) (DFunLike.coe includeOld z))))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.prism_scaled.{u_1 u_2 u_3 u_4} :
+  forall {V : Type u_1} {W : Type u_2} {E : Type u_3} {U : Type u_4}
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.15 : AddCommGroup W]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.18 : Module Rat W]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.24 : AddCommGroup E]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.27 : Module Rat E]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.33 : AddCommGroup U]
+    [inst._@.Research.CyclePrism.494569696._hygCtx._hyg.36 : Module Rat U] (d : LinearMap (RingHom.id Rat) V W)
+    (D : LinearMap (RingHom.id Rat) E U) (includeOld : LinearMap (RingHom.id Rat) V U)
+    (P₄ : LinearMap (RingHom.id Rat) V E) (P₃ : LinearMap (RingHom.id Rat) W U)
+    (L : LinearMap (RingHom.id Rat) V V),
+  (forall (v : V),
+    Eq (DFunLike.coe D (DFunLike.coe P₄ v))
+      (HSub.hSub (DFunLike.coe P₃ (DFunLike.coe d v)) (DFunLike.coe includeOld (DFunLike.coe L v)))) →
+  (forall (x z : V) (m : Rat),
+  Eq (DFunLike.coe d x) (OfNat.ofNat 0) → Eq (DFunLike.coe L x) (HSMul.hSMul m z) → Eq
+    (DFunLike.coe D (Neg.neg (DFunLike.coe P₄ x))) (HSMul.hSMul m (DFunLike.coe includeOld z))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.signed_prism_fill.{u_1 u_2 u_3 u_4 u_5 u_6} :
+  forall {V : Type u_1} {W : Type u_2} {E : Type u_3} {U : Type u_4}
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.15 : AddCommGroup W]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.18 : Module Rat W]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.24 : AddCommGroup E]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.27 : Module Rat E]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.33 : AddCommGroup U]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.36 : Module Rat U] {C : Type u_5} {I : Type u_6}
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.44 : Fintype C]
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.47 : Fintype I] (s : I → Equiv C C)
+    (coeff : LinearMap (RingHom.id Rat) V (C → Rat)),
+  Function.Injective (DFunLike.coe coeff) → (forall (d : LinearMap (RingHom.id Rat) V W)
+    [inst._@.Research.PrismFill.1544746313._hygCtx._hyg.88 :
+      FiniteDimensional Rat (Subtype (fun (x : V) => Membership.mem (LinearMap.ker d) x))]
+    (D : LinearMap (RingHom.id Rat) E U) (includeOld : LinearMap (RingHom.id Rat) V U)
+    (P₄ : LinearMap (RingHom.id Rat) V E) (P₃ : LinearMap (RingHom.id Rat) W U)
+    (L : LinearMap (RingHom.id Rat) V V),
+  (forall (v : V),
+    Eq (DFunLike.coe D (DFunLike.coe P₄ v))
+      (HSub.hSub (DFunLike.coe P₃ (DFunLike.coe d v)) (DFunLike.coe includeOld (DFunLike.coe L v)))) →
+  (forall (v : V), Eq (DFunLike.coe d v) (OfNat.ofNat 0) → Eq (DFunLike.coe d (DFunLike.coe L v)) (OfNat.ofNat 0)) →
+  (forall (v : V) (c : C),
+    Eq (DFunLike.coe coeff (DFunLike.coe L v) c)
+      (Finset.sum Finset.univ
+        (fun (i : I) => HSub.hSub (DFunLike.coe coeff v c) (DFunLike.coe coeff v (DFunLike.coe (s i) c))))) →
+  (forall (c : C),
+    Exists
+      (fun (b : C) =>
+      And (BeilinsonSoule.Enlargement.Linked s c b)
+        (forall (v : V), Eq (DFunLike.coe coeff v b) (Neg.neg (DFunLike.coe coeff v c))))) →
+  (forall (z : V),
+  Eq (DFunLike.coe d z) (OfNat.ofNat 0) → Exists
+    (fun (x : V) =>
+    And (Eq (DFunLike.coe d x) (OfNat.ofNat 0))
+      (And (Eq (DFunLike.coe L x) z)
+        (Eq (DFunLike.coe D (Neg.neg (DFunLike.coe P₄ x))) (DFunLike.coe includeOld z)))))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.killed_of_prism.{u_1 u_3 u_4 u_5} :
+  forall {V : Type u_1} {E : Type u_3} {U : Type u_4}
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.24 : AddCommGroup E]
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.27 : Module Rat E]
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.33 : AddCommGroup U]
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.36 : Module Rat U] {T : Type u_5}
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.43 : AddCommGroup T]
+    [inst._@.Research.PrismFill.1354914824._hygCtx._hyg.46 : Module Rat T] (D : LinearMap (RingHom.id Rat) E U)
+    (includeOld : LinearMap (RingHom.id Rat) V U) (classes : LinearMap (RingHom.id Rat) U T),
+  (forall (y : E), Eq (DFunLike.coe classes (DFunLike.coe D y)) (OfNat.ofNat 0)) → (forall (x : E) (z : V),
+  Eq (DFunLike.coe D (Neg.neg x)) (DFunLike.coe includeOld z) → Eq (DFunLike.coe classes (DFunLike.coe includeOld z))
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.add_closed.{u_1 u_2} :
+  forall {V : Type u_1} {W : Type u_2} [inst._@.Research.PrismFill.2717420814._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.PrismFill.2717420814._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.PrismFill.2717420814._hygCtx._hyg.15 : AddCommGroup W]
+    [inst._@.Research.PrismFill.2717420814._hygCtx._hyg.18 : Module Rat W] (d : LinearMap (RingHom.id Rat) V W)
+    (x y : V),
+  Eq (DFunLike.coe d y) (OfNat.ofNat 0) → Eq (DFunLike.coe d (HAdd.hAdd x y)) (DFunLike.coe d x) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.replace_column.{u_1 u_2 u_4 u_5} :
+  forall {V : Type u_1} {W : Type u_2} {U : Type u_4}
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.15 : AddCommGroup W]
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.18 : Module Rat W]
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.33 : AddCommGroup U]
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.36 : Module Rat U] {I : Type u_5}
+    [inst._@.Research.PrismFill.509886928._hygCtx._hyg.43 : Fintype I] (d : LinearMap (RingHom.id Rat) V W)
+    (R : LinearMap (RingHom.id Rat) V U) (A : I → LinearMap (RingHom.id Rat) V U)
+    (translate : I → LinearMap (RingHom.id Rat) V V) (boundaryMap : I → LinearMap (RingHom.id Rat) W W),
+  (forall (i : I) (v : V),
+    Eq (DFunLike.coe d (DFunLike.coe (translate i) v)) (DFunLike.coe (boundaryMap i) (DFunLike.coe d v))) →
+  (forall (v : V),
+    Eq (DFunLike.coe R v)
+      (Finset.sum Finset.univ (fun (i : I) => DFunLike.coe (A i) (DFunLike.coe (translate i) v)))) →
+  (forall (t : I → V) (x : V),
+  Eq (DFunLike.coe d x) (OfNat.ofNat 0) → And
+    (forall (i : I), Eq (DFunLike.coe d (HAdd.hAdd (t i) (DFunLike.coe (translate i) x))) (DFunLike.coe d (t i)))
+    (Eq (Finset.sum Finset.univ (fun (i : I) => DFunLike.coe (A i) (HAdd.hAdd (t i) (DFunLike.coe (translate i) x))))
+      (HAdd.hAdd (Finset.sum Finset.univ (fun (i : I) => DFunLike.coe (A i) (t i))) (DFunLike.coe R x)))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.kill_by_difference.{u_1 u_4} :
+  forall {V : Type u_1} {U : Type u_4} [inst._@.Research.PrismFill.624018678._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.PrismFill.624018678._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.PrismFill.624018678._hygCtx._hyg.33 : AddCommGroup U]
+    [inst._@.Research.PrismFill.624018678._hygCtx._hyg.36 : Module Rat U]
+    [inst._@.Research.PrismFill.624018678._hygCtx._hyg.42 : FiniteDimensional Rat V]
+    (T : LinearMap (RingHom.id Rat) V V) (incl : LinearMap (RingHom.id Rat) V U),
+  (forall (v : V), Eq (DFunLike.coe incl (DFunLike.coe T v)) (DFunLike.coe incl v)) → (forall (v : V),
+    Eq (DFunLike.coe T v) v → Eq v (OfNat.ofNat 0)) →
+  (forall (z : V),
+  Eq (DFunLike.coe incl z) (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.connecting_surjective.{u_2 u_3 u_4 u_5 u_6} :
+  forall {B : Type u_2} {C : Type u_3} {D : Type u_4} {E : Type u_5} {G : Type u_6}
+    [inst._@.Research.ConnectingPairs.4057727549._hygCtx._hyg.11 : AddCommGroup B]
+    [inst._@.Research.ConnectingPairs.4057727549._hygCtx._hyg.14 : AddCommGroup C]
+    [inst._@.Research.ConnectingPairs.4057727549._hygCtx._hyg.17 : AddCommGroup D]
+    [inst._@.Research.ConnectingPairs.4057727549._hygCtx._hyg.20 : AddCommGroup E]
+    [inst._@.Research.ConnectingPairs.4057727549._hygCtx._hyg.23 : AddCommGroup G] (u : AddMonoidHom B C)
+    (p : AddMonoidHom C D) (q : AddMonoidHom E C) (v : AddMonoidHom C G),
+  (forall (x : C), Eq (DFunLike.coe p x) (OfNat.ofNat 0) → Exists (fun (y : B) => Eq (DFunLike.coe u y) x)) →
+  (forall (e : E), Eq (DFunLike.coe v (DFunLike.coe q e)) (OfNat.ofNat 0)) → Function.Surjective (DFunLike.coe v) →
+  Function.Surjective (fun (e : E) => DFunLike.coe p (DFunLike.coe q e)) → Function.Surjective
+    (fun (b : B) => DFunLike.coe v (DFunLike.coe u b)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.connecting_kernel.{u_1 u_2 u_3 u_4 u_5 u_6} :
+  forall {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {E : Type u_5} {G : Type u_6}
+    [inst._@.Research.ConnectingPairs.2134299510._hygCtx._hyg.8 : AddCommGroup A]
+    [inst._@.Research.ConnectingPairs.2134299510._hygCtx._hyg.11 : AddCommGroup B]
+    [inst._@.Research.ConnectingPairs.2134299510._hygCtx._hyg.14 : AddCommGroup C]
+    [inst._@.Research.ConnectingPairs.2134299510._hygCtx._hyg.17 : AddCommGroup D]
+    [inst._@.Research.ConnectingPairs.2134299510._hygCtx._hyg.20 : AddCommGroup E]
+    [inst._@.Research.ConnectingPairs.2134299510._hygCtx._hyg.23 : AddCommGroup G] (t : AddMonoidHom A B)
+    (u : AddMonoidHom B C) (p : AddMonoidHom C D) (q : AddMonoidHom E C) (v : AddMonoidHom C G),
+  (forall (y : B), Iff (Eq (DFunLike.coe u y) (OfNat.ofNat 0)) (Exists (fun (a : A) => Eq (DFunLike.coe t a) y))) →
+  (forall (y : B), Eq (DFunLike.coe p (DFunLike.coe u y)) (OfNat.ofNat 0)) → (forall (x : C),
+    Eq (DFunLike.coe v x) (OfNat.ofNat 0) → Exists (fun (e : E) => Eq (DFunLike.coe q e) x)) →
+  Function.Injective (fun (e : E) => DFunLike.coe p (DFunLike.coe q e)) → (forall (y : B),
+  Iff (Eq (DFunLike.coe v (DFunLike.coe u y)) (OfNat.ofNat 0)) (Exists (fun (a : A) => Eq (DFunLike.coe t a) y))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.target_zero.{u_2 u_3 u_4 u_5 u_6} :
+  forall {B : Type u_2} {C : Type u_3} {D : Type u_4} {E : Type u_5} {G : Type u_6}
+    [inst._@.Research.ConnectingPairs.3986369862._hygCtx._hyg.11 : AddCommGroup B]
+    [inst._@.Research.ConnectingPairs.3986369862._hygCtx._hyg.14 : AddCommGroup C]
+    [inst._@.Research.ConnectingPairs.3986369862._hygCtx._hyg.17 : AddCommGroup D]
+    [inst._@.Research.ConnectingPairs.3986369862._hygCtx._hyg.20 : AddCommGroup E]
+    [inst._@.Research.ConnectingPairs.3986369862._hygCtx._hyg.23 : AddCommGroup G] (u : AddMonoidHom B C)
+    (p : AddMonoidHom C D) (q : AddMonoidHom E C) (v : AddMonoidHom C G),
+  (forall (x : C), Eq (DFunLike.coe p x) (OfNat.ofNat 0) → Exists (fun (y : B) => Eq (DFunLike.coe u y) x)) →
+  (forall (e : E), Eq (DFunLike.coe v (DFunLike.coe q e)) (OfNat.ofNat 0)) → Function.Surjective (DFunLike.coe v) →
+  Function.Surjective (fun (e : E) => DFunLike.coe p (DFunLike.coe q e)) → (forall (b : B), Eq b (OfNat.ofNat 0)) →
+  (forall (z : G),
+  Eq z (OfNat.ofNat 0)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.lift_energy.{u_3} :
+  forall {I : Type u_3} [inst._@.Research.TransferEnergy.2083532945._hygCtx._hyg.24 : Fintype I] (p q : I → Rat)
+    (a b : Rat),
+  Eq (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (p i) (OfNat.ofNat 2))) a → Eq
+      (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (q i) (OfNat.ofNat 2))) a →
+  Eq (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (p i) (q i))) b → Eq
+    (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (HSub.hSub (p i) (q i)) (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 2) (HSub.hSub a b)) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.reversed_transfer.{u_1 u_2 u_3 u_4 u_5} :
+  forall {V : Type u_1} {U : Type u_2} {I : Type u_3} {C : Type u_4}
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.6 : AddCommGroup V]
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.9 : Module Rat V]
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.15 : AddCommGroup U]
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.18 : Module Rat U]
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.24 : FiniteDimensional Rat V]
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.30 : Fintype I] (cells : I → Type u_5)
+    [inst._@.Research.TransferEnergy.1123097139._hygCtx._hyg.36 : (forall (i : I), Fintype (cells i))]
+    (coeff : LinearMap (RingHom.id Rat) V (C → Rat)),
+  Function.Injective (DFunLike.coe coeff) → (forall (incl : LinearMap (RingHom.id Rat) V U)
+    (T : I → LinearMap (RingHom.id Rat) V V) (degree : I → Rat),
+  (forall (i : I) (v : V),
+    Eq (DFunLike.coe incl (DFunLike.coe (T i) v)) (HSMul.hSMul (degree i) (DFunLike.coe incl v))) →
+  (forall (B : LinearMap (RingHom.id Rat) V (LinearMap (RingHom.id Rat) V Rat))
+    (p q : (forall (i : I), V → cells i → Rat)),
+  (forall (i : I) (v : V),
+    Eq (Finset.sum Finset.univ (fun (a : cells i) => HPow.hPow (p i v a) (OfNat.ofNat 2)))
+      (HMul.hMul (degree i) (DFunLike.coe (DFunLike.coe B v) v))) →
+  (forall (i : I) (v : V),
+    Eq (Finset.sum Finset.univ (fun (a : cells i) => HPow.hPow (q i v a) (OfNat.ofNat 2)))
+      (HMul.hMul (degree i) (DFunLike.coe (DFunLike.coe B v) v))) →
+  (forall (i : I) (v : V),
+    Eq (Finset.sum Finset.univ (fun (a : cells i) => HMul.hMul (p i v a) (q i v a)))
+      (DFunLike.coe (DFunLike.coe B v) (DFunLike.coe (T i) v))) →
+  (forall (c : C),
+    Exists
+      (fun (i : I) =>
+      Exists
+        (fun (a : cells i) =>
+        forall (v : V),
+        Eq (HSub.hSub (p i v a) (q i v a)) (HMul.hMul (OfNat.ofNat 2) (DFunLike.coe coeff v c))))) →
+  (forall (z : V),
+  Eq (DFunLike.coe incl z) (OfNat.ofNat 0)))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.labeled_terms.{u_1 u_2 u_3 u_4 u_5 u_6 u_7} :
+  forall {K : Type u_1} {V : Type u_2} {E : Type u_3} {G : Type u_4} {I : Type u_5} {J : Type u_6}
+    [inst._@.Research.ColumnLabels.1774282670._hygCtx._hyg.8 : Field K]
+    [inst._@.Research.ColumnLabels.1774282670._hygCtx._hyg.11 : AddCommGroup V]
+    [inst._@.Research.ColumnLabels.1774282670._hygCtx._hyg.14 : Module K V]
+    [inst._@.Research.ColumnLabels.1774282670._hygCtx._hyg.18 : AddCommGroup E] {T : Type u_7}
+    [inst._@.Research.ColumnLabels.1774282670._hygCtx._hyg.22 : Fintype T] (label : AddMonoidHom E V)
+    (act : G → E → E),
+  (forall (g : G) (x : E), Eq (DFunLike.coe label (act g x)) (DFunLike.coe label x)) → (forall (old : J → E)
+    (extra : I → E),
+  (forall (j : J), Eq (DFunLike.coe label (old j)) (OfNat.ofNat 0)) → (forall (words : T → Sum J I)
+    (shift : T → G) (m : T → Int),
+  Membership.mem (Submodule.span K (Set.range (fun (i : I) => DFunLike.coe label (extra i))))
+    (DFunLike.coe label
+      (Finset.sum Finset.univ (fun (t : T) => HSMul.hSMul (m t) (act (shift t) (Sum.elim old extra (words t)))))))) :=
+  _
+
+theorem BeilinsonSoule.Enlargement.label_lower_bound.{u_1 u_2 u_5} :
+  forall {K : Type u_1} {V : Type u_2} {I : Type u_5}
+    [inst._@.Research.ColumnLabels.1481742073._hygCtx._hyg.8 : Field K]
+    [inst._@.Research.ColumnLabels.1481742073._hygCtx._hyg.11 : AddCommGroup V]
+    [inst._@.Research.ColumnLabels.1481742073._hygCtx._hyg.14 : Module K V]
+    [inst._@.Research.ColumnLabels.1481742073._hygCtx._hyg.21 : FiniteDimensional K V]
+    [inst._@.Research.ColumnLabels.1481742073._hygCtx._hyg.25 : Fintype I] (labels : I → V),
+  (forall (v : V), Membership.mem (Submodule.span K (Set.range labels)) v) → LE.le (Module.finrank K V)
+    (Fintype.card I) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

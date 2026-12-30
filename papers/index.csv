@@ -1,4 +1,6 @@
 topic,description,paper,tex,archive_pdf,guide
+Current question,One extra prime for split projective groups,papers/BS-One-Prime.pdf,contributions/one-prime/paper.tex,contributions/BS-One-Prime.pdf,contributions/one-prime/README.md
+Current question,Killing projective classes by adjoining one generator,papers/BS-Finite-Enlargement.pdf,contributions/finite-enlargement/paper.tex,contributions/BS-Finite-Enlargement.pdf,contributions/finite-enlargement/README.md
 Current question,Five changes suffice for fifty-six relations,papers/BS-Five-Bridges.pdf,contributions/five-bridges/paper.tex,contributions/BS-Five-Bridges.pdf,contributions/five-bridges/README.md
 Current question,Three places and the graph of projective pairs,papers/BS-Three-Place-Descent.pdf,contributions/three-place/BS-Three-Place-Descent.tex,contributions/BS-Three-Place-Descent.pdf,contributions/three-place/README.md
 Current question,A minimum of 56 new relations for a fixed 192-pentad input,papers/Fifty-six.pdf,projects/fifty-six/main.tex,projects/fifty-six/main.pdf,projects/fifty-six/README.md

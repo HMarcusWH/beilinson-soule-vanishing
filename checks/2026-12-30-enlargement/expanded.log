@@ -1,0 +1,9 @@
+functions terms after merging 1101786 including 145216 in the seven slots
+new row contributions 200340 boundary equations 319 transport rows 17
+functions bytes 31039007 sha256 6a1ece44b3b329fcb0b9e8882035d8da7042b9ad8f9ea15501f42465d51c2460
+PASS direct functions points visited 590702 relations 319 transport rows 17 perturbed boundary rejected, omitted column 314 leaves 11926 terms on added row
+gaussian terms after merging 4519360 including 936464 in the seven slots
+new row contributions 1138508 boundary equations 1712 transport rows 23
+gaussian bytes 128963214 sha256 dfd585d60a60eac30ce071fb14cc2f21fb13d6dd44d0cc3e8a5e77f4a5954d7e
+PASS direct gaussian points visited 1950690 relations 1712 transport rows 23 perturbed boundary rejected, omitted column 1706 leaves 148906 terms on added row
+PASS all requested expanded corrections

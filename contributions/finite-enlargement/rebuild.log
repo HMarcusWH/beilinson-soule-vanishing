@@ -1,0 +1,68 @@
+tmpx_ek0szm basis_make.py
+256 256
+kernel (80, 256)
+min,max support 12 174 size 1078770
+probes
+counts 12 68 72 0 68 1
+counts 12 68 72 0 68 1
+counts 17 109 134 0 109 2
+MATCH basis.json 43ec5c2a5867a9634f25edac860e6bcc0084c23ce988867a9075a7323f1673ae
+tmpx_ek0szm actual.py
+input 68 4-cubes 16 old slots 698 faces 312 words 325 terms
+added 672 words 8044 letters 750 terms, new generator row 1061
+verified 984 boundaries 4733 terms, all 17 rows
+actual pentads 1935 faces 4498 triangle inputs 650 edge terms 1286
+actual correction 9466 triangles 2275 points, zero on all 17 generator rows and all 984 boundaries correct
+nonzero new row before summing 13140 raw terms
+MATCH fox.json 7f4b55e888b0c5ce826023ba6ef4274f39f11f2fe33ebe3800896f2b0a7a3879
+tmpx_ek0szm compress.py
+square list 160 before dropping free reductions
+nonempty square columns 157 used 151
+actual pentads 1935 faces 4498 triangle inputs 650 edge terms 1286
+actual correction 34788 triangles 4558 points, zero on all 17 generator rows and all 469 boundaries correct
+nonzero new row before summing 21472 raw terms
+MATCH square.json ad3473d70f018b85197a0ac0e67139971151fab935c622cea5c439117590ad7f
+tmpx_ek0szm whole.py
+neighbour spellings [(1, 2), (3, 6)]
+marked cubes reached 4096 depth from first 6
+C4 256 boundary rank 176 exact H4 dimension 80
+full-rank images mod 1009 80 exact zero side residuals for every basis vector
+old witness 68 cells, solution seed 12 prism support 72 drop one prism cell gives 8 new faces
+PASS both pentad witnesses encode the same nonzero cubical class and same old input
+rational basis_make.py
+480 488
+kernel (134, 480)
+min,max support 30 339 size 164902257992
+probes
+counts 30 304 650 0 304 1
+counts 40 366 912 0 366 2
+counts 42 369 900 0 369 1
+MATCH basis.json 3a480399d8d24b3c44508705e0199bd17f123d2e2565cd35b0ef3f031633d0c5
+rational actual.py
+input 304 4-cubes 22 old slots 3076 faces 1705 words 1835 terms
+added 5154 words 70104 letters 6004 terms, new generator row 8859
+verified 6859 boundaries 37152 terms, all 23 rows
+actual pentads 8654 faces 19707 triangle inputs 3670 edge terms 7256
+actual correction 74304 triangles 10612 points, zero on all 23 generator rows and all 6859 boundaries correct
+nonzero new row before summing 110196 raw terms
+MATCH fox.json 31c6c47e34dfd7de90322ab53c84da3b192e6c595d8d15d621d715e7314919a1
+rational compress.py
+square list 428 before dropping free reductions
+nonempty square columns 417 used 415
+actual pentads 8654 faces 19707 triangle inputs 3670 edge terms 7256
+actual correction 283052 triangles 27335 points, zero on all 23 generator rows and all 2122 boundaries correct
+nonzero new row before summing 176248 raw terms
+MATCH square.json 7af887dca9681cba7a5a0ad73b32b46fd61cf086e715f2e72b5b5fe8e822bfb1
+rational whole.py
+neighbour spellings [(1, 2), (3, 22)]
+marked cubes reached 7680 depth from first 4
+C4 480 boundary rank 346 exact H4 dimension 134
+full-rank images mod 1009 134 exact zero side residuals for every basis vector
+old witness 304 cells, solution seed 30 prism support 650 drop one prism cell gives 8 new faces
+PASS both pentad witnesses encode the same nonzero cubical class and same old input
+tmpx_ek0szm direct.py
+PASS direct functions points visited 5758 relations 984 transport rows 17 perturbed boundary rejected, omitted column 312 leaves 40 terms on added row
+PASS direct gaussian points visited 38332 relations 6859 transport rows 23 perturbed boundary rejected, omitted column 1705 leaves 24 terms on added row
+PASS direct functions points visited 10259 relations 469 transport rows 17 perturbed boundary rejected, omitted column 315 leaves 360 terms on added row
+PASS direct gaussian points visited 70349 relations 2122 transport rows 23 perturbed boundary rejected, omitted column 1735 leaves 1152 terms on added row
+PASS all four certificates
