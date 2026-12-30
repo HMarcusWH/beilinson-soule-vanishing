@@ -53,7 +53,7 @@ def crosscheck():
         require((ROOT/"papers"/pdf.name).read_bytes().startswith(pdf.read_bytes()),
                 f"Archive PDF is not the base of {pdf.name}")
     original = ROOT/"projects"/"fifty-six"
-    inputs = list((FIVE/"input").iterdir())
+    inputs = sorted(p for p in (FIVE/"input").iterdir() if p.is_file())
     require(len(inputs) == 15, "Expected 15 original inputs")
     for f in inputs:
         same(f, original/f.name)
@@ -78,6 +78,8 @@ def quick_five(folder):
     run(work, "check56.py")
     same(work/"correction56.json", variant/"correction5.json")
     run(work, "decode.py")
+    # Run the existing corruption tests against this five-bridge program too.
+    run(work, "controls.py")
     data = json.loads((variant/"five-results.json").read_bytes())
     require(data["order"] == [53, 11, 42, 47, 12], "Changed bridge indices")
     require(max(map(len, data["raw_lengths"])) == 57, "Wrong recorded length")

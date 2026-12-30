@@ -17,6 +17,19 @@ For every field $F$, every integer $q>0$ and every $n\ge 2q$, prove $K_n(F)^{(q)
 3. For the original mixed example read [Quartic fillings](papers/Quartic-fillings.pdf), [the explicit witness](foundation/source/roadmap/mixed-lifts-witness.json) and [the cyclic audit](foundation/source/roadmap/CYCLIC-AUDIT.md). The [archived foundation handover](foundation/source/HANDOVER.md) and [plan](foundation/source/roadmap/PLAN.md) refer to that earlier stage.
 4. For a method independent of projective configurations, read [Stable weights](papers/Stable-weights.pdf) and [the binary complex tests](ongoing/binary-pencils/README.md).
 
+## Which conclusion can be used where?
+
+| Input available | Conclusion under the paper hypotheses | Further obligation |
+| --- | --- | --- |
+| The specified 192 pentads and offset-zero gluing | An explicit solution after 56 extra relations, with no change of slots | For a different input, rederive a solution and a lower bound |
+| A fixed Fox matrix whose normalized groups are virtually free and $DdT=0$ | A section gives a correction on that matrix | Establish the group condition for the proposed input |
+| A fixed matrix with unrestricted groups | The class of $dT$ in the stated Tor group tests existence | Compute the class and prove that it vanishes |
+| All true words in the fixed slots | The image of the obstruction in $H_2(H,Z_2)$ tests finite enlargement | Show that this particular class dies without presupposing a filling |
+| A three-place cycle satisfying the forest or collision criterion | Its image in the full group vanishes modulo constants | Handle the constant term and check which group and generators are needed |
+| A graph circulation for the full outside stabilizer $J$ | Membership in $\ker\Theta_J$ detects a class modulo vertex images for $J$ | Determine the image after further passage to the full group |
+
+For example, the last two rows cannot be used to claim that the original Fox matrix admits a correction. Passing from a subgroup to $J$ may introduce new generators. Converting a bounding chain to a correction may add relations. Conversely, a group that fails the virtually free test may still have a vanishing obstruction for the particular input.
+
 ## Current results and unresolved steps
 
 ### A. The exact relation problem

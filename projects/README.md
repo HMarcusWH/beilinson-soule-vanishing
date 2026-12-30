@@ -29,7 +29,7 @@ The projects are independent Lake roots. Some carry the same module names and di
 
 * For the original campaigns and mixed lifts, start at [foundation/source](../foundation/source/README.md). The [standalone incidence release](lean-incidence/README.md) is a smaller snapshot. The full foundation includes additional files.
 * For the rational all-fields statement, start at [WeightProof](lean-k-theory/README.md). The universal proposition is defined. The paper explains the external comparison with Quillen K-theory.
-* For the latest relation bound, start at [Fifty-six](fifty-six/README.md). For the geometric route see [Loop gluing](loop-gluing/README.md).
+* For the exact relation bound, start at [Fifty-six](fifty-six/README.md) and continue to [Five bridges](../contributions/five-bridges/README.md). For the geometric route see [Loop gluing](loop-gluing/README.md) and [Three-place descent](../contributions/three-place/BS-Three-Place-Descent.md). The two follow-ups add written arguments and computational checks. Neither adds a Lake root.
 * The [binary pencil project](../ongoing/binary-pencils/README.md) is a separate investigation of higher weights.
 
 ## Computation-only packages

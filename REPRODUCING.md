@@ -16,7 +16,7 @@ The replay option checks exact projectivities and closed coefficients, the input
 
 ## Three places and five bridges
 
-[The additional driver](tools/replay_contributions.py) verifies both supplied manifests, compares all 15 bridge inputs and the source table to [the earlier packet](projects/fifty-six/), runs the graph and formal slab tests, checks the earlier loop packet and regenerates the five-bridge correction in a temporary directory. It compares the result byte for byte and decodes the changed words. The default uses the standard library. The loop packet check compares names and logs, without invoking Lean.
+[The additional driver](tools/replay_contributions.py) verifies both supplied manifests, compares all 15 bridge inputs and the source table to [the earlier packet](projects/fifty-six/), runs the graph and formal slab tests, checks the earlier loop packet and regenerates the five-bridge correction in a temporary directory. It compares the result byte for byte, decodes the changed words and runs the five corruption tests on the revised construction. The default uses the standard library. The loop packet check compares names and logs, without invoking Lean.
 
 For full regeneration use Python 3.12 with assertions enabled in a separate environment. On Windows use the corresponding executable under `.venv-followup\Scripts`.
 
