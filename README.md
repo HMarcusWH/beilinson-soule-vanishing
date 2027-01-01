@@ -11,6 +11,8 @@ $$
 
 ## New results for review · 1 January 2027
 
+**[The remaining matrix test](ongoing/six-point/transport/Spectra.md).** [Horn.remaining_ranks_iff](ongoing/six-point/HornAllRanks.lean) reduces the stable primitive formulation to the arithmetic case over $\overline{\mathbb Q}$ and a test in degree $d=2q$ on two matched lists of common rank $n\ge d+1$. Every choice of matches must have a word of length $d$ through $2n^2-1$ with a transcendental eigenvalue to survive. The [examples](ongoing/six-point/transport/spectra.py) show why this condition alone cannot detect nonvanishing. The rank here measures the two matched lists. The ordinary bar cycle test has a different rank bound.
+
 **[Finite coefficient spaces and covers](ongoing/six-point/transport/Colours.md).** The [primitive source](ongoing/six-point/SheetSigned.lean) and a [cofactor argument](ongoing/six-point/CofactorModule.lean) show which representations can detect the class. [Horn.growth_iff](ongoing/six-point/HornGrowth.lean) separates vanishing over the algebraic numbers and restricts the remaining test to groups whose entries have infinite-dimensional span over the prime field. In degree four, building the action from ranks at most two on a cover requires index at least three, and at least four in the normal case.
 
 **[A sufficient common subgroup](ongoing/six-point/transport/Routes.md).** [Horn.weak_iff](ongoing/six-point/HornRoutes.lean) removes the input Adams condition by a fixed sequence of block operations and allows the final matches to come from a virtually free or virtually triangular group. Every compatible subgroup carries the original class before projection. A general construction of the common group is still missing.

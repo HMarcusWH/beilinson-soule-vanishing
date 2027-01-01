@@ -10,9 +10,9 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 561 extension modules and 2871 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in four disjoint batches of theorem names. Nanoda checked 42,613, 38,262, 39,507 and 40,653 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all four exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+The [joint run](lean.log) covered 587 extension modules and 2959 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in four disjoint batches of theorem names. Nanoda checked 42,613, 38,262, 39,507 and 41,160 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all four exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 457 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 483 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
 The [finite-index bounds](../../ongoing/six-point/HornGrowth.lean), [coefficient descent](../../ongoing/six-point/CoefficientDescend.lean) and [primitive lift](../../ongoing/six-point/SheetSigned.lean) cover the stated subgroups. The arithmetic assumption is explicit. The [subgroup lift](../../ongoing/six-point/HornSubgroup.lean) and [weaker group test](../../ongoing/six-point/HornRoutes.lean) include the finite-index and triangular cases. The [signed-basis comparison](../../ongoing/six-point/ConfigK.lean) and [two-list criterion](../../ongoing/six-point/HornCriterion.lean) are included. The [single-degree test](../../ongoing/six-point/EdgeTests.lean) is an equivalence with a remaining open condition. The [index pairing](../../ongoing/six-point/SlotIndex.lean) is a conditional evaluation formula. The [rank criterion](../../ongoing/six-point/SpreadRank.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
@@ -30,6 +30,7 @@ LINEAR="$RE2/target/release/encabulator-linear"
 CHECK="$RE2/verification/check_linear.py"
 python -IB ongoing/six-point/transport/panels.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/interpolation.py --native "$LINEAR" --checker "$CHECK"
+python -IB ongoing/six-point/transport/spectra.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/newton.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/check_control.py --native "$LINEAR" --checker "$CHECK"
 ```
@@ -43,3 +44,5 @@ The [control log](control.log) gives two rank checks. Direct native generation o
 Separately, [RE2's own Lean replay](RE2-lean.log) used Lean 4.37.1 on its projective support test. Its 23 results are independent of the extension count.
 
 [Interpolation](interpolation.log) includes six exact solves on formal simplicial boundaries and six deliberate sign changes. The [amplification notes](../../ongoing/six-point/transport/amplification/) explain the original checksums, the independent row test and the limits of these computations.
+
+[Short spectral witnesses](spectra.log) records four solves for matched lists in degrees 2, 4, 6 and 8. The verifier rejects four modified signs. See the [examples](../../ongoing/six-point/transport/Spectra.md) for what a transcendental eigenvalue can detect. The exact [coefficient criterion](../../ongoing/six-point/TraceIntegral.lean) and [remaining test](../../ongoing/six-point/HornAllRanks.lean) are Lean results.

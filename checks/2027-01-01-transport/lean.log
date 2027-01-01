@@ -1,13 +1,67 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
 Build completed successfully (2682 jobs).
 run lake env [local Python build driver]
+compiling HornTerminal
+compiling HornPair
+compiling HornDefect
+compiling HornEquivalence
+compiling HornLast
+compiling HornOrbit
+compiling HornReverse
+compiling HornCriterion
+compiling HornMatrices
+compiling HornPolynomial
+compiling HornSelect
+compiling HornSheets
+compiling HornCover
+compiling HornRead
+compiling HornShifts
+compiling HornSubgroup
+compiling HornSurvivor
+compiling HornFlag
+compiling HornRelax
+compiling HornRoutes
+compiling CofactorIdentity
+compiling CofactorSpan
+compiling CofactorAction
+compiling CofactorCover
+compiling CofactorModule
+compiling CofactorFinite
+compiling ConstantDensity
+compiling CofactorFaces
+compiling ConstantLifts
+compiling HornColours
 compiling CofactorTransversal
+compiling ConstantMinimal
+compiling HornFiniteRank
 compiling CofactorSchreier
+compiling ConstantSimple
 compiling CofactorReach
+compiling ConstantAxes
 compiling CofactorIndex
+compiling ConstantCoordinates
 compiling CofactorNormal
+compiling ConstantExtraction
 compiling CofactorPreimage
+compiling ConstantPeel
 compiling CofactorCost
+compiling ConstantChange
+compiling ConstantSymbols
+compiling ConstantDecomposition
+compiling ConstantTest
+compiling HornConstants
+compiling HornLarge
+compiling SheetMatch
+compiling SheetPrism
+compiling SheetPairs
+compiling SheetAverage
+compiling SheetPrimitive
+compiling SheetOrigin
+compiling SheetSigned
+compiling SheetLeibniz
+compiling SheetBuilt
+compiling HornReduced
+compiling HornFrontier
 compiling CoefficientSpace
 compiling CoefficientOps
 compiling CoefficientCorner
@@ -17,7 +71,33 @@ compiling CoefficientCover
 compiling CoefficientObstruction
 compiling HornUnbounded
 compiling HornGrowth
-compiled 561 modules
+compiling TraceWords
+compiling TracePlateau
+compiling TraceGrowth
+compiling TracePairing
+compiling TraceWindow
+compiling TraceFull
+compiling TracePeel
+compiling TraceRoots
+compiling TraceBlocks
+compiling TraceEigen
+compiling TraceCriterion
+compiling TraceIntegral
+compiling HornAlphabet
+compiling HornSpectrum
+compiling HornField
+compiling TraceSupport
+compiling HornEigenWord
+compiling CofactorTransport
+compiling CofactorShift
+compiling CofactorArrows
+compiling CofactorDeterminants
+compiling CofactorBoth
+compiling HornAllFaces
+compiling HornWhole
+compiling CoefficientDouble
+compiling HornAllRanks
+compiled 587 modules
 compiling SixPointAudit
 Checking batch 1/4
 Exporting SixPointAudit with 840 theorems
@@ -41,11 +121,11 @@ Nanoda checked 858 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
 Checking batch 4/4
-Exporting SixPointAudit with 323 theorems
-307851800 60c02efcf23f6368832cf653d5d5506db295250f2f883c5ac102d9a65916e392
-Checked 40653 declarations with no errors
-Nanoda checked 323 endpoints
+Exporting SixPointAudit with 411 theorems
+315057426 b691d4a621eac44dd6111c95581234f6a549ae9c43ddabb28b146ccd8be85aa4
+Checked 41160 declarations with no errors
+Nanoda checked 411 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checked all 2871 theorems across 4 exports
-PASS 2871 joint endpoints
+Checked all 2959 theorems across 4 exports
+PASS 2959 joint endpoints

@@ -3990,3 +3990,143 @@ HornUnbounded.lean
 HornGrowth.lean
 'WeightProof.Horn.matched_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Horn.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceWords.lean
+'WeightProof.TraceWords.one_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.ball_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.ball_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.finite_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.finite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TracePlateau.lean
+'WeightProof.TraceWords.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceGrowth.lean
+'WeightProof.TraceWords.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.unbounded_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TracePairing.lean
+'WeightProof.TraceWords.short_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.force_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceWindow.lean
+'WeightProof.TraceWords.words_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.short_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceFull.lean
+'WeightProof.TraceWords.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TracePeel.lean
+'WeightProof.TraceWords.full_or_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceRoots.lean
+'WeightProof.TraceWords.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.conjugate_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.blocks_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceBlocks.lean
+'WeightProof.TraceWords.split_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceEigen.lean
+'WeightProof.TraceWords.power_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.scalar_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceCriterion.lean
+'WeightProof.TraceWords.eigen_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.all_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.eigen_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceIntegral.lean
+'WeightProof.TraceWords.integral_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.limited_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornAlphabet.lean
+'WeightProof.Horn.generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.normalize_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.spectral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornSpectrum.lean
+'WeightProof.Horn.spectral_output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.test_spectrum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornField.lean
+'WeightProof.Horn.finite_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.root_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.field_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceSupport.lean
+'WeightProof.TraceWords.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.finite_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TraceWords.short_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornEigenWord.lean
+'WeightProof.Horn.finite_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CofactorTransport.lean
+'WeightProof.Cofactor.minor_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.two_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.two_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CofactorShift.lean
+'WeightProof.Cofactor.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.shift_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CofactorArrows.lean
+'WeightProof.Cofactor.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.overlap' depends on axioms: [propext]
+'WeightProof.Cofactor.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CofactorDeterminants.lean
+'WeightProof.Cofactor.finite_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.det_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.determinant_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CofactorBoth.lean
+'WeightProof.Cofactor.shift_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cofactor.double_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornAllFaces.lean
+'WeightProof.Horn.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.all_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornWhole.lean
+'WeightProof.Horn.finite_at_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.group_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.whole_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.whole_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.whole_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.whole_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CoefficientDouble.lean
+'WeightProof.Coefficients.double_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Coefficients.double_built' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornAllRanks.lean
+'WeightProof.Horn.built_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.degree_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.all_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.remaining_ranks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

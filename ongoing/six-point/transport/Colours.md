@@ -4,7 +4,7 @@
 
 A pair in degree $d$ consists of two lists $A,B$ of $d+1$ invertible $n$ by $n$ matrices. Let $P_n$ be the signed permutation matrices. Match the lists by choosing a $g_i$ for each deletion $i$ so that $A_jg_iB_j^{-1}\in P_n$ for $j\ne i$.
 
-**The open task now admits a restriction on the matrices of the input.** A surviving pair must have rank $n\ge d$ and the entries of words in the face changes must span an infinite-dimensional space over the prime field. The latter condition persists on every subgroup of finite index. In characteristic zero the weight-specific exclusions use vanishing over $\overline{\mathbb Q}$, retained as an explicit arithmetic input to the Lean equivalence.
+The first argument here gives rank $n\ge d$ for a surviving pair. [Using all positions](Spectra.md) strengthens this to $n\ge d+1$. In either case the entries of words in the face changes must span an infinite-dimensional space over the prime field. The latter condition persists on every subgroup of finite index. In characteristic zero the weight-specific exclusions use vanishing over $\overline{\mathbb Q}$, retained as an explicit arithmetic input to the Lean equivalence.
 
 ## What to prove
 

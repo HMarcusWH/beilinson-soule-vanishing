@@ -1,0 +1,11 @@
+matched reflection entries 302188
+degree 2 rank 3 checked entries 18 forced exponent +1 on the line indexed by {0,1}
+binary-2 9 rows, 5 columns
+degree 4 rank 15 checked entries 300 forced exponent +1 on the line indexed by {0,1}
+binary-4 75 rows, 29 columns
+degree 6 rank 63 checked entries 2646 forced exponent +1 on the line indexed by {0,1}
+binary-6 441 rows, 125 columns
+degree 8 rank 255 checked entries 18360 forced exponent +1 on the line indexed by {0,1}
+binary-8 2295 rows, 509 columns
+4 RE2 native solves regenerated
+4 independent replays and 4 sign errors rejected

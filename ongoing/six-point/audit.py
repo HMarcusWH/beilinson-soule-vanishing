@@ -149,9 +149,16 @@ MODULES = (
     "CofactorSchreier", "CofactorReach", "CofactorIndex", "CofactorNormal",
     "CofactorPreimage", "CofactorCost", "CoefficientSpace", "CoefficientOps",
     "CoefficientCorner", "CoefficientBuild", "CoefficientDescend", "CoefficientCover",
-    "CoefficientObstruction", "HornUnbounded", "HornGrowth",
+    "CoefficientObstruction", "HornUnbounded", "HornGrowth", "TraceWords",
+    "TracePlateau", "TraceGrowth", "TracePairing", "TraceWindow",
+    "TraceFull", "TracePeel", "TraceRoots", "TraceBlocks",
+    "TraceEigen", "TraceCriterion", "TraceIntegral", "HornAlphabet",
+    "HornSpectrum", "HornField", "TraceSupport", "HornEigenWord",
+    "CofactorTransport", "CofactorShift", "CofactorArrows", "CofactorDeterminants",
+    "CofactorBoth", "HornAllFaces", "HornWhole", "CoefficientDouble",
+    "HornAllRanks",
 )
-ENDPOINTS = 2871
+ENDPOINTS = 2959
 
 
 def check_batches(export, out, module, names):
