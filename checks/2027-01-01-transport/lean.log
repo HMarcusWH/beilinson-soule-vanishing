@@ -1,7 +1,38 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
-Build completed successfully (2678 jobs).
+Build completed successfully (2679 jobs).
 run lake env [local Python build driver]
-compiled 198 modules
+compiling FrameFaces
+compiling FrameFixers
+compiling FrameVertical
+compiling FrameAction
+compiling FrameDesign
+compiling FrameRows
+compiling FrameMean
+compiling FrameOrbit
+compiling FrameHorizontal
+compiling FrameDegree
+compiling FrameDescent
+compiling FrameMarginal
+compiling FrameSurjection
+compiling FrameExtend
+compiling FrameVectors
+compiling FrameInject
+compiling FrameAvoid
+compiling FrameBasis
+compiling FrameAxes
+compiling FrameProjection
+compiling FrameExchange
+compiling FrameStability
+compiling FramePadding
+compiling FramePrimitive
+compiling FrameEndpoint
+compiling OneShort
+compiling FixedCircuits
+compiling ExactBounds
+compiling OneFixed
+compiling ExactResidue
+compiling SingleRanks
+compiled 229 modules
 compiling SixPointAudit
 Checking batch 1/2
 Exporting SixPointAudit with 840 theorems
@@ -11,11 +42,11 @@ Nanoda checked 840 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
 Checking batch 2/2
-Exporting SixPointAudit with 305 theorems
-282219054 bf12fc8c8db11bfa1159a387302b9c8500f7be1e872cbb605bc413b502cfed47
-Checked 35992 declarations with no errors
-Nanoda checked 305 endpoints
+Exporting SixPointAudit with 465 theorems
+294598085 91d34129ed20e3220320bb2d97c18bdbd5cc55103035144ae110f6a591c5ca20
+Checked 37115 declarations with no errors
+Nanoda checked 465 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checked all 1145 theorems across 2 exports
-PASS 1145 joint endpoints
+Checked all 1305 theorems across 2 exports
+PASS 1305 joint endpoints

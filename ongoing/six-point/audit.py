@@ -59,8 +59,16 @@ MODULES = (
     "PolarSpecial", "PolarRootLaw", "PolarLambda", "PolarFinite",
     "PolarWidth", "OneFilter", "OneOperations", "OneTarget",
     "OneIntegral", "OneRank", "OneSource", "SingleCircuits",
+    "FrameFaces", "FrameVertical", "FrameDesign", "FrameRows",
+    "FrameMean", "FrameHorizontal", "FrameOrbit", "FrameDegree",
+    "FrameDescent", "FrameSurjection", "FrameExtend", "FrameInject",
+    "FrameVectors", "FrameAvoid", "FrameBasis", "FrameFixers",
+    "FrameAction", "FrameAxes", "FrameProjection", "FrameExchange",
+    "FrameStability", "FramePadding", "FrameMarginal", "FramePrimitive",
+    "FrameEndpoint", "FixedCircuits", "OneShort", "OneFixed",
+    "SingleRanks", "ExactBounds", "ExactResidue",
 )
-ENDPOINTS = 1145
+ENDPOINTS = 1305
 
 
 def check_batches(export, out, module, names):

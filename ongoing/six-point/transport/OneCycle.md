@@ -1,5 +1,7 @@
 # One ordinary cycle suffices
 
+**Sharper version.** [Homological stability](Stability.md) removes the extra padding from this test and reduces the number of Adams steps to $d-1$. The original construction below works without this stability theorem.
+
 The input can now be an ordinary rational cycle $x$ on $\mathrm{GL}_n(F)$ with $\partial x=0$. There is **no diagonal chain and no exterior chain to find**. A fixed recipe using tensor squares, exterior squares, block sums and padding produces a second ordinary cycle $T_{w,d,n}x$. The outstanding task is to bound this second cycle by a chain after some finite padding. The size of that filling is unrestricted.
 
 * [OneCycle.all_iff](../OneTarget.lean) gives this formulation over algebraic closures of finitely generated fields.

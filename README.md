@@ -11,7 +11,9 @@ $$
 
 ## New results for review · 1 January 2027
 
-[The one-cycle reduction](ongoing/six-point/transport/OneCycle.md) needs only a single ordinary integral circuit on determinant-one matrices. [SingleCircuits.all_iff](ongoing/six-point/SingleCircuits.lean) asks whether its prescribed projection bounds after some finite padding. This is open.
+[Fixed matrix ranks](ongoing/six-point/transport/Stability.md) now suffice for both formulations. The [finite-field test](ongoing/six-point/ExactResidue.lean) asks for a uniform support bound with the filling in rank $d+1$. The [geometric test](ongoing/six-point/FixedCircuits.lean) uses one rank pair for each degree and weight.
+
+[The one-cycle reduction](ongoing/six-point/transport/OneCycle.md) needs only a single ordinary integral circuit on determinant-one matrices. [SingleRanks.all_iff](ongoing/six-point/SingleRanks.lean) asks whether its prescribed projection bounds in its own rank. This is open.
 
 [Loop groups and support bounds](ongoing/six-point/transport/README.md) give an arbitrary-support test. A nonzero stable circuit requires an individual component with nonzero stable homology image modulo the [diagonal subgroup](ongoing/six-point/transport/Torus.md) in **every** direction tested. One direction with only virtually free or [virtually triangularizable](ongoing/six-point/transport/Flags.md) images suffices to fill. The [weight detector](ongoing/six-point/transport/Weights.md) applies to all ordinary cycles and obeys the tensor product rule at a first forbidden weight. The [Lean reduction](ongoing/six-point/PolarCircuits.lean) leaves the unrestricted case open.
 
