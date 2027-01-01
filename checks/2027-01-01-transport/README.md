@@ -1,0 +1,39 @@
+# Support, loop groups and a control circuit
+
+1 January 2027 · Built on [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47).
+
+## Lean 4.35.0
+
+From the repository root with the [pinned Lean toolchain and external checkers](../../projects/lean-k-theory/README.md) available, run
+
+```sh
+python -IB ongoing/six-point/audit.py
+```
+
+The [joint run](lean.log) covered 119 extension modules and 599 named theorems, including the 395 from PR 1. Nanoda checked 42,125 declarations. The Lean paranoid check accepted the same export. See the [axiom reports](axioms.txt). The export digest describes this run only.
+
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 15 more modules and a fresh joint export. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+
+The [latest reduction in this run](../../ongoing/six-point/LoopCircuits.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+
+## Python 3.12 and RE2
+
+```sh
+python -IB tools/check.py --six-point
+```
+
+The [finite checks](finite.log) include the previous six-point suite, the panel enumeration and all four [control cases](../../ongoing/six-point/transport/Control.md). The standard-library panel pass computes ranks with rational elimination and compares the stated ranks. To check the actual minor and kernel certificates, set `RE2` to a checkout of [08d6862](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/08d6862a366b4cc8c85a58ada1241a7fe440f9f0), then run
+
+```sh
+cargo build --manifest-path "$RE2/companions/mcp/native/Cargo.toml" --locked --release --bin encabulator-linear --target-dir "$RE2/target"
+LINEAR="$RE2/target/release/encabulator-linear"
+CHECK="$RE2/verification/check_linear.py"
+python -IB ongoing/six-point/transport/panels.py --native "$LINEAR" --checker "$CHECK"
+python -IB ongoing/six-point/transport/check_control.py --native "$LINEAR" --checker "$CHECK"
+```
+
+Use the executable with the `.exe` suffix on Windows. The [panel log](panels.log) covers 34 regenerated certificates and 34 deliberate failures. There are 202 closed families among all 32,767 nonempty families of four-sets on six vertices. A triangulation of the real projective plane and its suspension test the distinction between no free ridges and nonzero rational top homology.
+
+The [control log](control.log) gives two rank checks. Direct native generation on the full matrix exhausted the work budget. Instead the generator uses successful two-slot contractions to nominate a minor and supplies the kernel vector independently. RE2's Python checker verifies the complete 12,648 by 4,644 matrix with that minor. The native solver also solves the 336 by 15 system after the first contraction. A duplicate pivot is rejected.
+
+Separately, [RE2's own Lean replay](RE2-lean.log) used Lean 4.37.1 on its projective support test. Its 23 results are independent of the extension count.

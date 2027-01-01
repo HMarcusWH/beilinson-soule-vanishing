@@ -1,0 +1,27 @@
+run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
+Build completed successfully (2678 jobs).
+run lake env [local Python build driver]
+compiling AnchorDying
+compiling AnchorTransport
+compiling AnchorLinks
+compiling AnchorCocycle
+compiling AnchorCharts
+compiling AnchorStraighten
+compiling AnchorGauges
+compiling AnchorTransfer
+compiling AnchorNull
+compiling AnchorPaths
+compiling AnchorComponent
+compiling AnchorSplit
+compiling AnchorDetection
+compiling LoopCircuits
+compiling AnchorVirtual
+compiled 119 modules
+compiling SixPointAudit
+Exporting SixPointAudit with 599 theorems
+320174610 2b59c4c8dfdf20592b133687142e6d6bfbdca0817af8354d989d2a4d986b729e
+Checked 42125 declarations with no errors
+Nanoda checked 599 endpoints
+Lean default kernel accepts the solution
+Lean paranoid checked the export
+PASS 599 joint endpoints

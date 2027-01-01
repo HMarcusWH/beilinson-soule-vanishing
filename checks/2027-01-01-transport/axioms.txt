@@ -1,0 +1,836 @@
+Descent.lean
+'SixPoint.Descent.two_faces' depends on axioms: [propext, Quot.sound]
+'SixPoint.Descent.foreign_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Descent.projected_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Descent.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Patterns.lean
+'SixPoint.Patterns.subset_sum_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.product_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.exponent_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.pattern_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Tensor.lean
+'WeightProof.ExteriorWitness.tensor_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.stable_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.padded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.fixed_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.all_fields_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cone.lean
+'WeightProof.Cone.map_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.sub_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.lift_of_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.fill_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.fill_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.fill_of_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.fill_of_seconds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Cone.fill_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Progression.lean
+'WeightProof.Progression.fill_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Progression.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Progression.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Progression.two_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Coset.lean
+'WeightProof.Coset.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Coset.fill_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Coset.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Elimination.lean
+'SixPoint.Elimination.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.boundary_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.mass_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.filled_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.fill_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.witness_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.decompose_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.circuit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.support_bound_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.mass_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.mass_of_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.mass_bound_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Elimination.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SmallBudget.lean
+'SixPoint.SmallBudget.vertex_map' depends on axioms: [propext, Quot.sound]
+'SixPoint.SmallBudget.vertex_head' depends on axioms: [propext]
+'SixPoint.SmallBudget.vertex_up' does not depend on any axioms
+'SixPoint.SmallBudget.missing' does not depend on any axioms
+'SixPoint.SmallBudget.constant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.on_face' depends on axioms: [propext, Quot.sound]
+'SixPoint.SmallBudget.three_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.exact_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.other_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.face_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.witness_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.nonzero_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.support_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.SmallBudget.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Four.lean
+'SixPoint.Four.norm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.norm_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.norm_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.boundary_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.exterior_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.closed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Four.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Threshold.lean
+'WeightProof.Threshold.of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Threshold.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Threshold.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Abelian.lean
+'WeightProof.AbelianGrowth.image_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.finite_fillings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.lift_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.slat_ext' depends on axioms: [Classical.choice]
+'WeightProof.AbelianGrowth.push_zero_of_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.push_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.push_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.lift_subproduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.subproduct_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.AbelianGrowth.uniform_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Growth.lean
+'WeightProof.Growth.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Growth.qualitative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Growth.extend_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Growth.eventual_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Growth.restricted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Growth.restricted_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Residue.lean
+'WeightProof.Residue.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Residue.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Residue.map_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Residue.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Residue.map_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Residue.map_φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Closed.lean
+'WeightProof.Closed.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Approximation.lean
+'WeightProof.Approximation.embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PatternTransfer.lean
+'WeightProof.PatternTransfer.eventually_push_of_ultrafilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PatternTransfer.eventually_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PatternTransfer.lift_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PatternTransfer.eventually_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WitnessTransfer.lean
+'WeightProof.WitnessTransfer.lift_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessTransfer.eventually_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessTransfer.eventually_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Restriction.lean
+'WeightProof.Restriction.generated_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Restriction.push_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Restriction.descend_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Restriction.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Restriction.countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Restriction.countable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compact.lean
+'WeightProof.Compact.reflect_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.ev_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.residue_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.glue_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.onto_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.residue_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.uniform_of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.uniform_iff_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Compact.uniform_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Specialize.lean
+'WeightProof.Specialize.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Specialize.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Specialize.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Specialize.countable_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Equivalence.lean
+'WeightProof.Equivalence.closed_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Equivalence.uniform_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Equivalence.uniform_iff_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Equivalence.uniform_iff_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Equivalence.all_weights_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelPrism.lean
+'WeightProof.KernelPrism.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.KernelPrism.lift_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WedgeKernel.lean
+'WeightProof.WedgeKernel.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WedgeKernel.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scalar.lean
+'WeightProof.Scalar.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Scalar.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Scalar.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Scalar.pad_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Range.lean
+'WeightProof.Range.high_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Range.exterior_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Range.image_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Range.closed_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Range.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Range.log_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Simultaneous.lean
+'WeightProof.Simultaneous.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Simultaneous.shared_iff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Simultaneous.shared_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Simultaneous.shared_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Simultaneous.logarithmic_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Pencil.lean
+'SixPoint.Pencil.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Pencil.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PencilWitness.lean
+'SixPoint.PencilWitness.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RankDrop.lean
+'SixPoint.RankDrop.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.RankDrop.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.RankDrop.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+StablePencil.lean
+'WeightProof.StablePencil.mem_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.boundary_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.pad_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.wedge_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.selective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StablePencil.padded_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Degenerate.lean
+'SixPoint.Degenerate.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Degenerate.alternate_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Diagonal.lean
+'SixPoint.Diagonal.mem_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.entries_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.entries_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.same_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.face_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.face_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.unique_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.gap_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.on_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.large_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.cut_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.reduce_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.reduce_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.fill_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.fill_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Diagonal.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Components.lean
+'SixPoint.Components.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Components.fill_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Components.fill_small_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Components.fill_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sharp.lean
+'SixPoint.Sharp.coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Sharp.outsider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Sharp.needs_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Sharp.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Sharp.fill_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Sharp.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwoCycle.lean
+'SixPoint.TwoCycle.faces_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TwoCycle.faces_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TwoCycle.test_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TwoCycle.test_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TwoCycle.entries_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TwoCycle.prefix_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TwoCycle.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FaceCount.lean
+'SixPoint.FaceCount.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FaceCount.raw_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FaceCount.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FaceCount.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FaceCount.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Retraction.lean
+'WeightProof.Retraction.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Retraction.image_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ThreeCycle.lean
+'SixPoint.ThreeCycle.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TopLayer.lean
+'SixPoint.TopLayer.neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TopLayer.fill_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TopLayer.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TopLayer.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.TopLayer.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GoodPairs.lean
+'WeightProof.GoodPairs.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.GoodPairs.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Torus.lean
+'WeightProof.Torus.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.det_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WedgeOverlap.lean
+'WeightProof.WedgeOverlap.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WedgeOverlap.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Overlap.lean
+'WeightProof.Overlap.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.transfer_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.fill_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Overlap.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+DualOverlap.lean
+'WeightProof.DualOverlap.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gauge.lean
+'WeightProof.Gauge.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Gauge.cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Gauge.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Gauge.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Gauge.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Gauge.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ImageRange.lean
+'WeightProof.ImageRange.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ImageRange.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ImageRange.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ImageRange.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RepeatedExterior.lean
+'SixPoint.RepeatedExterior.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Singleton.lean
+'WeightProof.Singleton.heads_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Singleton.heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ExteriorCut.lean
+'WeightProof.ExteriorCut.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorCut.one_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorCut.single_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorCut.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorCut.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ZeroExterior.lean
+'WeightProof.ZeroExterior.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ZeroExterior.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MixedFaces.lean
+'SixPoint.MixedFaces.pure_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.MixedFaces.unique_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.MixedFaces.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.MixedFaces.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.MixedFaces.unique_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.MixedFaces.strict_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.MixedFaces.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Relabel.lean
+'WeightProof.Relabel.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Relabel.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WitnessRange.lean
+'WeightProof.WitnessRange.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.twelve_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.three_nine_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.log_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.log_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.WitnessRange.log_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fresh.lean
+'WeightProof.Fresh.color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Fresh.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FreshCircuits.lean
+'WeightProof.FreshCircuits.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FreshCircuits.colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FreshCircuits.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FreshCircuits.infinite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FreshCircuits.wedge_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CosetColors.lean
+'WeightProof.CosetColors.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.CosetColors.rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.CosetColors.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.CosetColors.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.CosetColors.reduce_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BiColors.lean
+'WeightProof.BiColors.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BiColors.reduce_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Avoid.lean
+'WeightProof.Avoid.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Avoid.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Avoid.reduce_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OddFace.lean
+'WeightProof.OddFace.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.OddFace.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.OddFace.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LowTarget.lean
+'SixPoint.LowTarget.of_touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowTarget.from_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowTarget.remove_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowTarget.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowTarget.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowTarget.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EvenFaces.lean
+'SixPoint.EvenFaces.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PureCut.lean
+'SixPoint.PureCut.source_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.PureCut.mixed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.PureCut.reduce_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.PureCut.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.PureCut.reduce_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FullFaces.lean
+'SixPoint.FullFaces.high_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.take_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.many_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.FullFaces.many_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fourteen.lean
+'SixPoint.Fourteen.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Fourteen.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Fourteen.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Fourteen.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HighSources.lean
+'SixPoint.HighSources.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.HighSources.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.HighSources.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.HighSources.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Seven.lean
+'SixPoint.Seven.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Seven.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fifteen.lean
+'SixPoint.Fifteen.three_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Fifteen.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Fifteen.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Harmonic.lean
+'SixPoint.Harmonic.retaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Harmonic.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Harmonic.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Harmonic.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Harmonic.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LowBlock.lean
+'SixPoint.LowBlock.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowBlock.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.LowBlock.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Relay.lean
+'WeightProof.Relay.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Relay.transitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Relay.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PureFace.lean
+'WeightProof.PureFace.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PureFace.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Orbit.lean
+'WeightProof.Orbit.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Orbit.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Orbit.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PrivateFace.lean
+'WeightProof.PrivateFace.repeated_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PrivateFace.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PrivateFace.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OrbitPair.lean
+'WeightProof.OrbitPair.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OrbitTail.lean
+'WeightProof.OrbitTail.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.OrbitTail.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.OrbitTail.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.OrbitTail.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaddedOverlap.lean
+'WeightProof.PaddedOverlap.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PaddedOverlap.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Stages.lean
+'WeightProof.Stages.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Stages.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Stages.of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Stages.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Stages.of_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Stages.vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Stages.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+StableBounds.lean
+'WeightProof.StableBounds.common_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StableBounds.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StableBounds.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StableBounds.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StableBounds.of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StableBounds.every_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.StableBounds.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SubgroupLayers.lean
+'WeightProof.SubgroupLayers.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.SubgroupLayers.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.SubgroupLayers.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.SubgroupLayers.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.SubgroupLayers.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thirteen.lean
+'SixPoint.Thirteen.few_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Thirteen.fill_of_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Thirteen.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Survivors.lean
+'WeightProof.Survivors.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.finite_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.log_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.log_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.four_thirteen_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Survivors.logarithmic_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FullCircuits.lean
+'WeightProof.FullCircuits.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FullCircuits.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorSets.lean
+'WeightProof.Anchor.block_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.inside_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.outside_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.outside_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.subset_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.point_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.point_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.outside_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorFlow.lean
+'WeightProof.Anchor.select_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.select_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.select_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.select_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.flow_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.flow_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.edge_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.edge_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.flow_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.lift_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.lift_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.N_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorDifference.lean
+'WeightProof.Anchor.aligned_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.single_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.sum_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorTarget.lean
+'WeightProof.Anchor.flow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.ignore_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.keep_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.ignore_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.keep_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorDiagonal.lean
+'WeightProof.Anchor.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.thin_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.signed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.side_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.retract_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorCarrier.lean
+'WeightProof.Anchor.from_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.from_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.from_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.within_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.within_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.alternate_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.common_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorCore.lean
+'WeightProof.Anchor.must_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.core_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.core_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.core_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorPanels.lean
+'WeightProof.Anchor.pairs_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.panel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.panel_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.inside_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.view_of_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.defect_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.cover_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorPeel.lean
+'WeightProof.Anchor.fixed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.no_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.peel_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.few_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorRatios.lean
+'WeightProof.Anchor.ratio_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.misses_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.ratio_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.finite_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorOrbit.lean
+'WeightProof.Anchor.finite_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.different_in_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.shift_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.periods_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.orbit_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorRidges.lean
+'WeightProof.Anchor.ridge_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.omission_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.all_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorGap.lean
+'WeightProof.Anchor.vertex_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.small_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.short_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorShort.lean
+'WeightProof.Anchor.short_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.short_mono' does not depend on any axioms
+'WeightProof.Anchor.double_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorCount.lean
+'WeightProof.Anchor.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.unused_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.reserved_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.reserved_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.reserved_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.outside_reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.count_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorBudget.lean
+'WeightProof.Anchor.double_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.budget_mono' depends on axioms: [propext]
+'WeightProof.Anchor.few_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.small_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.even_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.four_twenty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorExterior.lean
+'WeightProof.Anchor.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.exterior_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.exterior_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorTop.lean
+'WeightProof.Anchor.top_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.top_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorClean.lean
+'WeightProof.Anchor.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.clean_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorBoth.lean
+'WeightProof.Anchor.ends_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.ends_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.ends_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.joint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorSupport.lean
+'WeightProof.Anchor.supported_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.four_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.low_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.lower_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.log_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.log_twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorCircuits.lean
+'WeightProof.Anchor.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.degree_four_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorTransport.lean
+'WeightProof.Anchor.transport_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.from_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.obstruction_in_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorLinks.lean
+'WeightProof.Anchor.map_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.send_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.relative_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorCharts.lean
+'WeightProof.Anchor.chart_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.chart_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.difference_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorGauges.lean
+'WeightProof.Anchor.pure_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.gauge_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.base_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.link_eq' depends on axioms: [propext]
+'WeightProof.Anchor.gauge_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.gauge_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorPaths.lean
+'WeightProof.Anchor.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.same_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.root_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.to_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.route_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.based_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorComponent.lean
+'WeightProof.Anchor.chart_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.chart_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.component_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.constant_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorSplit.lean
+'WeightProof.Anchor.component_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorDetection.lean
+'WeightProof.Anchor.detected_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.diagonal_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.exterior_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.diagonal_from_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorDying.lean
+'WeightProof.Anchor.boundary_dying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.dying_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.dying_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.dying_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LoopCircuits.lean
+'WeightProof.LoopCircuits.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.LoopCircuits.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorCocycle.lean
+'WeightProof.Anchor.vertex_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.path_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorStraighten.lean
+'WeightProof.Anchor.trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.trace_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.raw_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.trace_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.trace_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.start_straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorNull.lean
+'WeightProof.Anchor.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.next_straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.kills_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.path_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.free_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorTransfer.lean
+'WeightProof.Anchor.transfer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.transfer_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.transfer_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.transfer_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AnchorVirtual.lean
+'WeightProof.Anchor.virtual_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.detect_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.detect_not_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.no_short_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.excludes_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.diagonal_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Anchor.exterior_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]

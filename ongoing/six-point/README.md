@@ -1,5 +1,7 @@
 # Six-point support and stable Adams weights
 
+**New in the transport extension.** [The component test](transport/README.md) applies to arbitrary supports. [LoopCircuits](LoopCircuits.lean) is the new qualitative reduction. [Virtual vanishing](AnchorVirtual.lean) excludes a direction with only virtually free image groups. [The control circuit](transport/Control.md) has two different embeddings from those in the conjecture.
+
 **1 January 2027 · Research for review.** There are two ways to continue. The first uses projective configurations to test degree four. The second uses ordinary group chains to address every remaining weight. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
 
 ## Results and dependencies
@@ -13,14 +15,14 @@
 | How many projective systems must be considered? | At most $\exp(m\log m+O_n(m))$ for $m$ six-tuples and $n$ signed input pentads. For each fixed $n$, an eventual upper bound of $\log q/\log\log q$ on the minimum in the worst case would suffice. | [Forest](Forest.md). The implication to $K_4^{(2)}$ still uses the [projective comparison](../../foundation/source/campaign6/Comparison.md). |
 | How can all weights be tested? | A primitive of rank $r$ satisfies the weight-$w$ equation exactly when its exterior-square image equals $(r-2^{w-1})$ times its class after stabilization. | [Stable](Stable.md), [Lean proof](Tensor.lean) and [degree-four bar check](bar.py). Removing padding uses homology stability. Products, residues and comparison with Quillen K-theory are external. |
 | What is equivalent to the entire stable primitive statement? | A bound on rank and support over finite fields for all degrees, or qualitative filling after padding on separated circuits. Both remain open. | [Proof guide](Full.md), [finite test](StableBounds.lean), [circuit test](FullCircuits.lean) |
-| Which cases of uniform growth are proved? | All weights through total rational support 21, a growing range with weight, and structural cases of arbitrary support. The cycle is zero for $q\ge2m+5$ at integral mass $m$. | [Growth](Growth.md), [support cutoff](Survivors.lean) and [equivalences](Equivalence.lean). |
-| What suffices for the unrestricted case? | Bound [surviving integral circuits](Circuits.md) starting at $(4,16,2)$ in the fixed-rank inequalities, or prove existence for them over algebraic closures of finitely generated fields. | [Both tests](Survivors.lean) are open. Lean proves equivalence to uniform boundedness. |
+| Which cases of uniform growth are proved? | All weights through total rational support 29, a growing range with weight, and structural cases of arbitrary support. The cycle is zero for $q\ge2m+5$ at integral mass $m$. | [Growth](Growth.md), [support cutoff](Survivors.lean) and [equivalences](Equivalence.lean). |
+| What suffices for the unrestricted case? | Bound [surviving integral circuits](Circuits.md) beyond the [support bounds](AnchorSupport.lean), or prove existence for them over algebraic closures of finitely generated fields. | [Both tests](Survivors.lean) are open. Lean proves equivalence to uniform boundedness. |
 
 For the all-weight route the targeted estimate takes a concrete form. Fix even $n\ge4$ and a total support budget $m$ for a cycle and its two boundary witnesses. For all sufficiently large prime powers $Q$, construct a rational filling of the original cycle in $\mathrm{GL}_n(\overline{\mathbb F}_Q)$ using at most $\log Q/(n\log\log Q)$ simplices. [Stable §§1–6](Stable.md) gives the quantifiers and an alternative using integral mass. In degree four the input ranks are 4 and 6. The finite-group average alone gives a polynomial bound in $Q$ and does not settle this question.
 
 ## Run the checks
 
-Use Python 3.12 from the repository root. See the [run record](../../checks/2027-01-01/README.md) for the Lean 4.35.0 setup.
+Use Python 3.12 from the repository root. See the [run record](../../checks/2027-01-01-transport/README.md) for the Lean 4.35.0 setup.
 
 ```sh
 python -IB tools/check.py --six-point
@@ -28,7 +30,7 @@ python -B ongoing/six-point/verify.py ongoing/six-point/certificates.jsonl
 python -IB ongoing/six-point/audit.py
 ```
 
-The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 395 theorems across 82 files. They do not include the finite enumerations or the full geometric implications.
+The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 599 theorems across 119 files. They do not include the finite enumerations or the full geometric implications.
 
 ## Search one cycle
 

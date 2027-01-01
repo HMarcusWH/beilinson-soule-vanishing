@@ -282,4 +282,79 @@ theorem fill [Group G] {z : Chain G} (hz : z ∈ Cycle G d)
 
 #print axioms fill
 
+/-! The alternating map is also useful before passing to coinvariants. -/
+
+/-- The equivariant alternating chain map given by the mean-cone homotopy. -/
+def alternate (d : ℕ) : Chain G →ₗ[ℚ] Chain G := A d
+
+def altCost (d : ℕ) : ℕ := 1 + price d * (d+2) + (d+1) * price (d-1)
+
+theorem alternate_zero (x : Chain G) : alternate 0 x = x := by
+  simp [alternate,A,P]
+
+theorem alternate_recur {s : Slat G} (hs : s.len = d+1) :
+    alternate (d+1) (one s) = ((entries s).card : ℚ)⁻¹ •
+      ∑ v ∈ entries s, cone v (alternate d (raw (one s))) := by
+  rw [alternate, A_rec hs, mean_apply]
+  rfl
+
+theorem alternate_kill {s : Slat G} (hl : s.len = d) (hs : (entries s).card ≤ d) :
+    alternate d (one s) = 0 := by
+  subst d
+  exact (A_alt s.len).repeated hs
+
+theorem alternate_raw (d : ℕ) (x : Chain G) :
+    raw (alternate d x) = alternate (d-1) (raw x) := by
+  simp only [alternate, A, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
+    map_sub, raw_raw, map_zero, sub_zero]
+
+theorem alternate_send (f : G → G) (hf : Function.Injective f) (d : ℕ) (x : Chain G) :
+    alternate d (send f x) = send f (alternate d x) := by
+  simp only [alternate, A, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
+    map_sub, P_send f hf, raw_send]
+
+theorem alternate_degree {x : Chain G} (hx : x ∈ Degree G d) :
+    alternate d x ∈ Degree G d ∧ (alternate d x).support.card ≤ x.support.card * altCost d := by
+  obtain ⟨hp,cp⟩ := P_cost hx
+  obtain ⟨hq,cq⟩ := P_cost (raw_degree hx)
+  have he : raw (P d x) ∈ Degree G d := by simpa only [Nat.add_sub_cancel] using raw_degree hp
+  have he' : P (d-1) (raw x) ∈ Degree G d := by
+    cases d with
+    | zero => rw [raw_zero hx, map_zero]; exact (Degree G 0).zero_mem
+    | succ d => simpa only [Nat.add_sub_cancel] using hq
+  change x - raw (P d x) - P (d-1) (raw x) ∈ Degree G d ∧ _
+  refine ⟨(Degree G d).sub_mem ((Degree G d).sub_mem hx he) he', ?_⟩
+  have h₁ := (raw_bound hp).trans (Nat.mul_le_mul_right _ cp)
+  have h₂ := cq.trans (Nat.mul_le_mul_right _ (raw_bound hx))
+  refine (sub_bound (x - raw (P d x)) (P (d-1) (raw x))).trans
+    ((Nat.add_le_add ((sub_bound x _).trans (Nat.add_le_add_left h₁ _)) h₂).trans ?_)
+  rw [altCost, Nat.mul_add x.support.card (1+_), Nat.mul_add x.support.card 1, Nat.mul_one,
+    ← Nat.mul_assoc x.support.card (price d), ← Nat.mul_assoc x.support.card (d+1)]
+
+theorem alternate_N [Group G] (d : ℕ) (x : Chain G) :
+    N (alternate d (N x)) = N (alternate d x) :=
+  through_N _ (fun g => ⟨g, alternate_send _ (fun _ _ h => mul_right_cancel h) _⟩) x
+
+theorem alternate_homotopy [Group G] {z : Chain G} (hz : z ∈ Cycle G d) :
+    ∃ v ∈ Graded G (d+1), N (alternate d z) = z - bd v ∧
+      v.support.card ≤ z.support.card * price d := by
+  obtain ⟨hg, hc⟩ := P_cost (graded_le hz.1)
+  refine ⟨N (P d z), N_graded hg, ?_, (map_bound core _).trans hc⟩
+  have desc := through_N (P (G := G) (d-1))
+    (fun a => ⟨a, P_send _ (fun _ _ h' => mul_right_cancel h') _⟩)
+  have he : N (raw z) = 0 := by rw [← bd_eq]; exact hz.2
+  rw [bd_N, bd_eq]
+  simp only [alternate, A, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
+    map_sub, N_eq hz.1]
+  rw [← desc (raw z), he, map_zero, map_zero, sub_zero]
+
+#print axioms alternate_zero
+#print axioms alternate_recur
+#print axioms alternate_kill
+#print axioms alternate_raw
+#print axioms alternate_send
+#print axioms alternate_degree
+#print axioms alternate_N
+#print axioms alternate_homotopy
+
 end SixPoint.Degenerate

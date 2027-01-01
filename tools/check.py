@@ -164,7 +164,8 @@ def main():
             run("ongoing/finite-enlargement", script, isolated=True)
         run("tools", "verify_hecke.py", isolated=True)
     if options.six_point:
-        for script in ["short/check.py", "pairs/check.py", "replay.py", "bar.py"]:
+        for script in ["short/check.py", "pairs/check.py", "replay.py", "bar.py",
+                       "transport/panels.py", "transport/control.py"]:
             run("ongoing/six-point", script)
     if options.foundation:
         root = "foundation/source"

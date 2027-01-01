@@ -1,0 +1,67 @@
+5537 snapshot files verified
+29 archives with 5476 members verified
+49 inner manifests with 5792 digest entries verified
+31 reading copies match their sources
+19 Lake project entries checked
+Guide links verified
+Running ongoing/six-point/short/check.py
+243 systems: {'integral': 224, 'split': 19}
+Prime branches: {2: 17, 3: 8, 5: 3, 7: 3, 13: 1, 53: 1}
+Single-pair identities, even projectivities and negative controls passed.
+Running ongoing/six-point/pairs/check.py
+Quadratic identities, exceptional fields and two negative controls passed.
+Two-row primitive coefficient magnitudes through q=32: {11: [(1, 5)], 16: [(1, 5)], 25: [(1, 2)], 31: [(1, 5)]}
+Running ongoing/six-point/replay.py
+2 0 []
+3 0 []
+4 1 []
+5 0 []
+7 1 []
+8 1 []
+9 1 []
+11 2 [6]
+13 2 []
+16 4 [6]
+17 3 [5]
+19 5 [4, 8]
+23 6 [6, 8, 12]
+25 7 [3, 3, 11]
+27 8 [4, 6, 10, 24]
+29 9 [5, 7, 7, 12, 25]
+31 11 [4, 6, 8, 12, 20, 46]
+32 11 [6, 8, 8, 14, 22, 40]
+PASS 31 signed certificates, chart and negative controls
+Running ongoing/six-point/bar.py
+degree 4, F3 to F9: {'input_support': 20, 'output_support': 2, 'input_mass': 22, 'output_mass': 6}
+D=1: ten target rows, two signed simplices, minimum support and mass both 2
+rational rescaling and degeneracies checked, all four perturbations rejected
+Running ongoing/six-point/transport/panels.py
+All 32,767 nonempty families on six vertices. Closed by size {5: 6, 8: 15, 9: 25, 11: 60, 12: 35, 13: 45, 14: 15, 15: 1}
+34 rational ranks verified locally
+Running ongoing/six-point/transport/control.py
+d,c (3, 2) support (6, 372, 36) rows (12, 840, 93) volume -12 contraction [(414, 945, 858), (7, 36, 36), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (14, 3, 1, 1)
+first edges, vertices, components, full rank (168, 12, 1, 1)
+second edges, vertices, components, full rank (96, 19, 1, 1)
+J edges, vertices, components, full rank (6, 1, 1, 1)
+L edges, vertices, components, full rank (6, 1, 1, 1)
+d,c (4, 2) support (24, 4260, 180) rows (60, 11532, 552) volume 48 contraction [(4464, 12144, 11004), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+d,c (4, 3) support (24, 4260, 240) rows (60, 11532, 720) volume 48 contraction [(4524, 12312, 11172), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+d,c (4, 5) support (24, 4260, 360) rows (60, 11532, 1056) volume 48 contraction [(4644, 12648, 11508), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+5537 snapshot files verified
+PASS

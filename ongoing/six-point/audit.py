@@ -30,8 +30,18 @@ MODULES = (
     "PureFace", "Orbit", "PrivateFace", "OrbitPair", "OrbitTail",
     "PaddedOverlap", "Stages", "StableBounds", "SubgroupLayers", "Thirteen",
     "Survivors", "FullCircuits",
+    "AnchorSets", "AnchorFlow", "AnchorDifference", "AnchorTarget",
+    "AnchorDiagonal", "AnchorCarrier", "AnchorCore", "AnchorPanels",
+    "AnchorPeel", "AnchorRatios", "AnchorOrbit", "AnchorRidges",
+    "AnchorGap", "AnchorShort", "AnchorCount", "AnchorBudget",
+    "AnchorExterior", "AnchorTop", "AnchorClean", "AnchorBoth",
+    "AnchorSupport", "AnchorCircuits", "AnchorTransport", "AnchorLinks",
+    "AnchorCharts", "AnchorGauges", "AnchorPaths", "AnchorComponent",
+    "AnchorSplit", "AnchorDetection", "AnchorDying", "LoopCircuits",
+    "AnchorCocycle", "AnchorStraighten", "AnchorNull", "AnchorTransfer",
+    "AnchorVirtual",
 )
-ENDPOINTS = 395
+ENDPOINTS = 599
 
 
 def main():

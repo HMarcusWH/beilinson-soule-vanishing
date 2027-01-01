@@ -1,0 +1,9 @@
+d,c (4, 5) support (24, 4260, 360) rows (60, 11532, 1056) volume 48 contraction [(4644, 12648, 11508), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+contracted {'field': 'Q', 'rank': 14} certificate e2d9ae3c9218c766943b50bdc52a7bbee924b53d3afaf80fad7b2cef943c6a44
+full {'field': 'Q', 'rank': 4643} certificate e47d1f597597c43c26474568e01fb3d855a9ebbb9f48c432fb3452bcca1bae1e
+Duplicated pivot rejected

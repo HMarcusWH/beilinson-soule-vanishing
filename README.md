@@ -11,12 +11,16 @@ $$
 
 ## New results for review · 1 January 2027
 
+[Loop groups and support bounds](ongoing/six-point/transport/README.md) give an arbitrary-support test. A nonzero stable circuit requires an individual component with nonzero stable homology image in **every** direction tested. One direction with only virtually free component images suffices to fill. The [Lean reduction](ongoing/six-point/LoopCircuits.lean) leaves the unrestricted case open.
+
+The fixed-rank support bound reaches 29. A clean stable counterexample in degree four would require at least 44 terms. The two bounds have different hypotheses. A [4,644-column control circuit](ongoing/six-point/transport/Control.md) shows why the two abstract witness equations alone cannot resolve the question. See [independent checks](checks/2027-01-01-transport/README.md).
+
 [Six-point support and stable weights](ongoing/six-point/README.md) gives exact filling costs, a shorter Adams witness and a new growth test.
 
 * [All input lengths for fields through 32](ongoing/six-point/Descent.md) count six-tuples over the algebraic closure. Over the field of order 41 a cycle on three pentad rows needs four terms. The [31 certificates](ongoing/six-point/certificates.jsonl) include the extra rows and their signs.
 * [Short cycles](ongoing/six-point/Short.md) and [two rational rows](ongoing/six-point/Pairs.md) treat different input sizes. [Counting via rooted forests](ongoing/six-point/Forest.md) reduces the leading constant in the logarithm of the number of systems from six to one.
 * [All weights](ongoing/six-point/Stable.md) reduces the problem to witnessed bar cycles using exterior square. The [Lean equivalence](ongoing/six-point/Tensor.lean) leaves a boundary implication to prove. The unrestricted finite-field growth bounds remain open.
-* [Uniform growth in Lean](ongoing/six-point/Growth.md) proves the logarithmic estimate through total rational support 21 at every tested weight. The [circuit proofs](ongoing/six-point/Circuits.md) give an eight-term filling for $(4,13,1)$, cover every singleton exterior witness and treat mixed pairs at nonzero scalar.
+* [Uniform growth in Lean](ongoing/six-point/AnchorSupport.lean) proves the fixed-rank logarithmic estimate through total rational support 29 at every tested weight. The [circuit proofs](ongoing/six-point/Circuits.md) give an eight-term filling for $(4,13,1)$, cover every singleton exterior witness and treat mixed pairs at nonzero scalar.
 * [The stable primitive test](ongoing/six-point/Full.md) now covers all degrees, including odd degrees. Lean proves equivalence to a uniform rank and support bound for finite-field integral circuits and to a qualitative filling test on separated circuits. The universal filling assertion remains open.
 
 ## Where to start

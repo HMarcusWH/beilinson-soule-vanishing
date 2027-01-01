@@ -1,5 +1,7 @@
 # Uniform filling bounds in the all-weight test
 
+**Subsequent refinement.** [Transport and loop groups](transport/README.md) strengthens the numerical and qualitative tests below. The profile $(4,16,2)$ is covered, as are all fixed-rank inputs of total support at most 29. See [LoopCircuits.all_iff](LoopCircuits.lean) for the residual test. This page records the preceding arguments.
+
 **1 January 2027.** Lean proves the logarithmic estimate through total rational support **21 at every tested weight** and a growing range beyond that. The unrestricted estimate remains open. The remaining tests require only integral circuits and finitely many weights at each rational support budget.
 
 For all degrees and variable output rank, see the [stable equivalences](Full.md). Read [Circuits](Circuits.md) for the new proofs at arbitrary support, [WitnessRange](WitnessRange.lean) for the all-weight cutoff, [Survivors](Survivors.lean) for the two remaining assertions, and [Equivalence](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
