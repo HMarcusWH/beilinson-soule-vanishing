@@ -1,8 +1,14 @@
 # Handover for continuing the proof
 
-**30 December 2026 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The latest two packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
+**1 January 2027 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The December enlargement packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
 
-## Resume here
+## January update
+
+1. Read the [all-weight test](ongoing/six-point/Stable.md) for a route independent of the projective comparison. For even degree $n=2w\ge4$ check a primitive witness and an exterior-square witness at rank $\binom n2$. One needs a **uniform** bound for filling the original cycle at rank $n$. The [formal reduction](ongoing/six-point/Tensor.lean) allows padding unconditionally and states the hypotheses for removing it.
+2. For the projective degree-four route see the [exact minima](ongoing/six-point/Descent.md) and [short-cycle reductions](ongoing/six-point/Short.md). The bound by the number of occupied rows fails at 41. The [forest argument](ongoing/six-point/Forest.md) gives a sufficient endpoint estimate and reduces the fixed-length question to finitely many geometric generic inputs. It does not construct fillings on all those components.
+3. Run `python -IB tools/check.py --six-point` and see the [verification record](checks/2027-01-01/README.md). The 16 new Lean statements cover the exterior reduction, a zero-pattern inequality and a conditional descent argument. The specialization and comparison proofs are on paper.
+
+## December background
 
 1. Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, and the [support and verification notes](ongoing/one-prime/README.md). The principal open estimate is below.
 2. Run `python -IB tools/check.py --enlargement` from a clean checkout with Python 3.12. This uses the standard library. See [the run record](checks/2026-12-30-enlargement/README.md) for what passed and [reproduction](REPRODUCING.md) to regenerate the inputs or run the Lean audit.
@@ -18,7 +24,7 @@ $$
  \quad\text{as }q\to\infty\text{ through prime powers}.
 $$
 
-The elementary upper bound is $n(q+1)$. The estimate above is **unproved**. The first useful experiment is to search over several six-tuples together and allow their new faces to cancel across tuples. Record the signed orbit partition, extension field, projective realizations and rational coefficients. An algorithm that forces a common distribution across all normalized charts can require at least $p$ points even for [a boundary filled by one term](contributions/one-prime/chart.py).
+The elementary upper bound is $n(q+1)$. The estimate above is **unproved**. The January argument also permits the weaker eventual inequality $B_n(q)\le\log q/\log\log q$ for each fixed $n$. The [joint search](ongoing/six-point/solve.py) allows new faces to cancel across tuples. The [certificates](ongoing/six-point/certificates.jsonl) record the signed orbit partition, extension field, projective realizations and rational coefficients. The remaining task is a proof controlling the cost for every input at fixed length. An algorithm that forces a common distribution across all normalized charts can require at least $p$ points even for [a boundary filled by one term](contributions/one-prime/chart.py).
 
 For $m$ proposed columns, an integral target and total residual strictly below $6^{-m}$, the minor argument on page 13 forces membership in the rational span. Charge **every** new row. Reconstruct the coefficients exactly and verify the full boundary. This test certifies a candidate. A proof still needs uniform control over inputs and field sizes.
 

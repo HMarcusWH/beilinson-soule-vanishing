@@ -1,0 +1,84 @@
+# Six-point support and stable Adams weights
+
+**1 January 2027 · Research for review.** There are two ways to continue. The first uses projective configurations to test degree four. The second uses ordinary group chains to address every remaining weight. The general growth estimates in both arguments are open, including the step needed for the general elliptic case.
+
+## Results and dependencies
+
+| Question | Result | Evidence and limits |
+| --- | --- | --- |
+| What if at most two signed pentads occur? | Their sum already vanishes in the alternating projective space if its deletion vanishes. Thus $B_1(q)=B_2(q)=0$. | [Single](Single.md), [Short](Short.md) and [243 polynomial systems](short/check.py). The case split is a written proof. |
+| What if two distinct rows occur with arbitrary rational coefficients? | A nonzero cycle has coefficient ratio $5:1$ or $2:1$ and one base column suffices. | [Pairs](Pairs.md) uses the signed result and the [exception checks](pairs/check.py). |
+| How far do the short input arguments extend? | For fixed characteristic, $B_3(p^a)\le3(p^8+1)$. Through five signed terms each surviving pentad has transcendence degree at most one. | [Short](Short.md) identifies the external field results and earlier computer-assisted arguments required for uniformity across all prime powers. |
+| Can extra field elements shorten a filling? | Through cost two no extension is needed. Through cost three the quadratic extension suffices for finite base fields. For $q\le32$ the minima descend at **all costs**. | [Descent](Descent.md), [exact profiles](profiles.py) and [closure test through three columns](three.py). The test by row count fails at 41. |
+| How many projective systems must be considered? | At most $\exp(m\log m+O_n(m))$ for $m$ six-tuples and $n$ signed input pentads. For each fixed $n$, an eventual upper bound of $\log q/\log\log q$ on the minimum in the worst case would suffice. | [Forest](Forest.md). The implication to $K_4^{(2)}$ still uses the [projective comparison](../../foundation/source/campaign6/Comparison.md). |
+| How can all weights be tested? | A primitive of rank $r$ satisfies the weight-$w$ equation exactly when its exterior-square image equals $(r-2^{w-1})$ times its class after stabilization. | [Stable](Stable.md), [Lean proof](Tensor.lean) and [degree-four bar check](bar.py). Removing padding uses homology stability. Products, residues and comparison with Quillen K-theory are external. |
+
+For the all-weight route the remaining assertion takes a concrete form. Fix even $n\ge4$ and a total support budget $m$ for a cycle and its two boundary witnesses. For all sufficiently large prime powers $Q$, construct a rational filling of the original cycle in $\mathrm{GL}_n(\overline{\mathbb F}_Q)$ using at most $\log Q/(n\log\log Q)$ simplices. [Stable §§1–6](Stable.md) gives the quantifiers and an alternative using integral mass. In degree four the input ranks are 4 and 6. The finite-group average alone gives a polynomial bound in $Q$ and does not settle this question.
+
+## Run the checks
+
+Use Python 3.12 from the repository root. See the [run record](../../checks/2027-01-01/README.md) for the Lean 4.35.0 setup.
+
+```sh
+python -IB tools/check.py --six-point
+python -B ongoing/six-point/verify.py ongoing/six-point/certificates.jsonl
+python -IB ongoing/six-point/audit.py
+```
+
+The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [four counting](Patterns.lean), [four descent](Descent.lean) and [eight exterior-witness](Tensor.lean) theorems are exported together. They do not include the finite enumerations or the full geometric implications.
+
+## Search one cycle
+
+Save this example as `input.json` in a working directory. It is the three-term cycle over the field of order 25 from [Descent §3](Descent.md#3-exact-values-through-32).
+
+```json
+{
+  "base": {"p": 5, "modulus": [2, 0, 1]},
+  "extension": {"p": 5, "modulus": [2, 0, 1]},
+  "root": 5,
+  "cycle": [
+    [-1, [-1, 0, 1, 2, 5]],
+    [-1, [-1, 0, 1, 5, 7]],
+    [1, [-1, 0, 1, 6, 7]]
+  ]
+}
+```
+
+Run these commands from the repository root with the input in the current directory. Use fresh paths for output.
+
+```sh
+python -B ongoing/six-point/solve.py input.json 2 > filling.json
+python -B ongoing/six-point/verify.py filling.json
+python -B ongoing/six-point/three.py input.json
+```
+
+* [solve.py](solve.py) returns a shortest solution through the requested budget **in the specified field**. It reports failure for budget one on this example. For a fixed field the search is exhaustive, with exponential worst-case work. [three.py](three.py) ignores the extension and root fields and decides the algebraic-closure question through cost three under [Descent §6](Descent.md#6-a-complete-test-for-three-columns-over-the-algebraic-closure).
+* [field.py](field.py) uses a monic irreducible modulus in increasing degree order, defaulting to $X$ for a prime field. In the power basis, encode $\sum a_i\alpha^i$ by $\sum a_ip^i$ with digits from $0$ to $p-1$. Infinity is $-1$. The root is the image of the base generator in the extension. The checker verifies this root and tests irreducibility by trial division. This format is intended for small fields.
+* Input pairs consist of a sign and five distinct points. A filling pair consists of a nonzero rational string and six distinct points. Deletion starts with a plus. In the partition, list the input occurrences first, then all six faces of each output in order. Each record gives the least pair of normalized tail coordinates across all permutations, then the orientation relative to that representative, or zero for an odd stabilizer. Apply the input sign or the negative of the rational output weight times the deletion sign separately.
+* [verify.py](verify.py) reconstructs the orbits using affine interpolation after moving the pole to infinity. The search uses determinants. They share field arithmetic. Verification checks the input cycle, all signs, and the full rational residual on the union of rows. A positive certificate alone gives an upper bound. Minimality uses exhaustion or a separate lower bound.
+
+To regenerate the [stored certificates](certificates.jsonl) elsewhere run `python -B ongoing/six-point/replay.py --output fresh.jsonl`. The output path must be new.
+
+## Why the support search is exhaustive
+
+To test one column against at least two occupied rows, choose two of them. They must come from distinct faces of the same six-tuple. Choose the common four points in the first pentad, enumerate their ordered identification in the second, and normalize a common triple. The two remaining points are now determined. Test the full boundary for proportionality. This avoids scanning a large field even on the [common-chart example](../../contributions/one-prime/chart.py).
+
+For larger budgets, let $A$ be the selected columns and $z$ the target. Row reduction over $\mathbb Q$ gives a solution or a separating row vector $w$ with $wA=0$, $wz\ne0$. Some column in any completion must pair nontrivially with $w$. For each row in the support of $w$, append every possible sixth point to its fixed representative. Every column touching this row occurs up to scale, by moving that face to the representative. Keep one column per direction. Branch on the first eligible direction used in a completion, excluding earlier siblings only. A nonzero pairing guarantees independence from the selected columns. More than six uncovered target rows per remaining column is impossible. Iterating budgets in increasing order gives the minimum in the chosen field. New rows may cancel across columns and are retained throughout elimination.
+
+## How the donor sources enter
+
+The three default branches checked on 1 January matched the revisions already recorded in the root guide.
+
+* [HMarcusWH/math · RegImage](https://github.com/HMarcusWH/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage) supplies the primitive model through the project's existing vendored modules. [Stable §3](Stable.md#3-why-the-two-witnesses-suffice) links the tensor and homology identities.
+* [constantterm/gln · MarkedLine](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/ProPGrothendieckConjecture/MarkedLine/CrossRatios.lean#L21-L43) illustrates determinant normalization. The signed pairing proof and the finite characteristic splits are separate calculations.
+* [HMarcusWH/zeta-23-lean · ResidueQuantization](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Weighted/S2/ResidueQuantization.lean#L49-L69) separates exact integer multiplicity from analytic estimates. [Forest §2](Forest.md#2-count-only-diagrams-that-can-occur) uses an integer subset-sum argument across characteristics and credits Nelson's theorem. No result on zeta zeros enters the proof.
+
+## General budget over the algebraic closure
+
+[closure.py](closure.py) decides whether **some** filling within a given budget exists, using the mathematical arguments in [Descent](Descent.md) and [Forest §4](Forest.md#4-a-finite-extension-bound-for-exact-searches). A positive answer is an independently checked upper bound. The first field with a solution need not contain the shortest one. Test smaller budgets separately to certify minimality.
+
+```sh
+python -B ongoing/six-point/closure.py input.json 2 --degree-limit 2
+```
+
+The program applies the base search first. For a negative result it uses descent through cost two, the three-cone test at cost three and the verified subspace criterion for fields through 32. In other cases it can enumerate all extension degrees through the finite cutoff. One embedding in each degree suffices since the embeddings of a finite field differ by Frobenius and its powers extend to the larger finite field. Rational coefficients are unchanged. The cutoff is exponential in the budget and even a single field can be too large for enumeration. Use a degree limit for practical experiments. Without a limit the search attempts the full cutoff. Exit codes are 0 for a certificate, 3 for an exclusion under the written bounds and 2 for an inconclusive cutoff or argument error. An interrupted or failed computation gives no exclusion.

@@ -1,0 +1,23 @@
+Build completed successfully (2299 jobs).
+'SixPoint.Descent.two_faces' depends on axioms: [propext, Quot.sound]
+'SixPoint.Descent.foreign_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Descent.projected_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Descent.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.subset_sum_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.product_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.exponent_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.Patterns.pattern_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.tensor_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.stable_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.padded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.fixed_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.ExteriorWitness.all_fields_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting SixPointAudit with 16 theorems
+179071060 5685ca4c55ab985ccf3557c01f392167ef2d4a275b799de57c10b16dff7070b6
+Checked 27707 declarations with no errors
+Nanoda checked 16 endpoints
+Lean default kernel accepts the solution
+Lean paranoid checked the export

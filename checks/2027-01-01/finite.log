@@ -1,0 +1,39 @@
+5537 snapshot files verified
+29 archives with 5476 members verified
+49 inner manifests with 5792 digest entries verified
+31 reading copies match their sources
+19 Lake project entries checked
+Guide links verified
+Running ongoing/six-point/short/check.py
+243 systems: {'integral': 224, 'split': 19}
+Prime branches: {2: 17, 3: 8, 5: 3, 7: 3, 13: 1, 53: 1}
+Single-pair identities, even projectivities and negative controls passed.
+Running ongoing/six-point/pairs/check.py
+Quadratic identities, exceptional fields and two negative controls passed.
+Two-row primitive coefficient magnitudes through q=32: {11: [(1, 5)], 16: [(1, 5)], 25: [(1, 2)], 31: [(1, 5)]}
+Running ongoing/six-point/replay.py
+2 0 []
+3 0 []
+4 1 []
+5 0 []
+7 1 []
+8 1 []
+9 1 []
+11 2 [6]
+13 2 []
+16 4 [6]
+17 3 [5]
+19 5 [4, 8]
+23 6 [6, 8, 12]
+25 7 [3, 3, 11]
+27 8 [4, 6, 10, 24]
+29 9 [5, 7, 7, 12, 25]
+31 11 [4, 6, 8, 12, 20, 46]
+32 11 [6, 8, 8, 14, 22, 40]
+PASS 31 signed certificates, chart and negative controls
+Running ongoing/six-point/bar.py
+degree 4, F3 to F9: {'input_support': 20, 'output_support': 2, 'input_mass': 22, 'output_mass': 6}
+D=1: ten target rows, two signed simplices, minimum support and mass both 2
+rational rescaling and degeneracies checked, all four perturbations rejected
+5537 snapshot files verified
+PASS

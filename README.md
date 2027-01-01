@@ -9,9 +9,17 @@ $$
 
 [Current handover](HANDOVER.md) · [31 manuscripts and TeX sources](papers/README.md) · [19 Lean projects](projects/README.md) · [Reproduction](REPRODUCING.md) · [Contributing](CONTRIBUTING.md)
 
+## New results for review · 1 January 2027
+
+[Six-point support and stable weights](ongoing/six-point/README.md) gives exact filling costs, a shorter Adams witness and a new growth test.
+
+* [All input lengths for fields through 32](ongoing/six-point/Descent.md) count six-tuples over the algebraic closure. Over the field of order 41 a cycle on three pentad rows needs four terms. The [31 certificates](ongoing/six-point/certificates.jsonl) include the extra rows and their signs.
+* [Short cycles](ongoing/six-point/Short.md) and [two rational rows](ongoing/six-point/Pairs.md) treat different input sizes. [Counting via rooted forests](ongoing/six-point/Forest.md) reduces the leading constant in the logarithm of the number of systems from six to one.
+* [All weights](ongoing/six-point/Stable.md) reduces the problem to witnessed bar cycles using exterior square. The [Lean equivalence](ongoing/six-point/Tensor.lean) leaves a boundary implication to prove. The proposed finite-field growth bounds remain open.
+
 ## Where to start
 
-Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, with the [review notes](ongoing/one-prime/README.md) for the current arbitrary-field question. For each fixed input size, can one bound the number of six-point terms needed to fill a finite-field cycle when the answer may use points over the algebraic closure? The proposed growth test would give diagonal generation in degree four. **The bound is unproved.** The [handover](HANDOVER.md) gives the quantifiers, the exact error test and the additional comparisons needed for weight two.
+Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, with the [review notes](ongoing/one-prime/README.md) for the current arbitrary-field question. For each fixed input size, can one bound the number of six-point terms needed to fill a finite-field cycle when the answer may use points over the algebraic closure? The proposed growth test would give diagonal generation in degree four. **The general bound is unproved.** The [new test](ongoing/six-point/Forest.md) allows an eventual upper bound of $\log q/\log\log q$ for each fixed input length. The [handover](HANDOVER.md) gives the quantifiers, the exact error test and the additional comparisons needed for weight two.
 
 | Result | Scope | Verification |
 | --- | --- | --- |
@@ -28,11 +36,12 @@ Use Python 3.12 from a clean checkout. Each command below uses the standard libr
 ```sh
 python -IB tools/check.py
 python -IB tools/check.py --enlargement
+python -IB tools/check.py --six-point
 python -IB tools/check.py --replay
 python -IB tools/replay_contributions.py
 ```
 
-The commands check the snapshot and guides, the two enlargement packages, the 56-relation proof and binary pencil example, then the three-place and five-bridge follow-ups. See [reproduction](REPRODUCING.md) for full regeneration, Lake, independent kernel checks and RE2.
+The commands check the snapshot and guides, the two enlargement packages, six-point support and stable chain certificates, the 56-relation proof and binary pencil example, then the three-place and five-bridge follow-ups. See [reproduction](REPRODUCING.md) for full regeneration, Lake, independent kernel checks and RE2.
 
 ## Earlier results to build on
 
@@ -51,7 +60,7 @@ The commands check the snapshot and guides, the two enlargement packages, the 56
 
 | If you want to work on… | Start here | Outstanding question |
 | --- | --- | --- |
-| Six-point support | [One-prime source](contributions/one-prime/paper.tex) and [normalization test](contributions/one-prime/chart.py) | Can simultaneous changes of the six-tuples beat the known linear bound? |
+| Six-point support | [One-prime source](contributions/one-prime/paper.tex) and [normalization test](contributions/one-prime/chart.py) | Can the [joint search](ongoing/six-point/README.md) be turned into a uniform construction for all input lengths? |
 | General projective cycles | [Relation proof](papers/Fifty-six.pdf) and [loop fillings](contributions/BS-Loop-Fillings.md) | How can classes in the ambient group be killed beyond the arithmetic cases? |
 | Geometry of curve fields | [Products of trees](papers/Loop-gluing.pdf) | What kills the remaining graph kernel and the four-dimensional apartment cokernel? |
 | Mixed elliptic pencils | [Quartic fillings](papers/Quartic-fillings.pdf) and [mixed lifts](foundation/source/roadmap/MIXED-LIFTS.md) | Can one pass from special supports to arbitrary mixed cycles? |

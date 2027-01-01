@@ -1,6 +1,6 @@
 """Verify the frozen research packages, then optionally replay selected calculations.
 
-Run python -IB tools/check.py [--replay] [--enlargement] [--foundation] from any directory.
+Run python -IB tools/check.py [--replay] [--enlargement] [--six-point] [--foundation] from any directory.
 The default check needs Python 3.12 and no third-party packages.
 """
 from argparse import ArgumentParser
@@ -133,6 +133,8 @@ def main():
                         help="Also run the 56-word checks and rank-jump example")
     parser.add_argument("--enlargement", action="store_true",
                         help="Also check the two enlargements, seven words and nine one-prime cases")
+    parser.add_argument("--six-point", action="store_true",
+                        help="Check short pentads, exact support profiles and witnessed bar chains")
     parser.add_argument("--foundation", action="store_true",
                         help="Also run the six foundation checks with pinned packages")
     options = parser.parse_args()
@@ -161,13 +163,16 @@ def main():
         for script in ["derive.py", "verify_seven.py", "check_markings.py"]:
             run("ongoing/finite-enlargement", script, isolated=True)
         run("tools", "verify_hecke.py", isolated=True)
+    if options.six_point:
+        for script in ["short/check.py", "pairs/check.py", "replay.py", "bar.py"]:
+            run("ongoing/six-point", script)
     if options.foundation:
         root = "foundation/source"
         for name in ["audit_claims", "test_workspace", "test_roadmap", "test_links"]:
             run(root, f"tests/{name}.py", isolated=True)
         run(root, "verify.py", "--enumerate")
         run(root, "tests/test_plan.py")
-    if options.replay or options.foundation or options.enlargement:
+    if options.replay or options.foundation or options.enlargement or options.six_point:
         require(recorded == manifest(), "Snapshot changed during replay")
     print("PASS")
 

@@ -2,14 +2,17 @@
 
 ## Start with a clean checkout
 
-Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. All four commands use the standard library. Run them with assertions enabled. They check the preserved files, the arithmetic enlargements, the original 56-word calculation and the three-place and five-bridge contributions, respectively.
+Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. All five commands use the standard library. Run them with assertions enabled. They check the preserved files, the arithmetic enlargements, the six-point and bar calculations, the original 56-word calculation and the three-place and five-bridge contributions, respectively.
 
 ```sh
 python -IB tools/check.py
 python -IB tools/check.py --enlargement
+python -IB tools/check.py --six-point
 python -IB tools/check.py --replay
 python -IB tools/replay_contributions.py
 ```
+
+The `--six-point` option redoes the 243 polynomial systems, two-row tests, support profiles, 31 signed certificates and degree-four bar checks. See [Six-point support](ongoing/six-point/README.md) for the search interface. For the separate Lean checks, install the pinned dependencies in `projects/lean-k-theory` and run `python -IB ongoing/six-point/audit.py` from the repository root. This reuses that project without changing its sources. See the [run record](checks/2027-01-01/README.md).
 
 The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 29 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in both catalogues. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
 
