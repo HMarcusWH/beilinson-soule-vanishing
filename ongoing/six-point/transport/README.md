@@ -1,8 +1,8 @@
 # Which groups carry a surviving class?
 
-The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component must have nonzero homology image even after stabilization. The result holds with no bound on input size.
+The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component in each test must have nonzero homology image even after stabilization and removal of the diagonal image. The result holds with no bound on input size.
 
-[Lean entry point](../LoopCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
+[Diagonal image and Adams weights](Torus.md) · [Lean entry point](../TorusCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
 
 ## Two different support tests
 
@@ -26,8 +26,12 @@ Use a witness $x$ in a group $H$ and a subgroup $U$. For the primitive witness u
 
 The proof of Step 4 uses [a raw lift](../AnchorFlow.lean), [local coordinate changes](../AnchorGauges.lean), [subgroup retraction](../AnchorTransport.lean) and a [component decomposition](../AnchorSplit.lean). The crucial correction subtracts the same constant chain from each component before summing. Neither primitivity of the individual components nor stabilization at a prescribed rank is assumed.
 
+## Removing the diagonal image
+
+[The diagonal weight argument](Torus.md) works even if no individual contribution is primitive. It suffices that the sum is primitive after inclusion. A detecting component cannot be virtually simultaneously diagonalizable.
+
 ## What is left
 
-[LoopCircuits.all_iff](../LoopCircuits.lean) is an equivalence with the repository's stable primitive vanishing proposition. Its right side is open. A proof still has to fill every surviving integral circuit over algebraic closures of finitely generated fields, after some finite padding. There is also an external comparison with rational Quillen K-theory and Adams operations.
+[TorusCircuits.all_iff](../TorusCircuits.lean) is an equivalence with the repository's stable primitive vanishing proposition. Its right side is open. A proof still has to fill every surviving integral circuit over algebraic closures of finitely generated fields, after some finite padding. There is also an external comparison with rational Quillen K-theory and Adams operations.
 
 The [control family](Control.md) explains why an argument using only two separated abstract embeddings and the primitive identity cannot give the desired contradiction. An argument for the actual exterior square must use more structure. The [finite-field test](../StableBounds.lean) remains an alternative.

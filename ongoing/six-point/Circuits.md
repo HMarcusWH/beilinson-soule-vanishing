@@ -1,6 +1,6 @@
 # Filling integral circuits
 
-**Subsequent refinement.** [Transport and loop groups](transport/README.md) strengthens the numerical and qualitative tests below. The profile $(4,16,2)$ is covered, as are all fixed-rank inputs of total support at most 29. See [LoopCircuits.all_iff](LoopCircuits.lean) for the residual test. This page records the preceding arguments.
+**Subsequent refinement.** [Transport and loop groups](transport/README.md) strengthens the numerical and qualitative tests below. The profile $(4,16,2)$ is covered, as are all fixed-rank inputs of total support at most 29. See [TorusCircuits.all_iff](TorusCircuits.lean) for the residual test. This page records the preceding arguments.
 
 **1 January 2027.** The profile $(3,9,1)$ is settled in the original group. So are $(4,12,1)$, $(4,13,1)$, $(4,14,1)$ and $(4,15,1)$. The unrestricted assertion in [Survivors.lean](Survivors.lean) is open. The arguments below use only the rational chain equations except where a circuit is explicitly required.
 

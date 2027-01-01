@@ -39,9 +39,14 @@ MODULES = (
     "AnchorCharts", "AnchorGauges", "AnchorPaths", "AnchorComponent",
     "AnchorSplit", "AnchorDetection", "AnchorDying", "LoopCircuits",
     "AnchorCocycle", "AnchorStraighten", "AnchorNull", "AnchorTransfer",
-    "AnchorVirtual",
+    "AnchorVirtual", "GridBasic", "GridSign", "GridDifferential",
+    "GridCone", "GridFront", "GridBack", "GridRetract",
+    "GridBoundary", "GridSection", "GridSplit", "GridDetect",
+    "GridReduced", "GridPower", "GridTwist", "TorusIndex",
+    "TorusCompare", "TorusEntries", "TorusWeight", "TorusSubgroup",
+    "TorusImage", "TorusExclude", "TorusCircuits", "TorusVirtual",
 )
-ENDPOINTS = 599
+ENDPOINTS = 774
 
 
 def main():

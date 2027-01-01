@@ -834,3 +834,224 @@ AnchorVirtual.lean
 'WeightProof.Anchor.excludes_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Anchor.diagonal_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Anchor.exterior_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridBasic.lean
+'WeightProof.Grid.rect_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.split_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.cell_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.rect_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.by_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.one_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridSign.lean
+'WeightProof.Grid.dilate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.dilate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.dilate_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_aug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridDifferential.lean
+'WeightProof.Grid.differential_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.differential_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.differential_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.differential_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.along_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.differential_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.along_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.boundary_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalize_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalize_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalize_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.boundary_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalize_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalize_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridCone.lean
+'WeightProof.Grid.pin_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.raise_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.pin_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.raise_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.pin_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.raise_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridFront.lean
+'WeightProof.Grid.front_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.front_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.front_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.front_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.front_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.front_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.image_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.image_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.image_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridBack.lean
+'WeightProof.Grid.back_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.back_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.back_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.aug_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.back_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.back_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.back_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridRetract.lean
+'WeightProof.Grid.turn_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.turn_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.turn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.turn_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.retract_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridBoundary.lean
+'WeightProof.Grid.normalize_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.norm_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.normalize_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.image_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.back_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_push_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.box_push_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridSection.lean
+'WeightProof.Grid.section_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.rise_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.rise_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.rise_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.bd_rise_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.project_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.project_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.bd_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.project_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.project_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.cycle_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.project_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridSplit.lean
+'WeightProof.Grid.parity_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.parity_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.project_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.adjust_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.adjust_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.split_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.split_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.split_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.split_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridDetect.lean
+'WeightProof.Grid.test_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.test_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.test_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.test_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.act_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.act_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.act_zero_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridReduced.lean
+'WeightProof.Grid.mixed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.push_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.diff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.diff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.mixed_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.product_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.test_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.mixed_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridPower.lean
+'WeightProof.Grid.scales_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.scales_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.reduced_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.scales_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.scales_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.square_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridTwist.lean
+'WeightProof.Grid.diff_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.test_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Grid.twisted_additivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusIndex.lean
+'WeightProof.Torus.unpack_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.perm_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.perm_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.perm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusCompare.lean
+'WeightProof.Torus.compare_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.twisted_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.scale_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusEntries.lean
+'WeightProof.Torus.axis_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.permutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusWeight.lean
+'WeightProof.Torus.block_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.block_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.torus_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.torus_adams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusSubgroup.lean
+'WeightProof.Torus.axis_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.axis_square_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusImage.lean
+'WeightProof.Torus.atStage_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.atStage_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.boundary_toral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.atStage_toral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.dying_toral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.toral_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.toral_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.atStage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusExclude.lean
+'WeightProof.Torus.toral_adams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.atRank_adams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.toral_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.padding_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusCircuits.lean
+'WeightProof.TorusCircuits.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.TorusCircuits.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TorusVirtual.lean
+'WeightProof.Torus.split_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.split_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.no_toral_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Torus.detectable' depends on axioms: [propext, Classical.choice, Quot.sound]

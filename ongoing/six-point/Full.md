@@ -1,6 +1,6 @@
 # The stable primitive conjecture and integral circuits
 
-**Subsequent refinement.** [Transport and loop groups](transport/README.md) strengthens the numerical and qualitative tests below. The profile $(4,16,2)$ is covered, as are all fixed-rank inputs of total support at most 29. See [LoopCircuits.all_iff](LoopCircuits.lean) for the residual test. This page records the preceding arguments.
+**Subsequent refinement.** [Transport and loop groups](transport/README.md) strengthens the numerical and qualitative tests below. The profile $(4,16,2)$ is covered, as are all fixed-rank inputs of total support at most 29. See [TorusCircuits.all_iff](TorusCircuits.lean) for the residual test. This page records the preceding arguments.
 
 **1 January 2027.** Lean proves the following equivalences. The assertion in each row is open. The left side throughout is the repository's `WeightProof.BeilinsonSoule`, formulated using stable primitive rational homology of general linear groups. Identifying this with other formulations of motivic vanishing is a separate comparison.
 

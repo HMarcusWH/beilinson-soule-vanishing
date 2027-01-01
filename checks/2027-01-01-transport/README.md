@@ -1,4 +1,4 @@
-# Support, loop groups and a control circuit
+# Support, loop groups and diagonal weights
 
 1 January 2027 · Built on [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47).
 
@@ -10,11 +10,11 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 119 extension modules and 599 named theorems, including the 395 from PR 1. Nanoda checked 42,125 declarations. The Lean paranoid check accepted the same export. See the [axiom reports](axioms.txt). The export digest describes this run only.
+The [joint run](lean.log) covered 142 extension modules and 774 named theorems, including the 395 from PR 1. Nanoda checked 42,452 declarations. The Lean paranoid check accepted the same export. See the [axiom reports](axioms.txt). The export digest describes this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 15 more modules and a fresh joint export. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 38 more modules and a fresh joint export. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
-The [latest reduction in this run](../../ongoing/six-point/LoopCircuits.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+The [latest reduction in this run](../../ongoing/six-point/TorusCircuits.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
 ## Python 3.12 and RE2
 
