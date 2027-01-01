@@ -1,6 +1,6 @@
 # Two lists and a single finite group
 
-[Comparison](Comparison.md) · [Single degree](Degrees.md) · [Exact remaining statement](../HornCriterion.lean)
+[Comparison](Comparison.md) · [Weaker test allowing infinite groups](Routes.md) · [Single degree](Degrees.md) · [Exact remaining statement](../HornCriterion.lean)
 
 **Open implication.** The number of input lists can be fixed at two. Their common matrix size remains arbitrary. After stabilization and a common auxiliary summand, can the face identifications on the two lists be chosen from one coset of a finite group whenever this is possible on their Adams difference?
 

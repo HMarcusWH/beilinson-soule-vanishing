@@ -3658,3 +3658,77 @@ HornCriterion.lean
 'WeightProof.Horn.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Horn.descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Horn.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornMatrices.lean
+'WeightProof.Horn.row_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.blockStep_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.chain_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.pure_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornPolynomial.lean
+'WeightProof.Horn.denominator_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.sieve_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.sieve_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.residue_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornSelect.lean
+'WeightProof.Horn.of_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.of_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.projected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornSheets.lean
+'WeightProof.Horn.lift_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.lift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.erase_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.lift_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.sheets_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.sheets_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.sheets_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornCover.lean
+'WeightProof.Horn.across_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.cover_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.cover_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornRead.lean
+'WeightProof.Horn.encode_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.encode_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.encode_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.cover_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornShifts.lean
+'WeightProof.Horn.signed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.read_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.signed_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.signed_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornSubgroup.lean
+'WeightProof.Horn.volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.tracks_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.tracks_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.subdivide' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornSurvivor.lean
+'WeightProof.Horn.tracks_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.covered_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.tracks_built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.tracks_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornFlag.lean
+'WeightProof.Horn.square_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.axis_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.flag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.tracks_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornRelax.lean
+'WeightProof.Horn.finite_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.survives_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HornRoutes.lean
+'WeightProof.Horn.relaxed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.sieve_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.routes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Horn.weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

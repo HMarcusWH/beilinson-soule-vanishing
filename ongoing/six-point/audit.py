@@ -134,9 +134,12 @@ MODULES = (
     "HornMoore", "HornFraction", "HornClear", "HornFaces",
     "HornWitness", "HornTerminal", "HornPair", "HornDefect",
     "HornEquivalence", "HornLast", "HornOrbit", "HornReverse",
-    "HornCriterion",
+    "HornCriterion", "HornMatrices", "HornPolynomial", "HornSelect",
+    "HornSheets", "HornCover", "HornRead", "HornShifts",
+    "HornSubgroup", "HornSurvivor", "HornFlag", "HornRelax",
+    "HornRoutes",
 )
-ENDPOINTS = 2663
+ENDPOINTS = 2713
 
 
 def check_batches(export, out, module, names):
