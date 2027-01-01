@@ -69,5 +69,18 @@ d=4 slopes 4 -3 4/3 -1/4
 d=4 n=2 w=2 rank=70 exterior factors 119/3 -39/2 23/3 -11/6
 d=4 n=3 w=2 rank=495 exterior factors 231 -137/2 15 -11/6
 d=4 n=4 w=2 rank=1820 exterior factors 2075/3 -881/6 67/3 -11/6
+Running ongoing/six-point/transport/interpolation.py
+39752 connected Gram tests and 91 sharp paths
+9061 stationary-row restrictions, 60 right actions, 8720 unweighted failures
+864 mixed differences, 36 diagrams per four-simplex for each triple
+d3-k2 48 rows, 14 columns
+d3-k3 105 rows, 36 columns
+d4-k2 130 rows, 30 columns
+d4-k3 558 rows, 150 columns
+d4-k4 792 rows, 240 columns
+d5-k2 320 rows, 62 columns
+Running ongoing/six-point/transport/face_price.py
+planted 24 rows, rank 4 price product 16 multiplier 4096 both recovered
+32 binary telescopes attained equality, no false recoveries
 5537 snapshot files verified
 PASS

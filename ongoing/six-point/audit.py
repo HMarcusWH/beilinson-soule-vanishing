@@ -96,9 +96,18 @@ MODULES = (
     "TwinUniversal", "TwinIndependent", "TwinTensor", "TwinSwap",
     "TwinOdd", "TwinCircuits", "SpreadAvoid", "SpreadSteps",
     "SpreadCode", "SpreadSelect", "SpreadFamily", "SpreadRows",
-    "SpreadRelation", "SpreadClosed", "SpreadRank",
+    "SpreadRelation", "SpreadClosed", "SpreadRank", "PassBox",
+    "PassCone", "PassSolve", "PassRelative", "PassSpread",
+    "PassMiddle", "PassBand", "PassScale", "PassClimb",
+    "PassSeed", "PassSource", "PassFinish", "PassQuotient",
+    "PassUnit", "PassLine", "PassAccount", "PassRead",
+    "PassProduct", "PassLocally", "SlotPair", "SlotSwap",
+    "SlotJoin", "SlotCopies", "SlotCut", "SlotFinite",
+    "SlotGrow", "SlotRegular", "SlotGroup", "SlotLane",
+    "SlotMobile", "SlotAction", "SlotProject", "SlotSpectrum",
+    "SlotIndex",
 )
-ENDPOINTS = 1896
+ENDPOINTS = 2070
 
 
 def check_batches(export, out, module, names):

@@ -1,0 +1,11 @@
+39752 connected Gram tests and 91 sharp paths
+9061 stationary-row restrictions, 60 right actions, 8720 unweighted failures
+864 mixed differences, 36 diagrams per four-simplex for each triple
+d3-k2 48 rows, 14 columns
+d3-k3 105 rows, 36 columns
+d4-k2 130 rows, 30 columns
+d4-k3 558 rows, 150 columns
+d4-k4 792 rows, 240 columns
+d5-k2 320 rows, 62 columns
+6 RE2 native solves regenerated
+6 independent replays and 6 sign errors rejected

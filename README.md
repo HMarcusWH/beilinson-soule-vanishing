@@ -13,6 +13,8 @@ $$
 
 [The 27-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
+[Amplification](ongoing/six-point/transport/amplification/) includes the two new research notes, a sharper asymptotic determinant estimate and a stationary-row calculation for symmetric powers of rank two. The three-row contribution still carries the full multiplier. A separate [Lean index pairing](ongoing/six-point/transport/Index.md) provides a way to test a primitive class one degree higher given compatible lifts.
+
 [A rank criterion for arbitrary support](ongoing/six-point/transport/Independent.md) now asks for **one nonzero rational relation** among any $N$ outputs over a finite field, with a bounded filling of that relation. The length $N$ and the filling budget may depend on the weight, degree and input support limit. [Spread.rank_iff](ongoing/six-point/SpreadRank.lean) keeps the ground case over the algebraic numbers explicit. A single failure of the [two-copy test](ongoing/six-point/TwinUniversal.lean) over the constants would force a [continuum of independent classes](ongoing/six-point/SpreadFamily.lean) at fixed support.
 
 [Degree four now needs only rank two](ongoing/six-point/transport/Plane.md). Over algebraically closed fields, take an arbitrary ordinary bar cycle $x$ on $\mathrm{SL}_2$. The remaining [two-term test](ongoing/six-point/TwoChain.lean) asks whether $16x-(\rho\otimes\rho)_\#x$ bounds in $\mathrm{GL}_5$, padding both terms. The [rank-three case](ongoing/six-point/PlaneSpan.lean) is resolved by duality and a projective plane calculation.

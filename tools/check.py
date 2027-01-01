@@ -165,7 +165,8 @@ def main():
         run("tools", "verify_hecke.py", isolated=True)
     if options.six_point:
         for script in ["short/check.py", "pairs/check.py", "replay.py", "bar.py",
-                       "transport/panels.py", "transport/control.py", "transport/newton.py"]:
+                       "transport/panels.py", "transport/control.py", "transport/newton.py",
+                       "transport/interpolation.py", "transport/face_price.py"]:
             run("ongoing/six-point", script)
     if options.foundation:
         root = "foundation/source"

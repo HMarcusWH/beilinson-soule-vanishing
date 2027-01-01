@@ -10,11 +10,11 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 349 extension modules and 1896 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in three disjoint batches of theorem names. Nanoda checked 42,613, 38,262 and 37,561 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all three exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+The [joint run](lean.log) covered 383 extension modules and 2070 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in three disjoint batches of theorem names. Nanoda checked 42,613, 38,262 and 38,060 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all three exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 245 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 279 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
-The [latest reduction in this run](../../ongoing/six-point/SpreadRank.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+The [index pairing](../../ongoing/six-point/SlotIndex.lean) is a conditional evaluation formula. The [rank criterion](../../ongoing/six-point/SpreadRank.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
 ## Python 3.12 and RE2
 
@@ -29,6 +29,7 @@ cargo build --manifest-path "$RE2/companions/mcp/native/Cargo.toml" --locked --r
 LINEAR="$RE2/target/release/encabulator-linear"
 CHECK="$RE2/verification/check_linear.py"
 python -IB ongoing/six-point/transport/panels.py --native "$LINEAR" --checker "$CHECK"
+python -IB ongoing/six-point/transport/interpolation.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/newton.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/check_control.py --native "$LINEAR" --checker "$CHECK"
 ```
@@ -40,3 +41,5 @@ The [projector log](newton.log) records 103 native solves of linear systems in d
 The [control log](control.log) gives two rank checks. Direct native generation on the full matrix exhausted the work budget. Instead the generator uses successful two-slot contractions to nominate a minor and supplies the kernel vector independently. RE2's Python checker verifies the complete 12,648 by 4,644 matrix with that minor. The native solver also solves the 336 by 15 system after the first contraction. A duplicate pivot is rejected.
 
 Separately, [RE2's own Lean replay](RE2-lean.log) used Lean 4.37.1 on its projective support test. Its 23 results are independent of the extension count.
+
+[Interpolation](interpolation.log) includes six exact solves on formal simplicial boundaries and six deliberate sign changes. The [amplification notes](../../ongoing/six-point/transport/amplification/) explain the original checksums, the independent row test and the limits of these computations.

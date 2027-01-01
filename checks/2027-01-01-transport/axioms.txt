@@ -2591,3 +2591,245 @@ SpreadRank.lean
 'WeightProof.Spread.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Spread.four_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Spread.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassBox.lean
+'WeightProof.Pass.fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.hco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.vco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.lift_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.one_mem_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.eq_on_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.eps_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassCone.lean
+'WeightProof.Pass.inside_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.inside_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.inside_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.inside_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassSolve.lean
+'WeightProof.Pass.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.solved_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassRelative.lean
+'WeightProof.Pass.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.rel_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassSpread.lean
+'WeightProof.Pass.fan_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.fan_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassMiddle.lean
+'WeightProof.Pass.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.on_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.fan_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.modify' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassBand.lean
+'WeightProof.Pass.form_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.rel_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.on_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.on_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassScale.lean
+'WeightProof.Pass.trim_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.trim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.trim_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.trim_integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.trim_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.remove_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassClimb.lean
+'WeightProof.Pass.next_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.next_modifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.some_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassSeed.lean
+'WeightProof.Pass.retract_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.start_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.seed_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassSource.lean
+'WeightProof.Pass.carries_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.seed_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.seed_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassFinish.lean
+'WeightProof.Pass.focus_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.focus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.constant_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.transgress' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassQuotient.lean
+'WeightProof.Pass.lift_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.quotient_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.residue_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.global_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassUnit.lean
+'WeightProof.Pass.alone_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.alone_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassLine.lean
+'WeightProof.Pass.edge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.raw_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.edge_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.slab_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.slab_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.slab_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.slab_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.slab_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassAccount.lean
+'WeightProof.Pass.bill_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.bill_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.co_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.gap_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.trivial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.split_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassRead.lean
+'WeightProof.Pass.window_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.window_ker' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pass.window_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PassProduct.lean
+'WeightProof.Pass.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.trace_of_commute' depends on axioms: [propext]
+
+PassLocally.lean
+'WeightProof.Pass.locally_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.adds_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pass.adds_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotPair.lean
+'WeightProof.Socket.place_one' depends on axioms: [propext]
+'WeightProof.Socket.place_mul' depends on axioms: [propext]
+'WeightProof.Socket.lift_val' depends on axioms: [propext]
+'WeightProof.Socket.lift_same' depends on axioms: [propext]
+'WeightProof.Socket.lift_times' depends on axioms: [propext]
+'WeightProof.Socket.lift_apart' depends on axioms: [propext]
+
+SlotSwap.lean
+'WeightProof.Socket.separate_of_apart' depends on axioms: [propext]
+'WeightProof.Socket.flip_i' depends on axioms: [propext]
+'WeightProof.Socket.flip_p' depends on axioms: [propext]
+'WeightProof.Socket.flip_self' depends on axioms: [propext]
+'WeightProof.Socket.swap_intertwines' depends on axioms: [propext]
+'WeightProof.Socket.swap_fixes' depends on axioms: [propext]
+
+SlotJoin.lean
+'WeightProof.Socket.apart_inner' depends on axioms: [propext]
+'WeightProof.Socket.apart_outer' depends on axioms: [propext]
+'WeightProof.Socket.near_locally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.swap_middle' depends on axioms: [propext]
+
+SlotCopies.lean
+'WeightProof.Socket.places_sendTo' depends on axioms: [propext, Classical.choice]
+'WeightProof.Socket.on_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotCut.lean
+'WeightProof.Socket.cut_apply' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.cut_le' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.cut_self' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.holds_trans' does not depend on any axioms
+'WeightProof.Socket.common' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_cut' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_zero' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_add' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_sub' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_mul' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.proper_wide' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.proper_one' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.proper_mul' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.proper_add' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.proper_sub' depends on axioms: [propext, Quot.sound]
+
+SlotFinite.lean
+'WeightProof.Socket.tiny_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.mul_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_cod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tiny_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotGrow.lean
+'WeightProof.Socket.extend_left' depends on axioms: [propext]
+'WeightProof.Socket.extend_right' depends on axioms: [propext]
+'WeightProof.Socket.meet_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotRegular.lean
+'WeightProof.Socket.inverting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.wide_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.wide_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.tight_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotGroup.lean
+'WeightProof.Socket.rev_val' depends on axioms: [propext]
+'WeightProof.Socket.rev_val_right' depends on axioms: [propext]
+'WeightProof.Socket.wide_unit' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_rev' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.wide_times' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.collapse_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.collapse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotLane.lean
+'WeightProof.Socket.at_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.off_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.good_times' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.good_same' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.along_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.lanes_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.spare_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotMobile.lean
+'WeightProof.Socket.rail_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.in_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.rail_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.has_seats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.permits' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.rail_admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.rail_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.rail_preserves' depends on axioms: [propext, Quot.sound]
+
+SlotAction.lean
+'WeightProof.Socket.move_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.move_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.double_adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.good_rotate' depends on axioms: [propext, Quot.sound]
+'WeightProof.Socket.quiet_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.move_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotProject.lean
+'WeightProof.Socket.local_surjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.descend_adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotSpectrum.lean
+'WeightProof.Socket.below_coll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.below_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.double_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Socket.doubled_adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotIndex.lean
+'WeightProof.Socket.index_form' depends on axioms: [propext, Classical.choice, Quot.sound]
