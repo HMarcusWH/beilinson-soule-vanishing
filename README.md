@@ -11,6 +11,8 @@ $$
 
 ## New results for review · 1 January 2027
 
+**[Two lists and one finite group](ongoing/six-point/transport/FiniteMoves.md).** The new [comparison](ongoing/six-point/ConfigK.lean) identifies positive-degree stable primitives with homology of an explicit complex of signed bases and intertwines the Adams operation. [Horn.criterion](ongoing/six-point/HornCriterion.lean) reduces arbitrary support to two lists of matrices. The rank may grow. The missing implication asks for one finite group of face identifications on the enlarged pair given such a group on its Adams difference. [Proof guide](ongoing/six-point/transport/Comparison.md)
+
 **[One degree per weight](ongoing/six-point/transport/Degrees.md).** The new [Lean equivalence](ongoing/six-point/EdgeTests.lean) asks for ordinary bar fillings on $\mathrm{SL}_2$ in degree four and on $\mathrm{SL}_{2q-1}$ in degree $2q$ for each $q\ge3$. It uses [injectivity of multiplication by the variable](ongoing/six-point/PoleInjection.lean) and [a determinant correction](ongoing/six-point/EdgeSurjection.lean) independent of any lower-weight vanishing. [The finite-field relation test](ongoing/six-point/EdgeExchange.lean) also needs only these degrees. Its ground case over the algebraic numbers remains explicit.
 
 [The 42-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)

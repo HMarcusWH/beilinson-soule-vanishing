@@ -113,9 +113,30 @@ MODULES = (
     "PoleRestrict", "PoleCoordinates", "PoleReflection", "PoleDetect",
     "PoleCross", "PoleMarginal", "PoleProduct", "PoleInjection",
     "PoleEdge", "EdgeLine", "EdgeCorrect", "EdgeMixed",
-    "EdgeSurjection", "EdgeTests", "EdgeExchange",
+    "EdgeSurjection", "EdgeTests", "EdgeExchange", "CoinFractions",
+    "CoinMean", "CoinMerge", "CoinDifferential", "CoinMarks",
+    "CoinCone", "CoinIntegral", "CoinList", "CoinPair",
+    "CoinGroup", "CoinDefect", "CoinBottom", "CoinClimb",
+    "CoinBar", "RibbonForms", "RibbonRoute", "RibbonLaw",
+    "RibbonClimb", "Catalogue", "CatalogueSlot", "CatalogueSlice",
+    "CatalogueStrip", "CatalogueCompose", "CatalogueBand", "BasesSigned",
+    "BasesBlocks", "BasesOrbit", "BasesSpace", "BasesSum",
+    "BasesMonoid", "BasesLists", "BasesPresent", "BasesDelete",
+    "BasesSystem", "BasesEval", "BasesOperations", "BasesMixed",
+    "BasesAverage", "BasesMean", "BasesGear", "BasesGearStage",
+    "BasesTail", "BasesAssemble", "BasesLift", "BasesNormalize",
+    "BasesCorrection", "BasesPrism", "BasesPrismEval", "BasesSeed",
+    "BasesEnd", "BasesOrdinary", "BasesEvaluate", "BasesPairing",
+    "BasesDual", "ConfigWords", "ConfigForm", "ConfigBoundary",
+    "ConfigChain", "ConfigStable", "ConfigPair", "ConfigComparison",
+    "ConfigSign", "ConfigSquare", "ConfigOperation", "ConfigHomology",
+    "ConfigK", "HornIndex", "HornExchange", "HornCorrection",
+    "HornMoore", "HornFraction", "HornClear", "HornFaces",
+    "HornWitness", "HornTerminal", "HornPair", "HornDefect",
+    "HornEquivalence", "HornLast", "HornOrbit", "HornReverse",
+    "HornCriterion",
 )
-ENDPOINTS = 2273
+ENDPOINTS = 2663
 
 
 def check_batches(export, out, module, names):
