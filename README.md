@@ -11,7 +11,7 @@ $$
 
 ## New results for review · 1 January 2027
 
-[The 27-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
+[The 39-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
 [Amplification](ongoing/six-point/transport/amplification/) includes the two new research notes, a sharper asymptotic determinant estimate and a stationary-row calculation for symmetric powers of rank two. The three-row contribution still carries the full multiplier. A separate [Lean index pairing](ongoing/six-point/transport/Index.md) provides a way to test a primitive class one degree higher given compatible lifts.
 

@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/591012b5e9030b62ac256cc23148debb9810831a/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/388ae6252ee078a7f0346ed1f2363f6a4fcb9592/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -95,7 +95,9 @@ problem over finite fields. With the arithmetic case over the algebraic
 numbers separated out, a single bounded relation in every sufficiently
 long list of outputs suffices. We show that one nonconstant class
 would force a continuum of independent classes at fixed input
-support. The stable primitive statements have machine-checked proofs.
+support. We also obtain a determinant test for short fillings and
+an interpolation formula for the symmetric-power obstruction.
+The main cycle equivalences have machine-checked proofs.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
 
@@ -1880,6 +1882,890 @@ field size. A dimension estimate in which $N$ grows with $|E|$
 would not give the fixed finite list needed for the specialization.
 
 
+\section{Amplification and the support of a filling}\label{sec:amplify}
+
+We use the ranks and operators of Section~\ref{sec:finite}. Given a
+cycle $x$ of support at most $m$, write $y=T_F x$. Over an infinite
+field its class in rank $n$ is primitive of weight $q$, by
+\eqref{eq:correction} and the rest of the proof of Theorem~\ref{thm:two}
+in degree four, and by the projection formula in higher degree.
+Here we use reflection of primitivity along stabilization. We first
+give the fixed-prime argument from the supplied note~\cite{frob}.
+We will then permit a residual on certain rows and improve the
+determinant estimate.
+
+\begin{prop}[One characteristic]\label{prop:onechar}
+Fix a prime $p$. There is $K=K(p,d,q,m)$ such that $y$ over
+$\mathbb F_{p^l}$ has a rational filling of support at most $Kl$
+in the same field and the same rank $n$.
+\end{prop}
+\begin{proof}
+Over an infinite field of characteristic $p$, set $u=[y]$ and
+$L(W)=\sigma(W,u)$ for a representation $W$ of $G_n$. This is
+additive on exact sequences by the shear lemma. On tensor products
+it satisfies the product rule~\eqref{eq:derivprim}. Write $V$ for
+the defining representation, $\Phi$ for entrywise Frobenius, and
+$V^{(1)}$ for $V$ with action through $\Phi$. In the Grothendieck
+group we have
+\[
+ [V^{(1)}]=\sum_{i=1}^{p}(-1)^{i-1} i
+         [S^{p-i}V\otimes\Lambda^i V].
+\]
+Indeed let $\Omega^i=S^{p-i}V\otimes\Lambda^i V$ and take $Z^i$
+to be the kernel of contraction with the Euler vector field.
+The differential of polynomial forms anticommutes with contraction
+in total degree $p$, and the Koszul complex is exact there.
+Consequently $0\to Z^\bullet\to\Omega^\bullet\to
+Z^{\bullet-1}\to0$ is exact, with the shifted differential negated.
+In one variable the cohomology of forms has basis $X^{ap}$ and
+$X^{ap+p-1}\dd X$ for $a\ge0$. Taking tensor products and total
+degree $p$ leaves only the classes $X_j^p$ and
+$X_j^{p-1}\dd X_j$. Contraction takes the latter basis to the
+former. The long exact sequence gives $H^0(Z)=V^{(1)}$ and
+$H^i(Z)=0$ for $i>0$, as in~\cite[Lemma~4.3]{fs}.
+Now use $[\Omega^i]=[Z^i]+[Z^{i-1}]$ and $Z^p=0$.
+
+Set $E(t)=\sum_i[\Lambda^i V]t^i$ and $B(t)=L(E(t))$.
+The Koszul identity for the symmetric powers makes the displayed
+class the coefficient of $t^p$ in $-t E(-t)^{-1}\dd E(-t)/\dd t$.
+The product rule and $\dim E(-t)=(1-t)^n$ give
+\[
+ L(V^{(1)})=[t^p]\left(-t\frac{\dd}{\dd t}
+                       \frac{B(-t)}{(1-t)^n}\right).
+\]
+By Proposition~\ref{prop:transferM},
+$B(-t)/(1-t)^n=-[y]_{\rm st}\sum_{a\ge1}a^{q-1}t^a$.
+To see this, test against a functional supported on one weight.
+The eigenpolynomial in the proof of the proposition is determined
+by its linear coefficient, which is the functional on $[y]_{\rm st}$.
+The formal derivative here acts on rational coefficients.
+We get $L(V^{(1)})=p^q[y]_{\rm st}$. Both sides come from
+primitives in rank $n>d$, hence $\Phi_\# y-p^q y$ bounds there.
+The same is true over finite fields by averaging.
+
+The ultraproduct argument of Theorem~\ref{thm:finite} applies to
+$(\Phi_\#-p^q)T$, since $p$ is fixed. It gives a uniform budget
+$K$ for a filling $b$ of the difference. Over $\mathbb F_{p^l}$
+the following chain has boundary $y$ by cancellation of successive
+terms and $\Phi^l=1$,
+\[
+       (1-p^{ql})^{-1}\sum_{j=0}^{l-1}
+             p^{q(l-1-j)}\Phi_\#^j b .
+\]
+This has at most $Kl$ terms.
+\end{proof}
+
+\subsection{Rows that may be omitted}
+
+Work in a group $G$. For the next lemma use the bar chains of every
+subgroup inside those of $G$, identifying a tuple with its representative
+whose first vertex is $1$. A row is thus a basis tuple of degree $d$.
+
+\begin{lem}\label{lem:lowrows}
+If a degree-$d$ cycle is supported on rows each generating an
+abelian subgroup of torsion-free rank less than $d$, it bounds.
+Different rows may use different subgroups.
+\end{lem}
+\begin{proof}
+Form the finite poset $\mathcal P$ of nonempty intersections of
+the finitely many groups in question, ordered by inclusion.
+Use the double complex with bidegree $(i,j)$ term
+\[
+       \bigoplus_{A_0<\cdots<A_i} C_j(A_0).
+\]
+The horizontal differential deletes a group, using inclusion when
+the first one is deleted. This resolves the sum of the subcomplexes
+inside $C_\bullet(G)$. Indeed for each basis tuple in the sum the
+poset of groups containing it has a least element given by intersection.
+Its augmented simplicial complex is contractible by adjoining that element.
+
+Taking vertical homology first replaces $C_j(A)$ by
+$\Lambda^j(A\otimes\mathbb Q)$. This rational formula follows by
+splitting a finitely generated abelian group, averaging the finite part
+and taking products of the circle resolution, with naturality given
+by exterior products of degree-one classes. For $A\in\mathcal P$ let
+\[
+        r(A)=\bigcap_{\,[A:A\cap B]<\infty,\ B\in\mathcal P}B .
+\]
+This is a subgroup of finite index in $A$. The map $r$ preserves
+inclusions, satisfies $r(A)\le A$ and is idempotent, since the
+finite-index test is unchanged on passing to a finite-index subgroup
+of $A$. On the vertical homology the maps from $r(A)$ to $A$
+are isomorphisms. Hence in computing horizontal homology we can
+restrict to the image of $r$. Explicitly apply $r$ to the list,
+invert the coefficient isomorphism at its first term and kill
+lists with repetitions. Inclusion is inverse up to the prism
+obtained by summing the lists
+\[
+       r(A_0),\ldots,r(A_i), A_i,\ldots,A_s
+           \qquad(0\le i\le s)
+\]
+with signs $(-1)^i$ and the same coefficient transport.
+Interior deletions cancel by adjacent pairs, leaving the two maps.
+
+A strict inclusion of fixed points of $r$ strictly raises the rank,
+since equal ranks would give finite index. A list of length $i+1$
+with nonzero coefficient in degree $j$ thus ends in rank at least
+$i+j$. This is at most $d-1$. There is no term of total degree $d$
+on the second page. The horizontal filtration is finite, proving
+the assertion for the sum of subcomplexes and hence in $G$.
+\end{proof}
+
+Fix $L\ge d+1$. Discard each row $(1,g_1,\ldots,g_d)$ whose entries
+commute and satisfy $\prod_i g_i^{a_i}=1$ for some nonzero integral
+list with $|a_i|\le L$. Let $Q_L$ denote the coordinate projection
+retaining all other rows. A cycle killed by $Q_L$ bounds by
+Lemma~\ref{lem:lowrows}. We need no assertion that $Q_L$ is a chain map.
+
+\begin{lem}\label{lem:column}
+Every column $Q_L\D[w]$ is integral and has squared norm at most
+$b=d+2$, with either parity of $d\ge2$.
+\end{lem}
+\begin{proof}
+In a constant consecutive run the deletions have the same row
+and their signs alternate. Different runs cannot give the same row
+if the two remaining tuples still have a common first or last
+entry, since then their right translator must be the identity.
+An equality between opposite endpoint deletions gives
+$w_{i+1}=w_i h$ for a single $h$. The vertices after normalization
+are consecutive powers of one element. All faces are then discarded,
+since two of the $d$ normalized exponents already have a relation
+with coefficients bounded by $d+1$. Otherwise every collected
+nonzero entry is $1$ or $-1$ and there are at most $d+2$.
+\end{proof}
+
+
+\subsection{Integer volumes with overlapping columns}
+
+For an integer $b\ge3$ put
+\[
+  D_0=1,\quad D_1=b,\quad D_{j+1}=bD_j-D_{j-1},\qquad
+  \lambda=\frac{b+\sqrt{b^2-4}}2,\qquad A_b=(1-\lambda^{-2})^{-1}.
+\]
+Thus $D_j=(\lambda^{j+1}-\lambda^{-j-1})/(\lambda-\lambda^{-1})$
+and $D_j\le A_b\lambda^j$. Join two distinct columns when their
+inner product is nonzero.
+
+\begin{lem}\label{lem:gram}
+If $j$ independent integral columns with squared norms at most $b$
+have connected graph, their Gram determinant is at most $D_j$.
+For their Gram matrix $B$ and any nonzero integral vector $v$,
+\[
+                 v^t B^{-1}v\ge D_{j-1}/D_j .
+\]
+\end{lem}
+\begin{proof}
+Prove both bounds by induction, starting with a single column.
+Write $\delta_j=D_{j-1}/D_j$.
+Then $\delta_1=1/b$, $\delta_j=1/(b-\delta_{j-1})$ and
+$\delta_j\le1/\lambda<1/2$. Order the vertices so each initial
+segment is connected, for instance by a rooted spanning tree.
+The last Schur complement is at most $b-\delta_{j-1}$
+by the inverse bound on the preceding segment. Multiplying by
+its determinant gives the claimed determinant bound.
+
+For the inverse estimate, if $v$ has two nonzero coordinates,
+restrict to that pair of coordinates. The inverse quadratic
+form can only decrease on replacing $B,v$ by a principal block
+and the corresponding subvector, by the variational formula
+$\max_z(2v^tz-z^tBz)$. The largest eigenvalue of any two by two
+principal block is at most $2b-1$, since its integral off-diagonal
+entry has magnitude at most $b-1$ by positive definiteness.
+This gives $2/(2b-1)\ge\delta_j$.
+If there is just one nonzero coordinate, remove its vertex.
+When the remainder is connected, the reciprocal Schur complement
+is at least $1/(b-\delta_{j-1})$. When it is disconnected the
+removed vertex meets every component, so the subtracted quadratic
+form is at least $2/b\ge\delta_{j-1}$ by induction on the components.
+In both cases the corresponding inverse diagonal entry is at least
+$\delta_j$. This proves the two estimates. The tridiagonal matrix
+with diagonal $b$ and adjacent entries $1$ attains the determinant
+bound. It is the Gram matrix of columns sharing one coordinate with
+each neighbor and using private unit coordinates for the rest.
+\end{proof}
+
+\begin{prop}[Recovery after discarding rows]\label{prop:recover}
+Set $b=d+2$. Let $u,y$ be integral cycles, $M>1$ an integer, and
+$W$ the span of $k$ columns of $Q_L\D$. Suppose
+$Q_L(u-My)\in W$. Write $H\ge\max(1,\|Q_L y\|_2,\|Q_L u\|_2)$.
+If $y$ does not bound, then
+\begin{equation}\label{eq:cost}
+                  M^2\le H^2 A_b^{bH^2}\lambda^k .
+\end{equation}
+More precisely, take any basis from the given columns, keep the
+connected components with some column nonorthogonal to $Q_L y$
+and let their sizes be $s_1,\ldots,s_l$. Then
+$M^2\le H^2\prod_j D_{s_j}$. If this last inequality fails,
+one can solve for $Q_Ly$ on the same columns and fill the
+residual using Lemma~\ref{lem:lowrows}.
+\end{prop}
+\begin{proof}
+If $Q_L y\in W$ we obtain the indicated filling, since the residual
+is a cycle. Otherwise its distance $\eta$ to $W$ is positive.
+Projection onto $W^\perp$ gives $M\eta\le H$.
+Discarding the unretained components preserves $\eta$, by orthogonality.
+Adjoining $Q_L y$ to the retained independent columns multiplies
+their Gram determinant by $\eta^2$. The new determinant is a positive
+integer. The old one is at most $\prod_j D_{s_j}$ by
+Lemma~\ref{lem:gram}. This proves the more precise estimate.
+From each retained component choose a column pairing nontrivially
+with $Q_L y$. These columns are pairwise orthogonal and each
+pairing has absolute value at least one. Bessel's inequality gives
+$l\le bH^2$. Now use $\sum_j s_j\le k$.
+\end{proof}
+
+\subsection{A sufficient inequality with no fixed loss}
+
+Let $D(a)$ and $J(a)$ denote the homomorphisms from $G_n$ to
+$G_{2^a n}$ repeating $2^a$ copies and padding one copy respectively.
+Define $c_a(L)$ by taking the supremum over finite input fields
+and degree-$d$ inputs of support at most $m$ of the least support
+of $z$ over the algebraic closure satisfying
+\[
+ Q_L\D z=Q_L\big(D(a)_\#y-2^a J(a)_\#y\big).
+\]
+The right hand side is in rank $2^a n$. The same definition with
+no rows discarded gives the ordinary cost in~\cite{frob}.
+
+\begin{thm}\label{thm:slope}
+For fixed $d,q,m$ the following assertions are equivalent.
+\begin{enumerate}
+\item Every $y$ under this cap bounds in rank $n$ over every
+algebraically closed field.
+\item For some $L\ge d+1$ and some $a>0$,
+\[
+             \frac{c_a(L)}a <
+           \frac{2\log 2}{\log\lambda},\qquad b=d+2 .
+\]
+\end{enumerate}
+In particular the right side for $d=4$ is
+$\log 2/\log(1+\sqrt2)$, about $0.78644$.
+\end{thm}
+\begin{proof}
+Exact one-step fillings have bounded support by primitivity,
+stability and the fixed-expression ultraproduct argument of
+Theorem~\ref{thm:finite}. The costs are subadditive.
+For steps $a,c$ repeat an $a$-step witness $2^c$ times using
+one homomorphism, ordering the blocks so that all replicas of
+the original first block come first. Add $2^a$ times a padded
+$c$-step witness. The intermediate chains cancel. Under each
+homomorphism any discarded row still satisfies the same
+commutation and power equations. This proves subadditivity
+even with discarded rows. If the first assertion holds, uniform
+fillings of $y$ over algebraically closed fields pushed through
+the two maps give a bound independent of $a$.
+
+For the converse every budget valid for the finite inputs is also
+valid for algebraically closed input fields. Fix the list of
+rational coefficients of an alleged failure. At bounded support
+there are finitely many equality patterns of input faces,
+output rows and filling faces. Each test to discard a row is
+a finite list of polynomial conditions with inverse variables,
+because $L$ is fixed. For any one pattern solvability in the
+filling coefficients is a fixed rational linear system.
+Consequently the locus of failure is constructible over
+$\mathbb Z$ by Chevalley's theorem. A nonempty such locus
+has a point with finite residue field, contradicting the budget.
+This step would require justification if arbitrary, unbounded
+relations were allowed in the finite-field test.
+
+Take a failing input over an algebraically closed field.
+With the input tuples fixed the cycle condition is an integral
+matrix equation, so one may choose a failing rational basis
+vector and clear denominators in both input and output.
+Padding does not kill its class by stability. The integral chains
+$D(a)_\# y$ and $J(a)_\# y$ have norms bounded by a fixed $H$
+independent of $a$. Apply Proposition~\ref{prop:recover} with
+$M=2^{ja}$ and support at most $j c_a(L)$ by subadditivity.
+Then
+\[
+     2ja\log2\le 2\log H+bH^2\log A_b+jc_a(L)\log\lambda .
+\]
+Dividing by $ja$ and taking $j$ to infinity contradicts
+the strict inequality.
+\end{proof}
+
+The theorem reduces the number of rows that a witness must meet
+and increases the admissible asymptotic cost. Proposition~\ref{prop:onechar}
+has a constant depending on $p$ and gives no such strict estimate.
+Neither the degree-four computations below nor the determinant
+bound furnish the required witnesses at arbitrary support.
+
+
+\section{Parity representations and changes of frame}\label{sec:parity}
+
+We study the symmetric-power construction of the research
+guide~\cite{compression}. We first give a criterion that works in
+ordinary homology, then describe what can be gained in the exact
+representation complex. The latter calculation uses an additional
+comparison which we state separately.
+
+\subsection{Local corrections without a multiplicity restriction}
+
+Suppose a rational map $\ell$ on $H_d(G)$ kills the images of
+$H_d(H_i)$ for a family of subgroups $H_i$ of $G$. For example at
+a least detecting rank $r$ one may take subgroups preserving flags
+with all quotient dimensions less than $r$ and use the weight-$q$
+symbol.
+
+\begin{prop}\label{prop:crosschart}
+Let $d\ge3$ and write a cycle $z$ as a finite sum of chains
+$z_i\in C_d(H_i)$. Suppose every row of each $\D z_i$, after
+collection within that chain, generates an abelian subgroup of
+rank at most $d-2$. Then $\ell([z])=0$. There is no bound on
+the number of times a face can be shared.
+\end{prop}
+\begin{proof}
+Apply the proof of Lemma~\ref{lem:lowrows} in degree $d-1$ inside
+$H_i$. It fills $\D z_i$ by a chain $b_i$ inside the sum of the
+bar complexes of the groups generated by its rows. In particular
+$z_i-b_i$ is a cycle on $H_i$. The sum $\sum_i b_i$ is a cycle
+whose individual rows lie in abelian groups of rank at most $d-2$.
+It bounds in $G$ by the same lemma in degree $d$.
+\end{proof}
+
+In particular this applies if every two distinct charts intersect in
+an abelian group of rank at most $d-2$. A surviving face must occur
+in at least one other chart and the normalized entries then belong to
+both groups. At $d\ge2q$, $q\ge2$, a bound of $q$ on these ranks
+suffices. The proposition only tests the faces that actually remain.
+It does require the chains themselves to be in the stated subgroups.
+
+\subsection{The symmetric-power coefficient}
+
+Let $F$ be algebraically closed, assume~\eqref{eq:earlier}, and
+fix $\rho:G\to\SL_r(F)$, $q\le r$, and a degree-$d$ cycle $x$.
+Put $\xi=\sigma_q(\rho,[x])$ and $t=r+q-1$. Write $V$ for
+the representation. For positive integers $h_i$, $1\le i\le t$,
+let $H=\sum_i h_i$ and $h_I=\sum_{i\in I}h_i$. Define
+\[
+ E=\bigoplus_{|I|\ {\rm even}} S^{H-h_I}V,\qquad
+ O=\bigoplus_{|I|\ {\rm odd}} S^{H-h_I}V .
+\]
+Here $S^a$ is the ordinary symmetric power.
+The ranks agree because the $t$-fold difference annihilates
+$\binom{a+r-1}{r-1}$. In the equal-step case $h_i=h$ their
+common rank is $O_{r,q}(h^{r-1})$. We have
+\begin{equation}\label{eq:symmult}
+ \sigma_q(E,[x])-\sigma_q(O,[x])
+                =(q-1)!\left(\prod_i h_i\right)\xi .
+\end{equation}
+Indeed, apply the exterior calculation in the proof of
+Proposition~\ref{prop:leibniz} and the product rule to the Koszul
+identity for the reciprocal series. For $L(W)=\sigma_q(W,[x])$
+we obtain
+\[
+  \sum_{a\ge0} L(S^a V)z^a
+        =\frac{\xi}{(1-z)^r}\sum_{k\ge1} k^{q-1}z^k.
+\]
+The right hand side is $\xi$ times a rational function with
+denominator $(1-z)^{t+1}$ and numerator of degree at most $q-1$
+taking value $(q-1)!$ at $1$, by applying $z\,\dd/\dd z$
+repeatedly to $z/(1-z)$. The coefficient is a polynomial in $a$
+of degree $t$ with leading coefficient $(q-1)!/t!$, including at
+the small indices since $\binom{a+t-j}{t}$ vanishes for
+$0\le a<j\le t$. Its mixed difference proves~\eqref{eq:symmult}.
+
+The vector spaces can be matched using the degree-$H$ part of
+the Koszul complex for powers $l_i^{h_i}$ of forms $l_i\in V$.
+Choose any $r$ of the forms which are independent. In those
+coordinates the corresponding powers are a regular sequence with
+quotient of top degree $\sum_{i\ {\rm chosen}}(h_i-1)$.
+Filtering by exterior degree in the remaining slots gives copies of
+the chosen complex in degrees at least $\sum_{i\ {\rm chosen}}h_i$.
+This proves exactness. A square-zero contraction added to the
+differential gives an isomorphism of even and odd spaces. For any
+finite set of prescribed translates, one can ensure independence
+of every mixed choice in distinct slots by avoiding finitely many
+nonzero determinant polynomials in the forms.
+
+If at most $q-1$ slots vary, there are still $r$ fixed slots.
+The filtration by the moving slots has the same exact associated
+graded throughout that chart. Choose the same graded contractions
+and lift the pairs of preimages and their differentials to bases.
+The resulting comparisons are unipotent in a common flag.
+With $q$ moving slots the $r-1$ fixed powers instead leave the algebra
+\[
+          F[u_1,\ldots,u_{r-1}]/(u_i^{h_i}:i\text{ fixed})
+\]
+in each relevant degree after dehomogenizing the last coordinate.
+Indeed every surviving monomial has a unique homogenization there.
+The moving forms have nonzero constant term and act by units.
+These units commute. This calculation concerns the associated
+graded homology. It does not show that the full transition matrices
+on an overlap commute.
+
+
+\subsection{One tuple of transition maps}
+
+For a second formulation write $\mathcal V_j$ for the rational
+Grothendieck group of finite-dimensional representations of a graph
+of $j+1$ parallel arrows, all invertible, between two vertices.
+Use all short exact sequences. Equivalently this is the representation
+group of a free group of rank $j$, using any arrow to identify the
+two spaces. The boundary deletes arrows with alternating signs.
+The classes of simple diagrams form a basis, by finite length.
+Let $j$ also denote the map on homology induced by sending a
+homogeneous list of group matrices to the corresponding diagram.
+Simultaneous changes of basis on either side leave its value unchanged.
+
+\begin{prop}\label{prop:transition}
+For two representations $E,O$ of $G$ of the same dimension and
+any invertible vector-space map $s:E\to O$, set
+\[
+             c_s(g)=O(g)^{-1}sE(g).
+\]
+The rule $[g_0,\ldots,g_d]\mapsto[c_s(g_0),\ldots,c_s(g_d)]$
+defines a chain map into $\mathcal V_\bullet$. In positive degree
+its map on homology is $j E_*-j O_*$. Thus a cycle of $m$ terms
+has a representative of that difference with at most $m$ diagrams
+before decomposition into simples.
+\end{prop}
+\begin{proof}
+Right translation by $a$ acts on the entire list by the pair
+$O(a)^{-1},E(a)$. This proves well-definedness and also makes
+the ordinary prism between any two choices $s,s'$ well-defined.
+At position $i$ use the diagram
+\[
+        (c_s(g_0),\ldots,c_s(g_i),c_{s'}(g_i),\ldots,c_{s'}(g_d))
+\]
+with sign $(-1)^i$. Consecutive interior deletions cancel and
+the two ends give the difference of the chain maps.
+
+After choosing bases, adjoin the same trivial summand of equal
+size to both representations. With a block diagonal choice of
+$s$ this adds only a constant list, which is zero in positive
+homology. Change $s$ to the block interchange. The resulting
+diagram is, up to a change of basis at one vertex, the direct
+sum of the lists $E(g_i)$ and $O(g_i)^{-1}$. Taking $E=O$
+and the original $s=1$ shows that the inverse list represents
+the negative of the ordinary list. This proves the formula.
+\end{proof}
+
+There is also a version with several choices of labels. On
+$G^t$ use simultaneous right translation. Choose any map
+$s:G^t\to\operatorname{Iso}(E,O)$ with
+$s(\mathbf g a)=O(a)^{-1}s(\mathbf g)E(a)$.
+Such a choice can be made orbit by orbit. For example take
+Koszul splittings for the forms $\rho(g_i)^{-1}l_i$ on the finite
+configurations needed in the calculation and transport on each
+orbit. On unused orbits an arbitrary isomorphism suffices.
+Lift the input by the diagonal into the homogeneous complex of $G^t$.
+One can replace that diagonal on chains by the Alexander--Whitney
+map followed by shuffle, applied to the $t$ coordinates.
+The usual prism homotopy is natural for simultaneous translation.
+Alternatively, the two augmented chain maps are equivariantly
+homotopic by lifting on free generators, since the raw target
+is contracted by inserting a vertex. Thus every term is a staircase
+of changes of one slot at a time, with at most $d$ moving slots on
+each staircase. Applying $s$ gives the same class by the proposition,
+since on the diagonal its value is $c_{s(1,\ldots,1)}$.
+This procedure uses a single value at each shared vertex.
+
+
+Write $\Psi$ on $\mathcal V$ for the second Adams operation,
+$[W]\mapsto[W\otimes W]-2[\Lambda^2 W]$. The exterior filtration
+of an extension proves additivity. The operation commutes with
+restriction, hence induces a homology operator.
+
+\begin{lem}\label{lem:triangles}
+In $\mathcal V_\bullet$, any cycle in degree $d>0$ made of
+simultaneously triangularizable diagrams has class on which $\Psi$
+acts by $2^d$. The flags need only be common to the arrows within
+one diagram.
+\end{lem}
+\begin{proof}
+Replace each diagram by the sum of its one-dimensional quotients.
+The subcomplex spanned by rank-one diagrams is the ordinary
+homogeneous chain complex of $F^\times$. It embeds degreewise
+because distinct rank-one diagrams are distinct simples.
+The resulting sum is therefore a cycle on $F^\times$.
+On that complex $\Psi$ squares each element. The rational
+homology of an abelian group is exterior on degree one, so the
+action in degree $d$ is $2^d$.
+\end{proof}
+
+To separate what is intrinsic to this calculation, let $j_q$ be
+the map from the stable primitive weight-$q$ subspace to
+$H_d(\mathcal V)$. In positive degrees $j$ is stable since padding
+adds a constant. It satisfies $j D_2=2j$ by direct sum and thus
+factors through primitive projection. By~\eqref{eq:Asigma} it
+intertwines $\Psi$ with $\psi$ on that projection. Let
+$\eigen_{q,d}$ denote the polynomial with the prescribed values at
+$2,2^2,\ldots,2^d$ used in~\eqref{eq:c}.
+
+\begin{cor}\label{cor:smalldiagrams}
+For the parity representations of~\eqref{eq:symmult} one has
+\[
+ \eigen_{q,d}(\Psi)[c_s(x)]=(q-1)!\left(\prod_i h_i\right)j_q(\xi) .
+\]
+In computing the left side in the quotient by rank-one diagrams,
+one may drop every triangular diagram independently. If the
+resulting chain before applying $\eigen_{q,d}$ is a boundary in that
+quotient, then $j_q(\xi)=0$.
+\end{cor}
+\begin{proof}
+Apply Proposition~\ref{prop:transition} and the intertwining just
+proved. If the chain bounds in the quotient it differs from a
+boundary by a cycle in rank-one diagrams. Its class is killed by
+$\eigen_{q,d}(\Psi)$ by Lemma~\ref{lem:triangles}, since $q<d$.
+\end{proof}
+
+Here is a further consequence at equal step size $h$.
+Suppose one can reduce the transition cycle modulo boundaries
+and rank-one chains to a fixed finite set of simple diagrams
+with sum of absolute coefficients $o(h^{r+q-1})$. Then
+$j_q(\xi)=0$. Otherwise evaluate by a linear functional nonzero
+on $j_q(\xi)$. Its composite on cycles with $\eigen_{q,d}(\Psi)$
+vanishes on cycles in the rank-one subcomplex, so it extends
+to a functional on all chains vanishing on that subcomplex.
+Its values on the fixed set are bounded, contradicting the
+displayed equality. The individual diagrams need not be cycles.
+
+The additional implication $j_q(\xi)=0\Rightarrow\xi=0$
+uses an external comparison. The project note~\cite{free} proposes
+it via the evaluation pairing of representation $K$-theory and
+group chains, followed by base change along the rank augmentation.
+The comparison and the uniform reduction to fixed diagrams are
+separate obligations. We use neither to prove the ordinary tests
+of Sections~\ref{sec:finite} and~\ref{sec:amplify}.
+
+
+\subsection{An independent equation test}
+
+Here is a complementary determinant test, following~\cite{compression}.
+It applies to equations on ordinary chains and to the relative
+list calculation. Suppose a homogeneous rational system
+$C=[A\mid-u\mid v]$ has a solution $(z,1,M)$ for an integer $M>1$.
+Clear denominators and divide by the positive content in each
+nonzero row, on the \emph{whole} row. Choose independent actual
+columns $A_0$ spanning $A$. For any row $w$ let $w'$ be its
+restriction to $[A_0\mid-u]$. Choose arbitrary positive numbers
+$t_j$ for those columns and any fixed column signs $\epsilon_j$.
+For a rational row basis $\mathcal B$ of $C$ selected from its rows set
+\[
+ P=\frac{\prod_{w\in\mathcal B}
+     \max\big(\sum_j(\epsilon_jt_j w'_j)_+,
+              \sum_j(-\epsilon_jt_j w'_j)_+\big)}
+          {\prod_j t_j},\qquad (a)_+=\max(a,0).
+\]
+The column signs and scales must be the same on every row.
+
+\begin{prop}\label{prop:rowprice}
+If $P<M$, then $u,v$ both belong to the column space of $A$.
+\end{prop}
+\begin{proof}
+Otherwise $v$ is independent modulo that space by feasibility,
+so $[A_0\mid v]$ on $\mathcal B$ is square and nonsingular.
+Substitution gives
+$|\det[A_0\mid-u]|=M|\det[A_0\mid v]|\ge M$ on those rows.
+Multiply the columns in the first determinant by $\epsilon_j t_j$.
+A scaled row divided by its factor in the numerator of $P$
+is a convex combination of $e_i-e_j$ with a dummy $e_0=0$.
+Indeed pad the positive and negative parts to probability measures
+at zero and use their product. A matrix of these differences has
+determinant $0,1$ or $-1$, by expanding on a row with at most
+one nonzero entry, or using the all-ones null vector in the remaining
+case. Multilinearity bounds the absolute scaled determinant by
+the numerator of $P$, a contradiction.
+\end{proof}
+
+For fixed signs and scales the cheapest row basis is obtained by
+scanning in order of increasing factors and retaining each row
+that raises rank. At each cost level this attains the largest
+possible number of independent rows up through that level.
+An upper bound allowing all auxiliary columns and scales one
+requires no choice of $A_0$. With these conventions a row
+equating two variables has factor one and a row adding two
+variables to a third has factor two. Applied to an amplified
+class, the retained rows must imply the claimed relation in
+homology for every solution. Proposition~\ref{prop:crosschart}
+gives one way of justifying omissions. The price bound alone
+does not ensure feasibility.
+
+
+\section{Removing stationary rows in rank two}\label{sec:interpolate}
+
+There is an exact simplification of the gluing calculation for
+$\rho:G\to\SL_2(F)$, valid over every infinite field. Work in
+$\overline{\mathcal V}=\mathcal V/\mathcal V^{(1)}$, the quotient
+by the subcomplex spanned by one-dimensional diagrams. This quotient
+is used only in this section. We give a chain formula before estimating
+any norm.
+
+Let $B$ be an ordered set of $N$ labels, with row vectors $v_i\in F^2$
+on pairwise distinct lines. Write $[u,v]$ for the determinant of
+two rows. On homogeneous binary forms of degree $N-1$ define the map
+\begin{equation}\label{eq:interpolate}
+      A_B(v)P=\left(\frac{P(v_i)}
+                    {\prod_{j\in B,\ j\ne i}[v_i,v_j]}\right)_{i\in B}.
+\end{equation}
+It is invertible by polynomial interpolation. In fact the inverse
+takes the $i$-th vector to $\prod_{j\ne i}[X,v_j]$.
+For simultaneous right multiplication of all $v_i$ by $a\in\SL_2(F)$,
+$A_B(va)=A_B(v)S^{N-1}(a)$, using $(S^{N-1}(a)P)(X)=P(Xa)$.
+
+\begin{lem}[Stationary rows]\label{lem:stationary}
+Take a list of maps~\eqref{eq:interpolate} with the vectors in
+$B\setminus I$ unchanged throughout, $I\ne\varnothing$. Its class
+in $\overline{\mathcal V}$ is exactly the list $A_I(v_I)$.
+\end{lem}
+\begin{proof}
+Put $P_0(X)=\prod_{j\notin I}[X,v_j]$. The common source subspace
+$P_0 S^{|I|-1}$ maps onto the coordinate subspace $F^I$.
+On it the factors of $P_0(v_i)$ cancel the corresponding factors
+of every denominator. On the quotient, evaluation at the fixed
+vectors identifies the source with $F^{B\setminus I}$, and the
+maps in these bases are diagonal. The resulting exact sequence
+of diagrams proves the claim. In particular one may remove the
+stationary vectors even though their denominators vary.
+\end{proof}
+
+Choose a row $u_i$ for each label. For a tuple $(g_0,\ldots,g_d)$
+of the input cycle, put $v_i(j)=u_i\rho(g_j)$ for $0\le j\le d$.
+Require that vectors from different labels are nonproportional
+for all choices of positions in this tuple. This is possible
+simultaneously for a finite input by avoiding finitely many
+nonzero determinant polynomials. Common right translations
+preserve this condition.
+
+Define $R_I(x)$ for a nonempty ordered subset $I$ as follows.
+Take integers $p_i\ge1$ summing to $d$. Cut the interval of
+positions from $0$ to $d$ into successive subintervals of lengths
+$p_i$, in the order of $I$, sharing endpoints. Start each coordinate
+at the start of its subinterval. Advance the coordinates one step
+at a time in any shuffle respecting their internal orders.
+At each of the $d+1$ visited vertices use~\eqref{eq:interpolate}
+on $I$ with the vectors at the current positions.
+Sum the resulting diagrams with the permutation signs of the shuffles,
+over all cuts and all tuples with their coefficients.
+For $|I|>d$ this sum is empty.
+
+\begin{thm}\label{thm:stationary}
+Every $R_I(x)$ is a cycle in $\overline{\mathcal V}$. Its class
+depends only on $|I|$ and $[x]$. For every $B$ as above one has
+\[
+ j(S^{N-1}\rho)_*[x]=
+      \sum_{\varnothing\ne I\subseteq B}[R_I(x)]
+      \quad\text{in }H_d(\overline{\mathcal V}).
+\]
+Here and below $j$ in this quotient includes the quotient map.
+\end{thm}
+\begin{proof}
+First permit zero lengths in the staircase formula on all $N$ rows.
+Before applying the matrices, this is the iterated Alexander--Whitney
+diagonal followed by shuffle. It is an equivariant chain map into
+lists of grid vertices. In the boundary, interior changes of distinct
+coordinates cancel in the two orders. The remaining faces give
+the boundaries of the intervals with the tensor signs, and the two
+ways to cut at an interior endpoint cancel. This is also the usual
+proof of the two chain identities iterated over the coordinates.
+
+This chain map is equivariantly homotopic to the diagonal with support
+in the Cartesian power of the input vertices. For clarity, subtract
+the diagonal and the already constructed homotopy of the boundary
+on a generator. The result is a cycle in the raw list complex on
+that grid, of augmentation zero in degree zero. Cone to the constant
+grid vertex with all coordinates at the first input vertex.
+The induction gives the desired homotopy and commutes with common
+right translation. Thus no other genericity conditions are needed.
+Apply $A_B$ at the vertices. Right translation is a common change
+of source basis, and on the diagonal we obtain the indicated
+symmetric power up to a common change of target basis.
+
+Group these terms by the set $I$ of coordinates of positive length.
+Deleting the zero lengths changes neither the other intervals nor
+the shuffle signs. Lemma~\ref{lem:stationary} therefore identifies
+the summand with $R_I(x)$ as a chain. This holds for every subset
+$B$ of the chosen labels. Subtraction over proper subsets proves
+by induction both that $R_B(x)$ is a cycle and that its class
+is independent of the choices, depending only on the cardinality
+and the homology class of the input.
+\end{proof}
+
+\begin{cor}\label{cor:three}
+For $d\ge4$ and $q=2$ let $\xi=\sigma_2(\rho,[x])$. Then
+\[
+ \eigen_{2,d}(\Psi)[R_I(x)] =
+ \begin{cases}
+ j_2(\xi)& |I|=2\ \text{or}\ 3,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+The transfer calculation for $S^{N-1}$ gives coefficient
+$\binom{N+1}{3}=\binom N2+\binom N3$ on $\xi$.
+The theorem writes this as a binomial expansion in the classes
+for $|I|=1,\ldots,d$. The coefficients are unique by the triangular
+matrix of evaluations at $N=1,\ldots,d$. By the long exact
+sequence and Lemma~\ref{lem:triangles}, the quotient cannot kill
+a nonzero class of eigenvalue $4$ in the image of $j_2$, since
+$2^d\ne4$.
+\end{proof}
+
+In the three-slot construction take one common label and three
+disjoint sets of sizes $h_1,h_2,h_3$. Use the common label and
+the sets outside each deleted subset to form $B$. The signs in
+the parity sum cancel each $R_I$ unless $I$ meets all three sets.
+In degree four only sets $I$ of size three and four remain.
+The four-row terms vanish after projection in homology. The
+three-row terms give exactly $h_1 h_2 h_3$ copies of the class
+in Corollary~\ref{cor:three}. Each uses at most $36|x|$ diagrams,
+from the three orders of the lengths $(2,1,1)$ and the twelve
+shuffles per order. This accounts for the complete coefficient.
+Eliminating only the stationary rows and the four-row terms
+therefore gives no strict saving. The three-row cycle itself
+requires a further relation.
+
+
+\section{An index pairing for a quotient of linear groups}\label{sec:index}
+
+Here we isolate a separate way to compare adjacent degrees. It
+provides a precise target for a construction with the polynomial
+shift. We give the cochain argument since the control on primitive
+classes and the sign of the edge are both needed.
+
+\begin{lem}\label{lem:transgress}
+Let $\pi:G\to P$ be surjective, with kernel $U$, and suppose
+conjugation by $G$ is trivial on $H_*(U)$. Suppose an endomorphism
+of this extension acts on each $H_j(P)$ and $H_j(U)$, $j>0$,
+diagonalizably with eigenvalues among $2^1,\ldots,2^j$.
+Let $d>0$ and let $\ell$ on $H_d(U)$ be an eigenfunctional
+of eigenvalue $2$. There are a homogeneous invariant $d$-cochain
+$f$ on $G$ and a cocycle $w$ of degree $d+1$ on $P$ such that
+\[
+           \delta f=\pi^* w,\qquad [f|_U]=\ell.
+\]
+\end{lem}
+\begin{proof}
+Use the group-extension double complex as in~\cite{hs}.
+Bidegree $(i,j)$ consists of functions on
+$P^{i+1}\times G^{j+1}$ invariant under simultaneous right
+translation, through $\pi$ on the first list. Use normalized
+cochains, with differential $\delta_h+(-1)^i\delta_v$.
+At a fixed horizontal list the stabilizer is $U$.
+The vertical lists form a free resolution for $U$, since
+inserting a vertex contracts the underlying augmented complex.
+Thus vertical cohomology gives cochains on $P$ with values in
+$H^j(U)$. To see the coefficient action, identify a vertical
+list of elements of $U$ with its inclusion in $G$. Translation
+by a lift changes this inclusion by conjugation and a left
+translation, the latter homotopic to the identity by the prism.
+The coefficient action is therefore trivial. The second page is
+$\operatorname{Hom}_{\Q}(H_i(P)\otimes H_j(U),\Q)$, using rational
+duality, without a finite-dimensionality condition.
+
+Start with $\ell$ at $(0,d)$. Its outgoing differential of order
+$r$, $2\le r\le d$, lands in a subquotient of bidegree
+$(r,d-r+1)$, where all eigenvalues are at least $4$. Indeed each
+of the two degrees is positive, and the eigenvalue sets are finite.
+Naturality makes these differentials zero on $\ell$. There are no
+incoming differentials. Consequently one can choose a total
+degree-$d$ representative $\eta=\sum_{i=0}^d\eta_{i,d-i}$ whose
+differential is concentrated at $(d+1,0)$. This is precisely the
+filtered cycle condition on page $d+1$. The last differential is
+vertically closed, so its value is independent of the vertical
+vertex and gives the cocycle $w$.
+
+Pull back by the Alexander--Whitney diagonal on a list $(g_0,\ldots,g_d)$,
+using $(\pi g_0,\ldots,\pi g_i)$ and $(g_i,\ldots,g_d)$ in
+the $i$-th term. This gives $f$. The diagonal chain identity
+gives $\delta f=\pi^*w$. On $U$ only the term $i=0$ survives
+by normalization, giving the asserted restriction.
+\end{proof}
+
+For a vector space $V$ put $W=\prod_{n\ge0}V$ and let $e_m$ be the
+projection to the first $m$ blocks. Let $G$ consist of linear
+automorphisms $g$ of $W$ such that $g-1=e_m(g-1)e_m$ for some $m$.
+Let $U$ consist of the elements of $G$ with $g-1$ of finite rank,
+and set $P=G/U$. Let $\pi$ be the quotient homomorphism.
+
+\begin{prop}\label{prop:slot}
+For $d>0$ and any functional $l$ on $H_d(U)$ there exists a
+functional $B$ on $H_{d+1}(P)$ with the following property.
+Let $\phi:J\times H\to P$, $r,s:H\to G$, $i:H\to U$ be
+homomorphisms. Suppose $a\in J$ is nonidentity and $T\in G$
+satisfies
+\[
+ \phi(a,1)=\pi T,\quad \phi(1,h)=\pi r(h),\quad
+ T r(h)=s(h)T,\quad r(h)=s(h)i(h),\quad [s(H),i(H)]=1 .
+\]
+Then every $x\in P_d(H)$ satisfies
+\[
+             B\big(\phi_*([1,a]\times x)\big)=l(i_*x).
+\]
+Here $[1,a]$ is the homogeneous degree-one class.
+\end{prop}
+\begin{proof}
+The even and odd blocks give two commuting placements of $G$
+in itself, preserving $U$. Their product defines a map
+$\mu:G\times G\to G$ and corresponding maps for $U$ and $P$.
+Put $D=\mu\circ\diag$. We verify that each placement induces
+the identity on homology and that $D\mu$ and $\mu(D\times D)$
+induce the same map.
+
+For $G$, on any finite set the placements are realized by
+conjugation on sufficiently many blocks. Likewise interchanging
+the two middle placements on four copies gives the second
+identity. These facts pass to $P$ by lifting finitely many
+elements. For $U$ we need conjugators in $U$ itself.
+Any finite set of differences $g-1$ there is supported on a
+common finite-rank idempotent $e$ inside finitely many blocks.
+Indeed take the sum of their ranges in those blocks and the
+intersection of their kernels. The latter has finite codimension.
+Enlarge the sum of ranges by a finite-dimensional complement
+to that intersection. The enlarged subspace then has a complement
+inside the common kernel. Projection parallel to this complement,
+extended by zero on the other blocks, works.
+
+Write $(i_1,p_1),(i_2,p_2)$ for two split placements with
+$p_j i_j=1$. If $e p_j i_k e=0$ for $j\ne k$ the operator
+\[
+                1+(i_2-i_1)e(p_1-p_2)
+\]
+is an involution intertwining the two placements on elements
+supported on $e$. This follows by multiplication on $i_1 e$ and
+$e p_2$. Its difference from the identity has finite rank.
+In the applications it uses finitely many blocks. To compare an
+embedding with the identity first move to spare blocks disjoint
+from the two supports, then back. To interchange the two
+middle placements use the formula directly. The same spare
+blocks compare the identity on $U$ with conjugation by any
+element of $G$. Local conjugacies suffice for homology since
+a cycle uses a finite list of elements, and a single conjugacy
+on this list is a conjugacy on the subgroup it generates.
+
+On primitives $D_*$ acts by two. In degree $j>0$ the difference
+$(D_*-2)x$ is the image under $\mu_*$ of the positive mixed
+terms of the diagonal. By induction on $j$ and the interchange
+identity that image lies in the sum of eigenspaces for
+$2^2,\ldots,2^j$. This proves the spectrum hypothesis of
+Lemma~\ref{lem:transgress} for $U$ and $P$, since $D_*-2$
+is invertible on that sum.
+
+Precompose $l$ with the spectral projection for eigenvalue two.
+The resulting $\ell$ agrees with $l$ on primitives. Use the
+lemma and take $B$ to be evaluation against $-w$.
+For the sign, represent $x$ by a homogeneous cycle $z$ and lift
+the two ends of the edge in its shuffle product by the vertex
+maps $h\mapsto r(h)$ and $h\mapsto T r(h)$. On a common right
+translation of $z$ both lifts acquire the same right factor.
+Thus the side faces cancel on evaluation by $f$. The two ends
+give $f(s_\# z)-f(r_\# z)$, since $T r(h)=s(h)T$.
+Finally the homomorphism $(b,c)\mapsto s(b)i(c)$ and primitivity
+give $r_*x=s_*x+i_*x$ with the kernel term included in $G$.
+At the cochain level the boundary realizing this identity must
+also be accounted for since $f$ need not be closed. Push a
+witness on $H\times H$ forward by this homomorphism and subtract
+its pushforward by $(b,c)\mapsto s(b)$. The two images agree
+under $\pi$, so $\delta f$ vanishes on the difference. The
+subtracted witness has boundary a constant chain, killed by
+normalization in degree $d>0$. Thus the difference of the
+end evaluations is $-\ell(i_*x)$, as required.
+\end{proof}
+
+
 \section{The remaining implication}\label{sec:open}
 
 The stable geometric question can now be stated without any choice
@@ -1910,6 +2796,12 @@ calculation with two extra rows following Corollary~\ref{cor:lower}
 identifies a specific obstruction to simply iterating the proof of
 Theorem~\ref{thm:top}. The alternative in Theorem~\ref{thm:rank}
 leaves open the uniform dependency bound~\eqref{eq:depend}.
+
+Two further approaches isolate the outstanding estimate.
+Theorem~\ref{thm:slope} would suffice with its strict inequality
+for all input caps. Corollary~\ref{cor:three} accounts for the
+three moving rows that still need to be removed if one uses
+the parity calculation in rank two.
 
 
 \section{Formal statements and reproducibility}\label{sec:lean}
@@ -1979,6 +2871,10 @@ Independent outputs &
 Theorem~\ref{thm:rank} &
 \leanlink{SpreadRelation}{Spread.reflect\_relation},
 \leanlink{SpreadRank}{Spread.rank\_iff}\\
+Transgression and index pairing &
+\leanlink{PassQuotient}{Pass.residue\_exists},
+\leanlink{PassProduct}{Pass.read},
+\leanlink{SlotIndex}{Socket.index\_form}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1993,6 +2889,19 @@ test of~\eqref{eq:c} uses the linear solver of the Riemann
 Encabulator and an independent checker for rational certificates.
 It includes altered-sign controls. Finite tests of these coefficients
 do not decide~\eqref{eq:open}.
+
+Sections~\ref{sec:amplify}--\ref{sec:interpolate} give mathematical
+proofs. The finite replay checks $9,061$ stationary restrictions,
+$60$ common right actions and $864$ mixed differences. The
+Encabulator solves six rational staircase equations, including
+the degree-four three-row matrix of size $558$ by $150$.
+An independent checker rejects all six sign changes.
+These matrices use formal positions and a simplex boundary as
+input. They check the face calculation without testing an unknown
+homology class. For Proposition~\ref{prop:rowprice} the planted
+$24$-row system of~\cite{frob} admits product $16$ with
+$M=4096$. Binary telescopes of lengths one through $32$ attain
+equality, where the proposed recovery fails.
 
 The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/research/stable-geometry/checks/2027-01-01-transport}{audit records and reproduction commands}.
 The main equivalences concern the stable primitive formulation.
@@ -2060,10 +2969,35 @@ Beilinson--Soul\'e vanishing project, \emph{One quadratic extension
 in each characteristic},
 \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/SWAP.md}{research note}, 26 December 2026.
 
+\bibitem{frob}
+Beilinson--Soul\'e vanishing project, \emph{Frobenius and filling
+support in stable general linear homology},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/research/stable-geometry/ongoing/six-point/transport/amplification/Frobenius-and-filling-support.pdf}{research note and accompanying verification files}, 1 January 2027.
+
+\bibitem{compression}
+Beilinson--Soul\'e vanishing project, \emph{Compressing bar fillings
+in arbitrary degree},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/research/stable-geometry/ongoing/six-point/transport/amplification/Compression-mechanisms.pdf}{research guide}, 1 January 2027.
+
+\bibitem{free}
+Beilinson--Soul\'e vanishing project,
+\emph{Detection by semisimple lists and a single trace equation},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/FREE-GROUPS.md}{research note}, 29 December 2026.
+
+\bibitem{fs}
+E.~M.~Friedlander and A.~Suslin,
+\href{https://dornsife.usc.edu/ericmfriedlander/wp-content/uploads/sites/233/2023/06/10.pdf}{Cohomology of finite group schemes over a field},
+\emph{Invent. Math.} \textbf{127} (1997), 209--270.
+
+\bibitem{hs}
+G.~Hochschild and J.-P.~Serre,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/hochschild-serre.pdf}{Cohomology of group extensions},
+\emph{Trans. Amer. Math. Soc.} \textbf{74} (1953), 110--134.
+
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/591012b5e9030b62ac256cc23148debb9810831a/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{591012b}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/388ae6252ee078a7f0346ed1f2363f6a4fcb9592/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{388ae62}, January 2027.
 \end{thebibliography}
 \end{document}
