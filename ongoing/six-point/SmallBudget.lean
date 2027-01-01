@@ -24,23 +24,23 @@ def vertex : Slat X → X → Prop
   | tip a, x => x = a
   | add a t, x => x = a ∨ vertex t x
 
-private theorem vertex_map (s : Slat X) (f : X → Y) (y : Y) :
+theorem vertex_map (s : Slat X) (f : X → Y) (y : Y) :
     vertex (s.map f) y ↔ ∃ x, vertex s x ∧ f x = y := by
   induction s with
   | tip a => simp [Slat.map, vertex, eq_comm]
   | add a t ih => simp [Slat.map, vertex, ih, or_and_right, exists_or, eq_comm]
 
-private theorem vertex_head (s : Slat X) : vertex s s.head := by
+theorem vertex_head (s : Slat X) : vertex s s.head := by
   cases s <;> simp [vertex, head]
 
-private theorem vertex_up {s t : Slat X} (h : s.Touches t) {x : X} (hx : vertex t x) :
+theorem vertex_up {s t : Slat X} (h : s.Touches t) {x : X} (hx : vertex t x) :
     vertex s x := by
   induction h with
   | first => exact .inr hx
   | second => exact .inl hx
   | later _ _ ih => exact Or.imp_right ih hx
 
-private theorem missing {s t : Slat X} (h : s.Touches t) :
+theorem missing {s t : Slat X} (h : s.Touches t) :
     ∃ v, ∀ x, vertex s x → x = v ∨ vertex t x := by
   induction h with
   | first v s => exact ⟨v, fun _ hx => hx⟩
@@ -103,7 +103,7 @@ private theorem all_miss (P Q R : X → Prop) (h : ∀ x, P x → Q x → R x �
 
 variable [Group G]
 
-private theorem on_face {s : Slat G} {t : Slat (G × G)} {f : G →* G × G}
+theorem on_face {s : Slat G} {t : Slat (G × G)} {f : G →* G × G}
     (h : t.core = s.map f) (y : G × G) :
     vertex t y ↔ ∃ x, vertex s x ∧ f x * t.head = y := by
   have he : t = s.map (fun x => f x * t.head) := by
@@ -163,14 +163,14 @@ private theorem three_faces {s : Slat G} (h1 : s.head = 1) (hn : ∃ g, vertex s
   have ey := (hv y (vertex_up hr hy)).resolve_right (fun h => np (hd _ h))
   exact ng ((congrArg Prod.fst (ex.trans ey.symm)).trans (hp y hy))
 
-private theorem exact_entry (f : G →* G × G) (r : G × G → G)
+theorem exact_entry (f : G →* G × G) (r : G × G → G)
     (h : ∀ x, r (f x) = x) (z : Chain G) (s : Slat G) : push f z (s.map f) = z s := by
   apply Finsupp.mapDomain_apply_of_injective
   have he (t : Slat G) : (t.map f).map r = t := by
     rw [map_map, show r ∘ f = id from funext h, map_id]
   exact Function.LeftInverse.injective (g := Slat.map r) he
 
-private theorem other_entry (f g : G →* G × G) {s : Slat G} {x : G} (hx : vertex s x)
+theorem other_entry (f g : G →* G × G) {s : Slat G} {x : G} (hx : vertex s x)
     (h : ∀ y, g y ≠ f x) (z : Chain G) : push g z (s.map f) = 0 := by
   by_contra hn
   have he : s.map f ∈ (z.mapDomain (Slat.map g)).support :=
@@ -181,7 +181,7 @@ private theorem other_entry (f g : G →* G × G) {s : Slat G} {x : G} (hx : ver
   obtain ⟨y, _, hy⟩ := (vertex_map t g (f x)).mp hv
   exact h y hy
 
-private theorem face_of_boundary {a : Chain G} {t : Slat G} (h : bd a t ≠ 0) :
+theorem face_of_boundary {a : Chain G} {t : Slat G} (h : bd a t ≠ 0) :
     ∃ u ∈ a.support, ∃ l, u.Touches l ∧ l.core = t := by
   have ht := Finsupp.mem_support_iff.mpr h
   rw [expand a, map_sum] at ht
@@ -317,6 +317,14 @@ theorem filled {L J : G →* H} {c : ℤ} {z : Chain G} {a : Chain (G × G)} {b 
   rw [zero hd he h hs, map_zero]
   exact ⟨0, (Graded ..).zero_mem, map_zero _, by simp⟩
 
+#print axioms vertex_map
+#print axioms vertex_head
+#print axioms vertex_up
+#print axioms missing
+#print axioms on_face
+#print axioms exact_entry
+#print axioms other_entry
+#print axioms face_of_boundary
 #print axioms witness_support
 #print axioms cycle_support
 #print axioms support_pair

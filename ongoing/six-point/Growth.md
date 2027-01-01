@@ -1,8 +1,8 @@
 # Uniform filling bounds in the all-weight test
 
-**1 January 2027.** The exact logarithmic bound holds at every tested weight for total support at most four. The general estimate is open. The proof below also reduces **uniform boundedness** to finitely many weights for each fixed integral mass budget. The set of budgets is still infinite.
+**1 January 2027.** Lean proves the logarithmic estimate through total rational support **12 at every tested weight** and a growing range beyond that. The unrestricted estimate remains open. The remaining tests require only integral circuits and finitely many weights at each rational support budget.
 
-Read [Range.lean](Range.lean) for the unconditional cases, [Simultaneous.lean](Simultaneous.lean) for the remaining statement, and [Equivalence.lean](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
+Read [WitnessRange](WitnessRange.lean) for the all-weight cutoff, [Survivors](Survivors.lean) for the two remaining assertions, and [Equivalence](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
 
 Write $q\ge 2$ for the Adams weight, $d=2q$ and $c=d-2^{q-1}$. In the Lean files $w=q-1$. The degree and first matrix rank are both $d$. The exterior rank is $\binom d2$. The group maps $L,J$ are exterior square and block inclusion. The input must satisfy all three equations
 
@@ -19,13 +19,72 @@ Support counts distinct nonzero terms after collecting rational coefficients. In
 | --- | --- | --- |
 | Total rational support at most three | $z=0$ | [SmallBudget.zero](SmallBudget.lean) |
 | Total rational support at most four | $z=0$ for $d\ne8$. At $d=8$ a filling has at most 2,044 terms. These bounds hold over the original field. | [Range.four and Range.log_four](Range.lean) |
+| $m\le 3q+6$ or $3m<11q+14$ | Uniform filling over the original field and the eventual logarithmic estimate | [WitnessRange.log_twelve](WitnessRange.lean) and [Survivors.log_outside](Survivors.lean) |
+| The diagonal witness has fewer than $3(q+1)$ terms | Explicit cost over any group, regardless of the exterior witness | [Sharp.fill](Sharp.lean) |
+| The exterior witness has compatible labels and its raw boundary heads lie in the padded subgroup | At most the support of $b$ when $c\ne1$ | [Retraction.aligned](Retraction.lean) |
 | Integral mass at most $m$, $q\ge 2m+5$ | $z=0$ in every field | [Range.high_weight](Range.lean) |
 | $L_\#z=0$ as a chain | At most $(2^{d+1}-1)\,2\,\lvert\operatorname{supp}z\rvert$ terms | [Range.exterior_zero](Range.lean) |
 | Degree eight and all vertices of $b$ lie in the image of $L$ | For support sizes $s=\lvert\operatorname{supp}z\rvert$ and $t=\lvert\operatorname{supp}b\rvert$, at most $1022(s+10t)+t$ terms | [Range.image_witness](Range.lean) |
 | The cycle and diagonal witness of bounded support come from one abelian group | A common bound depending only on degree and input size, including after any group homomorphism | [AbelianGrowth.uniform_image](Abelian.lean) |
 | Each group of surviving faces with the same normalized tuple has its heads in a bounded progression modulo a bounded finite subgroup | An explicit bound independent of the order of the progression step | [Coset.fill_progression](Coset.lean) |
 
-The two uses of $m$ have different meanings. Large coefficients are allowed for rational support. The high-weight cutoff uses **integral mass**. Converting between the budgets changes them, often drastically.
+The two uses of $m$ have different meanings. Large coefficients are allowed for rational support. The assertion that the cycle itself is zero at high weight uses **integral mass**. Converting between the budgets changes them, often drastically.
+
+## Why the support cutoff grows with weight
+
+The following bounds work over the original group or field. We use $s_z,s_a,s_b$ for the three support sizes and $m$ for an upper bound on their sum.
+
+### Repeated vertices and small cycles
+
+For a tuple $s$ let $M_s$ be the average of the cones at its **distinct** vertices. With $D$ the ordinary boundary before normalization, set $P_0=0$ and
+$$
+P_{j+1}[s]=M_s([s]-P_j D[s]).
+$$
+The remainder $1-DP-PD$ changes sign under an adjacent swap. Therefore it kills a tuple with a repeated vertex. The construction commutes with right translation, so normalization gives a filling for every cycle supported on such tuples. The cost in [Degenerate.fill](Degenerate.lean) is at most $s_z p_d$ with
+$$
+p_0=0,\qquad p_{j+1}=(j+2)(1+(j+2)p_j).
+$$
+
+If some tuple has distinct entries, compare its ordinary deletion faces with the other words in the cycle. Two different words of the same length share at most two such faces. Normalizing the leading deletion makes one more face per word available. Thus $d+1\le 1+s_z+2(s_z-1)$ by [FaceCount.lower_bound](FaceCount.lean).
+
+A separate argument handles $s_z\le2$ in even degrees $d\ge4$. For a nonzero two-term cycle, summing the boundary coefficients forces the two coefficients to be opposites. The boundaries of the two words then coincide. Given a word beginning $[1,a,b,c,\ldots]$ with distinct vertices, evaluate each face beginning $[1,u,v,w,\ldots]$ by the indicator of $u=a$ and $(v\ne b\ \text{or}\ w=c)$. Its signed total on the first boundary is at least two. On a word with different second vertex it is at most one. Hence the second vertices agree, leaving only two possible heads before normalization. [TwoCycle.fill](TwoCycle.lean) applies the progression bound to these heads. The restriction on degree matters. Commuting elements already give two-term torus cycles in degree two.
+
+### The diagonal witness
+
+In $G\times G$ use the diagonal and the two factors. For each of these subgroups measure the largest number of distinct vertices of a tuple in any one right coset. Translation preserves the number and deletion lowers it by at most one. If a value $k$ between $2$ and $d+1$ is absent on $a$, keep the terms above the cut. Their boundary is exactly the part of $\partial a$ at or above $k$. A coset from a different subgroup meets this coset in at most one vertex. Projection to the appropriate factor therefore fills, up to sign, the part of $z$ with at least $k$ vertices. The residual cycle has repeated vertices. [Diagonal.fill_of_gap](Diagonal.lean) gives cost $s_a+s_z p_d$.
+
+The $q$ levels $q+2,\ldots,2q+1$ use disjoint terms across the three subgroups. This suffices if $s_a<3q$. The following extra count gives **$s_a<3(q+1)$**.
+
+1. Some subgroup then has at most $q$ terms at those levels or above. If there is no gap, each of its $q$ levels has exactly one such term.
+2. Suppose its top tuple has $d+1$ distinct vertices in one coset and one outside. Deleting any of the $d+1$ inside vertices gives a mixed face which must cancel. The unique outside vertex prevents cancellations between different deletions of this same tuple.
+3. All these faces must come from the single other term of level at least $d$. Their translated outside vertices must occupy different positions outside a set of $d$ coset vertices. Two identical translations would put all $d+1$ inside vertices into the partner. There are at most two available outside vertices, a contradiction.
+4. Thus the top tuple lies wholly in the coset. Projecting the top part leaves only repeated tuples, including possible extra boundary faces. [Sharp.fill](Sharp.lean) bounds the cost by $s_a+(s_z+(d+2)s_a)p_d$.
+
+[Components.lean](Components.lean) also treats arbitrarily large witnesses split into pieces. Give a tuple and each face with a nonzero boundary coefficient the same label. If each piece has fewer than $d$ terms, one subgroup suffices for all pieces with different cuts. If all three copies of each distinct target word share a label, fewer than $3q$ terms per piece suffice. The general criterion allows separate subgroups and cuts when each distinct target word is selected exactly once.
+
+### The surviving range
+
+[WitnessRange.short](WitnessRange.lean) combines the preceding estimates with the closed exterior case. Failure requires $s_z\ge3$, $s_a\ge3(q+1)$ and $s_b\ge1$. Using $3s_z\ge d+2$ as well, [Survivors.log_outside](Survivors.lean) proves the logarithmic bound unless **both**
+$$
+m\ge 3q+7,\qquad 3m\ge 11q+14.
+$$
+
+| Adams weight $q$ | Degree | Last total support guaranteed by this count | First possible remaining budget |
+| --- | --- | --- | --- |
+| 2 | 4 | 12 | 13 |
+| 3 | 6 | 15 | 16 |
+| 4 | 8 | 19 | 20 |
+| 5 | 10 | 22 | 23 |
+| 6 | 12 | 26 | 27 |
+
+These are sufficient ranges. The last column makes no existence claim. For example, at $m=13$ only degree four needs attention. In that case the support sizes must be exactly $(3,9,1)$, with nonzero exterior boundary. The threshold on $Q$ is allowed to depend on $q$ and $m$.
+
+### Retraction on the exterior witness
+
+[Retraction.lean](Retraction.lean) works with the heads of the terms of $Db$ **after** ordinary cancellations. For a subgroup $U$, a map $r$ satisfying $r(xu)=r(x)u$ for $u\in U$ preserves normalization on these faces whenever all their heads lie in $U$. In particular, $\partial(r_\# b)=N r_\#\partial b$, where $r_\#$ applies a set map to each vertex.
+
+* Take $U=J(G)$ and prescribe $r(Lx)=Jx$ on the vertices of $z$ and the identity. This is possible exactly when $(Lx)^{-1}Ly\in U$ implies $(Lx)^{-1}Ly=J(x^{-1}y)$ on these labels. Then $r$ fixes $U$, and the new witness has boundary $(1-c)J_\#z$. When $c\ne1$, pulling it back and scaling costs at most $s_b$ terms.
+* If $c=0$, take $U=L(G)$ instead. A right-equivariant retraction fixing $U$ takes the witness into the exterior subgroup. The finite-kernel prism applies even when the original witness has vertices outside $U$.
 
 ### Four terms and the zero coefficient
 
@@ -74,7 +133,22 @@ In particular two arbitrary heads always suffice with $L=1$. [Coset.lean](Coset.
 3. [Elimination](Elimination.lean) uses integer column elimination. Each pivot transforms a coefficient bound $D$ to $2D^2$. Write $P(m,D)$ for $m$ iterations and $H=\max(d+2,3,1+|c|)$. For a given finite field the bounds include $S_m\le mM_{P(m,H)}$ and $M_m\le P(S_m+1,\max(m,d+2))$. These suffice for equivalence of uniform boundedness. They do not preserve a sharp logarithmic rate.
 4. [Simultaneous.shared_iff_support](Simultaneous.lean) proves that one mass bound at each budget, shared by **all weights and all finite fields**, is equivalent to weight-by-weight uniform support bounds at all budgets. For a fixed integral mass $m$, only $2\le q\le 2m+4$ can have a nonzero target. The proof takes a maximum over this finite range.
 
-**The remaining assertion** is [Simultaneous.Remaining](Simultaneous.lean). For each $m$ and each $2\le q\le 2m+4$, give a field-independent rational filling bound for integral triples of mass at most $m$ whose collected support is at least five, with $\partial b\ne0$, outside [Growth.Restricted](Growth.lean). This excludes the specified short progressions, bounded subgroups of face ratios, and bounded abelian presentations. `shared_iff_remaining` proves equivalence with the simultaneous mass statement. `logarithmic_of_remaining` proves sufficiency for the exact all-weight logarithmic target. The unbounded quantifier over $m$ remains essential.
+## The two remaining tests
+
+**Integral circuits.** On a fixed triple of supports, collect all three equations into one matrix. Call a nonzero solution a circuit if every solution supported inside it is a scalar multiple of it. [Elimination.decompose](Elimination.lean) gives at most $m$ integral generators with this property, each of support at most $m$ and combined mass at most $P(m,H)$ with the notation above. Each surviving column retains a coordinate where the others are zero. Any relation supported on that column has zero coefficients on the other surviving coordinates. Reconstructing it by the same pivot identity proves proportionality. Consequently a support bound $B$ on these integral circuits gives $mB$ on the original rational inputs.
+
+[Survivors.lean](Survivors.lean) proves each of the following statements equivalent to uniform support over every weight and budget. It also proves that either one implies the requested eventual logarithmic estimate.
+
+1. In `Remaining`, fix a rational support budget $m$ and a weight $q\ge2$ in the surviving range. Find one support bound for all the surviving integral circuits over finite fields, allowing fillings in their algebraic closures. The mass cap $P(m,H)$ is in addition to the original support cap. The test discards the diagonal cuts, both exterior retraction cases, closed exterior witnesses, and the specified subgroup, progression and abelian cases with cutoffs $m$.
+2. In `ClosedRemaining`, take the algebraic closure of any field finitely generated over its prime field. Prove that each surviving circuit bounds at rank $d$. There is **no output bound** to prove in this formulation. Here one may discard progressions, finite subgroup and abelian cases at every finite cutoff. The proof passes from individual circuits to arbitrary triples by the decomposition, then uses [Restriction.generated](Restriction.lean) and [Equivalence.uniform_iff_closed](Equivalence.lean).
+
+Both statements remain open. The finite number of admissible coefficient lists does not bound the number of possible matrix labels as the field varies. In the closed version an arbitrary filling in a larger matrix rank also leaves a gap.
+
+### What varying the exterior coefficient buys
+
+[Pencil.lift](Pencil.lean) treats the matrix of the three equations as $A+cB$. Pivots at the chosen integer $c$ are recorded over $\mathbb Z[X]$. For $D=H(d,1)+H(d,0)$ and $|c|>P(m,2D)$, a polynomial produced at a pivot cannot vanish accidentally at $c$. Here $H(d,t)=\max(d+2,3,1+|t|)$. A relation at $c$ then lifts to a polynomial relation. Descending through its coefficients in [PencilWitness.eliminate](PencilWitness.lean) propagates membership in a submodule from the highest coefficient.
+
+[StablePencil.padded](StablePencil.lean) applies this to the kernel of stabilization on primitives. Exterior square preserves that kernel by the tensor identity, and padding reflects it. This proves existence of a filling after padding for sufficiently large coefficients over any field, with input rank and degree independent. [StablePencil.fixed](StablePencil.lean) brings the filling back to input rank under injectivity there. The coefficient threshold is much too large to settle the surviving range for $c=2q-2^{q-1}$.
 
 [Equivalence.uniform_iff_vanishing](Equivalence.lean) relates this fixed-rank test to the diagonal in the stable primitive model **assuming** the indicated stabilization bijectivity and injectivity. The quantitative reverse implication from a logarithmic rate by counting diagrams, the off-diagonal reduction and comparison with Quillen K-theory in [Stable](Stable.md) remain paper arguments. A compactness argument alone needs a constant support bound.
 
@@ -82,6 +156,9 @@ In particular two arbitrary heads always suffice with $L=1$. [Coset.lean](Coset.
 
 | Source rechecked | Use in this proof |
 | --- | --- |
+| [math, tuple degeneracies](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/FreeCech/TupleDegenerateBoundary.lean) | The deletion-pair argument motivated [the alternating remainder](Degenerate.lean). Averaging the cones makes it equivariant without imposing a vertex order. |
+| [gln, product retract](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/HomologicalAlgebra/CohomologyBounds/ProductRetract.lean) | The factor projection gives a retraction. The [coset cut](Diagonal.lean) makes that projection isolate a single copy of the input. |
+| [zeta-23-lean, determinant costs](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean) | Tracking individual pivots led to the private-coordinate proof for circuits. The [polynomial lift](Pencil.lean) uses a separate integer coefficient estimate. |
 | [math, homogeneous chains](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Chains.lean) and [prism](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Homology.lean) | The pinned project already includes the chain model. The new prism averages its prepended vertex over the kernel and tracks support. |
 | [gln, commuting-operator coinvariants](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/HomologicalAlgebra/PeriodicComplexes/Coinvariants.lean) | The geometric sum and augmentation difference suggest the telescoping step. Here it is proved for actual right translations. The short-stabilizer argument bounds the cost when the order is unknown. |
 | [zeta-23-lean, valuation pivots](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Common/ValuationPivotMatrix.lean) and [growth envelopes](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/ExceptionalZero/FilteredGrowthEnvelope.lean) | These provided elimination and finite-range proof strategies. A local valuation bound does not give an integral mass bound. The Lean proof uses cross multiplication on the actual bar equations and the exterior norm inequality for the tail. |

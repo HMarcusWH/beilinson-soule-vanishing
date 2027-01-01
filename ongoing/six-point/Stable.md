@@ -149,7 +149,7 @@ We obtain a witnessed input over $\mathbb F_Q$ with cost above the bound in §2.
 
 ## 7. What remains
 
-For a fixed $n,m$ the finite-group cone gives a polynomial bound in $Q$ with exponent $n^2$. For total support at most four, [Range.log_four](Range.lean) now proves the rational logarithmic bound. At general budgets [Simultaneous.lean](Simultaneous.lean) reduces uniformity to finitely many weights per integral mass budget. The open task is to prove that remaining assertion, one of the full logarithmic bounds in §2, or vanishing directly. Neither the finite existence of $a,b$ nor a finite collection of successful fillings bounds that maximum as $Q$ varies. A degree-four argument by itself would still leave the diagonal tests in every larger even degree.
+For a fixed $n,m$ the finite-group cone gives a polynomial bound in $Q$ with exponent $n^2$. [WitnessRange.log_twelve](WitnessRange.lean) proves the rational logarithmic bound for total support at most 12. Writing $q=n/2$, [Survivors.log_outside](Survivors.lean) also proves it whenever $m<3q+7$ or $3m<11q+14$. For the remaining budgets it suffices to fill integral circuits as described in the [proof guide](Growth.md). The uniform estimate on this family remains open. A degree-four argument by itself would still leave the diagonal tests in every larger even degree.
 
 ## 8. Lean verification of the exterior reduction
 

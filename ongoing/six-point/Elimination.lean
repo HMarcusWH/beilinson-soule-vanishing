@@ -56,29 +56,32 @@ private theorem difference {B D : ℕ} {x y : ℚ} (hx : Small B x) (hy : Small 
 section Linear
 variable {I J V : Type*} [AddCommGroup V] [Module ℚ V]
 
-/-- At most `m` columns suffice to reconstruct all relations. `P` records
-any additional size or grading conditions preserved by a pivot. -/
-theorem reduce (A : J → V →ₗ[ℚ] ℚ) (P : ℕ → V → Prop)
+/-- Pivots preserve a private coordinate for each surviving column.
+Only the eliminated coordinates may become shared. -/
+theorem separate (A : J → V →ₗ[ℚ] ℚ) (P : ℕ → V → Prop)
     (mono : ∀ {D E x}, D ≤ E → P D x → P E x)
     (pivot : ∀ {D c e x y}, Small D c → Small D e → P D x → P D y →
       P (D * D + D * D) (c • x - e • y))
     (m D : ℕ) (S : Finset I) (v : I → V) (hs : S.card ≤ m)
     (hv : ∀ i ∈ S, P D (v i))
-    (ha : ∀ i ∈ S, ∀ j, Small D (A j (v i))) :
+    (ha : ∀ i ∈ S, ∀ j, Small D (A j (v i)))
+    (coord : I → V →ₗ[ℚ] ℚ) (active : I → Prop)
+    (sep : ∀ i ∈ S, ∀ j, active j → j ≠ i → coord j (v i) = 0) :
     ∃ (T : Finset I) (w : I → V) (q : ℚ), T ⊆ S ∧
       (∀ i ∈ T, P (budget m D) (w i) ∧ ∀ j, A j (w i) = 0) ∧
+      (∀ i ∈ T, ∀ j, active j → (j ∈ T ∨ j ∉ S) → j ≠ i → coord j (w i) = 0) ∧
       ∀ f : I → ℚ, (∀ j, A j (∑ i ∈ S, f i • v i) = 0) →
         ∑ i ∈ S, f i • v i = q • ∑ i ∈ T, f i • w i := by
   classical
-  induction m generalizing D S v with
+  induction m generalizing D S v active with
   | zero =>
     have he := card_eq_zero.mp (Nat.eq_zero_of_le_zero hs)
     subst S
-    exact ⟨∅, v, 1, Subset.rfl, by simp, by simp⟩
+    exact ⟨∅, v, 1, Subset.rfl, by simp, by simp, by simp⟩
   | succ m ih =>
     by_cases h : ∀ i ∈ S, ∀ j, A j (v i) = 0
     · exact ⟨S, v, 1, Subset.rfl, fun i hi =>
-        ⟨mono (le_budget ..) (hv i hi), h i hi⟩, fun _ _ => (one_smul ..).symm⟩
+        ⟨mono (le_budget ..) (hv i hi), h i hi⟩, fun i hi j hj _ => sep i hi j hj, fun _ _ => (one_smul ..).symm⟩
     push Not at h
     obtain ⟨i, hi, j, hj⟩ := h
     let c := A j (v i)
@@ -96,8 +99,18 @@ theorem reduce (A : J → V →ₗ[ℚ] ℚ) (P : ℕ → V → Prop)
       rw [hL, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
       exact difference (product hc (ha k (mem_of_mem_erase hk) a))
         (product (ha k (mem_of_mem_erase hk) j) (ha i hi a))
-    obtain ⟨T, w, q, ht, hw, he⟩ := ih _ _ (fun k => L (v k)) hs' hv' ha'
-    refine ⟨T, w, c⁻¹ * q, ht.trans (erase_subset ..), hw, ?_⟩
+    have sep' (k) (hk : k ∈ S.erase i) (l) (hl : active l ∧ l ≠ i) (hne : l ≠ k) :
+        coord l (L (v k)) = 0 := by
+      rw [hL, map_sub, map_smul, map_smul, sep k (mem_of_mem_erase hk) l hl.1 hne,
+        sep i hi l hl.1 hl.2, smul_zero, smul_zero, sub_zero]
+    obtain ⟨T, w, q, ht, hw, hsep, he⟩ := ih _ _ (fun k => L (v k)) hs' hv' ha'
+      (fun l => active l ∧ l ≠ i) sep'
+    refine ⟨T, w, c⁻¹ * q, ht.trans (erase_subset ..), hw, ?_, ?_⟩
+    · intro k hk l hl ho hn
+      rcases ho with h | h
+      · exact hsep k hk l ⟨hl, (mem_erase.mp (ht h)).1⟩ (.inl h) hn
+      · exact hsep k hk l ⟨hl, fun e => h (e.symm ▸ hi)⟩
+          (.inr fun e => h (mem_of_mem_erase e)) hn
     intro f hf
     have heq : ∑ k ∈ S.erase i, f k • L (v k) = c • ∑ k ∈ S, f k • v k := by
       calc
@@ -109,6 +122,24 @@ theorem reduce (A : J → V →ₗ[ℚ] ℚ) (P : ℕ → V → Prop)
         _ = _ := by rw [hL, hf, zero_smul, sub_zero]
     have hr := he f (fun a => by rw [heq, map_smul, hf, smul_zero])
     rw [mul_smul, ← hr, heq, inv_smul_smul₀ (show c ≠ 0 from hj)]
+
+/-- At most `m` columns suffice to reconstruct all relations. `P` records
+any additional size or grading conditions preserved by a pivot. -/
+theorem reduce (A : J → V →ₗ[ℚ] ℚ) (P : ℕ → V → Prop)
+    (mono : ∀ {D E x}, D ≤ E → P D x → P E x)
+    (pivot : ∀ {D c e x y}, Small D c → Small D e → P D x → P D y →
+      P (D * D + D * D) (c • x - e • y))
+    (m D : ℕ) (S : Finset I) (v : I → V) (hs : S.card ≤ m)
+    (hv : ∀ i ∈ S, P D (v i))
+    (ha : ∀ i ∈ S, ∀ j, Small D (A j (v i))) :
+    ∃ (T : Finset I) (w : I → V) (q : ℚ), T ⊆ S ∧
+      (∀ i ∈ T, P (budget m D) (w i) ∧ ∀ j, A j (w i) = 0) ∧
+      ∀ f : I → ℚ, (∀ j, A j (∑ i ∈ S, f i • v i) = 0) →
+        ∑ i ∈ S, f i • v i = q • ∑ i ∈ T, f i • w i := by
+  obtain ⟨T, w, q, ht, hw, _, he⟩ :=
+    separate A P mono pivot m D S v hs hv ha (fun _ => 0) (fun _ => False)
+      (fun _ _ _ h => h.elim)
+  exact ⟨T, w, q, ht, hw, he⟩
 
 end Linear
 
@@ -302,8 +333,8 @@ def InputMass (D : ℕ) (z : Chain G) (a : Chain (G × G)) (b : Chain H) : Prop 
 The three rows use at most `d+2`, `3`, or `1 + |c|` signed copies. -/
 def height (d : ℕ) (c : ℤ) := max (d+2) (max 3 (1+c.natAbs))
 
-private abbrev Triple (G H : Type) := Chain G × Chain (G × G) × Chain H
-private abbrev Slots (G H : Type) := Slat G ⊕ Slat (G × G) ⊕ Slat H
+abbrev Triple (G H : Type) := Chain G × Chain (G × G) × Chain H
+abbrev Slots (G H : Type) := Slat G ⊕ Slat (G × G) ⊕ Slat H
 
 private def admissible (d D : ℕ) (x : Triple G H) : Prop :=
   x.1 ∈ Graded G d ∧ x.2.1 ∈ Graded (G × G) (d+1) ∧ x.2.2 ∈ Graded H (d+1) ∧
@@ -327,7 +358,8 @@ private theorem admissible_pivot {d D : ℕ} {c e : ℚ} {x y : Triple G H}
   simp only [Nat.mul_add] at h
   omega
 
-private def row (L J : G →* H) (c : ℤ) : Slots G H → Triple G H →ₗ[ℚ] ℚ :=
+/-- Coordinates of the three witnessed chain equations. -/
+def row (L J : G →* H) (c : ℤ) : Slots G H → Triple G H →ₗ[ℚ] ℚ :=
   let Z : Triple G H →ₗ[ℚ] Chain G := LinearMap.fst ..
   let A : Triple G H →ₗ[ℚ] Chain (G × G) := LinearMap.fst .. ∘ₗ LinearMap.snd ..
   let B : Triple G H →ₗ[ℚ] Chain H := LinearMap.snd .. ∘ₗ LinearMap.snd ..
@@ -407,6 +439,160 @@ private theorem basis_row {d : ℕ} {z : Chain G} {a : Chain (G × G)} {b : Chai
   · exact smaller (difference (h0 0) (entry_at_degree ha hi t)) (by unfold height; omega)
   · exact smaller (difference (h0 0) (entry_at_degree hb hi t)) (by unfold height; omega)
 
+/-- Present a witness on its collected support. The constant and linear
+parts of every row are bounded independently of the parameter `c`. -/
+theorem witness_columns {m d : ℕ} {L J : G →* H} {c : ℤ}
+    {z : Chain G} {a : Chain (G × G)} {b : Chain H}
+    (h : Witness d L J c z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m) :
+    ∃ (T : Finset (Slots G H)) (v : Slots G H → Triple G H) (f : Slots G H → ℚ),
+      T.card ≤ m ∧ (∑ i ∈ T, f i • v i) = (z, a, b) ∧
+      (∀ i ∈ T, (v i).1 ∈ Graded G d ∧ (v i).2.1 ∈ Graded (G × G) (d+1) ∧
+        (v i).2.2 ∈ Graded H (d+1)) ∧
+      (∀ i ∈ T, ∀ t, Small (height d 1 + height d 0) (row L J 0 t (v i))) ∧
+      (∀ i ∈ T, ∀ t, Small (height d 1 + height d 0) ((row L J 1 t - row L J 0 t) (v i))) ∧
+      ∀ t, row L J c t (z, a, b) = 0 := by
+  have hz := h.1
+  have ha := h.2.1
+  have hb := h.2.2.1
+  have e := basis_row hz ha hb L J
+  refine ⟨slots z a b, basis, coeff z a b, ?_, basis_sum .., ?_, ?_, ?_,
+    (rows d L J c (z, a, b) hz ha hb).mpr h⟩
+  · rwa [slots, card_disjSum, card_disjSum, ← Nat.add_assoc]
+  · intro i hi
+    have u := basis_admissible hz ha hb 0 i hi
+    exact ⟨u.1, u.2.1, u.2.2.1⟩
+  · exact fun i hi t => smaller (e 0 i hi t) (Nat.le_add_left ..)
+  · exact fun i hi t => difference (e 1 i hi t) (e 0 i hi t)
+
+/-- A circuit has only one relation up to scale on its collected
+support. Below we only need this condition for nonzero triples. -/
+def Circuit (d : ℕ) (L J : G →* H) (c : ℤ)
+    (z : Chain G) (a : Chain (G × G)) (b : Chain H) : Prop :=
+  ∀ y u v, Witness d L J c y u v → y.support ⊆ z.support →
+    u.support ⊆ a.support → v.support ⊆ b.support →
+    ∃ r : ℚ, (y, u, v) = r • (z, a, b)
+
+private def coord : Slots G H → Triple G H →ₗ[ℚ] ℚ :=
+  Sum.elim (fun t => Finsupp.lapply t ∘ₗ LinearMap.fst ..) (Sum.elim
+    (fun t => Finsupp.lapply t ∘ₗ LinearMap.fst .. ∘ₗ LinearMap.snd ..)
+    (fun t => Finsupp.lapply t ∘ₗ LinearMap.snd .. ∘ₗ LinearMap.snd ..))
+
+omit [Group G] [Group H] in
+private theorem coord_mem (x : Triple G H) (i : Slots G H) :
+    i ∈ slots x.1 x.2.1 x.2.2 ↔ coord i x ≠ 0 := by
+  rcases i with t | t | t <;>
+    simp [slots, coord, Finsupp.mem_support_iff]
+
+omit [Group G] [Group H] in
+private theorem coord_basis (i j : Slots G H) (hne : j ≠ i) :
+    coord j (basis i) = 0 := by
+  classical
+  rcases i with s | s | s <;> rcases j with t | t | t <;>
+    simp_all [coord, basis, one, ne_comm]
+
+omit [Group G] [Group H] in
+private theorem slots_sub (x y : Triple G H) (hz : y.1.support ⊆ x.1.support)
+    (ha : y.2.1.support ⊆ x.2.1.support) (hb : y.2.2.support ⊆ x.2.2.support) :
+    slots y.1 y.2.1 y.2.2 ⊆ slots x.1 x.2.1 x.2.2 := by
+  rintro (s | s | s) hs
+  · exact inl_mem_disjSum.mpr (hz (inl_mem_disjSum.mp hs))
+  · exact inr_mem_disjSum.mpr (inl_mem_disjSum.mpr
+      (ha (inl_mem_disjSum.mp (inr_mem_disjSum.mp hs))))
+  · exact inr_mem_disjSum.mpr (inr_mem_disjSum.mpr
+      (hb (inr_mem_disjSum.mp (inr_mem_disjSum.mp hs))))
+
+omit [Group G] [Group H] in
+private theorem expand_on (x : Triple G H) (S : Finset (Slots G H))
+    (h : slots x.1 x.2.1 x.2.2 ⊆ S) :
+    ∑ i ∈ S, coord i x • basis i = x := by
+  rw [← sum_subset h (f := fun i => coord i x • basis i) (fun i _ hi => by
+    rw [not_ne_iff.mp (mt (coord_mem x i).mpr hi), zero_smul])]
+  have e (i : Slots G H) : coord i x = coeff x.1 x.2.1 x.2.2 i := by
+    rcases i with t | t | t <;> rfl
+  simp only [e]
+  exact basis_sum ..
+
+def Generator (m d : ℕ) (L J : G →* H) (c : ℤ) (x : Triple G H) : Prop :=
+  Witness d L J c x.1 x.2.1 x.2.2 ∧
+  x.1.support.card + x.2.1.support.card + x.2.2.support.card ≤ m ∧
+  InputMass (budget m (height d c)) x.1 x.2.1 x.2.2 ∧
+  Circuit d L J c x.1 x.2.1 x.2.2
+
+/-- Decompose into at most m integral circuits. Every generator has a
+private coordinate, so the reconstruction formula applied to any
+subrelation uses at most that generator. -/
+theorem decompose {m d : ℕ} {L J : G →* H} {c : ℤ}
+    {z : Chain G} {a : Chain (G × G)} {b : Chain H}
+    (h : Witness d L J c z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m) :
+    ∃ (T : Finset (Slots G H)) (w : Slots G H → Triple G H) (f : Slots G H → ℚ),
+      T.card ≤ m ∧ (∀ i ∈ T, Generator m d L J c (w i)) ∧
+        (z, a, b) = ∑ i ∈ T, f i • w i := by
+  classical
+  let S := slots z a b
+  have hc : S.card ≤ m := by
+    unfold S
+    rwa [slots, card_disjSum, card_disjSum, ← Nat.add_assoc]
+  obtain ⟨T, w, q, ht, hw, hsep, he⟩ :=
+    separate (row L J c) (admissible d) admissible_mono admissible_pivot
+      m (height d c) S basis hc (basis_admissible h.1 h.2.1 h.2.2.1 c)
+      (basis_row h.1 h.2.1 h.2.2.1 L J c) coord (fun _ => True)
+      (fun i _ j _ hn => coord_basis i j hn)
+  have gen (i) (hi : i ∈ T) : Generator m d L J c (w i) := by
+    let x := w i
+    have sub : slots x.1 x.2.1 x.2.2 ⊆ S := by
+      intro j hj
+      by_contra hn
+      exact (coord_mem x j).mp hj (hsep i hi j trivial (.inr hn)
+        (fun e => hn (e.symm ▸ ht hi)))
+    obtain ⟨⟨gz, ga, gb, hm⟩, hr⟩ := hw i hi
+    refine ⟨((rows d L J c x gz ga gb).mp hr), ?_, hm, ?_⟩
+    · have hsize := (card_le_card sub).trans hc
+      change x.1.support.card + x.2.1.support.card + x.2.2.support.card ≤ m
+      rwa [slots, card_disjSum, card_disjSum, ← Nat.add_assoc] at hsize
+    intro y u v hy h1 h2 h3
+    let p : Triple G H := (y,u,v)
+    have hsub := slots_sub x p h1 h2 h3
+    have ep := expand_on p S (hsub.trans sub)
+    have recn := he (fun j => coord j p) (by
+      rw [ep]
+      exact (rows d L J c p hy.1 hy.2.1 hy.2.2.1).mpr hy)
+    rw [ep, sum_eq_single_of_mem i hi] at recn
+    · exact ⟨q * coord i p, by rw [mul_smul]; exact recn⟩
+    · intro j hj hne
+      have hzero : coord j p = 0 := by
+        by_contra ne
+        exact (coord_mem x j).mp (hsub ((coord_mem p j).mpr ne))
+          (hsep i hi j trivial (.inl hj) hne)
+      rw [hzero, zero_smul]
+  let f := coeff z a b
+  have eq : ∑ i ∈ S, f i • basis i = (z, a, b) := basis_sum ..
+  have recn := he f (by rw [eq]; exact (rows d L J c _ h.1 h.2.1 h.2.2.1).mpr h)
+  rw [eq, Finset.smul_sum] at recn
+  exact ⟨T, w, fun i => q * f i, (card_le_card ht).trans hc, gen,
+    by simpa only [mul_smul] using recn⟩
+
+/-- It suffices to fill integral circuits at the original support budget. -/
+theorem circuit_bound {m d k : ℕ} (L J : G →* H) (c : ℤ) (target : G →* K)
+    (cheap : ∀ z a b, Witness d L J c z a b →
+      z.support.card + a.support.card + b.support.card ≤ m →
+      InputMass (budget m (height d c)) z a b →
+      Circuit d L J c z a b → Filled d k (push target z))
+    {z : Chain G} {a : Chain (G × G)} {b : Chain H}
+    (h : Witness d L J c z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m) :
+    Filled d (m*k) (push target z) := by
+  obtain ⟨T, w, f, ht, hw, he⟩ := decompose h hs
+  have gen (i) (hi : i ∈ T) : Filled d k (push target (w i).1) := by
+    obtain ⟨wh, sh, mh, ch⟩ := hw i hi
+    exact cheap _ _ _ wh sh mh ch
+  let B : Triple G H →ₗ[ℚ] Chain K := push target ∘ₗ LinearMap.fst ..
+  have hf := fill_sum (d := d) (k := k) T (fun i => f i • B (w i)) (fun i hi =>
+    scale_fill (gen i hi) (f i))
+  change Filled d (m*k) (B (z,a,b))
+  rw [he, map_sum]
+  simp only [map_smul]
+  obtain ⟨u, hu, eu, ku⟩ := hf
+  exact ⟨u, hu, eu, ku.trans (Nat.mul_le_mul_right k ht)⟩
+
 /-- The rational support bound follows from a bound on integral inputs
 with an explicit enlarged budget. The target map can extend the field. -/
 theorem support_bound {m d k : ℕ} (L J : G →* H) (c : ℤ) (target : G →* K)
@@ -415,23 +601,7 @@ theorem support_bound {m d k : ℕ} (L J : G →* H) (c : ℤ) (target : G →* 
     {z : Chain G} {a : Chain (G × G)} {b : Chain H}
     (h : Witness d L J c z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m) :
     Filled d (m*k) (push target z) := by
-  have hz := h.1
-  have ha := h.2.1
-  have hb := h.2.2.1
-  have hc : (slots z a b).card ≤ m := by
-    rwa [slots, card_disjSum, card_disjSum, ← Nat.add_assoc]
-  let B : Triple G H →ₗ[ℚ] Chain K := push target ∘ₗ LinearMap.fst ..
-  have hcheap (x : Triple G H) (hx : admissible d (budget m (height d c)) x)
-      (hx' : ∀ t, row L J c t x = 0) : Filled d k (B x) :=
-    cheap x.1 x.2.1 x.2.2 ((rows d L J c x hx.1 hx.2.1 hx.2.2.1).mp hx') hx.2.2.2
-  have hf : ∀ t, row L J c t (∑ i ∈ slots z a b, coeff z a b i • basis i) = 0 := by
-    rw [basis_sum]
-    exact (rows d L J c (z, a, b) hz ha hb).mpr h
-  have res := fill_reduce (row L J c) (admissible d) admissible_mono admissible_pivot
-    m (height d c) d k (slots z a b) basis hc (basis_admissible hz ha hb c)
-    (basis_row hz ha hb L J c) B hcheap (coeff z a b) hf
-  rw [basis_sum] at res
-  exact res
+  exact circuit_bound L J c target (fun _ _ _ hw _ hm _ => cheap _ _ _ hw hm) h hs
 
 /-- In particular, an integral mass estimate implies a rational support
 estimate. No extension degree appears in the conversion. -/
@@ -608,11 +778,15 @@ theorem uniform_iff {I : Type*} {G H K : I → Type}
     exact ⟨m*k, fun i _ _ _ =>
       support_bound_of_mass (L i) (J i) c (target i) (hk i)⟩
 
+#print axioms separate
 #print axioms reduce
 #print axioms boundary_entry
 #print axioms mass_card
 #print axioms filled_of_mass
 #print axioms fill_reduce
+#print axioms witness_columns
+#print axioms decompose
+#print axioms circuit_bound
 #print axioms support_bound
 #print axioms support_bound_of_mass
 #print axioms mass_push

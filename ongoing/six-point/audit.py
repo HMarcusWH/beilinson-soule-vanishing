@@ -18,8 +18,11 @@ MODULES = (
     "Residue", "Closed", "Approximation", "PatternTransfer", "WitnessTransfer",
     "Restriction", "Compact", "Specialize", "Equivalence", "KernelPrism",
     "WedgeKernel", "Scalar", "Range", "Simultaneous",
+    "Pencil", "PencilWitness", "StablePencil", "Degenerate", "Diagonal",
+    "Components", "Sharp", "TwoCycle", "FaceCount", "Retraction",
+    "WitnessRange", "Survivors",
 )
-ENDPOINTS = 132
+ENDPOINTS = 191
 
 
 def main():
