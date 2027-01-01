@@ -1,8 +1,17 @@
 # Handover for continuing the proof
 
-**30 December 2026 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The latest two packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
+**1 January 2027 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The December enlargement packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
 
-## Resume here
+## January update
+
+1. Read the [all-weight test](ongoing/six-point/Stable.md) for a route independent of the projective comparison. For even degree $n=2w\ge4$ check a primitive witness and an exterior-square witness at rank $\binom n2$. One needs a **uniform** bound for filling the original cycle at rank $n$. The [formal reduction](ongoing/six-point/Tensor.lean) allows padding unconditionally and states the hypotheses for removing it.
+2. For the projective degree-four route see the [exact minima](ongoing/six-point/Descent.md) and [short-cycle reductions](ongoing/six-point/Short.md). The bound by the number of occupied rows fails at 41. The [forest argument](ongoing/six-point/Forest.md) gives a sufficient endpoint estimate and reduces the fixed-length question to finitely many geometric generic inputs. It does not construct fillings on all those components.
+3. Run `python -IB tools/check.py --six-point` and see the [verification record](checks/2027-01-01/README.md). The [uniform growth proof guide](ongoing/six-point/Growth.md) maps the 395 checked statements to their scope. The quantitative diagram count and specialization argument for the logarithmic converse in Stable §§5–6 and the external comparisons still require review.
+4. Read the [circuit proofs](ongoing/six-point/Circuits.md) and [Survivors.Remaining and ClosedRemaining](ongoing/six-point/Survivors.lean) for the open assertions. At rational support budget $m$, test only integral circuits in the [surviving range](ongoing/six-point/Growth.md). The first budget left by the fixed-rank inequalities is 22, with degree four and support sizes $(4,16,2)$. The previous $(4,13,1)$ case has a filling of at most eight terms. The finite-field formulation asks for one bound per budget and weight. The other formulation asks only for a filling at the original rank over each algebraic closure of a finitely generated field. Either assertion implies the all-weight logarithmic estimate in Lean.
+
+5. For the full stable primitive statement, [Full](ongoing/six-point/Full.md) identifies the new [finite-field equivalence](ongoing/six-point/StableBounds.lean) and [qualitative residual test](ongoing/six-point/FullCircuits.lean). These apply in all degrees and permit larger output ranks. A proof of either remaining test would close the repository's stable primitive conjecture. The equivalences themselves do not establish that conclusion.
+
+## December background
 
 1. Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, and the [support and verification notes](ongoing/one-prime/README.md). The principal open estimate is below.
 2. Run `python -IB tools/check.py --enlargement` from a clean checkout with Python 3.12. This uses the standard library. See [the run record](checks/2026-12-30-enlargement/README.md) for what passed and [reproduction](REPRODUCING.md) to regenerate the inputs or run the Lean audit.
@@ -18,7 +27,7 @@ $$
  \quad\text{as }q\to\infty\text{ through prime powers}.
 $$
 
-The elementary upper bound is $n(q+1)$. The estimate above is **unproved**. The first useful experiment is to search over several six-tuples together and allow their new faces to cancel across tuples. Record the signed orbit partition, extension field, projective realizations and rational coefficients. An algorithm that forces a common distribution across all normalized charts can require at least $p$ points even for [a boundary filled by one term](contributions/one-prime/chart.py).
+The elementary upper bound is $n(q+1)$. The estimate above is **unproved**. The January argument also permits the weaker eventual inequality $B_n(q)\le\log q/\log\log q$ for each fixed $n$. The [joint search](ongoing/six-point/solve.py) allows new faces to cancel across tuples. The [certificates](ongoing/six-point/certificates.jsonl) record the signed orbit partition, extension field, projective realizations and rational coefficients. The remaining task is a proof controlling the cost for every input at fixed length. An algorithm that forces a common distribution across all normalized charts can require at least $p$ points even for [a boundary filled by one term](contributions/one-prime/chart.py).
 
 For $m$ proposed columns, an integral target and total residual strictly below $6^{-m}$, the minor argument on page 13 forces membership in the rational span. Charge **every** new row. Reconstruct the coefficients exactly and verify the full boundary. This test certifies a candidate. A proof still needs uniform control over inputs and field sizes.
 

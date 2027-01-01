@@ -1,0 +1,78 @@
+"""Build the Lean extension modules and check their joint export in a temporary directory."""
+
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[1] / "projects" / "lean-k-theory"
+CHECKER = HERE.parent / "finite-enlargement" / "lean" / "check_enlargement.py"
+
+
+MODULES = (
+    "Descent", "Patterns", "Tensor", "Cone", "Progression",
+    "Coset", "Elimination", "SmallBudget", "Four", "Threshold",
+    "Abelian", "Growth", "Residue", "Closed", "Approximation",
+    "PatternTransfer", "WitnessTransfer", "Restriction", "Compact", "Specialize",
+    "Equivalence", "KernelPrism", "WedgeKernel", "Scalar", "Range",
+    "Simultaneous", "Pencil", "PencilWitness", "RankDrop", "StablePencil",
+    "Degenerate", "Diagonal", "Components", "Sharp", "TwoCycle",
+    "FaceCount", "Retraction", "ThreeCycle", "TopLayer", "GoodPairs",
+    "Torus", "WedgeOverlap", "Overlap", "DualOverlap", "Gauge",
+    "ImageRange", "RepeatedExterior", "Singleton", "ExteriorCut", "ZeroExterior",
+    "MixedFaces", "Relabel", "WitnessRange", "Fresh", "FreshCircuits",
+    "CosetColors", "BiColors", "Avoid", "OddFace", "LowTarget",
+    "EvenFaces", "PureCut", "FullFaces", "Fourteen", "HighSources",
+    "Seven", "Fifteen", "Harmonic", "LowBlock", "Relay",
+    "PureFace", "Orbit", "PrivateFace", "OrbitPair", "OrbitTail",
+    "PaddedOverlap", "Stages", "StableBounds", "SubgroupLayers", "Thirteen",
+    "Survivors", "FullCircuits",
+)
+ENDPOINTS = 395
+
+
+def main():
+    os.chdir(PROJECT)
+    sources = {p.stem: p.read_text(encoding="utf-8") for p in HERE.glob("*.lean")}
+    if set(sources) != set(MODULES):
+        raise ValueError(f"unlisted or missing modules: {set(sources) ^ set(MODULES)}")
+    mathlib = sorted({m for src in sources.values()
+                      for m in re.findall(r"^import (Mathlib\.\S+)", src, re.M)})
+    subprocess.run(["lake", "build", "WeightProof", *mathlib], check=True)
+    with tempfile.TemporaryDirectory() as work:
+        out = Path(work).resolve()
+        os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + (
+            [os.environ["LEAN_PATH"]] if os.getenv("LEAN_PATH") else []))
+
+        def build(src):
+            subprocess.run(["lake", "env", "lean", "-DwarningAsError=true",
+                            f"--root={src.parent}", "-o", str(out / (src.stem+".olean")),
+                            str(src)], check=True)
+
+        imports, names = [], []
+        for module in MODULES:
+            src = HERE / (module + ".lean")
+            source = sources[module]
+            ns, = re.findall(r"^namespace (\S+)", source, re.M)
+            expected = [ns+"."+s for s in re.findall(r"^theorem (\w+)", source, re.M)]
+            printed = [s if "." in s else ns+"."+s
+                       for s in re.findall(r"^#print axioms (\S+)", source, re.M)]
+            if expected != printed:
+                raise ValueError(f"{module} theorem list mismatch")
+            build(src)
+            imports.append(f"import {module}\n")
+            names.extend(printed)
+        if len(set(names)) != ENDPOINTS or len(names) != ENDPOINTS:
+            raise ValueError(f"expected {ENDPOINTS} distinct theorems")
+        joint = out / "SixPointAudit.lean"
+        joint.write_text("".join(imports), encoding="utf-8")
+        build(joint)
+        check_export = runpy.run_path(str(CHECKER))["export"]
+        check_export(out, joint.stem, names)
+
+
+if __name__ == "__main__":
+    main()
