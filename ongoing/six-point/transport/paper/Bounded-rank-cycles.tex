@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/52dd63292308882dba40b2a28208ffb865196acf/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/c8155cf6b31a0f58d5f315546013e0a57a74eb38/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -102,7 +102,8 @@ support. We also obtain a determinant test for short fillings and
 an interpolation formula for symmetric powers.
 A second complex uses signed bases and additive chains. In this
 complex a test at arbitrary support becomes an implication about two
-lists of unbounded rank and one finite group. The cycle equivalences,
+lists of unbounded rank and one finite group. The group can also be
+virtually free or preserve a complete flag on a finite cover. The cycle equivalences,
 index argument and comparison of the two algebraic models are formalized in Lean.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
@@ -245,6 +246,9 @@ and the desired vanishing into the same extension problem applied
 to different pairs of lists. Its formulation~\eqref{eq:descent}
 uses only finite matrices, signs and permutations, with an
 existential choice of the common extra summand.
+Theorem~\ref{thm:routes} removes the Adams hypothesis by a
+fixed sequence of operations on pairs. It also shows how an
+infinite subgroup can suffice for the last step.
 
 
 \section{Ordinary and primitive homology}\label{sec:stable}
@@ -3438,6 +3442,129 @@ by Proposition~\ref{prop:field}.
 \end{proof}
 
 
+\section{Subgroups supporting a pair}\label{sec:subgroups}
+
+We next remove the hypothesis on the input to~\eqref{eq:descent}
+and enlarge the class of permitted groups. Let $A,B$ be matched
+in rank $n$. Suppose a subgroup $H\le G_n$ and $v\in G_n$ satisfy
+\begin{equation}\label{eq:tracks}
+             C_i(A,B)\cap Hv\ne\varnothing
+                            \quad (0\le i\le d).
+\end{equation}
+We make no finiteness assumption in the next proposition.
+
+\begin{prop}\label{prop:tracks}
+Put $s=|P_n|^{d+1}$. There is an ordinary homogeneous $d$-cycle $c$
+on $H$ with at most $2s$ terms such that under the comparison
+of Theorem~\ref{thm:bases},
+\[
+          \symb(\iota,[c])\ \longmapsto\
+                     s\bigl([A]-[B]\bigr)\quad\text{in }H_d(W).
+\]
+Here $\iota$ is the inclusion and $\symb$ is stabilization followed
+by primitive projection. For $L\le H$ of finite index a cycle with
+the same image exists on $L$ with at most $2s[H:L]$ terms.
+\end{prop}
+
+\begin{proof}
+Choose $h_i\in H$ and $p_{ij}\in P_n$ such that
+$A_jh_iv=p_{ij} B_j$ for $j\ne i$. Set $p_{ii}=1$. Write
+$S=P_n^{d+1}$ and $p_i=(p_{ij})_j$. In the rational vector
+space on tuples of elements of $G_n$, before taking coinvariants,
+form the chain
+\[
+           z=\sum_{u\in S}\big((u_jA_j)_j-(u_j B_jv^{-1})_j\big).
+\]
+On deleting position $i$, the first tuple at $u$ multiplied on
+the right by $h_i$ agrees with the second at $up_i$. The latter
+reindexing permutes $S$. Thus $\D z$ is zero in $H$-coinvariants.
+
+Choose a representative $r$ for each coset $rH$ and apply the map
+$rh\mapsto h$ separately to the vertices. It is equivariant for the
+right action of $H$, so the result gives an ordinary cycle $c$ of
+the required size. The prism between this map followed by inclusion
+and the identity is also equivariant. Thus inclusion returns the class
+of $z$ in $G_n$-coinvariants. Independent signed basis changes on
+the left and one common translation on the right disappear in $W_d$.
+Each summand gives $[A]-[B]$, proving the formula.
+For the last assertion sum the right translates by representatives
+of $H/L$, divide by the index and apply the same retraction to $L$.
+A change of representatives gives the same chain in $L$-coinvariants.
+\end{proof}
+
+The proof of the first assertion allows any set of sheets on the
+two sides with a bijection for each deletion. The translation by
+an element of $H$ can even depend on the sheet.
+
+\begin{lem}\label{lem:flags}
+Suppose $d\ge2$ and $q\ne d$. Under~\eqref{eq:tracks}, the projection
+of $[A]-[B]$ to weight $q$ is zero in either of the following
+cases.
+\begin{enumerate}
+\item Some finite-index subgroup of $H$ is free.
+\item On a finite-index subgroup the natural representation preserves
+a complete flag, possibly after adding trivial summands.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+In the first case apply Proposition~\ref{prop:tracks} and the vanishing
+of higher homology for a free group. In the second, apply that
+proposition and discard the strictly upper triangular part by
+the flag argument. To see the remaining calculation on arbitrary
+homology, let $f$ be the inclusion of the diagonal group.
+As representations, up to a permutation of the basis,
+\[
+ f\otimes f=(f\circ [2])\oplus\Lambda^2 f\oplus\Lambda^2 f,
+ \qquad [2](a)=a^2.
+\]
+The two copies correspond to the pairs of unequal indices in the
+two possible orders. Additivity of $\symb$ on ordinary homology
+and~\eqref{eq:basedpsi} leave $\symb(f\circ[2],-)$.
+On $H_d$ of an abelian group, squaring acts by $2^d$.
+Thus the entire primitive image is of weight $d$.
+\end{proof}
+
+\begin{thm}\label{thm:routes}
+Let $F$ be infinite, $d\ge2$ and $1\le q<d$. Start with any
+matched pair $(A,B)$ in any rank. For $i=1,\ldots,d$, skipping $q$,
+simultaneously replace the pair by
+$(D_i(A,B),D_i(B,A))$, with $D_i$ as in~\eqref{eq:descent}.
+Denote the final pair by $(a,b)$. The following three conditions
+are equivalent.
+\begin{enumerate}
+\item $\Kp_d^{(q)}=0$.
+\item For every such input, $E(a,b)$ holds.
+\item For every such input, the condition defining $E(a,b)$ holds
+with the finite subgroup in~\eqref{eq:finitecoset} replaced by any
+subgroup satisfying at least one of the conditions of
+Lemma~\ref{lem:flags}.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The rank at step $i$ changes by $n\mapsto n^2+2\binom n2+2^in$.
+By~\eqref{eq:basedpsi} the difference at the last step represents
+\[
+  \prod_{\substack{1\le i\le d\\ i\ne q}}(\Psi-2^i)
+                        \bigl([A]-[B]\bigr).
+\]
+All separate deletions of this difference vanish in $W$.
+By the weight bound the displayed expression on homology is
+the weight-$q$ projection multiplied by the nonzero integer
+$\prod_{i\ne q}(2^q-2^i)$ with the same index range.
+The first condition therefore implies the second by the normalized
+filling construction in Theorem~\ref{thm:finitecoset}.
+A finite group has a trivial subgroup of finite index, giving the
+third condition. Under that condition apply Lemma~\ref{lem:flags}
+to the enlarged pair $X,Y$. Its class is a positive multiple of
+the class of the final pair, since the common extra summand cancels.
+Thus the weight-$q$ projection of the original class is zero. Every
+class has a matched representative after multiplication by a positive
+integer, proving the first condition.
+\end{proof}
+
+
 \section{The remaining implication}\label{sec:open}
 
 The stable geometric question can now be stated without any choice
@@ -3479,11 +3606,11 @@ three moving rows that still need to be removed if one uses
 the parity calculation in rank two.
 
 Theorem~\ref{thm:finitecoset} fixes the number of signed lists
-at two. It moves the dependence on support into the rank. Even
-in degree four we lack a way to turn the finite group for the
-Adams difference into a common finite group for the original
-two lists. Using a different finite group for each proper
-subfamily of the face identifications would lose this condition.
+at two. It moves the dependence on support into the rank. Theorem~\ref{thm:routes} allows
+more subgroups after applying a fixed list of operations to the
+input. Even in degree four we lack a way to construct the required
+common subgroup in general. A different finite group for each
+proper subfamily of the face identifications exists automatically.
 
 
 \section{Formal statements and reproducibility}\label{sec:lean}
@@ -3580,11 +3707,15 @@ One degree per weight &
 \leanlink{EdgeTests}{BoundaryDegree.finite\_iff},
 \leanlink{EdgeExchange}{BoundaryDegree.rank\_iff}\\
 Signed bases and Adams comparison &
-\leanlink{ConfigComparison}{ConfigComparison},
+\leanlink{ConfigComparison}{ConfigK.comparison},
 \leanlink{ConfigK}{ConfigK.comparison\_adams}\\
 Two lists and one finite group &
 \leanlink{HornPair}{Horn.pair\_class},
 \leanlink{HornCriterion}{Horn.criterion}\\
+Subgroups and projection &
+\leanlink{HornSelect}{Horn.projected\_iff},
+\leanlink{HornSubgroup}{Horn.tracks\_class},
+\leanlink{HornRoutes}{Horn.weak\_iff}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -3600,7 +3731,7 @@ Encabulator and an independent checker for rational certificates.
 It includes altered-sign controls. Finite tests of these coefficients
 do not decide~\eqref{eq:open}.
 
-The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/52dd63292308882dba40b2a28208ffb865196acf/checks/2027-01-01-transport}{audit records and reproduction commands}.
+The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/c8155cf6b31a0f58d5f315546013e0a57a74eb38/checks/2027-01-01-transport}{audit records and reproduction commands}.
 The topological discussion following Theorem~\ref{thm:bases}
 is external to the formal comparison. The main equivalences concern the stable primitive formulation.
 Neither a plus-construction comparison nor an identification of higher
@@ -3705,7 +3836,7 @@ with finite proper faces},
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/52dd63292308882dba40b2a28208ffb865196acf/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{52dd632}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/c8155cf6b31a0f58d5f315546013e0a57a74eb38/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{c8155cf}, January 2027.
 \end{thebibliography}
 \end{document}
