@@ -1,22 +1,23 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
 Build completed successfully (2678 jobs).
 run lake env [local Python build driver]
-compiling ShearCoinvariants
-compiling ShearExtend
-compiling ShearOperator
-compiling ShearRing
-compiling FlagCut
-compiling ShearDescent
-compiling ShearEquality
-compiling ShearBlock
-compiling FlagBlocks
-compiling FlagCover
-compiled 152 modules
+compiling PolarWedge
+compiling PolarTensor
+compiling PolarExternal
+compiling PolarBiadd
+compiling PolarIdentity
+compiling PolarProduct
+compiling PolarMultiply
+compiling PolarObstruction
+compiling PolarLeibniz
+compiling PolarTest
+compiling PolarCircuits
+compiled 177 modules
 compiling SixPointAudit
-Exporting SixPointAudit with 829 theorems
-327531754 9159c58f227a2e0abef30d177a665f0c94a2b056cb048f441d4fbb19076eb2e8
-Checked 42570 declarations with no errors
-Nanoda checked 829 endpoints
+Exporting SixPointAudit with 1021 theorems
+337499883 78f88c1c5f7fb13e9cb29e9f7605fea1b6c533f56ec90da391d38a7051366afa
+Checked 43034 declarations with no errors
+Nanoda checked 1021 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-PASS 829 joint endpoints
+PASS 1021 joint endpoints

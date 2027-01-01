@@ -47,9 +47,15 @@ MODULES = (
     "TorusImage", "TorusExclude", "TorusCircuits", "TorusVirtual",
     "ShearCoinvariants", "ShearOperator", "ShearExtend", "ShearDescent",
     "ShearEquality", "ShearRing", "ShearBlock", "FlagCut",
-    "FlagBlocks", "FlagCover",
+    "FlagBlocks", "FlagCover", "GridCross", "GridGenerate",
+    "PolarSpace", "PolarCross", "PolarPermute", "PolarDouble",
+    "PolarReduced", "PolarLaws", "PolarBands", "PolarSpectrum",
+    "PolarProject", "PolarCharacter", "PolarAdams", "PolarWeight",
+    "PolarTensor", "PolarWedge", "PolarBiadd", "PolarIdentity",
+    "PolarExternal", "PolarProduct", "PolarMultiply", "PolarObstruction",
+    "PolarLeibniz", "PolarTest", "PolarCircuits",
 )
-ENDPOINTS = 829
+ENDPOINTS = 1021
 
 
 def main():

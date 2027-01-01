@@ -2,7 +2,7 @@
 
 The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component in each test must have nonzero homology image even after stabilization and removal of the diagonal image. The result holds with no bound on input size.
 
-[Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Lean entry point](../TorusCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
+[Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
 
 ## Two different support tests
 
@@ -32,6 +32,6 @@ The proof of Step 4 uses [a raw lift](../AnchorFlow.lean), [local coordinate cha
 
 ## What is left
 
-[TorusCircuits.all_iff](../TorusCircuits.lean) is an equivalence with the repository's stable primitive vanishing proposition. Its right side is open. A proof still has to fill every surviving integral circuit over algebraic closures of finitely generated fields, after some finite padding. There is also an external comparison with rational Quillen K-theory and Adams operations.
+[PolarCircuits.all_iff](../PolarCircuits.lean) is an equivalence with the repository's stable primitive vanishing proposition. It tests the actual weight after removal of any linear subspace that misses the original direction. Its right side is open. A proof still has to fill every surviving integral circuit over algebraic closures of finitely generated fields, after some finite padding. There is also an external comparison with rational Quillen K-theory and Adams operations.
 
 The [control family](Control.md) explains why an argument using only two separated abstract embeddings and the primitive identity cannot give the desired contradiction. An argument for the actual exterior square must use more structure. The [finite-field test](../StableBounds.lean) remains an alternative.
