@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/c8155cf6b31a0f58d5f315546013e0a57a74eb38/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/ecd050ed962f8923c25d9412dce0b6e34dc2dcc0/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -103,7 +103,11 @@ an interpolation formula for symmetric powers.
 A second complex uses signed bases and additive chains. In this
 complex a test at arbitrary support becomes an implication about two
 lists of unbounded rank and one finite group. The group can also be
-virtually free or preserve a complete flag on a finite cover. The cycle equivalences,
+virtually free or preserve a complete flag on a finite cover.
+A cofactor identity forces finite-dimensional coefficient spaces
+in small ranks and bounds the index of a detecting cover.
+Only ranks above the degree remain for the two lists. A finite
+word test detects infinite coefficient dimension at each rank. The cycle equivalences,
 index argument and comparison of the two algebraic models are formalized in Lean.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
@@ -249,6 +253,10 @@ existential choice of the common extra summand.
 Theorem~\ref{thm:routes} removes the Adams hypothesis by a
 fixed sequence of operations on pairs. It also shows how an
 infinite subgroup can suffice for the last step.
+Proposition~\ref{prop:primitivegroup} constructs a primitive
+source on the subgroup itself. Theorems~\ref{thm:entries}
+and~\ref{thm:covercost} use the many finite subgroups forced by
+the separate deletions to restrict the remaining representations.
 
 
 \section{Ordinary and primitive homology}\label{sec:stable}
@@ -3565,6 +3573,802 @@ integer, proving the first condition.
 \end{proof}
 
 
+\section{Primitive classes on the supplying subgroup}\label{sec:primsource}
+
+In Proposition~\ref{prop:tracks} one can ensure that the source
+class in $H_d(H)$ is itself primitive. We prove a slightly more
+general assertion, useful because arbitrary finite-index transfer
+need not preserve a primitive class.
+
+\begin{prop}\label{prop:primitivegroup}
+Let $S$ be a finite group and let $X_u,Y_u$ be tuples of $d+1$
+elements of $H$, one pair for each $u\in S$. Suppose that for
+each $i$ there exist $a_i\in S$, $h_i\in H$ such that
+\[
+           (Y_{ua_i})_j=(X_u)_j h_i
+                    \qquad(u\in S,\ j\ne i).
+\]
+For $d>0$, the class of $\sum_u(X_u-Y_u)$ is primitive in $H_d(H)$.
+In particular the cycle on $H$ in Proposition~\ref{prop:tracks} has
+this property.
+\end{prop}
+
+\begin{proof}
+The alternating boundary vanishes in coinvariants since right
+multiplication by each $a_i$ permutes the sheets. Two systems
+with the same $a_i,h_i$ give homologous cycles. Indeed, pair
+corresponding tuples to get a cycle on $H\times H$ modulo
+simultaneous right translation by $(h,h)$. The two projections are
+equivariant for this action. The usual alternating prism between
+them gives the required boundary in $H$-coinvariants. This argument
+also works with $H$ replaced throughout by a product group.
+
+Use brackets for homology classes of the indicated sums. The
+diagonal of our class is, for any $b\in S$,
+\[
+ \left[\sum_{u\in S}\big((X_u,X_{bu})-(Y_u,Y_{bu})\big)\right].
+\]
+In fact $b(ua_i)=(bu)a_i$, so all these systems have the same
+parameters $a_i,(h_i,h_i)$ as the one at $b=1$. Average over $b$.
+For each fixed $u$, $bu$ ranges once over $S$. The result is
+\begin{align*}
+ &\frac{1}{|S|}\sum_v
+    \left[\sum_u \big((X_u,X_v)-(Y_u,X_v)\big)\right]\\
+ {}+{}&
+ \frac{1}{|S|}\sum_u
+    \left[\sum_v\big((Y_u,X_v)-(Y_u,Y_v)\big)\right].
+\end{align*}
+In the first line the translation in $H\times H$ is $(h_i,1)$.
+Replace $X_v$ by the tuple of identities using the same prism.
+In the second line the translation is $(1,h_i)$ and we can
+replace $Y_u$ in the same way. These are precisely the two axes.
+For Proposition~\ref{prop:tracks}, equivariance of the retraction
+preserves the displayed face relations with $a_i=p_i$.
+\end{proof}
+
+For a primitive $z\in H_d(H)$ and linear representations $f,g$ of
+ranks $m,n$, respectively, the diagonal identity and block
+additivity give
+\begin{equation}\label{eq:sourceten}
+     \symb(f\otimes g,z)=n\symb(f,z)+m\symb(g,z).
+\end{equation}
+Indeed, on the two axes the tensor representation is a sum of
+$n$ copies of $f$ and a sum of $m$ copies of $g$, respectively.
+Consequently the weight-$q$ component for $\Lambda^2 f$ equals
+$m-2^{q-1}$ times that for $f$. No information about the
+vanishing of products in lower weights enters this calculation.
+
+
+\section{Finite subgroups and descent to constants}\label{sec:cofactor}
+
+Choose one $g_i\in C_i(A,B)$ for every deletion. Normalize by
+right multiplication by $g_0^{-1}$ and put
+\[
+ t_i=g_i g_0^{-1},\qquad H=\langle t_1,\ldots,t_d\rangle,
+ \qquad U_j=H\cap A_j^{-1}P_n A_j\quad(1\le j\le d).
+\]
+Then $t_i\in U_j$ if $i\ne j$. Each $U_j$ is finite and $H$
+satisfies~\eqref{eq:tracks}. More generally consider the condition
+\begin{equation}\label{eq:facesgroup}
+ U_1,\ldots,U_d\le H\ \text{finite},\qquad
+ H=\left\langle \bigcup_{i=1}^{d}\bigcap_{j\ne i}U_j\right\rangle .
+\end{equation}
+Call the elements in the indicated union moves. The number of
+subgroups alone bounds how small a representation can carry
+a nonconstant class.
+
+\begin{thm}\label{thm:cofactor}
+Under~\eqref{eq:facesgroup}, let $f:H\to\GL_m(F)$ with $m<d$.
+For every commutative ring $R$ with a homomorphism to $F$, there
+exists a finitely generated $R$-submodule of $F^m$ containing the
+standard basis and invariant under $f(H)$. If $F$ has positive
+characteristic then $f(H)$ is finite.
+\end{thm}
+
+\begin{proof}
+Select any $m+1$ subgroups and number them from $0$ to $m$.
+Let $S_i$ be the union of the $f(U_i)$-orbits of the standard
+basis vectors. For $x_i\in S_i$ form
+\[
+  v_i=(-1)^i\det(x_0,\ldots,\widehat{x_i},\ldots,x_m)\,x_i.
+\]
+We have $\sum_i v_i=0$, by determinant expansion with a repeated
+row. Take the $R$-span of all these $v_i$ for all choices.
+The sets $S_i$ are finite. Taking $x_1,\ldots,x_m$ to be the
+standard basis in order gives $v_0=x_0$, so the span contains
+that basis. The rank zero assertion is immediate.
+
+Let $h$ be a move. With at most one exception, $h$ belongs to
+each selected $U_i$. At every nonexceptional $i$, $f(h)v_i$
+is another generator. Change just $x_i$ to $f(h)x_i$ in the
+formula for $v_i$. Its determinant is unchanged. For the exception,
+use the negative sum of all the other terms. This proves invariance,
+since the inverse of a move is a move. Taking $R$ to be the prime
+field in positive characteristic gives a finite set containing
+all columns of all matrices in the image.
+\end{proof}
+
+In particular if $n<d$ in positive characteristic the original
+matched lists already meet the finite group requirement, with
+multiplicity one and no auxiliary summand. In characteristic zero
+one may take $R=\Z$. For homological descent, it is convenient to
+work with vector spaces over the constants.
+
+\begin{lem}\label{lem:scalarblocks}
+Let $k\subset F$ be an algebraically closed subfield. Let
+$f:H\to\GL_n(F)$ have all its matrix entries in a common
+finite-dimensional $k$-subspace of $F$. Then there exists a
+representation $r:H\to\GL_n(k)$ such that for every $j>0$
+and $z\in H_j(H)$,
+\[
+                 \symb(f,z)=\inc_\ast\symb(r,z)
+\]
+where $\inc:k\to F$ is the inclusion. The equality respects
+every weight projection.
+\end{lem}
+
+\begin{proof}
+The orbit of the standard basis spans a finite-dimensional
+$k$-space inside $F^n$. Conversely, any such invariant space
+containing the standard basis bounds all entries by the sum of
+its coordinate images. Suppose $n>0$ and choose a minimal
+nonzero invariant $k$-subspace $V$ of that space.
+
+Let $D\subseteq\operatorname{End}_k(V)$ consist of restrictions
+of $F$-linear endomorphisms of $F^n$ carrying $V$ into itself.
+It contains the operators $f(h)|_V$, so $V$ is simple over $D$.
+Its commutant is $k$ since each commuting operator has an eigenvalue
+over $k$ and the associated eigenspace is invariant. By the
+Jacobson density theorem $D=\operatorname{End}_k(V)$. Given a
+$k$-basis of $V$, we can therefore extend each coordinate
+projection onto a basis line to an $F$-linear operator on $F^n$.
+Applying these projections to any $F$-linear relation among
+the basis vectors proves they are independent over $F$.
+
+Complete them to an $F$-basis. In this basis $f$ is block
+upper triangular with a nonempty first block over $k$.
+Conjugation by a fixed matrix preserves the finite-dimensional
+entry condition: multiply the old space on the left and right
+by the spans of entries of the change of basis and its inverse.
+Thus the quotient representation satisfies the same hypothesis.
+Induct on $n$, taking $r$ to be the direct sum of the blocks
+over $k$. The flag calculation removes the upper corner on
+ordinary homology. The primitive projection is natural under
+scalar extension since scalar extension commutes with block
+doubling. Tensor products and exterior squares also commute
+with it, giving the last assertion.
+\end{proof}
+
+
+\begin{thm}\label{thm:entries}
+Let $F$ be algebraically closed, $d=2q$ and $q\ge2$.
+In characteristic zero assume $\Kp_d^{(q)}(\overline{\Q})=0$.
+In Theorem~\ref{thm:routes}, condition 3 may be changed in both
+of the following ways simultaneously.
+\begin{enumerate}
+\item Test only inputs of rank $n\ge d$ for which, for every
+choice of the $g_i$, the matrix entries of the normalized group
+span an infinite-dimensional space over the prime field.
+\item Also permit a subgroup in~\eqref{eq:finitecoset} whose
+entries span a finite-dimensional space over the prime field.
+\end{enumerate}
+With these changes the equivalence still holds.
+\end{thm}
+
+\begin{proof}
+Suppose the input has nonzero weight-$q$ image. By
+Proposition~\ref{prop:tracks} each group satisfying~\eqref{eq:tracks}
+has a source cycle detecting it. If the entries span a finite space
+over the prime field, they also do over its algebraic closure $k$
+inside $F$. Apply Lemma~\ref{lem:scalarblocks}. In positive
+characteristic $k$ is a union of finite fields, so the positive
+rational homology of each $\GL_n(k)$ vanishes. In characteristic
+zero use the stated hypothesis. This is a contradiction. For
+$n<d$ Theorem~\ref{thm:cofactor} applied to the normalized
+group and the coordinate observation in the lemma always give
+such a space. Conversely, for any specific choices their
+normalized group is contained in every group realizing these
+choices as in~\eqref{eq:tracks}.
+
+The projected output is pure of weight $q$, and the allowed
+enlargement multiplies its class by a positive integer. The same
+argument therefore permits the extra type of subgroup in the
+output. The rest follows from Theorem~\ref{thm:routes}.
+\end{proof}
+
+The arithmetic input in this theorem is classical by passage to the
+filtered union of number fields and rational even-degree vanishing
+for number fields~\cite[Remarks 6.7--6.8]{gallauer}. We retain it explicitly in the formal equivalence.
+The entry condition restricts the rank of the two matched lists.
+It does not conflict with the smaller ordinary input rank in
+Corollary~\ref{cor:edge}. Combining all the terms of an ordinary
+cycle into two matched lists can increase the rank.
+
+\section{Passing to finite covers}\label{sec:finitecovers}
+
+Let $H$ satisfy~\eqref{eq:facesgroup}. A useful feature of that
+condition is its quantitative persistence on finite covers.
+
+\begin{lem}\label{lem:schreier}
+Let $L\le H$ have index $s$. If the intersection of $a>0$ of
+the $U_i$ meets every coset $rL$, then $L$ satisfies
+\eqref{eq:facesgroup} with $a$ subgroups. For $m\ge0$, one may
+take $a=m+1$ whenever
+\[
+  m+s\le d\qquad\text{or}\qquad
+  L\triangleleft H\ \text{ and }\ s<2^{d-m}.
+\]
+An extension of $L$ by a finite kernel inherits the same count.
+\end{lem}
+
+\begin{proof}
+Choose coset representatives in the indicated intersection,
+including $1$. For a move $t$ and a representative $r$ the
+representative $r'$ of $trL$ yields the correction
+$(r')^{-1}tr\in L$. This correction belongs to every retained
+$U_i\cap L$ except possibly one. Rewriting a word in the moves
+from right to left shows that these corrections generate $L$.
+
+Initially retain all subgroups. If their intersection fails to
+meet every coset, some move sends a reached coset to an unreached
+one. Otherwise the reached set would be $H$-invariant, nonempty
+and proper. Discard the exceptional subgroup for this move.
+The new intersection meets at least one more coset, since it
+contains both the old intersection and the move. When $L$
+is normal the reached set is a subgroup of $H/L$, so its
+order at least doubles at each strict increase. Thus one loses
+at most $s-1$ subgroups in general and at most
+$\lfloor\log_2 s\rfloor$ in the normal case. Discarding more
+subgroups if needed preserves the transversal. Finally, take
+preimages under the surjection with finite kernel. They are
+finite, their moves map onto the old moves and they contain
+the kernel.
+\end{proof}
+
+\begin{thm}\label{thm:covercost}
+Keep the assumptions of Theorem~\ref{thm:entries}. Suppose a matched
+pair with nonzero weight-$q$ projection has a supplying subgroup
+$H$ satisfying~\eqref{eq:facesgroup}, for instance any normalized
+group. Let $\phi:J\to H$ have finite kernel and image $L$ of
+finite index $s$. Suppose the natural representation pulled back
+to $J$ is built from ranks at most $m\ge1$ by conjugation, direct
+sums, extensions, cancellation of known summands, tensor products
+and exterior squares. Then
+\[
+           m+s>d,\qquad
+           L\triangleleft H\ \Longrightarrow\ s\ge2^{d-m}.
+\]
+\end{thm}
+
+\begin{proof}
+If either bound fails, Lemma~\ref{lem:schreier} gives $m+1$
+finite subgroups for $J$. Every move belongs to at least one
+of them, so $J$ is finitely generated. By
+Theorem~\ref{thm:cofactor} every representation in rank at most
+$m$ has its entries in a finite-dimensional space over the prime
+field. This condition is preserved by each of the listed
+constructions. For an extension write
+\[
+ f(g)=\begin{pmatrix}A_g&C_g\\0&B_g\end{pmatrix},\qquad
+ C_{gt}=A_g C_t+C_g B_t .
+\]
+Fix a finite symmetric set of generators. By expanding a word,
+every $C_g$ is a sum of products $A_a C_t B_b$ with $t$ in
+this fixed set. Their entries lie in the span of products of
+elements of three fixed finite-dimensional spaces. This proves
+the only closure property requiring finite generation.
+
+The coefficient condition for the pullback is the condition
+for $L$. Multiplication by a finite system of coset representatives
+gives it for $H$ as well, contradicting Theorem~\ref{thm:entries}
+and its proof.
+\end{proof}
+
+In degree four a construction from ranks at most two thus
+requires index at least three, and at least four when $L$ is
+normal. This proof works on coefficients and avoids treating a
+transferred cycle as primitive.
+
+
+\section{A finite test on each input}\label{sec:short}
+
+The quantifier over a whole matrix group in
+Theorem~\ref{thm:entries} can be eliminated. Keep $F$ algebraically
+closed. Let $S$ be a finite generating set of a group $H$ and
+$f:H\to\GL_n(F)$. Let $B_a$ consist of words of length at most $a$
+in $S$ and its inverses. For $k\subset F$ put
+\[
+       W_a(k)=\operatorname{span}_k\{f(t):t\in B_a\}
+                           \subseteq M_n(F).
+\]
+
+\begin{thm}\label{thm:short}
+For $n\ge1$ the following are equivalent.
+\begin{enumerate}
+\item All entries of $f(H)$ belong to a common finite-dimensional
+$k$-subspace of $F$.
+\item Every eigenvalue of $f(t)$ for $t\in B_{2n^2-1}$ is
+algebraic over $k$.
+\end{enumerate}
+If the conditions fail, $\dim_k W_a(k)\ge a+1$ for every $a$.
+For irreducible $f$ one may replace the eigenvalues in the second
+condition by traces.
+\end{thm}
+
+\begin{proof}
+Equality of two successive spaces implies stability under left
+multiplication by all letters, so the first of those spaces already
+contains $f(H)$. Taking its coordinate images proves the dimension
+assertion. Conversely, under the first condition, fix an eigenvector
+$v$ of $f(t)$ of eigenvalue $x$, and normalize a nonzero coordinate
+of $v$ to $1$. The same coordinate of $f(t^a)v$ equals $x^a$ and
+lies in a fixed finite-dimensional $k$-space for all $a$. Hence
+$x$ is algebraic over $k$.
+
+Suppose $f$ is irreducible. By the density theorem the full
+$F$-span is $M_n(F)$. The preceding stabilization argument gives
+$W_b(F)=M_n(F)$ for $b=n^2-1$. Adjoin the finitely many traces of
+words through length $2b+1$, assumed algebraic, to obtain a finite
+extension $E$ of $k$ in $F$. For $X=f(t)$ of length at most $b+1$
+write $X=\sum_i c_i A_i$, with $c_i\in F$ and $A_i$ word matrices
+of length at most $b$. Choose an $E$-linear map $p:F\to E$ with
+$p(1)=1$. For every word matrix $Y$ of length at most $b$,
+both $\Tr(XY)$ and all $\Tr(A_iY)$ belong to $E$. Hence
+\[
+          \Tr(XY)=\sum_i p(c_i)\Tr(A_iY).
+\]
+The trace pairing on the entire matrix algebra is nondegenerate
+in every characteristic, as one sees on the matrix units.
+Therefore $X=\sum_i p(c_i)A_i$. This proves
+$W_{b+1}(E)=W_b(E)$ and gives the result by restriction of scalars.
+The same proof uses a window $2b+1$ for any earlier $b$ with
+$W_b(F)=M_n(F)$.
+
+In the general case take a composition series. At each word the
+characteristic polynomial is the product of those of the simple
+quotients. Their traces are thus algebraic under the hypothesis
+on eigenvalues, and the same length window covers every quotient.
+Apply the irreducible case and then the extension argument in the
+proof of Theorem~\ref{thm:covercost}. In positive characteristic a
+total trace can lose the contribution of a simple factor occurring
+with multiplicity divisible by the characteristic.
+\end{proof}
+
+\begin{cor}\label{cor:word}
+For the input restriction of Theorem~\ref{thm:entries} use the
+alphabet $t_i=g_i g_0^{-1}$, $1\le i\le d$. For every choice of
+matches there must be a word with an eigenvalue transcendental
+over the prime field. Its minimum possible length lies in
+$[d,2n^2-1]$. The same conclusion holds over any algebraically
+closed subfield on which the weight in question vanishes, if the
+pair has nonzero projection.
+\end{cor}
+
+\begin{proof}
+There are finitely many possible $g_i$ for fixed lists since a
+single retained vertex restricts $g_i$ to a finite set. Every
+normalized group supplies the matches. Apply
+Theorem~\ref{thm:short}, and in the last assertion also
+Lemma~\ref{lem:scalarblocks}. A word missing letter $i$ and its
+inverse belongs to $U_i$, so all its eigenvalues are roots of
+unity. This proves the lower bound.
+\end{proof}
+
+A relative version follows at once. For a counterexample over an
+algebraically closed field of minimal finite transcendence degree
+for that weight and degree, the short-word eigenvalues of
+\emph{each} system of matches have to generate a field of the
+full transcendence degree. Otherwise take the relative algebraic
+closure of the field they generate inside $F$ and use the last
+assertion of the corollary.
+
+
+\section{Recovering the face used for normalization}\label{sec:twocharts}
+
+A second determinant argument gives a stronger rank restriction
+than Theorem~\ref{thm:entries}. The first one used only the
+subgroups attached to the $d$ faces other than the normalizing
+face. To use all $d+1$, keep two systems of finite sets.
+
+\begin{thm}\label{thm:whole}
+Let $d\ge2$ and let $u_0=1,u_1,\ldots,u_d$ generate $H$. Suppose
+that for each $j=0,\ldots,d$ the differences $u_i u_l^{-1}$
+with $i,l\ne j$ lie in a finite subgroup $V_j$. For every
+$f:H\to\GL_m(F)$, $m\le d$, and every subfield $k\subset F$,
+the entries of the whole image span a finite-dimensional
+$k$-space. In positive characteristic the image is finite.
+\end{thm}
+
+\begin{proof}
+Choose $p_j=u_l$ with $l\ne j$. Write $T_j$ for the union of
+the $f(V_j)$-orbits of the standard basis vectors. Set
+$S_j=f(p_j)^{-1}T_j$. Thus
+\begin{equation}\label{eq:transportsets}
+           f(u_i)S_j=T_j\qquad (i\ne j).
+\end{equation}
+Each $u_i$ belongs to a finite subgroup, by taking a $j$ different
+from $i$ and $0$. Adjoining all $\det f(u_i)$ to $k$ therefore
+gives a finite extension $E$.
+
+Select $m+1$ indices and renumber them in increasing order for
+the signs. Form the two $E$-spaces $L_S,L_T$ of
+Theorem~\ref{thm:cofactor} from the respective selections.
+Fix $i$ and put $A=f(u_i)$. For a selected position $j\ne i$
+apply $A$ to $x_j$ and apply the \emph{other} matrix $B=f(u_j)$
+to all $x_h$ with $h\ne j$. If $x$ is an admissible source
+list, the resulting list $y$ is admissible on the target side
+by~\eqref{eq:transportsets}, and
+\[
+          v_j(y)=\det(B)\,A v_j(x).
+\]
+Consequently $A v_j(x)\in L_T$. If $i$ itself is selected, the
+cofactor relation gives the same conclusion for $j=i$. This proves
+$A L_S\subseteq L_T$. Applying the argument with inverse matrices
+gives equality. In particular $u_0=1$ gives $L_S=L_T$, so $L_T$
+is invariant. It contains the standard basis, and restriction of
+scalars proves the first assertion. In positive characteristic
+use the prime field for $k$ and count possible columns.
+\end{proof}
+
+The proof also permits several arrows for each index, provided
+every index has at least one, the identity is among them, and
+the pairwise hypothesis holds for arrows away from each omitted
+index. All such arrows lie in a finite union of finite subgroups
+by comparison with the identity. Thus the same finite scalar
+extension suffices.
+
+\begin{cor}\label{cor:residual}
+For a matched pair the normalized group has this property with
+$u_i=g_i g_0^{-1}$ and $V_j=H\cap A_j^{-1}P_n A_j$ for all
+$j=0,\ldots,d$. The input bound in Theorem~\ref{thm:entries}
+can therefore be increased to $n\ge d+1$. In positive characteristic
+the original pair in rank $n\le d$ has a common finite group
+without any enlargement.
+\end{cor}
+
+\begin{proof}
+The two matches at the retained vertex $j$ give
+$A_jg_i g_l^{-1}A_j^{-1}\in P_n$. Apply
+Theorem~\ref{thm:whole} to the inclusion. All representations
+formed from ranks at most $d$ by the operations of
+Theorem~\ref{thm:covercost} also have finite-dimensional
+coefficient spaces by the same closure argument.
+\end{proof}
+
+
+\subsection{Two distinct limitations}\label{sec:shortexamples}
+
+\begin{exm}\label{ex:edgecase}
+The rank limit for the normalized group is sharp. Work over
+$k(t)$ with standard basis $e_0,\ldots,e_d$, $d\ge2$.
+For $0\le i<d$ let $g_i$ exchange $e_i$ and $e_{i+1}$.
+Let $g_d$ send $e_d$ to $t e_0$ and $e_0$ to $t^{-1}e_d$,
+fixing the other vectors. Set $A_j=B_j$ equal to the diagonal
+matrix having entries $1$ in positions $0,\ldots,j$ and $t$
+elsewhere. Then $A_jg_iA_j^{-1}$ is a permutation matrix
+for $i\ne j$. Yet
+\[
+        (g_1 g_0^{-1})\cdots(g_d g_0^{-1})e_1=t^{-1}e_1.
+\]
+Reading from the right, $g_0^{-1}$ sends $e_1$ to $e_0$,
+$g_d$ contributes $t^{-1}$, and the remaining factors carry
+$e_d$ down to $e_1$. Thus this normalized group in rank $d+1$
+has unbounded coefficient dimension, while the identical lists
+also admit identity matches. This is sharpness for a specified
+choice only.
+\end{exm}
+
+\begin{exm}\label{ex:parity}
+In even degree $d\ge2$ there are lists for which \emph{every}
+choice has a nonconstant eigenvalue in length $d$, although
+the nontop projections vanish. Put $I=\{0,\ldots,d\}$.
+Index the first basis by the nonempty even subsets of $I$
+and the second by the proper odd subsets. Both sizes are $2^d-1$.
+Let $A_j,B_j$ be diagonal, with entries $t^{\mathbf{1}_{j\in X}}$
+for the corresponding subsets $X$.
+
+To match at deletion $i$, flip membership of $i$, with the
+exception that $\{i\}$ goes to $I\setminus\{i\}$ and is multiplied
+by $t^{-1}$. These are the only choices up to signs. Indeed a
+retained vertex forces the matrix to be monomial. The two
+retained strings of exponents for corresponding columns must
+then agree up to a common additive shift, which for binary strings
+is possible only by equality or by exchanging the two constant
+strings. Parity and the missing empty and full sets now force
+the stated rule.
+
+For the product in Example~\ref{ex:edgecase}, start at the even
+subset $\{0,1\}$. From right to left each of the steps
+$i=d,\ldots,2$ flips membership of $0$ and adds $i$.
+The resulting subset is $I\setminus\{0\}$. The final
+$g_0^{-1}$ gives $\{0\}$ with factor $\pm t$, and $g_1$
+returns to $\{0,1\}$. Thus $\pm t$ is an eigenvalue.
+The normalized group consists of monomial matrices, so the kernel
+of its permutation action is diagonal of finite index.
+Lemma~\ref{lem:flags} applies despite the nonconstant eigenvalue.
+\end{exm}
+
+The exact replay uses integer exponents. For $d=2,4,6,8$, fixing
+one coefficient of the signed list of binary strings gives
+respectively $9,75,441,2295$ separate marginal equations in
+$5,29,125,509$ unknowns. Each equation pairs the two strings
+having the same retained entries up to a shift. The pairing graph
+is connected, so the fixed coefficient gives uniqueness. The
+Encabulator solves all four systems. The independent checker
+rejects a changed sign in each, and a separate multiplication
+test detects removal of one exceptional factor.
+
+
+\section{Small supports in ordered groups}\label{sec:ordered}
+
+A different bound concerns the number of terms in an ordinary
+homogeneous cycle with all deletions zero separately.
+Let $I$ be a set of $D=d+1$ ordered positions. Use tuples modulo
+simultaneous right translation by a group $G$. A linear order on
+$G$ is bi-invariant if left and right translations preserve it.
+
+\begin{thm}\label{thm:ordered}
+Suppose $G$ has a bi-invariant linear order. Let $z$ be a
+nonzero rational chain on $G^I/G$ killed by every separate
+deletion. Its support has size at least $2^D-2$. If $D\ge4$
+and equality holds, $D$ is odd and $z$ has a filling of at most
+$2^D$ terms.
+\end{thm}
+
+\begin{proof}
+For each nonempty proper $S\subset I$, order the pairs
+$(i,j)\in S\times(I\setminus S)$ in any way. Choose a support
+element maximizing lexicographically the list of ratios
+$x_i x_j^{-1}$ on these pairs. These ratios determine a tuple
+up to translation since the complete bipartite graph is connected.
+
+In every position $i$ there is a different support element with
+the same $i$th deletion. Translate it to agree away from $i$.
+If $i\in S$, its changed entry must be smaller. A larger entry
+would increase all affected ratios, preserving the rest.
+If $i\notin S$, the changed entry must be larger by the same
+argument and order reversal under inversion. Therefore a
+maximizer determines $S$ intrinsically, regardless of the ordering
+of the pairs. This proves the bound.
+
+Suppose equality holds and $D\ge4$. Each $S$ now has a unique
+maximizer $x(S)$ for \emph{all} pair orderings. By putting a
+given pair first, its ratio there must equal the global maximum
+$m_{ij}$ for that pair. For distinct $i,h$,
+$m_{ij}m_{hj}^{-1}$ is independent of $j$ outside $\{i,h\}$ by
+using the cut with positive side $\{i,h\}$. Write $c_{ih}$ for
+this ratio. For a triple of distinct indices there is a common
+outside index, so $c_{ih}c_{hl}=c_{il}$. Hence
+\[
+                  m_{ij}=a_i b_j^{-1}\qquad(i\ne j)
+\]
+for some $a_i,b_j\in G$. Indeed choose the $a_i$ realizing
+$c_{ih}=a_i a_h^{-1}$, and take $b_j=m_{ij}^{-1}a_i$ for
+any $i\ne j$. By the uniqueness of a tuple from its ratios
+on the bipartite graph, $x(S)$ has entries $a_i$ on $S$ and
+$b_j$ outside $S$. We have $a_i\ne b_i$ since two proper
+nonempty subsets differing by $i$ represent distinct maximizers.
+
+Delete $i$ from the singleton cut $\{i\}$. The tuple of all
+$b_j$ for $j\ne i$ can only pair with that of all $a_j$. A mixed choice would force the common right translator to be
+the identity by a retained $b_j$. Thus $b_j^{-1}a_j$ is
+independent of $j\ne i$, and varying $i$ gives one common
+$u\ne1$. After any deletion two distinct mixed choices cannot
+agree modulo translation. A shared entry forces the identity,
+and complementary mixed choices would require $u=u^{-1}$,
+impossible in an ordered group.
+
+It follows that coefficients on subsets differing in one
+position are opposite whenever both are nonempty and proper.
+This graph is connected. Reduce to singletons, which are joined
+through pairs. The coefficients are proportional to
+$(-1)^{|S|}$. The singleton and the complementary cut must also
+have opposite coefficients, forcing $D$ odd. In this case the
+empty and full terms have opposite signs and agree modulo
+translation. Restore them to obtain the image of the raw
+alternating cube with slots $[b_i]-[a_i]$. Each deletion already
+vanishes on this cube before taking coinvariants. Coning it to
+any vertex gives the claimed boundary.
+\end{proof}
+
+This bound applies in particular to the exponent strings in
+Example~\ref{ex:parity}, with $G=\Z$. The signed chain there
+has the least possible nonempty support, and its vanishing is
+also visible before applying any representation. The order
+assumption matters. No such order is asserted on a general
+matrix group.
+
+
+\section{An order-free support test}\label{sec:wide}
+
+Let $z$ again have all its separate faces zero, in this section
+over an arbitrary group. Write $X$ for its support, choosing
+one representative per orbit. For $i\ne j$ put
+\[
+ R_{ij}=\{x_i x_j^{-1}: x\in X\},
+ \qquad K_{ij}=\langle a^{-1}b:a,b\in R_{ij}\rangle.
+\]
+We write $|X|$ for the number of terms after collecting equal
+orbits, regardless of the size of their coefficients.
+
+\begin{thm}\label{thm:wide}
+For every pair $i\ne j$, the class of $z$ comes from a cycle on
+$K_{ij}$ with at most $|X|$ terms. For $d\ge3$, if $[z]\ne0$,
+some $|R_{ij}|\ge4$ and $|X|\ge 2^{d+1}$.
+\end{thm}
+
+\begin{proof}
+Normalize each tuple on the right so that $x_j=1$. Read the
+resulting sum as a raw chain $c$. Cancellations away from deletion
+$j$ are exact before taking coinvariants, because position $j$
+is retained. For deletion $j$ the translating element relating two
+faces is $x_i^{-1}y_i\in K_{ij}$. Thus $\D c$ vanishes modulo
+$K_{ij}$. Choose a right $K_{ij}$-equivariant retraction
+$G\to K_{ij}$ by picking coset representatives. Applying it
+coordinatewise gives the required cycle. The prism between
+this map and the identity descends to these coinvariants and
+shows that its image represents the original class.
+
+Fixing $x_i$ leaves $D-2$ free positions, where $D=d+1$.
+Within this fibre any given tuple has a neighbour differing in
+just one prescribed free position, by separate cancellation. Such
+a nonempty family with $r$ free positions has size at least $2^r$.
+Split on some value of one position and its complement. Both
+parts are nonempty and the neighbour condition on the other
+positions is preserved. Induction gives
+\begin{equation}\label{eq:rows}
+                 |X|\ \ge\ |R_{ij}|\,2^{D-2}.
+\end{equation}
+
+It remains to show that some $K_{ij}$ is virtually cyclic if
+all the ratio sets have at most three elements. Such a group has
+zero rational homology in degrees above one by transfer. A ratio
+set of size at most two gives a cyclic group directly. Assume
+therefore that all have size three.
+
+Continue normalizing at $j$, and choose three other positions
+$i,k,l$. We claim that in the projection onto $(i,k)$ or $(l,k)$
+there is a row containing all three $k$-values. Suppose a row for
+$l$ omits a value $b$. It contains a tuple and a neighbour obtained
+by changing $i$, with respective distinct $i$-values $a,a'$.
+For each, changing $k$ supplies a second $k$-value different from
+$b$. Among tuples with $k$-value $b$, at least two $i$-values occur
+by the same neighbour argument. One must be $a$ or $a'$. This
+proves the claim.
+
+Relabel so that a full row occurs at $x_i=r$. Put
+$A=R_{ij}$, $B=R_{kj}$. Then $B r^{-1}=R_{ki}$ by cardinality.
+For each $a\in A$ there are at least two distinct $b\in B$ in
+its row, hence at least two $b$ with $b(a^{-1}r)\in B$.
+The group $K_{ij}$ is generated by the at most two nonidentity
+elements $a^{-1}r$. If both square to the identity, their product
+generates a subgroup of index at most two. Otherwise let $u$ be
+one with $u^2\ne1$. Two arrows $b\mapsto bu$ within a three-element
+set have distinct sources and distinct targets. They cannot be a
+two-cycle or have loops, so $B=\{b,bu,bu^2\}$ for some $b$.
+Every other generator, taking some element of $B$ to some element
+of $B$, is a power of $u$. This finishes the proof.
+\end{proof}
+
+
+\subsection{A test using two tensor relations}
+
+Write $r=d-1$. Order the slots so that two distinguished
+positions are first. Equivalently use any other two positions,
+keeping the original order when forming the boundary. With
+$J=\ker(\Q[G]\to\Q)$, a chain with separate face cancellation
+can be written as
+\begin{equation}\label{eq:tensorrows}
+       \sum_{a=1}^m (1,g_a,Y_a),\qquad
+       \sum_a Y_a=\sum_a Y_a g_a^{-1}=0,\qquad
+       Y_a=\bigotimes_{\nu=1}^r v_{a\nu}\ne0,\quad v_{a\nu}\in J.
+\end{equation}
+Here a tensor expands by multilinearity in the remaining
+coordinates and the right action is diagonal. To see the claim,
+normalize at the first distinguished slot and group by the entry
+in the second. Deletion in any other slot gives a zero marginal
+in each group. Splitting the augmentation in each slot puts the
+remaining array in $J^{\otimes r}$. Write it as a sum of simple
+tensors, allowing $g_a$ to repeat. The two displayed equations
+are precisely the two other deletions.
+
+Partition each of the two relations into nonempty zero subsums,
+called blocks. For the second relation use the translated
+tensors as written. Call a position active in a block if its
+factors in that block span more than one dimension.
+
+For a block without a proper nonempty zero subsum, the number
+of active positions is bounded by the splitting theorem of
+Lovitz and Petrov~\cite[Theorem 4 and Corollary 10]{lovitz}.
+In fact they bound the sum, over slots, of the dimensions of
+the factor spans minus one in each slot. A direct-sum splitting
+would split the displayed relation into zero subsums. We include
+a short proof of the weaker count used here.
+
+\begin{prop}\label{prop:active}
+If a position is inactive throughout both partitions, the chain
+bounds. A block with $s$ summands and no proper nonempty zero
+subsum has at most $s-2$ active positions. Consequently for
+partitions of both sums into such blocks, with $b$ blocks in
+total, a nonzero homology class requires
+\[
+                        d-1\le 2m-2b .
+\]
+This inequality may be applied separately on a nonvanishing
+component of the bipartite graph with the blocks as vertices and
+the terms as edges.
+\end{prop}
+
+\begin{proof}
+Suppose $\nu$ is always inactive. For each $a$ average the raw
+tensor $(1,g_a,Y_a)$ over simultaneous right translations by
+$t^{-1}$ for $t\in\Supp(v_{a\nu})$. Its image in coinvariants
+is unchanged. Every ordinary tensor slot still has zero marginal.
+Deleting the second distinguished position gives cancellation
+block by block in the first equation since the averaging sets
+are identical within each block. For deletion of the first,
+put $s=t g_a^{-1}$. The summand becomes
+$(s^{-1},(Y_a g_a^{-1})s^{-1})$ and $s$ runs over the support
+of $v_{a\nu}g_a^{-1}$. Thus the second equation cancels before
+passing to coinvariants as well. Cone the resulting raw cycle.
+
+For the count work in a minimal block of size $s$. In each slot
+choose a linear functional nonzero on the finitely many factors
+and rescale each factor to evaluate to one. Absorb the scalars
+in nonzero weights $\alpha_1,\ldots,\alpha_s$. Write $C_\nu\subset
+\Q^s$ for evaluations of arbitrary linear functionals on the
+normalized factors in slot $\nu$. Each contains the constant
+vector. Their pointwise product span $C$ lies in
+$\ker(\sum_i\alpha_i x_i)$ by the tensor relation.
+
+Start with the constants and multiply the spaces $C_\nu$ in
+any order, taking spans at each step. An active slot must increase
+the dimension. Otherwise its entire space stabilizes the preceding
+span under pointwise multiplication and hence stabilizes $C$.
+A nonconstant element of that space then yields the indicator of
+a nonempty proper level set by polynomial interpolation. Multiplying
+by that indicator preserves $C$, so testing on arbitrary products
+of functionals gives a proper zero subsum, a contradiction. Hence
+at most $\dim C-1\le s-2$ slots are active. Sum over both
+partitions. A graph component supplies both equations on its
+own, proving the last assertion.
+\end{proof}
+
+\begin{cor}\label{cor:nine}
+In any group and degree $d\ge4$ a chain killed by all separate
+faces and representing a nonzero class has support at least
+$9\cdot 2^{d-2}$. In degree four this is $36$.
+\end{cor}
+
+\begin{proof}
+Choose the two distinguished positions by Theorem~\ref{thm:wide}
+so that at least four values $g$ occur. Each fibre has at least
+$2^r$ terms. If a fibre has three or more values in any of its
+$r$ remaining slots then it has at least $3\cdot2^{r-1}$ terms
+by splitting on that slot. Together with three other fibres this
+gives the bound. Five fibres also suffice. We may thus assume four
+fibres, each with just two values in every ordinary slot. The
+zero marginal equations force each fibre to be a single tensor
+of differences up to scale, since each two-point augmentation
+kernel is a line.
+
+If the first four-term relation in~\eqref{eq:tensorrows} has no
+proper zero subsum, at most two positions are active. There are
+at least three ordinary slots. An inactive slot has just two
+values across all fibres. Its ratio with the first distinguished
+position gives a cyclic source, contradicting nonvanishing by
+Theorem~\ref{thm:wide}. The same proof for the second relation
+uses the second distinguished position as origin. Both relations
+therefore split into pairs. No slot is active in any pair,
+so Proposition~\ref{prop:active} gives a filling.
+\end{proof}
+
+The separate face hypothesis is essential in these deductions.
+Passing from an ordinary cycle to such a representative can
+increase its support. The bound does not impose a cap on an
+ordinary circuit in~\eqref{eq:T}.
+
+
 \section{The remaining implication}\label{sec:open}
 
 The stable geometric question can now be stated without any choice
@@ -3611,6 +4415,15 @@ more subgroups after applying a fixed list of operations to the
 input. Even in degree four we lack a way to construct the required
 common subgroup in general. A different finite group for each
 proper subfamily of the face identifications exists automatically.
+
+Corollary~\ref{cor:residual} removes the matched lists of rank
+at most $d$. In higher ranks, Theorem~\ref{thm:short} makes
+the coefficient restriction finite at each fixed input.
+Example~\ref{ex:parity} explains why passing this spectral test
+does not by itself give a nonzero class. It remains to construct
+the common group for the projected and enlarged pair.
+Corollary~\ref{cor:nine} excludes separately cancelling cycles of
+small support in any group, leaving unrestricted supports open.
 
 
 \section{Formal statements and reproducibility}\label{sec:lean}
@@ -3720,6 +4533,35 @@ Subgroups and projection &
 \end{tabular}
 \end{center}
 
+For the primitive source, see
+\leanlink{SheetPrimitive}{Copies.primitive} and
+\leanlink{SheetSigned}{Copies.tracks\_primitive}. The key steps of
+descent are \leanlink{CofactorModule}{Cofactor.of\_faces},
+\leanlink{HornFiniteRank}{Horn.small\_possible} and
+\leanlink{CoefficientDescend}{Coefficients.descend}.
+The finite-index estimates are
+\leanlink{CofactorCost}{Cofactor.cover\_budget} and
+\leanlink{HornGrowth}{Horn.matched\_bounds}. The combined equivalence is
+\leanlink{HornGrowth}{Horn.growth\_iff}.
+
+\begin{flushleft}
+The spectral and two-list tests are
+\leanlink{TraceIntegral}{TraceWords.finite\_test},
+\leanlink{HornEigenWord}{Horn.witness},
+\leanlink{CofactorBoth}{Cofactor.double\_model} and
+\leanlink{HornWhole}{Horn.whole\_zero}.
+The combined formulation is
+\leanlink{HornAllRanks}{Horn.remaining\_ranks\_iff}.
+
+For separate faces see \leanlink{OrderedFilling}{Trades.ordered},
+\leanlink{RatioSource}{Trades.any\_pair} and
+\leanlink{RatioSupport}{Trades.universal}.
+The support estimate of $2^{d+1}$ holds in Lean for $d\ge3$.
+\leanlink{SegreBlock}{Segre.count} formalizes the dimension
+step for evaluation spaces. The tensor averaging argument and
+the improved bound of Corollary~\ref{cor:nine} are paper proofs.
+
+\end{flushleft}
 The table lists names relative to \lean{WeightProof}. The formal
 spectral proof uses the base project's rank bound and polynomial
 annihilators. The displayed eigenbasis gives an independent proof of
@@ -3731,7 +4573,7 @@ Encabulator and an independent checker for rational certificates.
 It includes altered-sign controls. Finite tests of these coefficients
 do not decide~\eqref{eq:open}.
 
-The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/c8155cf6b31a0f58d5f315546013e0a57a74eb38/checks/2027-01-01-transport}{audit records and reproduction commands}.
+The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/ecd050ed962f8923c25d9412dce0b6e34dc2dcc0/checks/2027-01-01-transport}{audit records and reproduction commands}.
 The topological discussion following Theorem~\ref{thm:bases}
 is external to the formal comparison. The main equivalences concern the stable primitive formulation.
 Neither a plus-construction comparison nor an identification of higher
@@ -3833,10 +4675,15 @@ Beilinson--Soul\'e vanishing project, \emph{Detection on one simplex
 with finite proper faces},
 \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/FINITE-FACES.md}{research note}, 29 December 2026.
 
+\bibitem{lovitz}
+B.~Lovitz and F.~Petrov,
+\href{https://arxiv.org/abs/2103.15633}{A generalization of Kruskal's theorem on tensor decomposition},
+arXiv:2103.15633, 2021.
+
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/c8155cf6b31a0f58d5f315546013e0a57a74eb38/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{c8155cf}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/ecd050ed962f8923c25d9412dce0b6e34dc2dcc0/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{ecd050e}, January 2027.
 \end{thebibliography}
 \end{document}

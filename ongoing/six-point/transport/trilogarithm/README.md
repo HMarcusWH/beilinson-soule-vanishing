@@ -1,5 +1,7 @@
 # Specialization of the trilogarithm
 
+[Read the paper](Specialization.pdf) · [LaTeX source](Specialization.tex) · [Proof entry point](../../TrilogLine.lean)
+
 The map on symbols sends a unit to the symbol of its residue and everything else to zero. This respects the **22-term relation** over arbitrary residue characteristics. It supplies the specialization requested in [Kupers–Rudenko–Sierra, Remark 10.10](https://arxiv.org/pdf/2606.23863#page=104), using their presentation theorem. The symmetric formula is due to [Gangl, §3.1.2](https://arxiv.org/pdf/math/0207222#page=4). The homogeneous coordinates keep the information needed when the common sum vanishes.
 
 ## What is checked
