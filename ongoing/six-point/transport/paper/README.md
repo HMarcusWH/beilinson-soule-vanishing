@@ -2,7 +2,7 @@
 
 [Read the paper](Bounded-rank-cycles.pdf) · [LaTeX source](Bounded-rank-cycles.tex) · [Lean equivalences](../../RankCircuit.lean) · [Kernel checks](../../../../checks/2027-01-01-transport/README.md)
 
-The paper proves a reduction. The last filling equation in Section 9 is open. The comparison with Quillen K-theory in Section 2 is external to Lean.
+The paper proves a reduction. Sections 9–11 prove the [rank-two and two-term tests](../Plane.md) in degree four and [TwoCircuits](../../TwoCircuits.lean) isolates the unrestricted tests. The last filling equation in Section 12 is open. The comparison with Quillen K-theory in Section 2 is external to Lean.
 
 From this directory, compile with `tectonic --untrusted Bounded-rank-cycles.tex`. The vector figure is included. To rebuild it separately use Python with ReportLab installed and run `python -IB draw_corner.py`. The coefficient replay and the Lean audit are independent of typesetting.
 

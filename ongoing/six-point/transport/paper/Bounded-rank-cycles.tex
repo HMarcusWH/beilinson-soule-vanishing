@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/d2348253fe3597b5072bb34d2e82492d72245b40/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/0c9dece9afafb5cc617441e060c609169ea30bb7/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -87,7 +87,10 @@ output group. At a first failing weight it suffices to test integral
 circuits on $\SL_n$ with $q\le n<d$. We prove the rank reduction by
 alternating cochains on frames and a mixed difference taken inside a
 single diagonal group. Two interpolation formulas give the support
-estimate. The stable primitive statements have machine-checked proofs.
+estimate. In degree four a projective plane calculation removes
+rank three. Over algebraically closed fields the remaining test takes
+an ordinary cycle on $\SL_2$ to the difference of two pushforwards
+in $\GL_5$ with coefficients $16$ and $-1$. The stable primitive statements have machine-checked proofs.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
 
@@ -189,8 +192,15 @@ $n$ & $m$ & $N$ & $c_1$ & $c_2$ & $c_3$ & $c_4$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The unrestricted ordinary test uses just the second row. Each term
-of $x$ gives at most sixteen terms of $T_{2,n,4}x$.
+Theorem~\ref{thm:main} uses the second row. Each term of $x$ gives
+at most sixteen terms of $T_{2,n,4}x$. In this degree the first
+row also suffices by Corollary~\ref{cor:two}. On $\SL_2$ the test
+simplifies further. By Theorem~\ref{thm:two}, over algebraically
+closed fields we need only decide whether
+\[
+  16(\rho\oplus1_3)_\#x-((\rho\otimes\rho)\oplus1_1)_\#x
+\]
+bounds in $G_5$, where $\rho$ is the defining representation.
 \end{exm}
 
 \lead{Relation to earlier work.}
@@ -202,7 +212,11 @@ of Vasilev and Yagunov \cite{VY}. The relation between rank and
 exterior operations has a substantial history, including work of
 de Jeu \cite{dej}. Our rank statement concerns the \emph{image under
 primitive projection} of ordinary homology. It makes no identification
-of the rank filtration with the Adams filtration. The polynomial in
+of the rank filtration with the Adams filtration. The project note~\cite{exterior}
+already uses repetition and a dual Vandermonde system on ordinary
+cycles over affine curve rings. Here we work over fields, reduce
+the input rank and derive the projection from the second Adams
+operator within the stable primitive model. The polynomial in
 \eqref{eq:c} lets us recover individual weights with few terms even
 when the initial cycle is far from primitive.
 
@@ -1155,6 +1169,367 @@ Extending linearly on vertices gives the forbidden map of
 Proposition~\ref{prop:partial}.
 
 
+\section{Evaluation on configurations}\label{sec:conf}
+
+We now sharpen the criterion in degree four. We first explain a
+way to compute a class from the last cochain in the construction of
+Section~\ref{sec:frames}. This also records which quotient is measured
+by a configuration on the projective line.
+
+Let a discrete group $G$ act on the right on a set $V$. We allow
+lists of distinct marks, or the general position lists from
+Section~\ref{sec:frames}. A configuration cocycle of degree $d$ is
+an alternating invariant function $u$ on admissible $(d+1)$-tuples
+with $\delta u=0$ on admissible $(d+2)$-tuples. Regard it as a
+cochain of bar degree zero constant on vertices. Extend cochains by
+zero off admissible lists when evaluating them. For a mark $a$ set
+\[
+  (I_a h)(L)(s)=h(a s_0,L)(s),\qquad
+  \mathcal E_{\boldsymbol a} h =
+           I_{a_d}v I_{a_{d-1}}v\cdots v I_{a_0}h .
+\]
+The rightmost operator acts first. The expression on the right has
+no marks if $h$ has $d+1$. The insertion is equivariant and
+$I_a\delta+\delta I_a=\id$ on lists for which the inserted list
+is admissible. For lists of distinct marks this identity holds also
+at collisions by alternation, if cochains are extended by zero.
+
+\begin{lem}[Evaluation]\label{lem:read}
+Let $f$ be an invariant $d$-cocycle and suppose there are
+equivariant alternating cochains $g_j$ on $j$ marks such that
+\[
+ g_0=f,\qquad v g_{j+1}=\delta g_j\quad(0\le j<d).
+\]
+Then $u=\delta g_d$ is a configuration cocycle and, on any bar
+cycle $x$,
+\begin{equation}\label{eq:eval}
+                    f(x)=(\mathcal E_{\boldsymbol a}u)(x)
+\end{equation}
+provided all lists used in the expansion are admissible. It suffices
+to choose $a_0,\dots,a_d$ so that every list
+$(a_0s_0',\ldots,a_ds_d')$ is admissible for arbitrary choices of
+the $s_i'$ from the finite set of entries in the support of $x$.
+For the distinct-mark convention we may also repeat one fixed mark
+$a$. In this case the expression for a bar tuple $s$ is precisely
+\begin{equation}\label{eq:read}
+             (\mathcal E_{(a,\dots,a)}u)(s)
+                =u(a s_d,\dots,a s_0).
+\end{equation}
+\end{lem}
+\begin{proof}
+The equation $v\delta g_d=\delta^2g_{d-1}=0$ gives independence
+of the bar vertex. Equivariance gives invariance and
+$\delta^2=0$ gives the cocycle identity. In the expression for
+$\mathcal E_{\boldsymbol a}\delta g_d$ substitute
+$I_{a_0}\delta=\id-\delta I_{a_0}$. Move the second $\delta$
+left through $v$ and past the next insertion by the same rule.
+The term with two consecutive $v$'s is zero. Continuing, the
+last term of this kind is a vertical coboundary on the empty
+list and hence vanishes on $x$. This gives the evaluation with
+the first insertion removed and $g_d$ replaced by
+$v g_d=\delta g_{d-1}$. Repeat down to $I_{a_d}\delta f=f$.
+All the equalities can be restricted to the indicated lists and
+their sublists, because bar deletion introduces no new group element.
+
+For~\eqref{eq:read} expand from the outside. At the first
+coboundary, deleting any entry other than the first leaves the
+same first entry. The next insertion would repeat its mark, so
+the term vanishes by alternation. Only deletion of the first entry
+survives, with sign $+1$. Iteration gives the reverse order.
+\end{proof}
+
+For general position rows, suitable choices always exist. Choose
+them one at a time, avoiding inverse translates of spans of fewer
+than $r$ previously chosen independent rows, for all choices of
+their translates in the finite set. This excludes only finitely
+many proper subspaces at each step. The same choices give projective
+points in general position.
+
+\begin{prop}[The projective line]\label{prop:line}
+Let $F$ be algebraically closed, $G=\SL_2(F)$, $B$ a point
+stabilizer on $\mathbb P^1(F)$ and $d\ge2$. Form the rational
+chain complex of ordered distinct projective points modulo
+alternation and simultaneous projectivities, with deletion differential.
+A degree-$d$ class on $G$ comes from $H_d(B)$ if and only if its
+image under
+\[
+             (s_0,\dots,s_d)\longmapsto
+                       [a s_d,\dots,a s_0]
+\]
+bounds in this complex. Here $a$ is an arbitrary fixed point,
+and repeated-point terms are zero.
+\end{prop}
+\begin{proof}
+Reversal commutes with deletion up to $(-1)^d$ in degree $d$.
+The projective image of $G$ is all of $\PGL_2(F)$, by taking a
+square root of the determinant. The rule therefore sends cycles
+to cycles and boundaries to boundaries. Classes coming from $B$
+map to zero in homology. Indeed we can first conjugate $B$ to
+the stabilizer of $a$, since inner automorphisms induce the identity.
+
+For the converse let $f$ represent any functional on $H_d(G)$
+vanishing on the image of $B$. Integrate it on one point as in
+Lemma~\ref{lem:two}, obtaining $g_1$. For a standard pair $A,C$
+the value $h=(\delta g_1)(A,C)$ is a closed form in degree $d-1$
+on the resolution modulo their common stabilizer $D$, the diagonal
+torus. Its class changes sign under the exchange of $A$ and $C$.
+The retraction $B_A\to D$ onto diagonal entries lifts this class
+to a closed cochain on the stabilizer of $A$. Spread the lift
+equivariantly to every point. It gives the opposite class at $C$
+on restriction to $D$. Adding half the spread to $g_1$ therefore
+changes the class of $\delta g_1$ at $(A,C)$ by $-[h]$.
+This suffices for every pair by transitivity. Integrate and
+alternate to get $g_2$. Stabilizers of three or more distinct
+points are finite, so every further positive-degree obstruction
+vanishes over $\Q$. At each step choose an integral of the closed
+form on one representative of each orbit, translate and alternate.
+This constructs the cochains in Lemma~\ref{lem:read}.
+
+If the indicated configuration bounds, its pairing with every such
+$u$ vanishes. Hence $f$ evaluates to zero on the original cycle.
+Linear separation on rational homology proves the claim.
+\end{proof}
+
+The proof uses the pair correction even though the action on
+triples has finite stabilizers. Skipping the correction would leave
+the degree-$d-1$ class on the diagonal unresolved.
+
+
+\section{The projective plane in degree four}\label{sec:plane}
+
+Let $F$ be infinite, $G=G_3$ and $\tau(g)=(g^{-1})^t$.
+We use its right action on the projective plane of rows.
+Write $A=[e_3]$, $B=[e_2]$, $C=[e_1]$ for the three coordinate
+points, $P$ for the stabilizer of $A$ and $D$ for the diagonal.
+
+\begin{thm}[A span in rank three]\label{thm:plane}
+With rational coefficients,
+\begin{equation}\label{eq:plane}
+ H_4(G)=\im\big(H_4(P)\longrightarrow H_4(G)\big)
+                   +(1-\tau_*)H_4(G).
+\end{equation}
+\end{thm}
+\begin{proof}
+A functional annihilating the right side is represented by a
+$G$-invariant cocycle $f$ on $E_4G$. Averaging with $\tau^*f$ we
+may assume $\tau^*f=f$. We integrate it on projective marks as
+in Lemma~\ref{lem:read}. We initially use all lists of distinct
+points. In this proof a $K$-cycle means a chain in $E_*G$ whose
+boundary is zero modulo simultaneous right translations by $K$.
+It represents a class in $H_*(K)$.
+
+\lead{One point.}
+Choose a $P$-invariant primitive $b$ with $vb=f$.
+Let $L=G_2\times G_1$ be the block diagonal subgroup of $P$.
+It is preserved by $\tau$. The form $\tau^*b-b$ is a closed
+$L$-invariant form. Lift its cohomology class by the block retraction
+$P\to L$, choosing a closed $P$-invariant representative $c$
+on $E_3G$. Then $c$ agrees with $\tau^*b-b$ on $L$-cycles.
+Indeed, restriction after pullback induces the identity on the
+cohomology of $L$. This can equally be seen using a right
+$P$-equivariant retraction $G\to P$, the block retraction, and
+the prism between the resulting vertex map and the identity on
+the $L$-resolution.
+
+Replace $b$ by $b+c/2$. This does not change $vb$. The new $b$
+is fixed by $\tau$ on $L$-cycles, because
+$\tau^*(\tau^*b-b)=-(\tau^*b-b)$ for the old $b$ and $\tau$
+preserves the space of $L$-cycles. Spread the new primitive to
+a cochain $g_1$ on single points.
+
+\lead{Pairs.}
+Set $h_2=\delta g_1$. Its value at $(A,B)$ is a closed form in
+degree three for the group
+\[
+  K=\left\{\begin{pmatrix}
+       a&u&v\\0&b&0\\0&0&c
+       \end{pmatrix}:abc\ne0\right\}.
+\]
+The inclusion $D\to K$ is surjective on homology. The internal
+argument of Lemma~\ref{lem:shear} applies to the first row shear,
+since the matrix dilating its complementary block lies in $K$.
+It also applies with the condition $b=c$ imposed. On $D$-cycles
+both $g_1(A)$ and $g_1(B)$ are fixed by $\tau$. For $B$ use the
+permutation matrix exchanging $A,B$, which is fixed by $\tau$ and
+normalizes $D$. On $H_3(D)$ inversion acts by $-1$. Thus
+$h_2(A,B)$ vanishes on all $D$-cycles, and hence on all $K$-cycles.
+Integrate on the pair orbit and alternate to obtain $g_2$ with
+$v g_2=h_2$.
+
+\lead{Triples.}
+The closed form $h_3(A,B,C)=(\delta g_2)(A,B,C)$ has degree two
+and stabilizer $D$. Lift its class to $K$ by diagonal projection,
+then spread the lift from $(A,B)$ to ordered pairs. Call the result
+$k$. Restrict the three values of $k$ on the cyclically oriented
+edges of $(A,B,C)$ to $D$-cycles. They all give the same class
+as $h_3(A,B,C)$. In fact, the cyclic permutation of the coordinates
+normalizes $D$ and preserves that class by equivariance and
+alternation of $h_3$. A transposition reverses the sign. Thus the
+alternating part $k^-$ of $k$ has the same restrictions, and
+$\delta k^-$ at the standard triangle represents three times
+$[h_3(A,B,C)]$. Replace $g_2$ by $g_2-k^-/3$. This preserves
+$v g_2$ and kills the class of $\delta g_2$ on all noncollinear
+triples.
+
+A collinear triple is equivalent to $(A,B,[e_2+e_3])$. Its
+pointwise stabilizer is $K$ with $b=c$. The coordinate exchange
+of $A,B$ fixes the third point and centralizes the diagonal part
+of this stabilizer. By the internal shear argument the exchange
+acts trivially on stabilizer homology. Thus the alternating
+restriction is zero there as well. This gives $g_3$ by integration
+on the two orbits and alternation.
+
+\lead{Four points.}
+The form $h_4=\delta g_3$ is closed of degree one. For a spanning
+quadruple choose three independent points as axes. The fourth
+point has at least two nonzero coordinates. Rescale axes to make
+its nonzero coordinates one. The pointwise stabilizer consists of
+diagonal matrices with equal entries on this support. Exchanging
+two axes in the support fixes the fourth point and centralizes the
+stabilizer. Hence $h_4$ vanishes on stabilizer cycles.
+
+For four collinear points, the stabilizer is the same as for any
+three of them. Normalize as in the preceding paragraph. Its diagonal
+part fixes $C$, which is off their line. Evaluate $\delta h_4=0$
+on the four points together with $C$ against a cycle for this
+diagonal part. All four other terms vanish by the spanning case,
+and the diagonal part carries the stabilizer homology. Integration
+and alternation give $g_4$.
+
+\lead{Five points.}
+By Lemma~\ref{lem:read} the residual is an alternating invariant
+configuration cocycle $u=\delta g_4$. It vanishes when three points
+lie on a line and the other two are off it. Take that line as
+infinity and write the two affine points as $a,b$. The projectivity
+$x\mapsto a+b-x$ exchanges them and fixes infinity pointwise.
+This also works in characteristic two.
+
+For a pentad in general position insert the intersection of the lines
+through the first pair and the second pair. It is distinct from all
+five points. Deleting any one of the original points now leaves
+a line with three points and two off it. The six-term identity
+$\delta u=0$ forces $u$ on the original pentad to be zero.
+For each finite input cycle choose the marks in
+Lemma~\ref{lem:read} so that every list read is in general position.
+Then $f$ vanishes on that cycle. Rational separation proves
+\eqref{eq:plane}.
+\end{proof}
+
+\begin{cor}\label{cor:two}
+Over any infinite field the map
+\[
+       H_4(G_2)\longrightarrow \Kp_4^{(2)},\qquad
+                   x\longmapsto\sigma_2(\id,x)
+\]
+is surjective.
+\end{cor}
+\begin{proof}
+Only weight one is needed in~\eqref{eq:earlier}, and it vanishes
+in the required range by the base result~\cite{weights}. By
+Corollary~\ref{cor:lower} we may start in rank three. The exterior
+square in this rank is $\det\otimes\tau$ by the perfect pairing
+$\bigwedge^2 F^3\otimes F^3\to\bigwedge^3 F^3$. Twists do not
+change $\sigma_2$, and the scalar in~\eqref{eq:lambda2} is
+$3-2=1$. The second summand of~\eqref{eq:plane} therefore maps
+to zero. On $P$, remove the shear, use~\eqref{eq:join} and
+discard the rank-one block by Proposition~\ref{prop:leibniz}.
+\end{proof}
+
+
+\section{An ordinary two-term test}\label{sec:two}
+
+Given $\rho:H\to G_2$ with trivial determinant, let
+$i_\rho=\rho\oplus 1_3$ and $t_\rho=(\rho\otimes\rho)\oplus 1_1$
+be representations into $G_5$, where $1_j$ denotes the trivial
+representation of dimension $j$.
+
+\begin{thm}\label{thm:two}
+Over an infinite field, for every degree-four cycle $x$ on $H$,
+\begin{equation}\label{eq:two}
+   16(i_\rho)_\#x-(t_\rho)_\#x\ \in\ \D C_5(G_5)
+            \quad\Longleftrightarrow\quad
+                    \sigma_2(\rho,[x])=0.
+\end{equation}
+Over an algebraically closed field, vanishing of $\Kp_4^{(2)}$
+is equivalent to the left side of~\eqref{eq:two} for every
+ordinary cycle on $\SL_2(F)$ with $\rho$ the defining representation.
+\end{thm}
+\begin{proof}
+Write $s_j(u)=\sigma(\rho,u)$ for $u\in H_j(H)$. For $j>0$
+the exterior square of $\rho$ is trivial, so
+$\sigma(\rho\otimes\rho,u)=\psi s_j(u)$. Factor the tensor square
+through the diagonal of $H$. If its reduced diagonal on $u$ is
+$\sum u_a\times v_b$ in positive bidegrees $a+b=j$, we get
+by Lemma~\ref{lem:tens}
+\begin{equation}\label{eq:correction}
+   (\psi-4)s_j(u)=\sum s_a(u_a)\star s_b(v_b).
+\end{equation}
+Indeed, on each of the two axes the representation is two copies
+of $\rho$.
+
+The sum is empty at $j=1$. The degree bound on the spectrum gives
+$s_1=0$. Hence $\psi s_2=4s_2$. In degree four only $a=b=2$
+contributes to~\eqref{eq:correction}, and its contribution has
+eigenvalue $16$. It follows that
+\[
+  (\psi-4)(16-\psi)s_4=0,\qquad
+  (16-\psi)s_4([x])=12\,\sigma_2(\rho,[x]).
+\]
+This determines the primitive projection. We must also control
+the mixed part of the ordinary class.
+
+Let $U_j,V_j:H_j(H)\to\Hh_j$ be ordinary stabilized pushforwards
+by $\rho$ and $\rho\otimes\rho$, respectively. Both vanish in
+degree one since every degree-one class is primitive. Their
+degree-two images are therefore primitive by naturality of the
+reduced diagonal. It follows that $V_2=4U_2$. In the reduced
+diagonal of $V_4([x])$ the only possible contribution is now
+the image of bidegree $(2,2)$, where the multiplier relative to
+$U_4$ is $4\cdot4$. This proves that $16U_4([x])-V_4([x])$ is
+itself primitive. It equals its primitive projection, calculated
+above. Rank five is strictly above the degree, so
+Corollary~\ref{cor:primlift} proves~\eqref{eq:two}.
+
+Suppose $F$ is algebraically closed. By Corollary~\ref{cor:two}
+it suffices to test $G_2$. Pull the defining representation back
+to the cover of pairs $(g,a)$ with $a^2\det(g)=1$.
+This cover is surjective with finite kernel. By
+Lemma~\ref{lem:cover} every class lifts, and the twist $g\mapsto ag$
+has determinant one without changing the weight-two symbol.
+Pushing the lifted class to $\SL_2(F)$ proves the assertion.
+\end{proof}
+
+\begin{cor}\label{cor:pentad}
+Suppose every rational projective pentad cycle modulo
+alternation and projectivities bounds by six-point lists over each
+algebraic closure of a finitely generated field. Then the
+degree-four weight-two stable primitive group is zero over every field.
+\end{cor}
+\begin{proof}
+Over the stated algebraic closures, apply
+Proposition~\ref{prop:line} to any degree-four class on $\SL_2$.
+Its image comes from a point stabilizer. The standard representation
+on this stabilizer has two rank-one diagonal blocks, so its
+weight-two symbol vanishes by Lemma~\ref{lem:shear},
+\eqref{eq:join} and Proposition~\ref{prop:leibniz}. Now use
+Theorem~\ref{thm:two} and Proposition~\ref{prop:field}.
+\end{proof}
+
+Corollary~\ref{cor:pentad} states a sufficient condition.
+Its proof needs only the configurations obtained from bar cycles.
+In contrast, the equivalence~\eqref{eq:two} concerns a prescribed
+chain in rank five and does not ask for a projective filling.
+
+A stronger comparison is available outside this argument.
+Kupers, Rudenko and Sierra~\cite[Prop.~10.5(v)]{krs} identify
+rational $K_4^{(2)}$ with projective group homology in degree two
+with coefficients in the infinite Steinberg module in rank two.
+The passage to configurations is discussed in the project
+manuscript~\cite{webs}. The proof of Corollary~\ref{cor:pentad}
+gives the direction used here by ordinary bar cochains, without
+invoking that comparison in Lean.
+
+
 
 \section{The remaining implication}\label{sec:open}
 
@@ -1178,8 +1553,10 @@ the number of output terms per input term. It neither restricts the
 number of input terms nor constructs $b$. Moreover, clearing some
 orbits of faces of a proposed $b$ does not suffice. The coefficient
 of every orbit introduced by the filling must also agree with the
-right hand side of~\eqref{eq:open}. Already for $q=2,d=4$ the two
-ranks of Example~\ref{ex:four} have unbounded input support. The
+right hand side of~\eqref{eq:open}. Already for $q=2,d=4$ the rank-two
+input in Theorem~\ref{thm:two} has unbounded support. Neither
+the identity of the reduced diagonals nor the projective plane
+argument constructs a solution to~\eqref{eq:two}. The
 calculation with two extra rows following Corollary~\ref{cor:lower}
 identifies a specific obstruction to simply iterating the proof of
 Theorem~\ref{thm:top}. No assertion of~\eqref{eq:open} in general
@@ -1229,6 +1606,16 @@ Theorems~\ref{thm:main} and~\ref{thm:circuits} &
 \leanlink{RankCircuit}{LowerRanks.lower\_rank},
 \leanlink{RankCircuit}{LowerRanks.simple\_iff},
 \leanlink{RankCircuit}{LowerRanks.all\_iff}\\
+Projective configurations &
+\leanlink{PaintTest}{Frame.read\_top},
+\leanlink{RayFilling}{Rays.project\_exact}\\
+Rank three in degree four &
+\leanlink{PlaneSpan}{Plane.duality\_span},
+\leanlink{PlaneRank}{Plane.rank\_two\_surjective}\\
+Two-term equation &
+\leanlink{TwoChain}{TwoTerm.difference\_iff},
+\leanlink{TwoChain}{TwoTerm.four\_iff},
+\leanlink{TwoCircuits}{TwoCircuits.all\_iff}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1264,6 +1651,11 @@ R.~de Jeu,
 $K$-Theory \textbf{25} (2002), 215--231.
 \href{https://doi.org/10.1023/A:1015656301533}{doi:10.1023/A:1015656301533}.
 
+\bibitem{krs}
+A.~Kupers, D.~Rudenko and I.~Sierra,
+\emph{The Goncharov Lie coalgebra of a field},
+\href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+
 \bibitem{NS}
 Yu.~P.~Nesterenko and A.~A.~Suslin,
 \emph{Homology of the full linear group over a local ring, and Milnor's
@@ -1286,10 +1678,20 @@ Beilinson--Soul\'e vanishing project, \emph{Stable weights},
 \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/dc235c8cbb22c42e3461cd88c4626012b677ba47/projects/lean-k-theory}{base manuscript and Lean project},
 December 2026.
 
+\bibitem{exterior}
+Beilinson--Soul\'e vanishing project,
+\emph{Ordinary orbit chains that select a primitive Adams weight},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/EXTERIOR-MAPS.md}{research note}, 26 December 2026.
+
+\bibitem{webs}
+Beilinson--Soul\'e vanishing project, \emph{Exterior relations on
+curves and the homology of projective patches},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/papers/Exterior-webs/main.tex}{manuscript}, December 2026.
+
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/d2348253fe3597b5072bb34d2e82492d72245b40/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{d234825}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/0c9dece9afafb5cc617441e060c609169ea30bb7/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{0c9dece}, January 2027.
 \end{thebibliography}
 \end{document}
