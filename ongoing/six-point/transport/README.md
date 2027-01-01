@@ -2,7 +2,7 @@
 
 The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component in each test must have nonzero homology image even after stabilization and removal of the diagonal image. The result holds with no bound on input size.
 
-[Diagonal image and Adams weights](Torus.md) · [Lean entry point](../TorusCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
+[Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Lean entry point](../TorusCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
 
 ## Two different support tests
 
@@ -28,7 +28,7 @@ The proof of Step 4 uses [a raw lift](../AnchorFlow.lean), [local coordinate cha
 
 ## Removing the diagonal image
 
-[The diagonal weight argument](Torus.md) works even if no individual contribution is primitive. It suffices that the sum is primitive after inclusion. A detecting component cannot be virtually simultaneously diagonalizable.
+[The diagonal weight argument](Torus.md) works even if no individual contribution is primitive. It suffices that the sum is primitive after inclusion. [Removing the upper off-diagonal entries](Flags.md) shows that a detecting component cannot be virtually triangularizable.
 
 ## What is left
 

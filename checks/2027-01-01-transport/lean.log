@@ -1,35 +1,22 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
 Build completed successfully (2678 jobs).
 run lake env [local Python build driver]
-compiling GridBasic
-compiling TorusIndex
-compiling GridSign
-compiling TorusEntries
-compiling GridDifferential
-compiling GridSection
-compiling TorusSubgroup
-compiling GridCone
-compiling TorusImage
-compiling GridFront
-compiling GridBack
-compiling GridRetract
-compiling GridBoundary
-compiling GridSplit
-compiling GridDetect
-compiling GridReduced
-compiling GridPower
-compiling GridTwist
-compiling TorusCompare
-compiling TorusWeight
-compiling TorusExclude
-compiling TorusCircuits
-compiling TorusVirtual
-compiled 142 modules
+compiling ShearCoinvariants
+compiling ShearExtend
+compiling ShearOperator
+compiling ShearRing
+compiling FlagCut
+compiling ShearDescent
+compiling ShearEquality
+compiling ShearBlock
+compiling FlagBlocks
+compiling FlagCover
+compiled 152 modules
 compiling SixPointAudit
-Exporting SixPointAudit with 774 theorems
-325701042 c9e7db48993467f12b12062de30c3b0b9e4f582f5dfbf3e49fe1663f27ca9b16
-Checked 42452 declarations with no errors
-Nanoda checked 774 endpoints
+Exporting SixPointAudit with 829 theorems
+327531754 9159c58f227a2e0abef30d177a665f0c94a2b056cb048f441d4fbb19076eb2e8
+Checked 42570 declarations with no errors
+Nanoda checked 829 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-PASS 774 joint endpoints
+PASS 829 joint endpoints

@@ -45,8 +45,11 @@ MODULES = (
     "GridReduced", "GridPower", "GridTwist", "TorusIndex",
     "TorusCompare", "TorusEntries", "TorusWeight", "TorusSubgroup",
     "TorusImage", "TorusExclude", "TorusCircuits", "TorusVirtual",
+    "ShearCoinvariants", "ShearOperator", "ShearExtend", "ShearDescent",
+    "ShearEquality", "ShearRing", "ShearBlock", "FlagCut",
+    "FlagBlocks", "FlagCover",
 )
-ENDPOINTS = 774
+ENDPOINTS = 829
 
 
 def main():

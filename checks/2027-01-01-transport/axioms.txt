@@ -1055,3 +1055,78 @@ TorusVirtual.lean
 'WeightProof.Torus.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Torus.no_toral_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Torus.detectable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShearCoinvariants.lean
+'WeightProof.Shear.normal_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.send_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.projected_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.projected_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShearOperator.lean
+'WeightProof.Shear.preserves' depends on axioms: [propext]
+'WeightProof.Shear.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.step_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.step_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.step_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.step_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.step_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.step_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShearExtend.lean
+'WeightProof.Shear.solve_on_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.start_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.commutes_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.start_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShearDescent.lean
+'WeightProof.Shear.scalar_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.start_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.next_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShearEquality.lean
+'WeightProof.Shear.movable_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.movable_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.zero_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.move_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.shear_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShearRing.lean
+'WeightProof.Shear.shear_decompose' depends on axioms: [propext]
+'WeightProof.Shear.shear_comm' depends on axioms: [propext]
+'WeightProof.Shear.part_mul' depends on axioms: [propext]
+'WeightProof.Shear.erase_comm' depends on axioms: [propext]
+'WeightProof.Shear.erase_one' depends on axioms: [propext]
+'WeightProof.Shear.erase_mul' depends on axioms: [propext]
+'WeightProof.Shear.erase_val' depends on axioms: [propext]
+
+ShearBlock.lean
+'WeightProof.Shear.erase_normalizes' depends on axioms: [propext]
+'WeightProof.Shear.erase_diff' depends on axioms: [propext]
+'WeightProof.Shear.twice_off' depends on axioms: [propext, Quot.sound]
+'WeightProof.Shear.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Shear.doubles_action' depends on axioms: [propext]
+'WeightProof.Shear.doubles_central' depends on axioms: [propext]
+'WeightProof.Shear.block_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlagCut.lean
+'WeightProof.Flag.cut_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.cut_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.cut_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.cut_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.cut_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.erased_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlagBlocks.lean
+'WeightProof.Flag.clean_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.clean_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.flag_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.triangular_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlagCover.lean
+'WeightProof.Flag.triangular_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.triangular_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.no_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.below_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Flag.detects_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
