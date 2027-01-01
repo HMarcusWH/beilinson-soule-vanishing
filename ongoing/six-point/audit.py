@@ -1,4 +1,4 @@
-"""Build the Lean extension modules and check their joint export in a temporary directory."""
+"""Build the Lean extension modules and check their joint module in a temporary directory."""
 
 import os
 from pathlib import Path
@@ -53,9 +53,36 @@ MODULES = (
     "PolarProject", "PolarCharacter", "PolarAdams", "PolarWeight",
     "PolarTensor", "PolarWedge", "PolarBiadd", "PolarIdentity",
     "PolarExternal", "PolarProduct", "PolarMultiply", "PolarObstruction",
-    "PolarLeibniz", "PolarTest", "PolarCircuits",
+    "PolarLeibniz", "PolarTest", "PolarCircuits", "FibreMean",
+    "FibreChain", "FibreLift", "FibreCover", "PolarBlock",
+    "PolarBuild", "PolarMinimal", "PolarRoot", "PolarTwist",
+    "PolarSpecial", "PolarRootLaw", "PolarLambda", "PolarFinite",
+    "PolarWidth", "OneFilter", "OneOperations", "OneTarget",
+    "OneIntegral", "OneRank", "OneSource", "SingleCircuits",
 )
-ENDPOINTS = 1021
+ENDPOINTS = 1145
+
+
+def check_batches(export, out, module, names):
+    """Bound the command line on Windows. The same joint module is used throughout."""
+    batches, current, size = [], [], 0
+    for name in names:
+        cost = len(name.encode("utf-16-le")) // 2 + 1
+        if cost > 26000:
+            raise ValueError(f"theorem name too long for export: {name}")
+        if size + cost > 26000:
+            batches.append(current)
+            current, size = [], 0
+        current.append(name)
+        size += cost
+    if current:
+        batches.append(current)
+    if not batches or [name for batch in batches for name in batch] != names:
+        raise ValueError("invalid export partition")
+    for i, batch in enumerate(batches, 1):
+        print(f"Checking batch {i}/{len(batches)}", flush=True)
+        export(out, module, batch)
+    print(f"Checked all {len(names)} theorems across {len(batches)} exports", flush=True)
 
 
 def main():
@@ -95,7 +122,7 @@ def main():
         joint.write_text("".join(imports), encoding="utf-8")
         build(joint)
         check_export = runpy.run_path(str(CHECKER))["export"]
-        check_export(out, joint.stem, names)
+        check_batches(check_export, out, joint.stem, names)
 
 
 if __name__ == "__main__":

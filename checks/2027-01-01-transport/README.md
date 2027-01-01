@@ -1,4 +1,4 @@
-# Support, loop groups, flags and weight detection
+# Support, loop groups and the one-cycle reduction
 
 1 January 2027 · Built on [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47).
 
@@ -10,11 +10,11 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 177 extension modules and 1021 named theorems, including the 395 from PR 1. Nanoda checked 43,034 declarations. The Lean paranoid check accepted the same export. See the [axiom reports](axioms.txt). The export digest describes this run only.
+The [joint run](lean.log) covered 198 extension modules and 1145 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in two disjoint batches of theorem names. Nanoda checked 42,613 and 35,992 declarations respectively, including shared dependencies in both batches. Lean paranoid accepted both exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 73 more modules and a fresh joint export. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 94 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
-The [latest reduction in this run](../../ongoing/six-point/PolarCircuits.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+The [latest reduction in this run](../../ongoing/six-point/SingleCircuits.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
 ## Python 3.12 and RE2
 
