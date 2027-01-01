@@ -1,7 +1,9 @@
 import WitnessRange
 import FaceCount
 import Components
-import Retraction
+import ExteriorCut
+import ZeroExterior
+import Relabel
 
 /-!
 Two equivalent remaining tests. The finite-field version needs a single
@@ -38,37 +40,70 @@ def Cosets {G : Type} [Group G] (M : ℕ) (z : Chain G) : Prop :=
     ∃ t ∈ Subgroup.normalizer (U : Set G), Coset.Covered U (raw z) t M
 
 /-- Only finitely many weights per rational support budget. -/
-def Window (m q : ℕ) : Prop := 3*q+7 ≤ m ∧ 11*q+14 ≤ 3*m
+def Window (m q : ℕ) : Prop :=
+  if 4 ≤ q then 6*q+6 ≤ m ∧ 20*q+8 ≤ 3*m
+  else 18 ≤ m ∧ 6*q+5 ≤ m ∧ 20*q+5 ≤ 3*m
+
+def Dense {G : Type} [Group G] (d : ℕ) (a : Chain (G × G)) : Prop :=
+  ∀ i, ∃ s ∈ a.support, Diagonal.large i (d+1) s ∧ d < (TopLayer.neighbors a i d s).card * 2
 
 def Survives (w : ℕ) (z : Chain (SquareGL F d)) (a : Chain (SquareGL F d × SquareGL F d))
     (b : Chain (SquareGL F (wedgeRank d))) : Prop :=
-  3 ≤ z.support.card ∧ d+2 ≤ 3*z.support.card ∧
+  4 ≤ z.support.card ∧ d+2 ≤ 3*z.support.card ∧
   (∃ t ∈ z.support, d < (entries t).card) ∧
-  3*(w+2) ≤ a.support.card ∧ ¬ Diagonal.Gap d a ∧ ¬ Cuttable d z a ∧
+  6*(w+1) ≤ a.support.card ∧ Dense d a ∧ ¬ Diagonal.Gap d a ∧ ¬ Cuttable d z a ∧
+  (w = 1 → 13 ≤ a.support.card) ∧
+  (∃ t ∈ (bd b).support, d < (entries t).card) ∧
+  (∀ j : d ≤ wedgeRank d, ¬ Relabel.Test d ((wedge d).gl F) (SquareGL.pad F j)
+    ((d : ℤ) - 2^w) z b) ∧
   bd b ≠ 0 ∧ (w = 3 → ¬ Retraction.Heads ((wedge d).gl F).range b) ∧
   ∀ u : d ≤ wedgeRank d, Retraction.Heads (SquareGL.pad F u).range b →
     ¬ Retraction.Consistent ((wedge d).gl F) (SquareGL.pad F u) z
 
 def price (d m : ℕ) :=
-  max (WitnessRange.price d m) ((m + m * (d+2)) * KernelPrism.price 2 d + m)
+  max (WitnessRange.price d m) (max ((m + m * (d+2)) * KernelPrism.price 2 d + m)
+    (ZeroExterior.cost d m 2 (m * Degenerate.price d)))
 
 /-- The tests are simultaneous. In particular a missing coset size in each
 of several separately labelled pieces can suffice even with no global gap. -/
 theorem screen (hd : d = 2*(w+1)) (hw : 0 < w)
     (h : Test u w z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m)
-    (hn : ¬ Filled d (price d m) z) : Window m (w+1) ∧ Survives w z a b := by
+    (hn : ¬ Filled d (price d m) z) : Survives w z a b := by
   have hp : ¬ Filled d (WitnessRange.price d m) z := by
     rintro ⟨v, hv, e, k⟩
     exact hn ⟨v, hv, e, k.trans (le_max_left ..)⟩
   have hz : z ∈ Cycle _ d := ⟨h.1, h.2.2.2.1⟩
-  obtain ⟨hz3, hb, ng, ⟨t, ht, he⟩, ha, hm⟩ := WitnessRange.obstruction hd hw h hs hp
+  obtain ⟨hz4, hb, ng, ⟨t, ht, he⟩, ha, _⟩ := WitnessRange.obstruction hd hw h hs hp
   have fc := FaceCount.lower_bound (by omega) hz ht he
-  have nb : b ≠ 0 := fun e => hb (by rw [e, map_zero])
-  have := Finset.card_pos.mpr (Finsupp.support_nonempty_iff.mpr nb)
-  refine ⟨⟨hm, by omega⟩, hz3, fc, ⟨t, ht, he⟩, ha, ng, ?_, hb, ?_, ?_⟩
+  refine ⟨hz4, fc, ⟨t, ht, he⟩, ha, ?_, ng, ?_, ?_, ?_, ?_, hb, ?_, ?_⟩
+  · intro i
+    by_contra! hsmall
+    obtain ⟨v, hv, e, k⟩ := TopLayer.fill_sparse (by omega) hz h.2.1 h.2.2.2.2.1 hsmall
+    have sa : a.support.card ≤ m := by omega
+    exact hp ⟨v, hv, e, k.trans (le_max_of_le_right (le_max_of_le_right
+      (Nat.add_le_add sa (Nat.mul_le_mul_right _
+        (Nat.add_le_add (by omega) (Nat.mul_le_mul_right _ sa))))))⟩
   · rintro ⟨ι, fi, de, lab, col, lev, hl, hc, hg⟩
     obtain ⟨v, hv, e, k⟩ := Components.fill hz h.2.1 h.2.2.2.2.1 hl hc hg
     exact hp ⟨v, hv, e, k.trans (le_max_of_le_right (le_max_of_le_right
+      (Nat.add_le_add (by omega) (Nat.mul_le_mul_right _ (by omega)))))⟩
+  · rintro rfl
+    subst d
+    by_contra! hsmall
+    exact hp (WitnessRange.twelve_diagonal h hs (by omega))
+  · by_cases hw3 : w = 3
+    · by_contra! hrep
+      have eb := h.2.2.2.2.2
+      have h0 : (d : ℤ) - 2^w = 0 := by rw [hd, hw3]; decide
+      rw [h0, Int.cast_zero, zero_smul, sub_zero] at eb
+      obtain ⟨fin,hk⟩ := WedgeKernel.small F d (by omega)
+      obtain ⟨v,hv,e,k⟩ := ZeroExterior.repeated _ hk hz
+        (show z.support.card ≤ m by omega) eb hrep
+      exact hn ⟨v,hv,e,k.trans (le_max_of_le_right (le_max_right ..))⟩
+    exact ExteriorCut.distinct hd hw h hw3 ⟨t, ht, he⟩
+  · intro j hr
+    obtain ⟨v,hv,e,k⟩ := Relabel.sharp hz h.2.2.1 h.2.2.2.2.2 hr
+    exact hp ⟨v,hv,e,k.trans (le_max_of_le_right (le_max_of_le_right
       (Nat.add_le_add (by omega) (Nat.mul_le_mul_right _ (by omega)))))⟩
   · rintro rfl hi
     obtain ⟨fin, hk⟩ := WedgeKernel.small F d (by omega)
@@ -76,8 +111,8 @@ theorem screen (hd : d = 2*(w+1)) (hw : 0 < w)
     have h0 : (d : ℤ) - 2^3 = 0 := by rw [hd]; decide
     rw [h0, Int.cast_zero, zero_smul, sub_zero] at eb
     obtain ⟨v, hv, e, k⟩ := Retraction.image_heads _ hk hz h.2.2.1 eb hi
-    exact hn ⟨v, hv, e, k.trans (le_max_of_le_right (Nat.add_le_add (Nat.mul_le_mul_right _
-      (Nat.add_le_add (by omega) (Nat.mul_le_mul_right _ (by omega)))) (by omega)))⟩
+    exact hn ⟨v, hv, e, k.trans (le_max_of_le_right (le_max_of_le_left (Nat.add_le_add (Nat.mul_le_mul_right _
+      (Nat.add_le_add (by omega) (Nat.mul_le_mul_right _ (by omega)))) (by omega))))⟩
   · intro j hh hc
     have ne : (d : ℤ) - 2^w ≠ 1 := by
       subst d
@@ -90,14 +125,65 @@ theorem screen (hd : d = 2*(w+1)) (hw : 0 < w)
       h.1 h.2.2.1 h.2.2.2.2.2 hh hc
     exact hn ⟨v, hv, e, k.trans (le_max_of_le_right (by omega))⟩
 
+/-- Failure of either known exterior projection. The budget counts
+raw representatives and may exceed the original support budget. -/
+def Outside (u : d ≤ wedgeRank d) (w M : ℕ) (b : Chain (SquareGL F (wedgeRank d))) : Prop :=
+  7 ≤ d → ¬ ImageRange.Split u w M b
+
+def allowance (m : ℕ) := m*m + m + 1
+
+theorem window (hd : d = 2*(w+1)) (hw : 0 < w)
+    (ht : Test u w z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m)
+    (surv : Survives w z a b) (out : Outside u w (allowance m) b) :
+    Window m (w+1) := by
+  obtain ⟨hz, hf, _, ha, _, _, _, h13, he, _, hb, _⟩ := surv
+  have nb : b ≠ 0 := fun e => hb (by rw [e, map_zero])
+  have := Finset.card_pos.mpr (Finsupp.support_nonempty_iff.mpr nb)
+  have h2 : 4 ≤ w+1 → 2 ≤ b.support.card := by
+    intro hq
+    by_contra! hsmall
+    exact out (by omega) (ImageRange.mono
+      (ExteriorCut.one_face ht (by omega) he (by omega)) (by unfold allowance; omega))
+  unfold Window
+  split <;> omega
+
+/-- At fixed input size the field-independent bound here leaves only
+triples that resist both the group-chain and exterior tests. -/
+theorem finite_screen (w m : ℕ) (hw : 0 < w) :
+    ∃ B, ∀ (F : Type) [Field F] (z : Chain (SquareGL F (degree w))) a b,
+      Test (pad w hw) w z a b → z.support.card + a.support.card + b.support.card ≤ m →
+      ¬ Filled (degree w) B (push (inc F (degree w)) z) →
+      Window m (w+1) ∧ Survives w z a b ∧ Outside (pad w hw) w (allowance m) b := by
+  have cover : ∃ B, ∀ (F : Type) [Field F] (z : Chain (SquareGL F (degree w))) a b,
+      Test (pad w hw) w z a b → z.support.card + a.support.card + b.support.card ≤ m →
+      7 ≤ degree w → ImageRange.Split (pad w hw) w (allowance m) b →
+      Filled (degree w) B (push (inc F (degree w)) z) := by
+    by_cases h : 7 ≤ degree w
+    · obtain ⟨B,hB⟩ := ImageRange.uniform _ (allowance m) h (pad w hw)
+      exact ⟨B, fun F _ z a b ht hs _ he => hB F _ (algebraMap F (AlgebraicClosure F))
+        w z a b ht (by unfold allowance; omega) (by unfold allowance; omega) he⟩
+    exact ⟨0, fun _ _ _ _ _ _ _ hp => (h hp).elim⟩
+  obtain ⟨B, hB⟩ := cover
+  refine ⟨max B (price (degree w) m), ?_⟩
+  intro F inst z a b ht hs hn
+  have out : Outside (pad w hw) w (allowance m) b := by
+    intro hd he
+    obtain ⟨v,hv,e,hk⟩ := hB F z a b ht hs hd he
+    exact hn ⟨v,hv,e,hk.trans (le_max_left ..)⟩
+  have surv := screen rfl hw ht hs (by
+    intro hf
+    obtain ⟨v,hv,e,hk⟩ := extend_fill hf
+    exact hn ⟨v,hv,e,hk.trans (le_max_right ..)⟩)
+  exact ⟨window rfl hw ht hs surv out, surv, out⟩
+
 theorem log_outside (w : ℕ) (hw : 0 < w) (m : ℕ) (hm : ¬ Window m (w+1)) :
     Logarithmic (pad w hw) w m := by
-  obtain ⟨Q, hQ⟩ := Threshold.eventual (degree w) (price (degree w) m)
-    (by unfold degree; omega)
+  obtain ⟨B, hB⟩ := finite_screen w m hw
+  obtain ⟨Q, hQ⟩ := Threshold.eventual (degree w) B (by unfold degree; omega)
   refine ⟨Q, fun F _ _ hsize z a b ht hs => ?_⟩
-  have hf : Filled (degree w) (price (degree w) m) z :=
-    Classical.byContradiction fun hn => hm (screen rfl hw ht hs hn).1
-  obtain ⟨v, hv, e, hc⟩ := extend_fill hf
+  have hf : Filled (degree w) B (push (inc F (degree w)) z) :=
+    Classical.byContradiction fun hn => hm (hB F z a b ht hs hn).1
+  obtain ⟨v, hv, e, hc⟩ := hf
   exact ⟨v, hv, e, (Nat.cast_le.mpr hc).trans (hQ _ hsize)⟩
 
 abbrev Data (m w : ℕ) (hw : 0 < w) (F : Type) [Field F] :=
@@ -110,7 +196,7 @@ def Remaining : Prop :=
   ∀ (m w : ℕ) (hw : 0 < w), Window m (w+1) →
     ∃ B, ∀ (F : Type) [Field F] [Finite F] z a b,
       Data m w hw F (z,a,b) → Survives w z a b →
-      ¬ Restricted (degree w) m m z → ¬ Cosets m z →
+      Outside (pad w hw) w (allowance m) b → ¬ Restricted (degree w) m m z → ¬ Cosets m z →
       Filled (degree w) B (push (inc F (degree w)) z)
 
 private theorem larger {G : Type} [Group G] {z : Chain G} {B C : ℕ}
@@ -122,29 +208,31 @@ theorem support_iff : AllSupport ↔ Remaining := by
   constructor
   · intro h m w hw _
     obtain ⟨B, hB⟩ := h w hw m
-    exact ⟨B, fun F _ _ z a b hx _ _ _ => hB F z a b hx.1 hx.2.1⟩
+    exact ⟨B, fun F _ _ z a b hx _ _ _ _ => hB F z a b hx.1 hx.2.1⟩
   intro h w hw m
   have hd : 2 ≤ degree w := by unfold degree; omega
+  obtain ⟨D, hD⟩ := finite_screen w m hw
   by_cases hwnd : Window m (w+1)
   · obtain ⟨B, hB⟩ := h m w hw hwnd
     obtain ⟨C, hC⟩ := restricted_bound (degree w) m m hd
-    let k := max (max B C) (max (price (degree w) m) (Progression.bound (degree w) (m*m) m))
+    let k := max (max B C) (max D (Progression.bound (degree w) (m*m) m))
     refine ⟨m*k, fun F _ _ z a b ht hs => circuit_bound _ _ _ _ ?_ ht hs⟩
     intro x y v hx sx mx cx
     have hz : x ∈ Cycle _ (degree w) := ⟨hx.1, hx.2.2.2.1⟩
     have sm : x.support.card ≤ m := by omega
-    by_cases hp : Filled (degree w) (price (degree w) m) x
-    · exact larger (extend_fill hp) (le_max_of_le_right (le_max_left ..))
+    by_cases hp : Filled (degree w) D (push (inc F (degree w)) x)
+    · exact larger hp (le_max_of_le_right (le_max_left ..))
     by_cases hr : Restricted (degree w) m m x
     · exact larger (extend_fill (hC _ x hz sm hr)) (le_max_of_le_left (le_max_right ..))
     by_cases hc : Cosets m x
     · obtain ⟨U, fU, hU, t, hn, ht'⟩ := hc
       exact larger (extend_fill (Coset.fill_progression U hd hU hz sm hn ht'))
         (le_max_of_le_right (le_max_right ..))
-    exact larger (hB F x y v ⟨hx, sx, mx, cx⟩ (screen rfl hw hx sx hp).2 hr hc)
+    obtain ⟨_, surv, ho⟩ := hD F x y v hx sx hp
+    exact larger (hB F x y v ⟨hx, sx, mx, cx⟩ surv ho hr hc)
       (le_max_of_le_left (le_max_left ..))
-  · refine ⟨price (degree w) m, fun F _ _ z a b ht hs => extend_fill ?_⟩
-    exact Classical.byContradiction fun hn => hwnd (screen rfl hw ht hs hn).1
+  · refine ⟨D, fun F _ _ z a b ht hs => ?_⟩
+    exact Classical.byContradiction fun hn => hwnd (hD F z a b ht hs hn).1
 
 theorem shared_iff : SharedMass ↔ Remaining := shared_iff_support.trans support_iff
 
@@ -159,6 +247,7 @@ def ClosedRemaining : Prop :=
   ∀ (m w : ℕ) (hw : 0 < w), Window m (w+1) →
     ∀ (k : Type) [Field k], Bounded.Generated k → ∀ z a b,
       Data m w hw (AlgebraicClosure k) (z,a,b) → Survives w z a b →
+      (∀ M, Outside (pad w hw) w M b) →
       (∀ M, ¬ Restricted (degree w) M M z) → (∀ M, ¬ Cosets M z) →
       z ∈ Boundary _ (degree w)
 
@@ -177,8 +266,17 @@ private theorem generator_boundary (h : ClosedRemaining) (hw : 0 < w)
     ((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)) hx.2.1
   have hd : 2 ≤ degree w := by unfold degree; omega
   by_contra hn
-  obtain ⟨hwnd, surv⟩ := screen rfl hw hx.1 hx.2.1 (fun hf => hn (boundary hf))
-  refine hn (h m w hw hwnd k hk z a b hx surv ?_ ?_)
+  have surv := screen rfl hw hx.1 hx.2.1 (fun hf => hn (boundary hf))
+  have out (M : ℕ) : Outside (pad w hw) w M b := by
+    intro hdeg hsplit
+    obtain ⟨B,hB⟩ := ImageRange.closed _ (max m M) hdeg (pad w hw)
+    have sa : a.support.card ≤ m := by
+      have hh : z.support.card + a.support.card + b.support.card ≤ m := hx.2.1
+      omega
+    exact hn (boundary (hB _ w z a b hx.1 (sm.trans (le_max_left ..))
+      (sa.trans (le_max_left ..)) (ImageRange.mono hsplit (le_max_right ..))))
+  have hwnd := window rfl hw hx.1 hx.2.1 surv (out _)
+  refine hn (h m w hw hwnd k hk z a b hx surv out ?_ ?_)
   · intro M hr
     obtain ⟨B, hB⟩ := restricted_bound (degree w) m M hd
     rcases hr with h1 | ⟨A, inst, f, y, v, hy, hv, e, sy, sv, he⟩ | h3
@@ -192,7 +290,7 @@ private theorem generator_boundary (h : ClosedRemaining) (hw : 0 < w)
 
 theorem closed_iff : AllSupport ↔ ClosedRemaining := by
   constructor
-  · intro h m w hw _ k inst hk z a b hx _ _ _
+  · intro h m w hw _ k inst hk z a b hx _ _ _ _
     exact Equivalence.closed_of_uniform (h w hw) _ z a b hx.1
   intro h w hw
   apply (Equivalence.uniform_iff_closed _ _).mpr
@@ -209,6 +307,8 @@ theorem logarithmic_of_closed (h : ClosedRemaining) : AllWeights :=
   logarithmic (support_iff.mp (closed_iff.mpr h))
 
 #print axioms screen
+#print axioms window
+#print axioms finite_screen
 #print axioms log_outside
 #print axioms support_iff
 #print axioms shared_iff

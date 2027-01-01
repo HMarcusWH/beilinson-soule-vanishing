@@ -71,7 +71,7 @@ private theorem trans_same {x y w : G × G} (h : same i x y) (h' : same i y w) :
   · exact h.trans h'
   · exact h.trans h'
 
-private theorem coset (i : Fin 3) (E : Finset (G × G)) (x : G × G)
+theorem coset (i : Fin 3) (E : Finset (G × G)) (x : G × G)
     (h : ∀ a ∈ E, ∀ b ∈ E, same i a b) (hx : ∃ b ∈ E, same i x b) :
     ∀ a ∈ insert x E, ∀ b ∈ insert x E, same i a b := by
   obtain ⟨c, hc, he⟩ := hx
@@ -95,7 +95,7 @@ private theorem origin {s t : Slat (G × G)} (h : s.core = t.core) :
 
 variable {E F : Finset (G × G)} {x y g : G × G} {w : Slat (G × G)}
 
-private def Fits (E : Finset (G × G)) (x y g : G × G) (w : Slat (G × G)) : Prop :=
+def Fits (E : Finset (G × G)) (x y g : G × G) (w : Slat (G × G)) : Prop :=
   y*g ∈ entries w ∧ ∀ u ∈ E, u ≠ x → u*g ∈ entries w
 
 private theorem fits {t u : Slat (G × G)} (hs : s.Touches t) (hx : x ∉ entries t)
@@ -111,7 +111,7 @@ private theorem fits {t u : Slat (G × G)} (hs : s.Touches t) (hx : x ∉ entrie
     exact (vertex_map ..).mpr ⟨z, (hv z (mem_entries.mp hz)).resolve_left hne, rfl⟩
   exact ⟨hh y hey hy, fun z hz => hh z (hE hz)⟩
 
-private theorem outsider (hd : 4 ≤ d) (he : E.card = d+1) (hx : x ∈ E)
+theorem outsider (hd : 4 ≤ d) (he : E.card = d+1) (hx : x ∈ E)
     (hn : ∀ b ∈ E, ¬ same i y b) (hw : w.len = d+1)
     (hF : F ⊆ entries w) (hf : d ≤ F.card) (h : ∀ a ∈ F, ∀ b ∈ F, same i a b)
     (hm : Fits E x y g w) : y*g ∉ F := by
@@ -201,11 +201,13 @@ private theorem other (ha : s ∈ a.support) {t : Slat (G × G)}
   rw [ht, Finset.sum_eq_single_of_mem s ha (fun b hb hn => by rw [hno b hb hn, mul_zero])] at ee
   exact mul_ne_zero (Finsupp.mem_support_iff.mp ha) h ee.symm
 
-private theorem needs_partner (hd : 4 ≤ d) (hl : s.len = d+1) (ha : s ∈ a.support)
+theorem needs_partner (hd : 4 ≤ d) (hl : s.len = d+1) (ha : s ∈ a.support)
     (ea : bd a = push (diag G) z - push (MonoidHom.inl G G) z - push (MonoidHom.inr G G) z)
     (he : E.card = d+1) (hx : x ∈ E) (hs : entries s = insert y E) (hy : y ∉ E)
     (h : ∀ a ∈ E, ∀ b ∈ E, same i a b) (hn : ∀ b ∈ E, ¬ same i y b) :
-    ∃ w ∈ a.support, w ≠ s ∧ large i d w ∧ ∃ g, Fits E x y g w := by
+    ∃ w ∈ a.support, w ≠ s ∧ large i d w ∧
+      ∃ g, Fits E x y g w ∧ ∃ t, s.Touches t ∧ x ∉ entries t ∧ w.Touches (t.tag g) ∧
+        bd (one s) t.core ≠ 0 ∧ bd (one w) t.core ≠ 0 := by
   have hi : E ⊆ entries s := by rw [hs]; exact Finset.subset_insert ..
   have hey : y ∈ entries s := by rw [hs]; simp
   have hyx : y ≠ x := fun hy' => hy (hy' ▸ hx)
@@ -217,11 +219,13 @@ private theorem needs_partner (hd : 4 ≤ d) (hl : s.len = d+1) (ha : s ∈ a.su
     have ha' := off_inc (z := z) hd he hx hs hy h hn ht hxt
     rw [ea, Finsupp.sub_apply, Finsupp.sub_apply, ha' 0, ha' 1, ha' 2, sub_zero, sub_zero]
   obtain ⟨w, hw, hne, hb⟩ := other ha hu hv
+  have hb₀ := hb
   rw [bd_one, ofIntegral_apply, Int.cast_ne_zero] at hb
   obtain ⟨v, hv', hcore⟩ := of_delta hb
   obtain ⟨g, hg⟩ := origin hcore.symm
   have hm := fits (touches_bord ht) hxt hyx hey hi hx (touches_bord hv') hg
-  refine ⟨w, hw, hne, face_up (touches_bord hv') ?_, g, hm⟩
+  refine ⟨w, hw, hne, face_up (touches_bord hv') ?_, g, hm, t, touches_bord ht, hxt,
+    by rw [hg]; exact touches_bord hv', hu, hb₀⟩
   rw [hcore]
   exact face_down (touches_bord ht) ⟨E, hi, he.ge, h⟩
 
@@ -257,11 +261,11 @@ private theorem too_many (hd : 4 ≤ d) (he : E.card = d+1)
   have := entries_le w
   omega
 
-private def layer (a : Chain (G × G)) (q : ℕ) (i : Fin 3) :=
+def layer (a : Chain (G × G)) (q : ℕ) (i : Fin 3) :=
   a.support.filter (large i (q+2))
 
-private theorem light (ha : a ∈ Graded (G × G) (2*q+1))
-    (hc : a.support.card < 3*(q+1)) : ∃ i, (layer a q i).card ≤ q := by
+theorem light {m : ℕ} (ha : a ∈ Graded (G × G) (2*q+1))
+    (hc : a.support.card < 3*(m+1)) : ∃ i, (layer a q i).card ≤ m := by
   by_contra! h
   have hd : (↑(Finset.univ : Finset (Fin 3)) : Set (Fin 3)).PairwiseDisjoint (layer a q) := by
     intro i _ j _ hne
@@ -277,7 +281,7 @@ private theorem light (ha : a ∈ Graded (G × G) (2*q+1))
   have hu := Finset.card_le_card he
   rw [Finset.card_biUnion hd] at hu
   have hk := (Finset.sum_le_sum (s := Finset.univ) (fun i _ =>
-    show q + 1 ≤ (layer a q i).card from h i)).trans hu
+    show m + 1 ≤ (layer a q i).card from h i)).trans hu
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at hk
   omega
 
@@ -345,7 +349,9 @@ private theorem pure (hq : 2 ≤ q) (hc : (layer a q i).card ≤ q)
   apply too_many (by omega) ec he hye hwlen hwd hwn
   intro x hx
   obtain ⟨v, hv, hne, hv', hm⟩ := needs_partner (by omega) hslen hs ea ec hx eq hy' he hye
-  rwa [hw' v hv hne hv'] at hm
+  rw [hw' v hv hne hv'] at hm
+  obtain ⟨g, hg, _⟩ := hm
+  exact ⟨g, hg⟩
 
 private theorem high_faces (a : Chain (G × G)) (i : Fin 3) (d : ℕ) :
     (bd (a.filter (large i (d+1)))).filter (large i (d+1)) =
@@ -399,7 +405,7 @@ private theorem small_faces {b : Chain (G × G)}
     (mem_entries.mpr (vertex_up hv (mem_entries.mp hx))) _
     (mem_entries.mpr (vertex_up hv (mem_entries.mp hy)))⟩
 
-private theorem fill_pure (hd : 1 ≤ d) (hz : z ∈ Cycle G d)
+theorem fill_pure (hd : 1 ≤ d) (hz : z ∈ Cycle G d)
     (ha : a ∈ Graded (G × G) (d+1))
     (ea : bd a = push (diag G) z - push (MonoidHom.inl G G) z - push (MonoidHom.inr G G) z)
     (hp : ∀ s ∈ a.support, large i (d+1) s →
@@ -480,6 +486,11 @@ theorem fill (hq : 2 ≤ q) (hz : z ∈ Cycle G (2*q)) (ha : a ∈ Graded (G × 
   obtain ⟨i, hi⟩ := light ha hc
   exact fill_pure (by omega) hz ha ea (fun _ hs hl => pure hq hi hg ha ea hs hl)
 
+#print axioms coset
+#print axioms outsider
+#print axioms needs_partner
+#print axioms light
+#print axioms fill_pure
 #print axioms fill
 
 end SixPoint.Sharp

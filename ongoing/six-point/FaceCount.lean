@@ -79,7 +79,7 @@ private theorem raw_step {s : Slat G} (v : G) (h : 0 < s.len) :
     raw (one (add v s)) = one s - cone v (raw (one s)) := by
   rw [← cone_one, raw_cone, ε_one, aug_eq, ite_eq_right h.ne', Int.cast_zero, zero_smul, sub_zero]
 
-private theorem raw_distinct (s : Slat G) :
+theorem raw_distinct (s : Slat G) :
     (entries s).card ≤ s.len + 1 ∧ (s.len < (entries s).card → 0 < s.len →
       s.len+1 ≤ (raw (one s)).support.card) := by
   induction s with
@@ -219,6 +219,7 @@ theorem lower_bound {z : Chain G} {s : Slat G} (hd : 2 ≤ d) (hz : z ∈ Cycle 
   rw [hl s hs] at hs'
   omega
 
+#print axioms raw_distinct
 #print axioms lower_bound
 
 end SixPoint.FaceCount

@@ -20,7 +20,7 @@ namespace SixPoint.TwoCycle
 
 variable {G : Type} {d : ℕ}
 
-private def test (f : Slat G → ℚ) : Chain G →ₗ[ℚ] ℚ :=
+def test (f : Slat G → ℚ) : Chain G →ₗ[ℚ] ℚ :=
   Finsupp.linearCombination ℚ f
 
 private theorem test_one (f : Slat G → ℚ) (s : Slat G) : test f (one s) = f s := by
@@ -33,15 +33,15 @@ private theorem test_cone (f : Slat G → ℚ) (a : G) (x : Chain G) :
 
 /-- Include the empty face with value e, so the recurrence also handles
 the last deletion of an edge. -/
-private def faces (f : Slat G → ℚ) (e : ℚ) (s : Slat G) : ℚ :=
+def faces (f : Slat G → ℚ) (e : ℚ) (s : Slat G) : ℚ :=
   test f (raw (one s)) + ε (one s) * e
 
-private theorem faces_add (f : Slat G → ℚ) (e : ℚ) (a : G) (s : Slat G) :
+theorem faces_add (f : Slat G → ℚ) (e : ℚ) (a : G) (s : Slat G) :
     faces f e (add a s) = f s - faces (fun t => f (add a t)) (f (tip a)) s := by
   rw [faces, ← cone_one, raw_cone, ε_cone, zero_mul, add_zero, map_sub, map_sub, test_cone,
     map_smul, test_one, test_one, smul_eq_mul, faces, sub_add_eq_sub_sub]
 
-private theorem faces_const (q : ℚ) (s : Slat G) :
+theorem faces_const (q : ℚ) (s : Slat G) :
     faces (fun _ => q) q s = if s.len % 2 = 0 then q else 0 := by
   induction s with
   | tip a => simp [faces, raw_one, bord, ε_one, aug, len]
@@ -51,12 +51,12 @@ private theorem faces_const (q : ℚ) (s : Slat G) :
 
 variable [Group G]
 
-private theorem test_bd (f : Slat G → ℚ) (s : Slat G) :
+theorem test_bd (f : Slat G → ℚ) (s : Slat G) :
     test f (bd (one s)) = faces (fun t => f t.core) 0 s := by
   rw [bd_eq, faces, mul_zero, add_zero, expand (raw (one s))]
   simp only [map_sum, map_smul, N_one, test_one]
 
-private theorem test_const (s : Slat G) (hp : 0 < s.len) (he : Even s.len) :
+theorem test_const (s : Slat G) (hp : 0 < s.len) (he : Even s.len) :
     test (fun _ => 1) (bd (one s)) = 1 := by
   rw [test_bd, show faces (fun _ : Slat G => 1) 0 s = faces (fun _ => 1) 1 s from by
     simp only [faces, ε_one, aug_eq, ite_eq_right hp.ne', Int.cast_zero, zero_mul],
@@ -89,7 +89,7 @@ private theorem mark_formula (a b c u v w : G) (s : Slat G) (he : Even s.len) :
   simp only [test_bd, faces_add, hc, hm, faces_const, Nat.even_iff.mp he, ite_true]
 
 omit [Group G] in
-private theorem entries_le (s : Slat G) : (entries s).card ≤ s.len + 1 := by
+theorem entries_le (s : Slat G) : (entries s).card ≤ s.len + 1 := by
   induction s with
   | tip => simp [entries, len]
   | add v s ih => exact (Finset.card_insert_le v (entries s)).trans (Nat.succ_le_succ ih)
@@ -114,7 +114,7 @@ private def second (s : Slat G) : G :=
   | tip a => a
   | add _ t => t.head
 
-private theorem prefix_four {s : Slat G} (hs : 4 ≤ s.len) (h1 : s.head = 1)
+theorem prefix_four {s : Slat G} (hs : 4 ≤ s.len) (h1 : s.head = 1)
     (he : Even s.len) :
     ∃ a b c r, s = add 1 (add a (add b (add c r))) ∧ Even r.len := by
   cases s with
@@ -209,6 +209,12 @@ theorem fill {z : Chain G} (hd : 4 ≤ d) (he : Even d)
   obtain ⟨v, hv, hb, hc⟩ := Progression.two_heads (by omega) hz hm 1 (second s) heads
   exact ⟨v, hv, hb, le_max_of_le_right hc⟩
 
+#print axioms faces_add
+#print axioms faces_const
+#print axioms test_bd
+#print axioms test_const
+#print axioms entries_le
+#print axioms prefix_four
 #print axioms fill
 
 end SixPoint.TwoCycle

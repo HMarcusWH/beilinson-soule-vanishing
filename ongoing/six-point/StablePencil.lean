@@ -1,13 +1,14 @@
 import Tensor
 import PencilWitness
+import RankDrop
 
 /-!
-# Large coefficients and the stable primitive class
+# Scalar restrictions for a nonzero stable primitive class
 
 The exterior square carries stably zero primitive classes to stably zero
 classes. Padding reflects stable vanishing by direct-limit compatibility.
-These two properties suffice for the bounded pencil argument. The rank
-and chain degree are independent throughout.
+These properties give both the height bound and a restriction on the
+number of singular parameters of a circuit. Rank and degree are independent.
 -/
 
 noncomputable section
@@ -91,7 +92,42 @@ theorem fixed (u : r ≤ wedgeRank r)
   have e := (Certificates.fits_iff (Integral.object F d) ⟨z, hz⟩).mp (padded u h hs hc)
   exact (pcl_zero d ⟨z, hz⟩).mp ((map_eq_zero_iff _ hinj).mp e)
 
+/-- For a circuit that survives stabilization, the number of scalar
+values admitting any nonzero relation on the same slots is bounded by
+the size of the cycle support. In positive even degree the bound is strict. -/
+theorem selective (u : r ≤ wedgeRank r)
+    (h : Witness d ((wedge r).gl F) (SquareGL.pad F u) c z a b)
+    (hc : Circuit d ((wedge r).gl F) (SquareGL.pad F u) c z a b)
+    (hn : ¬ Certificates.FitsAfterPadding (operations F)
+      (⟨z, ⟨h.1, h.2.2.2.1⟩, a, h.2.1, h.2.2.2.2.1⟩ : Primitive (SquareGL F r) d)) :
+    ∃ T : Finset ℤ, (∀ t, t ∈ T ↔
+      SixPoint.RankDrop.Singular d ((wedge r).gl F) (SquareGL.pad F u) z a b t) ∧
+      T.card ≤ z.support.card ∧ (0 < d → Even d → T.card < z.support.card) := by
+  have hz : z ∈ Primitive (SquareGL F r) d :=
+    ⟨⟨h.1, h.2.2.2.1⟩, a, h.2.1, h.2.2.2.2.1⟩
+  apply SixPoint.RankDrop.exceptional (stableKernel F d r) (stableKernel F d (wedgeRank r))
+    boundary_kernel wedge_preserves (pad_reflects u) hc
+  intro hk
+  exact hn ((Certificates.fits_iff (Integral.object F d) ⟨z, hz⟩).mpr ((mem_kernel hz).mp hk))
+
+/-- Testing as many distinct scalars as cycle terms suffices to certify
+stable vanishing in positive even degree. Only the original relation
+needs to be a circuit. -/
+theorem padded_of_many (u : r ≤ wedgeRank r) (hd : 0 < d) (he : Even d)
+    (h : Witness d ((wedge r).gl F) (SquareGL.pad F u) c z a b)
+    (hc : Circuit d ((wedge r).gl F) (SquareGL.pad F u) c z a b)
+    (T : Finset ℤ) (hs : z.support.card ≤ T.card)
+    (ht : ∀ t ∈ T, SixPoint.RankDrop.Singular d ((wedge r).gl F) (SquareGL.pad F u) z a b t) :
+    Certificates.FitsAfterPadding (operations F)
+      (⟨z, ⟨h.1, h.2.2.2.1⟩, a, h.2.1, h.2.2.2.2.1⟩ : Primitive (SquareGL F r) d) := by
+  by_contra hn
+  obtain ⟨U, hU, _, hb⟩ := selective u h hc hn
+  have sub : T ⊆ U := fun t hi => (hU t).mpr (ht t hi)
+  exact (hb hd he).not_ge (hs.trans (Finset.card_le_card sub))
+
 #print axioms padded
 #print axioms fixed
+#print axioms selective
+#print axioms padded_of_many
 
 end WeightProof.StablePencil

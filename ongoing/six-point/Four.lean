@@ -26,7 +26,7 @@ variable {G H K : Type} {d : ℕ}
 
 def norm₁ (x : Chain G) : ℚ := ∑ s ∈ x.support, |x s|
 
-private theorem norm_pos {z : Chain G} (hn : z ≠ 0) : 0 < norm₁ z :=
+theorem norm_pos {z : Chain G} (hn : z ≠ 0) : 0 < norm₁ z :=
   sum_pos (fun _ hs => abs_pos.mpr (Finsupp.mem_support_iff.mp hs))
     (Finsupp.support_nonempty_iff.mpr hn)
 
@@ -37,7 +37,7 @@ private theorem norm_scale (q : ℚ) (z : Chain G) : norm₁ (q • z) = |q| * n
   rw [Finsupp.support_smul_eq h, mul_sum]
   simp only [Finsupp.smul_apply, smul_eq_mul, abs_mul]
 
-private theorem norm_restrict (z : Chain G) (T : Finset (Slat G)) :
+theorem norm_restrict (z : Chain G) (T : Finset (Slat G)) :
     ∑ t ∈ T, |z t| ≤ norm₁ z := by
   calc
     _ ≤ ∑ t ∈ T ∪ z.support, |z t| :=
@@ -53,7 +53,7 @@ private theorem norm_sub (x y : Chain G) : norm₁ (x - y) ≤ norm₁ x + norm�
       rw [sum_add_distrib]
       exact add_le_add (norm_restrict ..) (norm_restrict ..)
 
-private theorem norm_map (g : Slat G → Slat H) (x : Chain G) :
+theorem norm_map (g : Slat G → Slat H) (x : Chain G) :
     norm₁ (x.mapDomain g) ≤ norm₁ x := by
   let T := (x.mapDomain g).support
   calc
@@ -230,6 +230,9 @@ theorem filled {L J : G →* H} {c : ℤ} {z : Chain G} {a : Chain (G × G)} {b 
   rw [zero hd he hj hc h hs, map_zero]
   exact ⟨0, (Graded ..).zero_mem, map_zero _, by simp⟩
 
+#print axioms norm_pos
+#print axioms norm_restrict
+#print axioms norm_map
 #print axioms boundary_norm
 #print axioms exterior_norm
 #print axioms mass_zero

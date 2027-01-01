@@ -16,7 +16,7 @@ $$
 * [All input lengths for fields through 32](ongoing/six-point/Descent.md) count six-tuples over the algebraic closure. Over the field of order 41 a cycle on three pentad rows needs four terms. The [31 certificates](ongoing/six-point/certificates.jsonl) include the extra rows and their signs.
 * [Short cycles](ongoing/six-point/Short.md) and [two rational rows](ongoing/six-point/Pairs.md) treat different input sizes. [Counting via rooted forests](ongoing/six-point/Forest.md) reduces the leading constant in the logarithm of the number of systems from six to one.
 * [All weights](ongoing/six-point/Stable.md) reduces the problem to witnessed bar cycles using exterior square. The [Lean equivalence](ongoing/six-point/Tensor.lean) leaves a boundary implication to prove. The unrestricted finite-field growth bounds remain open.
-* [Uniform growth in Lean](ongoing/six-point/Growth.md) proves the logarithmic estimate through total rational support 12 at every tested weight. The [remaining circuits](ongoing/six-point/Survivors.lean) need a bound only for $m\ge 3q+7$ and $3m\ge 11q+14$, where $m$ is the support budget and $q$ is the Adams weight. An equivalent test asks only for existence over algebraic closures of finitely generated fields.
+* [Uniform growth in Lean](ongoing/six-point/Growth.md) proves the logarithmic estimate through total rational support 17 at every tested weight. The [circuit proofs](ongoing/six-point/Circuits.md) settle $(3,9,1)$, $(4,12,1)$ and every one-term exterior witness at weight $q\ge4$. For arbitrary support the [remaining circuits](ongoing/six-point/Survivors.lean) need a uniform bound, or equivalently a filling at the input rank over algebraic closures of finitely generated fields.
 
 ## Where to start
 

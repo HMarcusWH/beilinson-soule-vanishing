@@ -18,11 +18,14 @@ MODULES = (
     "Residue", "Closed", "Approximation", "PatternTransfer", "WitnessTransfer",
     "Restriction", "Compact", "Specialize", "Equivalence", "KernelPrism",
     "WedgeKernel", "Scalar", "Range", "Simultaneous",
-    "Pencil", "PencilWitness", "StablePencil", "Degenerate", "Diagonal",
+    "Pencil", "PencilWitness", "RankDrop", "StablePencil", "Degenerate", "Diagonal",
     "Components", "Sharp", "TwoCycle", "FaceCount", "Retraction",
+    "ThreeCycle", "TopLayer", "GoodPairs", "Torus", "WedgeOverlap",
+    "Overlap", "DualOverlap", "Gauge", "ImageRange", "RepeatedExterior",
+    "Singleton", "ExteriorCut", "ZeroExterior", "MixedFaces", "Relabel",
     "WitnessRange", "Survivors",
 )
-ENDPOINTS = 191
+ENDPOINTS = 265
 
 
 def main():

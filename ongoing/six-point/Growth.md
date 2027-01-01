@@ -1,8 +1,8 @@
 # Uniform filling bounds in the all-weight test
 
-**1 January 2027.** Lean proves the logarithmic estimate through total rational support **12 at every tested weight** and a growing range beyond that. The unrestricted estimate remains open. The remaining tests require only integral circuits and finitely many weights at each rational support budget.
+**1 January 2027.** Lean proves the logarithmic estimate through total rational support **17 at every tested weight** and a growing range beyond that. The unrestricted estimate remains open. The remaining tests require only integral circuits and finitely many weights at each rational support budget.
 
-Read [WitnessRange](WitnessRange.lean) for the all-weight cutoff, [Survivors](Survivors.lean) for the two remaining assertions, and [Equivalence](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
+Read [Circuits](Circuits.md) for the new proofs at arbitrary support, [WitnessRange](WitnessRange.lean) for the all-weight cutoff, [Survivors](Survivors.lean) for the two remaining assertions, and [Equivalence](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
 
 Write $q\ge 2$ for the Adams weight, $d=2q$ and $c=d-2^{q-1}$. In the Lean files $w=q-1$. The degree and first matrix rank are both $d$. The exterior rank is $\binom d2$. The group maps $L,J$ are exterior square and block inclusion. The input must satisfy all three equations
 
@@ -19,8 +19,12 @@ Support counts distinct nonzero terms after collecting rational coefficients. In
 | --- | --- | --- |
 | Total rational support at most three | $z=0$ | [SmallBudget.zero](SmallBudget.lean) |
 | Total rational support at most four | $z=0$ for $d\ne8$. At $d=8$ a filling has at most 2,044 terms. These bounds hold over the original field. | [Range.four and Range.log_four](Range.lean) |
-| $m\le 3q+6$ or $3m<11q+14$ | Uniform filling over the original field and the eventual logarithmic estimate | [WitnessRange.log_twelve](WitnessRange.lean) and [Survivors.log_outside](Survivors.lean) |
-| The diagonal witness has fewer than $3(q+1)$ terms | Explicit cost over any group, regardless of the exterior witness | [Sharp.fill](Sharp.lean) |
+| $m\le17$ at every weight, or $m\le6q+4$ | Uniform filling over the original field and the eventual logarithmic estimate | [WitnessRange.log_seventeen and logarithmic](WitnessRange.lean) |
+| The cycle has at most three terms | Uniform filling in any group, even without witnesses | [ThreeCycle.fill](ThreeCycle.lean) |
+| The diagonal witness has fewer than $6q$ terms, or at most 12 in degree four | Explicit cost independent of the exterior witness | [TopLayer.fill](TopLayer.lean) and [WitnessRange.twelve_diagonal](WitnessRange.lean) |
+| Locally compatible vertex maps preserve or collapse the two families of faces with nonzero residual scalar | At most $s_b+s_z p_d$ at any rank | [Relabel.sharp](Relabel.lean) |
+| $q\ge4$ and $s_b\le1$ | Uniform filling at arbitrary $s_z,s_a$, over the original field at $q=4$ and over its algebraic closure at $q\ge5$ | [ZeroExterior.single](ZeroExterior.lean) and [ExteriorCut.single](ExteriorCut.lean) |
+| $q\ge4$ with an exterior or padded representative as in [Circuits](Circuits.md) | Uniform filling over an algebraically closed extension, allowing unbounded discarded support | [ImageRange.uniform](ImageRange.lean) and [ExteriorCut.paths](ExteriorCut.lean) |
 | The exterior witness has compatible labels and its raw boundary heads lie in the padded subgroup | At most the support of $b$ when $c\ne1$ | [Retraction.aligned](Retraction.lean) |
 | Integral mass at most $m$, $q\ge 2m+5$ | $z=0$ in every field | [Range.high_weight](Range.lean) |
 | $L_\#z=0$ as a chain | At most $(2^{d+1}-1)\,2\,\lvert\operatorname{supp}z\rvert$ terms | [Range.exterior_zero](Range.lean) |
@@ -64,20 +68,23 @@ The $q$ levels $q+2,\ldots,2q+1$ use disjoint terms across the three subgroups. 
 
 ### The surviving range
 
-[WitnessRange.short](WitnessRange.lean) combines the preceding estimates with the closed exterior case. Failure requires $s_z\ge3$, $s_a\ge3(q+1)$ and $s_b\ge1$. Using $3s_z\ge d+2$ as well, [Survivors.log_outside](Survivors.lean) proves the logarithmic bound unless **both**
-$$
-m\ge 3q+7,\qquad 3m\ge 11q+14.
-$$
+The stronger [mixed-face count](Circuits.md) gives $s_z\ge4$, $s_a\ge6q$ and $s_b\ge1$ for any unresolved triple. Degree four needs $s_a\ge13$. At $q\ge4$, the exterior test requires $s_b\ge2$. Combining these inequalities with $3s_z\ge d+2$, [Survivors.log_outside](Survivors.lean) leaves only the following window.
+
+| Weight | Necessary inequalities |
+| --- | --- |
+| $q=2,3$ | $m\ge18$, $m\ge6q+5$ and $3m\ge20q+5$ |
+| $q\ge4$ | $m\ge6q+6$ and $3m\ge20q+8$ |
 
 | Adams weight $q$ | Degree | Last total support guaranteed by this count | First possible remaining budget |
 | --- | --- | --- | --- |
-| 2 | 4 | 12 | 13 |
-| 3 | 6 | 15 | 16 |
-| 4 | 8 | 19 | 20 |
-| 5 | 10 | 22 | 23 |
-| 6 | 12 | 26 | 27 |
+| 2 | 4 | 17 | 18 |
+| 3 | 6 | 22 | 23 |
+| 4 | 8 | 29 | 30 |
+| 5 | 10 | 35 | 36 |
+| 6 | 12 | 42 | 43 |
+| 7 | 14 | 49 | 50 |
 
-These are sufficient ranges. The last column makes no existence claim. For example, at $m=13$ only degree four needs attention. In that case the support sizes must be exactly $(3,9,1)$, with nonzero exterior boundary. The threshold on $Q$ is allowed to depend on $q$ and $m$.
+The last column makes no existence claim. At $m=18$ only degree four needs attention. Its support sizes must be exactly $(4,13,1)$ with nonzero exterior boundary. The threshold on $Q$ may depend on $q$ and $m$.
 
 ### Retraction on the exterior witness
 
@@ -139,8 +146,8 @@ In particular two arbitrary heads always suffice with $L=1$. [Coset.lean](Coset.
 
 [Survivors.lean](Survivors.lean) proves each of the following statements equivalent to uniform support over every weight and budget. It also proves that either one implies the requested eventual logarithmic estimate.
 
-1. In `Remaining`, fix a rational support budget $m$ and a weight $q\ge2$ in the surviving range. Find one support bound for all the surviving integral circuits over finite fields, allowing fillings in their algebraic closures. The mass cap $P(m,H)$ is in addition to the original support cap. The test discards the diagonal cuts, both exterior retraction cases, closed exterior witnesses, and the specified subgroup, progression and abelian cases with cutoffs $m$.
-2. In `ClosedRemaining`, take the algebraic closure of any field finitely generated over its prime field. Prove that each surviving circuit bounds at rank $d$. There is **no output bound** to prove in this formulation. Here one may discard progressions, finite subgroup and abelian cases at every finite cutoff. The proof passes from individual circuits to arbitrary triples by the decomposition, then uses [Restriction.generated](Restriction.lean) and [Equivalence.uniform_iff_closed](Equivalence.lean).
+1. In `Remaining`, fix a rational support budget $m$ and a weight $q\ge2$ in the surviving range. Find one support bound for all the surviving integral circuits over finite fields, allowing fillings in their algebraic closures. The mass cap $P(m,H)$ is in addition to the original support cap. The test discards diagonal cuts, local relabellings, closed or repeated exterior boundaries, and the specified subgroup, progression and abelian cases with cutoffs $m$. At $d\ge7$ it also discards split representatives of cost at most $m^2+m+1$. This covers the path test with subgroup order at most $m$.
+2. In `ClosedRemaining`, take the algebraic closure of any field finitely generated over its prime field. Prove that each surviving circuit bounds at rank $d$. There is **no output bound** to prove in this formulation. Here one may discard progressions, finite subgroup and abelian cases at every finite cutoff, along with split representatives of any finite cost in the indicated ranks. The proof passes from individual circuits to arbitrary triples by the decomposition, then uses [Restriction.generated](Restriction.lean) and [Equivalence.uniform_iff_closed](Equivalence.lean).
 
 Both statements remain open. The finite number of admissible coefficient lists does not bound the number of possible matrix labels as the field varies. In the closed version an arbitrary filling in a larger matrix rank also leaves a gap.
 
@@ -150,12 +157,17 @@ Both statements remain open. The finite number of admissible coefficient lists d
 
 [StablePencil.padded](StablePencil.lean) applies this to the kernel of stabilization on primitives. Exterior square preserves that kernel by the tensor identity, and padding reflects it. This proves existence of a filling after padding for sufficiently large coefficients over any field, with input rank and degree independent. [StablePencil.fixed](StablePencil.lean) brings the filling back to input rank under injectivity there. The coefficient threshold is much too large to settle the surviving range for $c=2q-2^{q-1}$.
 
+[StablePencil.padded_of_many](StablePencil.lean) gives a different test, with no restriction on the height of the scalar. If at least $s_z$ distinct integer parameters admit nonzero solutions on the same supports as a circuit in positive even degree, the original cycle bounds after padding. See [the two interpolations](Circuits.md).
+
 [Equivalence.uniform_iff_vanishing](Equivalence.lean) relates this fixed-rank test to the diagonal in the stable primitive model **assuming** the indicated stabilization bijectivity and injectivity. The quantitative reverse implication from a logarithmic rate by counting diagrams, the off-diagonal reduction and comparison with Quillen K-theory in [Stable](Stable.md) remain paper arguments. A compactness argument alone needs a constant support bound.
 
 ## What transferred from the three repositories
 
 | Source rechecked | Use in this proof |
 | --- | --- |
+| [zeta-23-lean, source moments](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/CCM/SourceMomentVandermondeFiltration.lean) and [finite coset weights](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23Arithmetic/New/Seesaw/IntegralAsCosetSum.lean) | Distinct moments separate coordinates. [RankDrop](RankDrop.lean) uses two rational interpolation steps. [Gauge](Gauge.lean) averages translations on finite cosets and tracks each normalized face. |
+| [math, bar diagrams](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Shunt.lean) and [exterior square](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/PolyRep/Lambda.lean) | [Relabel](Relabel.lean) works on individual bar incidences. [WedgeOverlap](WedgeOverlap.lean) uses the pinned exterior entry formula to bound the actual intersection. |
+| [gln, good choices outside exceptional pairs](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/HeckeAlgebras/Satake/RamificationBound.lean) | The counting strategy in technically different local data led to the finite excluded-edge argument in [GoodPairs](GoodPairs.lean). |
 | [math, tuple degeneracies](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/FreeCech/TupleDegenerateBoundary.lean) | The deletion-pair argument motivated [the alternating remainder](Degenerate.lean). Averaging the cones makes it equivariant without imposing a vertex order. |
 | [gln, product retract](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/HomologicalAlgebra/CohomologyBounds/ProductRetract.lean) | The factor projection gives a retraction. The [coset cut](Diagonal.lean) makes that projection isolate a single copy of the input. |
 | [zeta-23-lean, determinant costs](https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean) | Tracking individual pivots led to the private-coordinate proof for circuits. The [polynomial lift](Pencil.lean) uses a separate integer coefficient estimate. |
