@@ -91,9 +91,14 @@ MODULES = (
     "PlaneCircuits", "TwoMixed", "TwoPower", "TwoDiagonal",
     "TwoPure", "TwoChain", "TwoCircuits", "FieldSource",
     "FieldProblem", "FieldCircuit", "FieldClosure", "FieldSquare",
-    "FieldCopies", "FieldNewton", "FieldFinite",
+    "FieldCopies", "FieldNewton", "FieldFinite", "TwinField",
+    "TwinTransfer", "TwinPair", "TwinSeparate", "TwinRecognition",
+    "TwinUniversal", "TwinIndependent", "TwinTensor", "TwinSwap",
+    "TwinOdd", "TwinCircuits", "SpreadAvoid", "SpreadSteps",
+    "SpreadCode", "SpreadSelect", "SpreadFamily", "SpreadRows",
+    "SpreadRelation", "SpreadClosed", "SpreadRank",
 )
-ENDPOINTS = 1824
+ENDPOINTS = 1896
 
 
 def check_batches(export, out, module, names):

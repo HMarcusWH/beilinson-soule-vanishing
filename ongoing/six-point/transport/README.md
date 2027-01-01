@@ -2,7 +2,7 @@
 
 The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component in each test must have nonzero homology image even after stabilization and removal of the diagonal image. The result holds with no bound on input size.
 
-[One input over finite fields](Finite.md) · [Degree four](Plane.md) · [Configuration tests](Configurations.md) · [Manuscript](paper/Bounded-rank-cycles.pdf) · [Removing the top rank](Rank.md) · [Quadratic support test](Newton.md) · [Fixed ranks](Stability.md) · [One-cycle reduction](OneCycle.md) · [Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
+[Independent outputs](Independent.md) · [One input over finite fields](Finite.md) · [Degree four](Plane.md) · [Configuration tests](Configurations.md) · [Manuscript](paper/Bounded-rank-cycles.pdf) · [Removing the top rank](Rank.md) · [Quadratic support test](Newton.md) · [Fixed ranks](Stability.md) · [One-cycle reduction](OneCycle.md) · [Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
 
 ## Two different support tests
 

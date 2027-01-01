@@ -10,11 +10,11 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 329 extension modules and 1824 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in three disjoint batches of theorem names. Nanoda checked 42,613, 38,262 and 36,807 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all three exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+The [joint run](lean.log) covered 349 extension modules and 1896 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in three disjoint batches of theorem names. Nanoda checked 42,613, 38,262 and 37,561 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all three exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 225 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 245 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
-The [latest reduction in this run](../../ongoing/six-point/FieldFinite.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+The [latest reduction in this run](../../ongoing/six-point/SpreadRank.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
 ## Python 3.12 and RE2
 
@@ -22,7 +22,7 @@ The [latest reduction in this run](../../ongoing/six-point/FieldFinite.lean) lea
 python -IB tools/check.py --six-point
 ```
 
-The [finite checks](finite.log) include the previous six-point suite, the panel enumeration and all four [control cases](../../ongoing/six-point/transport/Control.md). The standard-library panel pass computes ranks with rational elimination and compares the stated ranks. To check the actual minor and kernel certificates, set `RE2` to a checkout of [08d6862](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/08d6862a366b4cc8c85a58ada1241a7fe440f9f0), then run
+The [finite checks](finite.log) include the previous six-point suite, the panel enumeration and all four [control cases](../../ongoing/six-point/transport/Control.md). The standard-library panel pass computes ranks with rational elimination and compares the stated ranks. To check the actual minor and kernel certificates, set `RE2` to a checkout of [Alpha 14 at 0d59ed8](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/0d59ed87895fb329713e264f4d50cfa929e2a611), then run
 
 ```sh
 cargo build --manifest-path "$RE2/companions/mcp/native/Cargo.toml" --locked --release --bin encabulator-linear --target-dir "$RE2/target"

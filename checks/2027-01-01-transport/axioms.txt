@@ -2479,3 +2479,115 @@ FieldFinite.lean
 'WeightProof.FieldTest.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.FieldTest.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.FieldTest.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinField.lean
+'WeightProof.Twin.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinTransfer.lean
+'WeightProof.Twin.lift_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.standard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinPair.lean
+'WeightProof.Twin.limit_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.eval_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.from_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinSeparate.lean
+'WeightProof.Twin.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinRecognition.lean
+'WeightProof.Twin.gives_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.gives_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinUniversal.lean
+'WeightProof.Twin.of_all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.ground_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.ground_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinIndependent.lean
+'WeightProof.Twin.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinTensor.lean
+'WeightProof.Twin.pair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.factor_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinSwap.lean
+'WeightProof.Twin.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.first_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.other_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinOdd.lean
+'WeightProof.Twin.flip_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.skew_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.skew_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.skew_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwinCircuits.lean
+'WeightProof.Twin.odd_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.exchange_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.compare_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.of_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.four_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Twin.circuits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadAvoid.lean
+'WeightProof.Spread.difference_of_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.standard_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadSteps.lean
+'WeightProof.Spread.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.escapes_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadCode.lean
+'WeightProof.Spread.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadSelect.lean
+'WeightProof.Spread.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.valid_rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.out_rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.valid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadFamily.lean
+'WeightProof.Spread.value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.limit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadRows.lean
+'WeightProof.Spread.pushed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.slat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.limit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadRelation.lean
+'WeightProof.Spread.reflect_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.limit_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadClosed.lean
+'WeightProof.Spread.in_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.in_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpreadRank.lean
+'WeightProof.Spread.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.uniform_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.four_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Spread.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
