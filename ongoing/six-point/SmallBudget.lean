@@ -52,7 +52,7 @@ theorem missing {s t : Slat X} (h : s.Touches t) :
     · exact .inr (.inl rfl)
     exact Or.imp_right Or.inr (hw x hx)
 
-private theorem constant_eq {s t : Slat X} {v : X} (hl : s.len = t.len)
+theorem constant_eq {s t : Slat X} {v : X} (hl : s.len = t.len)
     (hs : ∀ x, vertex s x → x = v) (ht : ∀ x, vertex t x → x = v) : s = t := by
   induction s generalizing t with
   | tip a =>
@@ -121,7 +121,7 @@ private theorem varies {s : Slat G} (h1 : s.head = 1) (hn : ∃ g, vertex s g �
     exact ⟨1, h, fun h' => hg' (mul_right_cancel (he.trans h'.symm))⟩
   exact ⟨g, hg, he⟩
 
-private theorem three_faces {s : Slat G} (h1 : s.head = 1) (hn : ∃ g, vertex s g ∧ g ≠ 1)
+theorem three_faces {s : Slat G} (h1 : s.head = 1) (hn : ∃ g, vertex s g ∧ g ≠ 1)
     {u l r t : Slat (G × G)} (hu : 3 ≤ u.len)
     (hl : u.Touches l) (hr : u.Touches r) (ht : u.Touches t)
     (el : l.core = s.map (MonoidHom.inl G G)) (er : r.core = s.map (MonoidHom.inr G G))
@@ -246,7 +246,7 @@ private theorem face_total (s : Slat G) :
     simp only [smul_eq_mul, mul_one]
     split_ifs <;> omega
 
-private theorem nonzero_face {s : Slat G} (hp : 0 < s.len) (he : Even s.len) :
+theorem nonzero_face {s : Slat G} (hp : 0 < s.len) (he : Even s.len) :
     bd (one s) ≠ 0 := by
   intro h
   have hd : s.delta = 0 := by
@@ -321,11 +321,14 @@ theorem filled {L J : G →* H} {c : ℤ} {z : Chain G} {a : Chain (G × G)} {b 
 #print axioms vertex_head
 #print axioms vertex_up
 #print axioms missing
+#print axioms constant_eq
 #print axioms on_face
+#print axioms three_faces
 #print axioms exact_entry
 #print axioms other_entry
 #print axioms face_of_boundary
 #print axioms witness_support
+#print axioms nonzero_face
 #print axioms cycle_support
 #print axioms support_pair
 #print axioms lower_bound

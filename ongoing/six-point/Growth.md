@@ -1,8 +1,8 @@
 # Uniform filling bounds in the all-weight test
 
-**1 January 2027.** Lean proves the logarithmic estimate through total rational support **17 at every tested weight** and a growing range beyond that. The unrestricted estimate remains open. The remaining tests require only integral circuits and finitely many weights at each rational support budget.
+**1 January 2027.** Lean proves the logarithmic estimate through total rational support **21 at every tested weight** and a growing range beyond that. The unrestricted estimate remains open. The remaining tests require only integral circuits and finitely many weights at each rational support budget.
 
-Read [Circuits](Circuits.md) for the new proofs at arbitrary support, [WitnessRange](WitnessRange.lean) for the all-weight cutoff, [Survivors](Survivors.lean) for the two remaining assertions, and [Equivalence](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
+For all degrees and variable output rank, see the [stable equivalences](Full.md). Read [Circuits](Circuits.md) for the new proofs at arbitrary support, [WitnessRange](WitnessRange.lean) for the all-weight cutoff, [Survivors](Survivors.lean) for the two remaining assertions, and [Equivalence](Equivalence.lean) for the relation to vanishing. [Stable §§1–2](Stable.md) specify the groups, the field of definition of each chain and the two costs.
 
 Write $q\ge 2$ for the Adams weight, $d=2q$ and $c=d-2^{q-1}$. In the Lean files $w=q-1$. The degree and first matrix rank are both $d$. The exterior rank is $\binom d2$. The group maps $L,J$ are exterior square and block inclusion. The input must satisfy all three equations
 
@@ -20,10 +20,12 @@ Support counts distinct nonzero terms after collecting rational coefficients. In
 | Total rational support at most three | $z=0$ | [SmallBudget.zero](SmallBudget.lean) |
 | Total rational support at most four | $z=0$ for $d\ne8$. At $d=8$ a filling has at most 2,044 terms. These bounds hold over the original field. | [Range.four and Range.log_four](Range.lean) |
 | $m\le17$ at every weight, or $m\le6q+4$ | Uniform filling over the original field and the eventual logarithmic estimate | [WitnessRange.log_seventeen and logarithmic](WitnessRange.lean) |
+| $m\le21$ at every weight, or any budget outside the window below | Uniform filling over the algebraic closure and the eventual logarithmic estimate | [Survivors.log_twenty_one and log_outside](Survivors.lean) |
 | The cycle has at most three terms | Uniform filling in any group, even without witnesses | [ThreeCycle.fill](ThreeCycle.lean) |
-| The diagonal witness has fewer than $6q$ terms, or at most 12 in degree four | Explicit cost independent of the exterior witness | [TopLayer.fill](TopLayer.lean) and [WitnessRange.twelve_diagonal](WitnessRange.lean) |
+| The diagonal witness has fewer than $\max(4q+8,7q-1,D(q,2))$ terms | Explicit cost independent of the exterior witness | [Fifteen.fill](Fifteen.lean), [Seven.fill](Seven.lean), [Harmonic.general](Harmonic.lean) |
 | Locally compatible vertex maps preserve or collapse the two families of faces with nonzero residual scalar | At most $s_b+s_z p_d$ at any rank | [Relabel.sharp](Relabel.lean) |
-| $q\ge4$ and $s_b\le1$ | Uniform filling at arbitrary $s_z,s_a$, over the original field at $q=4$ and over its algebraic closure at $q\ge5$ | [ZeroExterior.single](ZeroExterior.lean) and [ExteriorCut.single](ExteriorCut.lean) |
+| $s_b\le1$ at every weight | At most $2s_z$ terms for $q\ne4$. A separate finite-kernel argument covers $q=4$. | [Orbit.single](Orbit.lean), [ZeroExterior.single](ZeroExterior.lean) |
+| $q\ne4$, $s_b=2$ and some exterior vertex outside $J(G)$ | At most $2s_z+(s_z+s_z(d+2))p_d$ terms | [OrbitPair.pair](OrbitPair.lean) |
 | $q\ge4$ with an exterior or padded representative as in [Circuits](Circuits.md) | Uniform filling over an algebraically closed extension, allowing unbounded discarded support | [ImageRange.uniform](ImageRange.lean) and [ExteriorCut.paths](ExteriorCut.lean) |
 | The exterior witness has compatible labels and its raw boundary heads lie in the padded subgroup | At most the support of $b$ when $c\ne1$ | [Retraction.aligned](Retraction.lean) |
 | Integral mass at most $m$, $q\ge 2m+5$ | $z=0$ in every field | [Range.high_weight](Range.lean) |
@@ -68,23 +70,31 @@ The $q$ levels $q+2,\ldots,2q+1$ use disjoint terms across the three subgroups. 
 
 ### The surviving range
 
-The stronger [mixed-face count](Circuits.md) gives $s_z\ge4$, $s_a\ge6q$ and $s_b\ge1$ for any unresolved triple. Degree four needs $s_a\ge13$. At $q\ge4$, the exterior test requires $s_b\ge2$. Combining these inequalities with $3s_z\ge d+2$, [Survivors.log_outside](Survivors.lean) leaves only the following window.
+Let
+$
+D(q,e)=3\left(q+2+\sum_{j=3}^q \left\lceil\frac{q+1}{j+e}\right\rceil\right).
+$
 
-| Weight | Necessary inequalities |
-| --- | --- |
-| $q=2,3$ | $m\ge18$, $m\ge6q+5$ and $3m\ge20q+5$ |
-| $q\ge4$ | $m\ge6q+6$ and $3m\ge20q+8$ |
+[EvenFaces.lower_bound](EvenFaces.lean) requires at least $q+1$ terms with at least $d$ distinct vertices when the cycle contains a full tuple. [Fifteen](Fifteen.lean) gives at least four terms with at least three vertices in any surviving cycle. The projected residual after removing the pure part obeys both bounds. Each of three directions needs that many mixed sources, and the two factor projections together need another $2(d-2)$ terms that are sources for no direction. These give $4q+8$ and $7q-1$. The [layer count](Harmonic.lean) separately gives $D(q,2)$, improving to $D(q,0)$ if each diagonal simplex has distinct vertices.
+
+[Survivors.log_outside](Survivors.lean) leaves only budgets satisfying
+
+$
+m\ge \max(4,q+1)+\max(4q+8,7q-1,D(q,2))+2 .
+$
+
+Indeed $s_z\ge\max(4,q+1)$, $s_a$ satisfies all three diagonal bounds, and $s_b\ge2$ by the singleton results. The four linear inequalities and harmonic inequality in `Window` are equivalent to this expression.
 
 | Adams weight $q$ | Degree | Last total support guaranteed by this count | First possible remaining budget |
 | --- | --- | --- | --- |
-| 2 | 4 | 17 | 18 |
-| 3 | 6 | 22 | 23 |
-| 4 | 8 | 29 | 30 |
-| 5 | 10 | 35 | 36 |
-| 6 | 12 | 42 | 43 |
-| 7 | 14 | 49 | 50 |
+| 2 | 4 | 21 | 22 |
+| 3 | 6 | 25 | 26 |
+| 4 | 8 | 33 | 34 |
+| 5 | 10 | 41 | 42 |
+| 6 | 12 | 50 | 51 |
+| 7 | 14 | 60 | 61 |
 
-The last column makes no existence claim. At $m=18$ only degree four needs attention. Its support sizes must be exactly $(4,13,1)$ with nonzero exterior boundary. The threshold on $Q$ may depend on $q$ and $m$.
+The last column only records what these inequalities allow. At $m=22$ the fixed-rank profile would have to be $(4,16,2)$ with both exterior simplices supported in the padded subgroup. The [closed-field reduction](Circuits.md#what-remains) can exclude those pairs after changing representatives, which may increase support. The threshold on $Q$ may depend on $q$ and $m$.
 
 ### Retraction on the exterior witness
 

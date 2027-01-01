@@ -2,7 +2,7 @@
 
 1 January 2027 · Proof for review
 
-**Status.** The reduction below leaves a quantitative estimate open. It includes higher weights and uses ordinary group chains throughout. It requires neither an identification of rank and motivic spectral sequences nor the projective comparison for weight two. The [uniform growth guide](Growth.md) describes the Lean proofs of the uniform equivalences and the estimate through total support four. The quantitative counting and specialization arguments in §§5–6 remain on paper.
+**Status.** The reduction below leaves a quantitative estimate open. It includes higher weights and uses ordinary group chains throughout. It requires neither an identification of rank and motivic spectral sequences nor the projective comparison for weight two. The [uniform growth guide](Growth.md) describes the Lean proofs of the uniform equivalences and the estimate through total support 21. The [variable-rank proof](Full.md) provides a separate all-degree equivalence without a stability assumption. The quantitative counting and specialization arguments in §§5–6 remain on paper.
 
 The input includes two boundary witnesses. This allows a filling test at rank $n$ in degree $n$, with the largest witness at rank $\binom n2$. Compare the [exterior interpolation test](../../foundation/source/roadmap/LINEAR-LAYERS.md#5-a-support-bound-equivalent-to-the-full-target), which takes arbitrary input cycles and uses output rank $\binom{n^2}n$. The witnesses can be very large even for short cycles.
 
@@ -149,7 +149,7 @@ We obtain a witnessed input over $\mathbb F_Q$ with cost above the bound in §2.
 
 ## 7. What remains
 
-For a fixed $n,m$ the finite-group cone gives a polynomial bound in $Q$ with exponent $n^2$. [WitnessRange.log_seventeen](WitnessRange.lean) proves the rational logarithmic bound for total support at most 17. Writing $q=n/2$, [Survivors.log_outside](Survivors.lean) proves the growing range in the [support table](Growth.md). At $q\ge4$ every one-term exterior witness is covered at arbitrary input size. For the remaining budgets it suffices to fill the [surviving integral circuits](Circuits.md). The uniform estimate on this family remains open. A degree-four argument by itself would still leave the diagonal tests in every larger even degree.
+For a fixed $n,m$ the finite-group cone gives a polynomial bound in $Q$ with exponent $n^2$. [Survivors.log_twenty_one](Survivors.lean) proves the rational logarithmic bound for total support at most 21. Writing $q=n/2$, [Survivors.log_outside](Survivors.lean) proves the growing range in the [support table](Growth.md). At every $q\ge2$ a one-term exterior witness is covered at arbitrary input size. For the remaining budgets it suffices to fill the [surviving integral circuits](Circuits.md). The uniform estimate on this family remains open. A degree-four argument by itself would still leave the diagonal tests in every larger even degree.
 
 ## 8. Lean verification of the exterior reduction
 

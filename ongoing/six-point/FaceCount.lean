@@ -19,7 +19,7 @@ namespace SixPoint.FaceCount
 
 variable {G : Type} {d : ℕ}
 
-private theorem shared {s t : Slat G} (hl : s.len = t.len) (hn : s ≠ t) :
+theorem shared {s t : Slat G} (hl : s.len = t.len) (hn : s ≠ t) :
     ∃ E : Finset (Slat G), E.card ≤ 2 ∧ ∀ u, s.Touches u → t.Touches u → u ∈ E := by
   induction s generalizing t with
   | tip a => exact ⟨∅, by simp, fun _ h => by cases h⟩
@@ -131,18 +131,18 @@ theorem raw_distinct (s : Slat G) :
           simp [raw_one, bord, aug, ofIntegral_apply, Ne.symm hne]
         simpa only [Finset.card_pair hne, len] using Finset.card_le_card hsub
 
-private def front : Slat G → Slat G
+def front : Slat G → Slat G
   | tip a => tip a
   | add _ s => s
 
-private theorem meets {s u : Slat G} (h : u ∈ (raw (one s)).support) :
+theorem meets {s u : Slat G} (h : u ∈ (raw (one s)).support) :
     s.Touches u := by
   rw [raw_one, Finsupp.mem_support_iff, ofIntegral_apply, Int.cast_ne_zero] at h
   exact touches_bord h
 
 variable [Group G]
 
-private theorem ordinary {t u : Slat G} (h : 2 ≤ t.len) (ht : t.head = 1)
+theorem ordinary {t u : Slat G} (h : 2 ≤ t.len) (ht : t.head = 1)
     (hu : u.head = 1) (hn : u ≠ (front t).core) :
     bd (one t) u = raw (one t) u := by
   cases t with
@@ -219,7 +219,10 @@ theorem lower_bound {z : Chain G} {s : Slat G} (hd : 2 ≤ d) (hz : z ∈ Cycle 
   rw [hl s hs] at hs'
   omega
 
+#print axioms shared
 #print axioms raw_distinct
+#print axioms meets
+#print axioms ordinary
 #print axioms lower_bound
 
 end SixPoint.FaceCount

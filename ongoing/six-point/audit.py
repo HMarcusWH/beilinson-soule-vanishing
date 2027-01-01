@@ -13,19 +13,25 @@ CHECKER = HERE.parent / "finite-enlargement" / "lean" / "check_enlargement.py"
 
 
 MODULES = (
-    "Descent", "Patterns", "Tensor", "Cone", "Progression", "Coset",
-    "Elimination", "SmallBudget", "Four", "Threshold", "Abelian", "Growth",
-    "Residue", "Closed", "Approximation", "PatternTransfer", "WitnessTransfer",
-    "Restriction", "Compact", "Specialize", "Equivalence", "KernelPrism",
-    "WedgeKernel", "Scalar", "Range", "Simultaneous",
-    "Pencil", "PencilWitness", "RankDrop", "StablePencil", "Degenerate", "Diagonal",
-    "Components", "Sharp", "TwoCycle", "FaceCount", "Retraction",
-    "ThreeCycle", "TopLayer", "GoodPairs", "Torus", "WedgeOverlap",
-    "Overlap", "DualOverlap", "Gauge", "ImageRange", "RepeatedExterior",
-    "Singleton", "ExteriorCut", "ZeroExterior", "MixedFaces", "Relabel",
-    "WitnessRange", "Survivors",
+    "Descent", "Patterns", "Tensor", "Cone", "Progression",
+    "Coset", "Elimination", "SmallBudget", "Four", "Threshold",
+    "Abelian", "Growth", "Residue", "Closed", "Approximation",
+    "PatternTransfer", "WitnessTransfer", "Restriction", "Compact", "Specialize",
+    "Equivalence", "KernelPrism", "WedgeKernel", "Scalar", "Range",
+    "Simultaneous", "Pencil", "PencilWitness", "RankDrop", "StablePencil",
+    "Degenerate", "Diagonal", "Components", "Sharp", "TwoCycle",
+    "FaceCount", "Retraction", "ThreeCycle", "TopLayer", "GoodPairs",
+    "Torus", "WedgeOverlap", "Overlap", "DualOverlap", "Gauge",
+    "ImageRange", "RepeatedExterior", "Singleton", "ExteriorCut", "ZeroExterior",
+    "MixedFaces", "Relabel", "WitnessRange", "Fresh", "FreshCircuits",
+    "CosetColors", "BiColors", "Avoid", "OddFace", "LowTarget",
+    "EvenFaces", "PureCut", "FullFaces", "Fourteen", "HighSources",
+    "Seven", "Fifteen", "Harmonic", "LowBlock", "Relay",
+    "PureFace", "Orbit", "PrivateFace", "OrbitPair", "OrbitTail",
+    "PaddedOverlap", "Stages", "StableBounds", "SubgroupLayers", "Thirteen",
+    "Survivors", "FullCircuits",
 )
-ENDPOINTS = 265
+ENDPOINTS = 395
 
 
 def main():

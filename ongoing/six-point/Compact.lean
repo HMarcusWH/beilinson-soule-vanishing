@@ -78,32 +78,32 @@ def ResidueTest (u : d ≤ wedgeRank d) (w : ℕ) : Prop :=
 
 variable (F : ℕ → Type) [∀ i, Field (F i)]
 
-private theorem ev_push (i : ℕ) (z : Chain (SquareGL (∀ i, F i) d)) :
+theorem ev_push (i : ℕ) (z : Chain (SquareGL (∀ i, F i) d)) :
     push (Ev (Closures F) d i) (push (SquareGL.map (toClosures F) d) z) =
       push (inc (F i) d) (push (Ev F d i) z) := by
   rw [push_push, push_push]
   rfl
 
-private theorem residue_push (z : Chain (SquareGL (∀ i, F i) d)) :
+theorem residue_push (z : Chain (SquareGL (∀ i, F i) d)) :
     push (QuotientMap (Closures F) d) (push (SquareGL.map (toClosures F) d) z) =
       push (SquareGL.map (embedding F) d) (push (QuotientMap F d) z) := by
   rw [push_push, push_push]
   rfl
 
-private theorem glue_pair (a : ∀ i, SquareGL (F i) d × SquareGL (F i) d) :
+theorem glue_pair (a : ∀ i, SquareGL (F i) d × SquareGL (F i) d) :
     ∃ g, ∀ i, ((Ev F d i).prodMap (Ev F d i)) g = a i := by
   obtain ⟨x, hx⟩ := Residue.glue F d (fun i => (a i).1)
   obtain ⟨y, hy⟩ := Residue.glue F d (fun i => (a i).2)
   exact ⟨(x, y), fun i => Prod.ext (hx i) (hy i)⟩
 
-private theorem onto_pair :
+theorem onto_pair :
     Function.Surjective ((QuotientMap F d).prodMap (QuotientMap F d)) := by
   intro a
   obtain ⟨x, hx⟩ := Residue.map_surjective F UF d a.1
   obtain ⟨y, hy⟩ := Residue.map_surjective F UF d a.2
   exact ⟨(x, y), Prod.ext hx hy⟩
 
-private theorem lift_one {G K : Type} [Group G] [Group K] (q : G →* K)
+theorem lift_one {G K : Type} [Group G] [Group K] (q : G →* K)
     (hq : Function.Surjective q) {x : Chain K} (hx : x ∈ Graded K d) :
     ∃ y ∈ Graded G d, push q y = x := by
   obtain ⟨_, h⟩ := lift_support q hq d x.support
@@ -186,6 +186,11 @@ theorem uniform_of_closed (h : ∀ (k : Type) [Field k] [IsAlgClosed k],
   exact h _ _ _ _ (Restriction.push_test (embedding F) hw)
 
 #print axioms reflect_fill
+#print axioms ev_push
+#print axioms residue_push
+#print axioms glue_pair
+#print axioms onto_pair
+#print axioms lift_one
 #print axioms residue_of_uniform
 #print axioms uniform_of_residue
 #print axioms uniform_iff_residue

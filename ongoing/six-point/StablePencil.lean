@@ -22,12 +22,12 @@ namespace WeightProof.StablePencil
 
 variable {F : Type} [Field F] {m d r s : ℕ} {c : ℤ}
 
-private def stableKernel (F : Type) [Field F] (d r : ℕ) :
+def stableKernel (F : Type) [Field F] (d r : ℕ) :
     Submodule ℚ (Chain (SquareGL F r)) :=
   (LinearMap.ker ((ι r : Stage F d r →ₗ[ℚ] K F d) ∘ₗ pcl d)).map
     (Primitive (SquareGL F r) d).subtype
 
-private theorem mem_kernel {x : Chain (SquareGL F r)}
+theorem mem_kernel {x : Chain (SquareGL F r)}
     (hx : x ∈ Primitive (SquareGL F r) d) :
     x ∈ stableKernel F d r ↔ ι r (pcl d (⟨x, hx⟩ : Primitive (SquareGL F r) d)) = 0 := by
   constructor
@@ -37,7 +37,7 @@ private theorem mem_kernel {x : Chain (SquareGL F r)}
     exact hy
   · exact fun h => ⟨⟨x, hx⟩, h, rfl⟩
 
-private theorem boundary_kernel : Boundary (SquareGL F r) d ≤ stableKernel F d r := by
+theorem boundary_kernel : Boundary (SquareGL F r) d ≤ stableKernel F d r := by
   intro x hx
   have hp : x ∈ Primitive (SquareGL F r) d :=
     ⟨boundary_le hx, (Boundary ..).sub_mem
@@ -45,7 +45,7 @@ private theorem boundary_kernel : Boundary (SquareGL F r) d ≤ stableKernel F d
   apply (mem_kernel hp).mpr
   rw [(pcl_zero d ⟨x, hp⟩).mpr hx, map_zero]
 
-private theorem pad_reflects (u : r ≤ s) (x : Chain (SquareGL F r))
+theorem pad_reflects (u : r ≤ s) (x : Chain (SquareGL F r))
     (hx : x ∈ Primitive (SquareGL F r) d)
     (h : push (SquareGL.pad F u) x ∈ stableKernel F d s) : x ∈ stableKernel F d r := by
   apply (mem_kernel hx).mpr
@@ -54,7 +54,7 @@ private theorem pad_reflects (u : r ≤ s) (x : Chain (SquareGL F r))
 
 /-- Apply the tensor-square identity to the zero stable class. It satisfies
 the Adams eigenvalue equation at any weight, so weight one suffices here. -/
-private theorem wedge_preserves (x : Chain (SquareGL F r)) (hx : x ∈ stableKernel F d r) :
+theorem wedge_preserves (x : Chain (SquareGL F r)) (hx : x ∈ stableKernel F d r) :
     push ((wedge r).gl F) x ∈ stableKernel F d (wedgeRank r) := by
   obtain ⟨y, hy, rfl⟩ := hx
   change ι r (pcl d y) = 0 at hy
@@ -125,6 +125,10 @@ theorem padded_of_many (u : r ≤ wedgeRank r) (hd : 0 < d) (he : Even d)
   have sub : T ⊆ U := fun t hi => (hU t).mpr (ht t hi)
   exact (hb hd he).not_ge (hs.trans (Finset.card_le_card sub))
 
+#print axioms mem_kernel
+#print axioms boundary_kernel
+#print axioms pad_reflects
+#print axioms wedge_preserves
 #print axioms padded
 #print axioms fixed
 #print axioms selective

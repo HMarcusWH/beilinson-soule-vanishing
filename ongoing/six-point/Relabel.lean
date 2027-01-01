@@ -37,7 +37,7 @@ private theorem relabel_one (f : Slat H → Slat G) (t : Slat H) :
     Finsupp.lmapDomain ℚ ℚ f (one t) = one (f t) :=
   Finsupp.mapDomain_single
 
-private theorem relabel (hb : b ∈ Graded H (d+1))
+theorem relabel (hb : b ∈ Graded H (d+1))
     (r : Slat H → H → G) (f : Slat H → Slat G)
     (hf : ∀ s ∈ b.support, ∀ t ∈ (raw (one s)).support, (t.map (r s)).core = f t.core) :
     ∃ w ∈ Graded G (d+1), w.support.card ≤ b.support.card ∧
@@ -121,6 +121,7 @@ theorem sharp (hz : z ∈ Cycle G d) (hb : b ∈ Graded H (d+1))
     ((Finset.card_le_card Finsupp.support_add).trans ((Finset.card_union_le ..).trans
       (Nat.add_le_add cw (cy.trans (Nat.mul_le_mul_right _ ht.2)))))
 
+#print axioms relabel
 #print axioms sharp
 
 end WeightProof.Relabel

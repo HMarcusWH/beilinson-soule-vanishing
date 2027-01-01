@@ -63,7 +63,7 @@ private theorem trans_same {x y w : G × G} (h : same i x y) (h' : same i y w) :
   · exact h.trans h'
   · exact h.trans h'
 
-private theorem pure_face (he : t.core = r.map (inc G i)) :
+theorem pure_face (he : t.core = r.map (inc G i)) :
     ∀ x ∈ entries t, ∀ y ∈ entries t, same i x y := by
   intro x hx y hy
   have hc (v) (hv : v ∈ entries t) : v*t.head⁻¹ ∈ entries (r.map (inc G i)) := by
@@ -71,7 +71,7 @@ private theorem pure_face (he : t.core = r.map (inc G i)) :
     exact Finset.mem_image.mpr ⟨v, hv, rfl⟩
   simpa using same_mul (on_inc i r (hc x hx) (hc y hy)) t.head
 
-private theorem unique_face (hl : large i 4 s) (hm : mixed i s)
+theorem unique_face (hl : large i 3 s) (hm : mixed i s)
     (ht : s.Touches t) (hu : s.Touches u)
     (pt : ∀ x ∈ entries t, ∀ y ∈ entries t, same i x y)
     (pu : ∀ x ∈ entries u, ∀ y ∈ entries u, same i x y) : t = u := by
@@ -103,7 +103,7 @@ private theorem on_constant (i j : Fin 3) (r : Slat G)
   | add a t ih => rw [Slat.map, Slat.map, h a (.inl rfl), map_one, map_one,
       ih (fun x hx => h x (.inr hx))]
 
-private theorem mapped (i : Fin 3) (hr : r ∈ z.support)
+theorem mapped (i : Fin 3) (hr : r ∈ z.support)
     (ea : bd a = push (diag G) z - push (MonoidHom.inl G G) z - push (MonoidHom.inr G G) z) :
     bd a (r.map (inc G i)) ≠ 0 := by
   have hn := Finsupp.mem_support_iff.mp hr
@@ -129,13 +129,13 @@ private theorem mapped (i : Fin 3) (hr : r ∈ z.support)
   rw [eq 0, eq 1, eq 2]
   fin_cases i <;> simp [hn]
 
-private theorem direction (hl : large i 3 s) (ht : s.Touches t)
+theorem direction (hl : large i 3 s) (ht : s.Touches t)
     (he : t.core = r.map (inc G j)) : i = j := by
   have hc := face_down (k := 2) ht hl
   rw [he] at hc
   exact ((large_inc i j (by decide : 2 ≤ 2) r).mp hc).1
 
-private theorem unique_copy {r' : Slat G} (hl : large i 4 s) (hm : mixed i s)
+theorem unique_copy {r' : Slat G} (hl : large i 3 s) (hm : mixed i s)
     (ht : s.Touches t) (hu : s.Touches u)
     (et : t.core = r.map (inc G i)) (eu : u.core = r'.map (inc G i)) : r = r' := by
   have e := unique_face hl hm ht hu (pure_face et) (pure_face eu)
@@ -173,7 +173,7 @@ theorem strict_count
     have ep := direction (smaller hi (by decide)) (hf p) (ef p)
     have eq := direction (smaller hi (by decide)) hq (ef q)
     refine Prod.ext (ep.symm.trans eq) (Subtype.ext ?_)
-    exact unique_copy hi hmi (hf p) hq (by rw [ep]; exact ef p) (by rw [eq]; exact ef q)
+    exact unique_copy (smaller hi (by decide)) hmi (hf p) hq (by rw [ep]; exact ef p) (by rw [eq]; exact ef q)
   have hc := Fintype.card_le_of_injective f inj
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_coe, Fintype.card_coe] at hc
   exact (Nat.succ_le_succ hc).trans (Finset.card_erase_add_one hw).le
@@ -187,6 +187,11 @@ theorem short (_hz : z ∈ Cycle G 4) (_ha : a ∈ Graded (G × G) 5)
   have := strict_count ea hg hm
   omega
 
+#print axioms pure_face
+#print axioms unique_face
+#print axioms mapped
+#print axioms direction
+#print axioms unique_copy
 #print axioms strict_count
 #print axioms short
 

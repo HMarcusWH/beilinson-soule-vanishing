@@ -521,11 +521,13 @@ def Generator (m d : ℕ) (L J : G →* H) (c : ℤ) (x : Triple G H) : Prop :=
 /-- Decompose into at most m integral circuits. Every generator has a
 private coordinate, so the reconstruction formula applied to any
 subrelation uses at most that generator. -/
-theorem decompose {m d : ℕ} {L J : G →* H} {c : ℤ}
+theorem decompose_inside {m d : ℕ} {L J : G →* H} {c : ℤ}
     {z : Chain G} {a : Chain (G × G)} {b : Chain H}
     (h : Witness d L J c z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m) :
     ∃ (T : Finset (Slots G H)) (w : Slots G H → Triple G H) (f : Slots G H → ℚ),
-      T.card ≤ m ∧ (∀ i ∈ T, Generator m d L J c (w i)) ∧
+      T.card ≤ m ∧ (∀ i ∈ T, Generator m d L J c (w i) ∧
+          (w i).1.support ⊆ z.support ∧ (w i).2.1.support ⊆ a.support ∧
+          (w i).2.2.support ⊆ b.support) ∧
         (z, a, b) = ∑ i ∈ T, f i • w i := by
   classical
   let S := slots z a b
@@ -537,13 +539,20 @@ theorem decompose {m d : ℕ} {L J : G →* H} {c : ℤ}
       m (height d c) S basis hc (basis_admissible h.1 h.2.1 h.2.2.1 c)
       (basis_row h.1 h.2.1 h.2.2.1 L J c) coord (fun _ => True)
       (fun i _ j _ hn => coord_basis i j hn)
-  have gen (i) (hi : i ∈ T) : Generator m d L J c (w i) := by
+  have gen (i) (hi : i ∈ T) : Generator m d L J c (w i) ∧
+      (w i).1.support ⊆ z.support ∧ (w i).2.1.support ⊆ a.support ∧
+      (w i).2.2.support ⊆ b.support := by
     let x := w i
     have sub : slots x.1 x.2.1 x.2.2 ⊆ S := by
       intro j hj
       by_contra hn
       exact (coord_mem x j).mp hj (hsep i hi j trivial (.inr hn)
         (fun e => hn (e.symm ▸ ht hi)))
+    refine ⟨?_, fun _ hs => inl_mem_disjSum.mp (sub (inl_mem_disjSum.mpr hs)),
+      fun _ hs => inl_mem_disjSum.mp (inr_mem_disjSum.mp
+        (sub (inr_mem_disjSum.mpr (inl_mem_disjSum.mpr hs)))),
+      fun _ hs => inr_mem_disjSum.mp (inr_mem_disjSum.mp
+        (sub (inr_mem_disjSum.mpr (inr_mem_disjSum.mpr hs))))⟩
     obtain ⟨⟨gz, ga, gb, hm⟩, hr⟩ := hw i hi
     refine ⟨((rows d L J c x gz ga gb).mp hr), ?_, hm, ?_⟩
     · have hsize := (card_le_card sub).trans hc
@@ -570,6 +579,15 @@ theorem decompose {m d : ℕ} {L J : G →* H} {c : ℤ}
   rw [eq, Finset.smul_sum] at recn
   exact ⟨T, w, fun i => q * f i, (card_le_card ht).trans hc, gen,
     by simpa only [mul_smul] using recn⟩
+
+theorem decompose {m d : ℕ} {L J : G →* H} {c : ℤ}
+    {z : Chain G} {a : Chain (G × G)} {b : Chain H}
+    (h : Witness d L J c z a b) (hs : z.support.card + a.support.card + b.support.card ≤ m) :
+    ∃ (T : Finset (Slots G H)) (w : Slots G H → Triple G H) (f : Slots G H → ℚ),
+      T.card ≤ m ∧ (∀ i ∈ T, Generator m d L J c (w i)) ∧
+        (z, a, b) = ∑ i ∈ T, f i • w i := by
+  obtain ⟨T, w, f, ht, hg, he⟩ := decompose_inside h hs
+  exact ⟨T, w, f, ht, fun i hi => (hg i hi).1, he⟩
 
 /-- It suffices to fill integral circuits at the original support budget. -/
 theorem circuit_bound {m d k : ℕ} (L J : G →* H) (c : ℤ) (target : G →* K)
@@ -785,6 +803,7 @@ theorem uniform_iff {I : Type*} {G H K : I → Type}
 #print axioms filled_of_mass
 #print axioms fill_reduce
 #print axioms witness_columns
+#print axioms decompose_inside
 #print axioms decompose
 #print axioms circuit_bound
 #print axioms support_bound

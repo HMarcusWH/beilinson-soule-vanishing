@@ -1,6 +1,6 @@
 # Filling integral circuits
 
-**1 January 2027.** The profile $(3,9,1)$ is settled in the original group. So is $(4,12,1)$. The unrestricted assertion in [Survivors.lean](Survivors.lean) is open. The arguments below use only the rational chain equations except where a circuit is explicitly required.
+**1 January 2027.** The profile $(3,9,1)$ is settled in the original group. So are $(4,12,1)$, $(4,13,1)$, $(4,14,1)$ and $(4,15,1)$. The unrestricted assertion in [Survivors.lean](Survivors.lean) is open. The arguments below use only the rational chain equations except where a circuit is explicitly required.
 
 Write $d=2q$ with $q\ge2$, $c=d-2^{q-1}$, $G=\mathrm{GL}_d(F)$ and $H=\mathrm{GL}_{\binom d2}(F)$. Let $L:G\to H$ be exterior square and $J:G\to H$ the padded inclusion. The support profile counts the nonzero terms of $(z,a,b)$, in that order. The three equations are
 
@@ -10,6 +10,31 @@ $$
 $$
 
 All chains retain repeated vertices. For a tuple $s$, its core is the right translate whose first vertex is $1$. Write $D$ for the ordinary alternating boundary and $N$ for passage to cores, so $\partial=ND$. A circuit has only a one-dimensional solution space on its own three supports.
+
+## The eight-term filling for $(4,13,1)$
+
+[Survivors.four_thirteen_one](Survivors.lean) works in the original group over the original field. There are two independent ways to settle this input.
+
+* In degree four $c=2$. [Orbit.single](Orbit.lean) gives cost $2s_z\le8$ with no condition on $a$. The theorem works in any even degree at least two with an injective $J$ and $|c|\ge2$.
+* [Thirteen.fill](Thirteen.lean) uses only the diagonal equation. [Fourteen.general](Fourteen.lean) and [Fifteen.fill](Fifteen.lean) extend this to 15 terms in degree four with arbitrary exterior support. These bounds count terms of $a$, independent of $s_z$.
+
+For the first proof, divide by the coefficient of the single exterior simplex. Its odd-dimensional boundary has collected coefficients of absolute value at most one by [OddFace](OddFace.lean). If the simplex lies outside $J(G)$, at most one face lies inside by [PureFace.unique](PureFace.lean). The outside mass and inside mass constraints in the exterior equation then force a zero target. Otherwise pull back through $J$ and apply $L$ again.
+
+The shifted cycles satisfy a recurrence with multiplier $c$ and additive terms in $\{-1,0,1\}$. At any slot outside the original support, the first nonzero coefficient is integral. It cannot subsequently return to zero. Since each shift is induced by a set map, each support has size at most $s_z$. Persistence bounds the **union** by $2s_z$. The shift minus $c$ is injective by the $\ell^1$ estimate and thus invertible on the finite-dimensional invariant span. Expressing the original cycle in the span of the shifted boundaries proves the stated cost.
+
+## Two exterior terms and larger witnesses
+
+[PrivateFace](PrivateFace.lean) handles a separated face condition at arbitrary support. If every full padded boundary term has a full padded subface that no other padded term shares, the target has only repeated tuples. For $|c|\ge2$, even $d\ge4$, this applies in particular if the number $k$ of padded boundary terms satisfies $3k<d+3$.
+
+[OrbitPair.pair](OrbitPair.lean) treats two exterior terms with at least one outside the padded subgroup. When exactly one lies inside, subtract a boundary from the target and propagate the insider. The proof splits the target into a part whose support strictly decreases and an error whose norm stays below the outside contribution. When both terms become mixed the private-face criterion applies.
+
+For a pair entirely in the padded subgroup, choose any set-theoretic left inverse $r$ of $J$. [OrbitTail.horizon](OrbitTail.lean) proves that either the cost is at most
+$
+2s_z+(s_z+s_z(d+2))p_d+2N,
+$
+where $p_d$ is [Degenerate.price](Degenerate.lean), or the first $N+1$ cycles under the tuple map $r\circ L$ are linearly independent and the corresponding witnesses under $L\circ r$ stay pure pairs. A dependence at any uniformly bounded horizon suffices. Over a finite field, finite-dimensionality gives some dependence, with no field-independent bound from that fact alone.
+
+[Relay.fill](Relay.lean) also allows a finite family of compatible relabellings of an arbitrarily large witness. If the relabelled differences use at most $M$ slots jointly and one family dominates the other in the sense of `Relay.Test`, the cost is at most $M s_b$.
 
 ## Two independent proofs for $(3,9,1)$
 
@@ -63,4 +88,8 @@ Fix the three supports and let $T$ consist of the integers $t$ admitting a nonze
 
 ## What remains
 
-[Survivors.closed_iff](Survivors.lean) asks for existence of a filling at the original rank on every remaining integral circuit over the algebraic closure of a finitely generated field. There is no numerical target on the output in this formulation. The [support table](Growth.md) gives the finite-field version. In degree four a first possible profile is $(4,13,1)$. Neither the existence of a nonbounding circuit with that profile nor a universal argument excluding it has been established.
+[Survivors.closed_iff](Survivors.lean) asks for existence of a filling at the original rank on every remaining integral circuit over the algebraic closure of a finitely generated field. There is no numerical target on the output in this formulation. The [support table](Growth.md) gives the finite-field version. The first profile left by the fixed-rank inequalities is $(4,16,2)$. No example attaining that obstruction is asserted.
+
+For the qualitative test first use [CosetColors.reduce_wedge](CosetColors.lean) to select clean, separated representatives, then use [Elimination.decompose_inside](Elimination.lean). If $c\ne0$, even two exterior terms cannot survive on these representatives. A mixed pair fills by the pair theorem. For an entirely padded pair [SubgroupLayers.above](SubgroupLayers.lean) forces $L_\#z=0$, so [KernelPrism.fill](KernelPrism.lean) applies. This explains the different support restrictions in the two tests. The change of representatives may raise the budget.
+
+The [stable test](Full.md) treats every relevant degree and permits padding in the output. It is equivalent to the full stable primitive statement without a stability assumption. The uniform filling assertion remains open.
