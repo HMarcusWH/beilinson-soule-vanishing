@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/388ae6252ee078a7f0346ed1f2363f6a4fcb9592/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/07f7fd9e448f41694235dfcc381ad2984acc7383/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -83,8 +83,11 @@ explicit linear combination of group homomorphisms testing the weight-$q$
 part of rational $K_d$. Its input is a single ordinary bar cycle on
 $\GL_{d-1}$. Each input term contributes at most $d^2$ terms to
 the output, and a filling, if it exists stably, exists in the prescribed
-output group. At a first failing weight it suffices to test integral
-circuits on $\SL_n$ with $q\le n<d$. We prove the rank reduction by
+output group. Over algebraically closed fields one may impose determinant
+one without any assumption at lower weights. A direct index
+pairing proves injectivity of multiplication by the variable in
+the stable primitive model. Thus one need only test $d=2q$.
+We prove the rank reduction by
 alternating cochains on frames and a mixed difference taken inside a
 single diagonal group. Two interpolation formulas give the support
 estimate. In degree four a projective plane calculation removes
@@ -96,8 +99,8 @@ numbers separated out, a single bounded relation in every sufficiently
 long list of outputs suffices. We show that one nonconstant class
 would force a continuum of independent classes at fixed input
 support. We also obtain a determinant test for short fillings and
-an interpolation formula for the symmetric-power obstruction.
-The main cycle equivalences have machine-checked proofs.
+an interpolation formula for symmetric powers.
+The cycle equivalences and index argument are formalized in Lean.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
 
@@ -165,7 +168,11 @@ output in~\eqref{eq:T} satisfies
 \]
 \end{thm}
 
-Thus the degree determines both matrix ranks in the first test.
+Corollary~\ref{cor:edge} reduces the entire range in~\eqref{eq:BS}
+to one bidegree per weight. Its proof identifies the mixed
+contribution of each scalar twist on a smaller group.
+This refinement does not require the hypotheses of the
+first-failure argument below.
 The length of a possible filling remains unrestricted. In particular,
 the estimate on $T$ supplies no bound on the support of a chain with
 that boundary.
@@ -2766,6 +2773,226 @@ end evaluations is $-\ell(i_*x)$, as required.
 \end{proof}
 
 
+\section{One degree for each weight}\label{sec:edge}
+
+\subsection{Multiplication by the parameter}
+
+Here is an application of the index pairing. For $E=F(t)$ let
+$\kappa(t)\in\Kp_1(E)$ be the symbol of the defining line on
+$E^\times$ evaluated on the loop $[1,t]$. Use a subscript $E$
+for extension of scalars. The next assertion concerns the product
+constructed in Lemma~\ref{lem:tens}. It is the analogue in our
+chain model of the splitting by the residue at $t=0$ in algebraic
+$K$-theory.
+
+\begin{thm}\label{thm:inject}
+For an infinite field $F$ and $d>0$ the linear map
+\[
+  S_F:\Kp_d(F)\longrightarrow\Kp_{d+1}(F(t)),\qquad
+          x\longmapsto\kappa(t)\star x_E
+\]
+is injective. It carries weight $q$ into weight $q+1$.
+\end{thm}
+
+Write $R=F[t]$ and let $\mathcal I$ be the ideal of finite-rank
+maps in $\operatorname{End}_F R$. For $b\in R$ write $L_b$ for
+multiplication by $b$.
+
+\begin{lem}\label{lem:symbolring}
+There is a homomorphism
+$E\to\operatorname{End}_F R/\mathcal I$ sending $b$ to $L_b$
+modulo $\mathcal I$. If $A\in\SL_s(E)$ with $s\ge2$, its matrix of
+symbols lifts to an invertible linear transformation of $R^s$
+over $F$. Two such lifts differ by a finite-rank map.
+\end{lem}
+\begin{proof}
+For nonzero $b$ the injective operator $L_b$ has cokernel spanned
+by the classes of monomials of degree less than $\deg b$, by
+division with remainder. A linear left inverse is therefore a
+two-sided inverse modulo $\mathcal I$. These commuting units and
+the polynomial homomorphism define the asserted homomorphism.
+Each elementary matrix $1+c e_{ij}$, $i\ne j$, lifts using any
+representative of $c$ in the off-diagonal position. Changing the
+sign there gives an inverse. Row and column addition reduce an
+invertible matrix to a diagonal one, since a missing pivot can
+first be supplied by adding a row. A diagonal of determinant one
+is a product of diagonals having one entry $a$, one entry $a^{-1}$
+and all others one. On those two coordinates one has, writing
+$U(c)=1+c e_{12}$ and $L(c)=1+c e_{21}$,
+\[
+ \diag(a,a^{-1})=U(a-1)L(1)U(a^{-1}-1)L(-a).
+\]
+This proves existence. There are finitely many entries, so the
+sum of all the ranges of the entrywise errors in the output
+coordinates is finite-dimensional.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inject}]
+Choose a representative $x\in P_d(G_m(F))$ with $m\ge d+2$.
+On $J=E^\times$ and $H=G_m(F)$ consider
+\[
+ f:J\times H\longrightarrow G_{2m}(E),\qquad
+ f(a,g)=\diag(ag,a^{-1}I_m).
+\]
+Put $z=f_*([1,t]\times x)$. In degree one the first marginal
+of $f$ sends $[1,t]$ to zero. Indeed the two blocks give opposite
+classes in conjugate placements, since inversion acts by $-1$
+on degree-one homology. Both input factors are primitive.
+The diagonal of their product has two end terms and two mixed terms.
+Each mixed term, after applying $f$ to the two outputs, contains
+the vanishing marginal in one component. Hence $z$ is primitive
+already in rank $2m$.
+
+Its stable image is $S_F(x)$. In fact primitive projection is
+additive on block sums by~\eqref{eq:join}. The second block
+factors through $J$ and kills an external product with positive
+degree on $H$. The first block gives exactly the tensor product
+in Lemma~\ref{lem:tens}. Thus $S_F(x)=0$ implies $z=0$ in the
+indicated finite rank by injectivity of stabilization.
+
+Use Proposition~\ref{prop:slot} with $V=R^m\oplus R^m\oplus R$.
+There is a homomorphism
+\[
+ \gamma:G_{2m}(E)\longrightarrow P,\qquad
+   A\longmapsto \pi\bigl(\text{a lift of }\diag(A,\det(A)^{-1})\bigr).
+\]
+The lift acts in the first copy of $V$ and fixes the other copies.
+Lemma~\ref{lem:symbolring} shows that the choice is immaterial
+and that multiplication is respected. Take $\phi=\gamma f$.
+At $(1,g)$ choose the lift
+$r(g)=\diag(g,I_m,\det(g)^{-1})$, acting on the polynomial
+vectors coefficient by coefficient. A lift of $f(t,1)$, with the
+last coordinate fixed, is
+\[
+ T(u,v,b)=\left(tu+v(0),\,\frac{v-v(0)}t,\,b\right).
+\]
+Interchanging its two $m$-blocks before and after $T$ gives the
+inverse. The constant term map has finite rank and division after
+subtracting the constant term has symbol $t^{-1}$.
+
+Conjugation by $T$ replaces $r$ by the action $s=TrT^{-1}$ that
+agrees with $r$ except on the constant terms of the first $m$
+coordinates, where $s$ is trivial. Consequently $r(g)=s(g)i(g)$,
+where $i$ is the defining action on precisely those constant terms
+and is the identity on the complement. The two actions commute and
+$i$ takes values in $U$. As $\gamma_*z=0$, the proposition gives
+$l(i_*x)=0$ for every functional $l$ on $H_d(U)$. Thus $i_*x=0$.
+
+Finally take a finite filling in $U$. Let $D$ be the sum of the
+constant block and the ranges of $u-1$ over every group entry
+$u$ of that filling. This space is finite-dimensional.
+The elements whose difference from the identity has image in $D$
+form a subgroup. For inverses use $u^{-1}-1=-(u-1)u^{-1}$.
+The entire boundary identity holds in that subgroup, since it
+holds in $U$ and the map of normalized tuple bases is injective.
+Restrict to $D$ and choose a basis extending the prescribed
+constant block by a basis for the kernel in $D$ of its projection.
+On this basis $i(g)$ is exactly a padding of $g$. Thus a finite
+stabilization of $x$ bounds, proving injectivity.
+
+By Corollary~\ref{cor:spectrum} the degree-one class has weight
+one. Scalar extension commutes with the tensor square and exterior
+square, hence with $\psi$. The product identity of
+Lemma~\ref{lem:tens} proves the assertion on weights.
+\end{proof}
+
+Starting at $(q,d)$ with $d\ge2q$, apply the theorem $d-2q$
+times with independent variables. The new weight is $d-q$ and the
+new degree is $2(d-q)$. A nonzero class would remain nonzero.
+Finite fields have zero positive rational homology at every
+matrix rank by averaging. Together with weight one this proves
+that it suffices to test $d=2q$ for all $q\ge2$.
+
+
+\subsection{Special linear groups without an induction hypothesis}
+
+One must still justify retaining determinant-one inputs. The first
+failing weight need not have its failure in degree twice that weight.
+Conversely the suspension just proved changes the weight. We remove
+this dependence by representing the mixed terms of a character
+twist in one fewer matrix coordinate.
+
+\begin{thm}\label{thm:specialedge}
+Suppose $F$ is algebraically closed, $d\ge3$ and $1\le q<d$.
+The composite
+\[
+  H_d(\SL_{d-1}(F))\longrightarrow\Hh_d(F)
+          \xrightarrow{P}\Kp_d(F)
+          \xrightarrow{\eigen_{q,d}(\psi)}\Kp_d^{(q)}(F)
+\]
+is onto.
+\end{thm}
+\begin{proof}
+Call the image $I$. For any line character $\chi$ of a group
+$H$, $\sigma_q(\chi,y)=0$ for all $y\in H_d(H)$.
+Indeed for the defining line of $F^\times$ the second exterior
+power vanishes and the tensor square is induced by squaring.
+The latter acts by $2^d$ on the ordinary degree-$d$ homology of
+this abelian group. Apply the compatibility of the symbol with
+$\psi$ and then pull back along $\chi$.
+
+Consequently any representation $f$ of dimension $n<d-1$
+has $\sigma_q(f,y)\in I$. Simply adjoin the inverse determinant
+line and pad to $d-1$. Additivity under direct sum shows that
+the projected symbol is unchanged.
+
+Let $f$ now have rank $d-1$. For any character $\chi$ we claim
+\[
+             \sigma_q(\chi f,y)-\sigma_q(f,y)\in I .
+\]
+Apply the K\"unneth decomposition to the image of $y$ under
+$(\chi,f)$ and use the tensor product of the two defining
+representations. The two end terms are a sum of lines and
+the original representation. For a mixed component
+$u\times v$ of degrees $a,b>0$ the unprojected primitive symbol
+is $\sigma(\id_{F^\times},u)\star \sigma(\id_{G_{d-1}},v)$ by
+Lemma~\ref{lem:tens}. If $b\ge2$ replace its second factor by
+the symbol of an ordinary rank-$(b-1)$ input, by
+Corollary~\ref{cor:lower}. If $b=1$ use rank one by
+Proposition~\ref{prop:stable}. In both cases the new rank is
+at most $d-2$. Tensoring with a line does not increase it, so
+the mixed component belongs to $I$ after weight projection.
+This proves the claim without setting any lower weight to zero.
+
+Take the group of pairs $(h,c)$ with $c^{d-1}=\det f(h)^{-1}$.
+It surjects onto $H$ with finite kernel. By rational averaging
+on the kernel the homology map is an isomorphism. Lift $y$ and
+use the character $c$ on this cover. The twisted representation
+lands in $\SL_{d-1}(F)$ and the claim puts the original projected
+symbol in $I$ as well. Corollary~\ref{cor:lower} now gives the result.
+\end{proof}
+
+\begin{cor}\label{cor:edge}
+In the stable primitive formulation,~\eqref{eq:BS} is equivalent
+to testing the following cycles over algebraic closures of finitely
+generated fields.
+\begin{enumerate}
+\item At $q=2$ take degree four on $\SL_2$ with output~\eqref{eq:two}.
+\item For each $q\ge3$ take degree $2q$ on $\SL_{2q-1}$ with
+output~\eqref{eq:T} at $n=2q-1$.
+\end{enumerate}
+In both cases require every output to bound in the specified rank.
+One can equivalently test integral circuits. In
+Theorems~\ref{thm:finite}, \ref{thm:copies} and \ref{thm:rank}
+the tests may likewise be restricted to these bidegrees, retaining
+the ground condition wherever it occurs.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:two} handles weight two at degree four.
+For higher weights use Theorem~\ref{thm:specialedge} and the
+calculation of the output class. By Proposition~\ref{prop:field}
+these tests imply vanishing in all the boundary degrees over
+arbitrary fields. Now use Theorem~\ref{thm:inject}. Conversely,
+vanishing implies the indicated fillings by the same output
+calculation and stabilization. Circuits suffice by linear
+decomposition. The comparison arguments of
+Sections~\ref{sec:finite}--\ref{sec:spread} transfer the corresponding
+conditions one operator at a time. At the point where all
+bidegrees previously entered, apply the first assertion of this
+corollary to the recovered tests.
+\end{proof}
+
+
 \section{The remaining implication}\label{sec:open}
 
 The stable geometric question can now be stated without any choice
@@ -2778,8 +3005,11 @@ $G_{d-1}$, the required assertion is
              \quad \D b=T_{q,d-1,d}x .
 \end{equation}
 By Theorem~\ref{thm:main} and Proposition~\ref{prop:field} this is
-equivalent to the full stable primitive statement. Alternatively it
-suffices to require the corresponding equation for the restrictions
+equivalent to the full stable primitive statement. By Corollary~\ref{cor:edge}
+one may take just $d=2q$, with determinant-one input and
+the smaller test~\eqref{eq:two} at $q=2$.
+There is a different reduction, retaining the entire degree range.
+In that case it suffices to require the corresponding equation for the restrictions
 of Theorem~\ref{thm:circuits} and
 Propositions~\ref{prop:rigid}--\ref{prop:partial}.
 
@@ -2875,6 +3105,15 @@ Transgression and index pairing &
 \leanlink{PassQuotient}{Pass.residue\_exists},
 \leanlink{PassProduct}{Pass.read},
 \leanlink{SlotIndex}{Socket.index\_form}\\
+Parameter multiplication &
+\leanlink{PoleTrace}{Pole.tunnel\_trace},
+\leanlink{PoleInjection}{Pole.suspend\_injective},
+\leanlink{PoleEdge}{Pole.edge\_iff}\\
+One degree per weight &
+\leanlink{EdgeSurjection}{BoundaryDegree.special\_surjective},
+\leanlink{EdgeTests}{BoundaryDegree.all\_iff},
+\leanlink{EdgeTests}{BoundaryDegree.finite\_iff},
+\leanlink{EdgeExchange}{BoundaryDegree.rank\_iff}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2903,7 +3142,7 @@ $24$-row system of~\cite{frob} admits product $16$ with
 $M=4096$. Binary telescopes of lengths one through $32$ attain
 equality, where the proposed recovery fails.
 
-The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/research/stable-geometry/checks/2027-01-01-transport}{audit records and reproduction commands}.
+The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/07f7fd9e448f41694235dfcc381ad2984acc7383/checks/2027-01-01-transport}{audit records and reproduction commands}.
 The main equivalences concern the stable primitive formulation.
 Neither a plus-construction comparison nor an identification of higher
 Chow groups with Adams eigenspaces is among the verified endpoints.
@@ -2997,7 +3236,7 @@ G.~Hochschild and J.-P.~Serre,
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/388ae6252ee078a7f0346ed1f2363f6a4fcb9592/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{388ae62}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/07f7fd9e448f41694235dfcc381ad2984acc7383/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{07f7fd9}, January 2027.
 \end{thebibliography}
 \end{document}

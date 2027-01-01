@@ -13,7 +13,7 @@ $$
 
 **[One degree per weight](ongoing/six-point/transport/Degrees.md).** The new [Lean equivalence](ongoing/six-point/EdgeTests.lean) asks for ordinary bar fillings on $\mathrm{SL}_2$ in degree four and on $\mathrm{SL}_{2q-1}$ in degree $2q$ for each $q\ge3$. It uses [injectivity of multiplication by the variable](ongoing/six-point/PoleInjection.lean) and [a determinant correction](ongoing/six-point/EdgeSurjection.lean) independent of any lower-weight vanishing. [The finite-field relation test](ongoing/six-point/EdgeExchange.lean) also needs only these degrees. Its ground case over the algebraic numbers remains explicit.
 
-[The 39-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
+[The 42-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
 [Amplification](ongoing/six-point/transport/amplification/) includes the two new research notes, a sharper asymptotic determinant estimate and a stationary-row calculation for symmetric powers of rank two. The three-row contribution still carries the full multiplier. The [Lean index pairing](ongoing/six-point/transport/Index.md) detects the original class after multiplying by the variable.
 
