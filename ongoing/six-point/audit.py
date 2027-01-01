@@ -89,9 +89,11 @@ MODULES = (
     "PlaneIntersection", "PlaneSample", "PlaneFive", "PlanePalette",
     "PlaneConclusion", "PlaneSpan", "PlaneHodge", "PlaneRank",
     "PlaneCircuits", "TwoMixed", "TwoPower", "TwoDiagonal",
-    "TwoPure", "TwoChain", "TwoCircuits",
+    "TwoPure", "TwoChain", "TwoCircuits", "FieldSource",
+    "FieldProblem", "FieldCircuit", "FieldClosure", "FieldSquare",
+    "FieldCopies", "FieldNewton", "FieldFinite",
 )
-ENDPOINTS = 1783
+ENDPOINTS = 1824
 
 
 def check_batches(export, out, module, names):

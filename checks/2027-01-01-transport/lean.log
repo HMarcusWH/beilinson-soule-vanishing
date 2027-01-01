@@ -1,13 +1,15 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
 Build completed successfully (2680 jobs).
 run lake env [local Python build driver]
-compiling TwoMixed
-compiling TwoDiagonal
-compiling TwoPower
-compiling TwoPure
-compiling TwoChain
-compiling TwoCircuits
-compiled 321 modules
+compiling FieldSource
+compiling FieldProblem
+compiling FieldCircuit
+compiling FieldSquare
+compiling FieldClosure
+compiling FieldCopies
+compiling FieldNewton
+compiling FieldFinite
+compiled 329 modules
 compiling SixPointAudit
 Checking batch 1/3
 Exporting SixPointAudit with 840 theorems
@@ -24,11 +26,11 @@ Nanoda checked 850 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
 Checking batch 3/3
-Exporting SixPointAudit with 93 theorems
-268714512 84d1adeb693ebbcf88a6cff45b1f96433c55fb87d02a6d91e9cd872f74e90862
-Checked 35152 declarations with no errors
-Nanoda checked 93 endpoints
+Exporting SixPointAudit with 134 theorems
+286574661 bd88a74dc603ce64e4dc2c47491603445f13c240539f41e878f9d27c604f4354
+Checked 36807 declarations with no errors
+Nanoda checked 134 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checked all 1783 theorems across 3 exports
-PASS 1783 joint endpoints
+Checked all 1824 theorems across 3 exports
+PASS 1824 joint endpoints

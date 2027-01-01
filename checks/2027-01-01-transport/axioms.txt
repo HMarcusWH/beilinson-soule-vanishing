@@ -2422,3 +2422,60 @@ TwoChain.lean
 TwoCircuits.lean
 'WeightProof.TwoCircuits.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.TwoCircuits.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldSource.lean
+'WeightProof.FieldTest.mem_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.det_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.change_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldProblem.lean
+'WeightProof.FieldTest.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldCircuit.lean
+'WeightProof.FieldTest.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldClosure.lean
+'WeightProof.FieldTest.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.solve_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.solve_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldSquare.lean
+'WeightProof.FieldTest.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.square_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.square_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.square_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldCopies.lean
+'WeightProof.FieldTest.stack_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.stack_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.start_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.start_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldNewton.lean
+'WeightProof.FieldTest.finish_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.finish_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.newton_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.newton_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.special_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FieldFinite.lean
+'WeightProof.FieldTest.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.all_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.finite_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.finite_limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.circuits_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.FieldTest.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

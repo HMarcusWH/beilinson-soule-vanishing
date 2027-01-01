@@ -17,7 +17,9 @@ $$
 
 [Configuration tests](ongoing/six-point/transport/Configurations.md) give an exact criterion for dropping one input rank. In rank two, a projected bar term gives at most one projective term. A six-point filling of the resulting degree-four cycle suffices for the projected weight-two output. [PlaneCircuits.projective_four](ongoing/six-point/PlaneCircuits.lean) now proves that universal projective pentad filling suffices for the entire degree-four problem.
 
-[Fixed matrix ranks](ongoing/six-point/transport/Stability.md) now suffice for both formulations. The [finite-field test](ongoing/six-point/ExactResidue.lean) asks for a uniform support bound with the filling in rank $d+1$. The [geometric test](ongoing/six-point/FixedCircuits.lean) uses one rank pair for each degree and weight.
+[The finite-field version with a single input](ongoing/six-point/transport/Finite.md) uses determinant-one matrices of rank two in degree four and rank $d-1$ thereafter. [FieldTest.all_iff](ongoing/six-point/FieldFinite.lean) asks for uniform support of fillings over algebraic closures of finite fields on integral circuits. Only the ordinary cycle equation is imposed on the input.
+
+[Fixed matrix ranks](ongoing/six-point/transport/Stability.md) now suffice for both formulations. For inputs with three chains, the [finite-field test](ongoing/six-point/ExactResidue.lean) asks for a uniform support bound with the filling in rank $d+1$. The [geometric test](ongoing/six-point/FixedCircuits.lean) uses one rank pair for each degree and weight.
 
 [The one-cycle reduction](ongoing/six-point/transport/Rank.md) needs only a single ordinary integral circuit on determinant-one matrices of rank $q\le n<d$. The projected cycle uses at most $d^2$ terms per input term. [LowerRanks.all_iff](ongoing/six-point/RankCircuit.lean) asks whether its prescribed projection bounds in its own rank. This is open.
 
