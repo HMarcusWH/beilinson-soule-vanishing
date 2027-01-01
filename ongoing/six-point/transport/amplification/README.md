@@ -19,6 +19,8 @@ python -IB check_support.py --out replay --checker "$RE2/verification/check_line
 
 All twelve generated certificate inputs and outputs matched their archived copies byte for byte. The results agreed after normalizing line endings. This run checked 3,276 boundary columns, four rational solves and four deliberate errors. **Provenance correction**. The ZIP's README gives a different checksum for the [checker](https://github.com/HMarcusWH/Riemann-Encabulator-2/blob/0d59ed87895fb329713e264f4d50cfa929e2a611/verification/check_linear.py). The unmodified checker used here has SHA-256 `1895cc50fbf00ed930fa0fc1359d93c288cc987b008d6a019422c7f329044c2d`. The archive itself is unchanged.
 
+The [newer checker](https://github.com/HMarcusWH/Riemann-Encabulator-2/blob/d5890aa1bcd28cf8e4d7c5c6b8274008790c60a4/verification/check_linear.py) at `d5890aa` has SHA-256 `6b8d2689fc5192c45e5a95a9090c75559ca8d46dd1aa5daba32d9413e27f0a67`. Repeating the replay with that version also reproduced the twelve files and the results.
+
 ### Results developed here
 
 See [the manuscript and source](../paper/) for proofs and hypotheses. These are paper arguments. The Lean results on projections, products, independence and the [index pairing](../Index.md) have a separate [audit](../../../../checks/2027-01-01-transport/README.md).

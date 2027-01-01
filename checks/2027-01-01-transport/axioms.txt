@@ -2833,3 +2833,274 @@ SlotSpectrum.lean
 
 SlotIndex.lean
 'WeightProof.Socket.index_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleFraction.lean
+'WeightProof.Pole.jin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.jnz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.inverse_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tiny_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tiny_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleSymbol.lean
+'WeightProof.Pole.rep_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleEntry.lean
+'WeightProof.Pole.ins_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.pr_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.ins_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.entry_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.entry_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.entry_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.entry_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.via_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tiny_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleMatrix.lean
+'WeightProof.Pole.mark_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.mark_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.mark_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.mark_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.made_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.off_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.off_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.off_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.made_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleSpecial.lean
+'WeightProof.Pole.pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.made_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleSplit.lean
+'WeightProof.Pole.putAt_apply' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.putAt_one' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.putAt_mul' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.extend_val' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.putAt_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.extend_link' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.tiny_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleBlock.lean
+'WeightProof.Pole.initial_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.initial_leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.initial_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.block_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.block_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.constants_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleGamma.lean
+'WeightProof.Pole.correct_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.correct_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.correct_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.corrected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.chosen_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.gamma_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleFaces.lean
+'WeightProof.Pole.at_lo' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.at_hi' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.at_tip' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.tags_cases' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.full_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tags_ext' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.lo_lo' depends on axioms: [propext]
+'WeightProof.Pole.hi_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.lo_hi' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.tip_lo' depends on axioms: [propext]
+'WeightProof.Pole.tip_hi' depends on axioms: [propext, Quot.sound]
+
+PoleShift.lean
+'WeightProof.Pole.up_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.up_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.up_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.swap_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.swap_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.swap_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.div_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.raise_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.up_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.swap_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleShiftValues.lean
+'WeightProof.Pole.low_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.low_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.high_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.shift_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.low_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.high_down_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.high_down_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.down_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.put_low_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.put_low_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.put_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.put_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleConstant.lean
+'WeightProof.Pole.ground_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coefficient_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coefficient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coefficient_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coefficient_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coefficient_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coefficient_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleDiagonal.lean
+'WeightProof.Pole.convert_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.const_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.sum_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.const_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.const_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.const_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleConjugate.lean
+'WeightProof.Pole.after_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.singleAction_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.after_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PolePair.lean
+'WeightProof.Pole.time_not_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.corrected_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleDivision.lean
+'WeightProof.Pole.front_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tiny_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_dropX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.rep_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleShiftMark.lean
+'WeightProof.Pole.left_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.right_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tip_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.left_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.right_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tip_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.shift_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleTrace.lean
+'WeightProof.Pole.kernel_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tunnel_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tunnel_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tunnel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleBound.lean
+'WeightProof.Pole.restrict_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.finite_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleRestrict.lean
+'WeightProof.Pole.within_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.enter_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.shorten_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.convert_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleCoordinates.lean
+'WeightProof.Pole.parts_ext' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.first_ret' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.united_inj' depends on axioms: [propext, Quot.sound]
+'WeightProof.Pole.united_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleReflection.lean
+'WeightProof.Pole.convert_pad_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.convert_pad_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.united_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.finite_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleDetect.lean
+'WeightProof.Pole.finite_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.kernel_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleCross.lean
+'WeightProof.Pole.prim_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.prim_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.primitive_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleMarginal.lean
+'WeightProof.Pole.inverse_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.marginal_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.infinite_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.marginal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.tandem_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleProduct.lean
+'WeightProof.Pole.drops_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.suspend_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.suspend_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleInjection.lean
+'WeightProof.Pole.parameter_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.suspend_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.suspend_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PoleEdge.lean
+'WeightProof.Pole.from_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Pole.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EdgeLine.lean
+'WeightProof.BoundaryDegree.power_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.scalar_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.no_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.scalar_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.line_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.line_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.rank_one_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EdgeCorrect.lean
+'WeightProof.BoundaryDegree.det_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.corrected_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.pad_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.inside_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EdgeMixed.lean
+'WeightProof.BoundaryDegree.shorten_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.inside_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.inside_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.line_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EdgeSurjection.lean
+'WeightProof.BoundaryDegree.twist_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.inside_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.special_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.special_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EdgeTests.lean
+'WeightProof.BoundaryDegree.require_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.of_closures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EdgeExchange.lean
+'WeightProof.BoundaryDegree.of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.circuits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.BoundaryDegree.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

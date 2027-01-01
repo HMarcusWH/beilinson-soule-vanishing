@@ -105,9 +105,17 @@ MODULES = (
     "SlotJoin", "SlotCopies", "SlotCut", "SlotFinite",
     "SlotGrow", "SlotRegular", "SlotGroup", "SlotLane",
     "SlotMobile", "SlotAction", "SlotProject", "SlotSpectrum",
-    "SlotIndex",
+    "SlotIndex", "PoleFraction", "PoleSymbol", "PoleEntry",
+    "PoleMatrix", "PoleSpecial", "PoleSplit", "PoleBlock",
+    "PoleGamma", "PoleFaces", "PoleShift", "PoleShiftValues",
+    "PoleConstant", "PoleDiagonal", "PoleConjugate", "PolePair",
+    "PoleDivision", "PoleShiftMark", "PoleTrace", "PoleBound",
+    "PoleRestrict", "PoleCoordinates", "PoleReflection", "PoleDetect",
+    "PoleCross", "PoleMarginal", "PoleProduct", "PoleInjection",
+    "PoleEdge", "EdgeLine", "EdgeCorrect", "EdgeMixed",
+    "EdgeSurjection", "EdgeTests", "EdgeExchange",
 )
-ENDPOINTS = 2070
+ENDPOINTS = 2273
 
 
 def check_batches(export, out, module, names):

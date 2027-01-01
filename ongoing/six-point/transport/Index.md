@@ -19,4 +19,4 @@ $$
 3. [Finite rank](../SlotFinite.lean) is a two-sided ideal condition. [Simultaneous support](../SlotGrow.lean) gives an idempotent on which every operator in a finite list is supported. [Local conjugacy](../SlotMobile.lean) compares different placements without moving any cycle through infinitely many group elements.
 4. [Doubling](../SlotSpectrum.lean) has the requisite spectrum on the kernel and quotient. Its eigenvalue-two projector fixes all primitives. Applying the transgression after this projector gives the formula.
 
-An application to general linear groups must construct the maps and check the trace and the detection of the original class. The existence of $B$ by itself says nothing about whether a particular input vanishes.
+[The application to general linear groups](Degrees.md) constructs the lifts, verifies the trace, and recovers the original class by restricting a finite filling. This proves an injection between adjacent degrees. The remaining vanishing assertion is open.

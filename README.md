@@ -11,9 +11,11 @@ $$
 
 ## New results for review · 1 January 2027
 
+**[One degree per weight](ongoing/six-point/transport/Degrees.md).** The new [Lean equivalence](ongoing/six-point/EdgeTests.lean) asks for ordinary bar fillings on $\mathrm{SL}_2$ in degree four and on $\mathrm{SL}_{2q-1}$ in degree $2q$ for each $q\ge3$. It uses [injectivity of multiplication by the variable](ongoing/six-point/PoleInjection.lean) and [a determinant correction](ongoing/six-point/EdgeSurjection.lean) independent of any lower-weight vanishing. [The finite-field relation test](ongoing/six-point/EdgeExchange.lean) also needs only these degrees. Its ground case over the algebraic numbers remains explicit.
+
 [The 39-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
-[Amplification](ongoing/six-point/transport/amplification/) includes the two new research notes, a sharper asymptotic determinant estimate and a stationary-row calculation for symmetric powers of rank two. The three-row contribution still carries the full multiplier. A separate [Lean index pairing](ongoing/six-point/transport/Index.md) provides a way to test a primitive class one degree higher given compatible lifts.
+[Amplification](ongoing/six-point/transport/amplification/) includes the two new research notes, a sharper asymptotic determinant estimate and a stationary-row calculation for symmetric powers of rank two. The three-row contribution still carries the full multiplier. The [Lean index pairing](ongoing/six-point/transport/Index.md) detects the original class after multiplying by the variable.
 
 [A rank criterion for arbitrary support](ongoing/six-point/transport/Independent.md) now asks for **one nonzero rational relation** among any $N$ outputs over a finite field, with a bounded filling of that relation. The length $N$ and the filling budget may depend on the weight, degree and input support limit. [Spread.rank_iff](ongoing/six-point/SpreadRank.lean) keeps the ground case over the algebraic numbers explicit. A single failure of the [two-copy test](ongoing/six-point/TwinUniversal.lean) over the constants would force a [continuum of independent classes](ongoing/six-point/SpreadFamily.lean) at fixed support.
 
