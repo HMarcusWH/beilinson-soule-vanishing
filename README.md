@@ -11,6 +11,8 @@ $$
 
 ## New results for review · 1 January 2027
 
+**[Finite coefficient spaces and covers](ongoing/six-point/transport/Colours.md).** The [primitive source](ongoing/six-point/SheetSigned.lean) and a [cofactor argument](ongoing/six-point/CofactorModule.lean) show which representations can detect the class. [Horn.growth_iff](ongoing/six-point/HornGrowth.lean) separates vanishing over the algebraic numbers and restricts the remaining test to groups whose entries have infinite-dimensional span over the prime field. In degree four, building the action from ranks at most two on a cover requires index at least three, and at least four in the normal case.
+
 **[A sufficient common subgroup](ongoing/six-point/transport/Routes.md).** [Horn.weak_iff](ongoing/six-point/HornRoutes.lean) removes the input Adams condition by a fixed sequence of block operations and allows the final matches to come from a virtually free or virtually triangular group. Every compatible subgroup carries the original class before projection. A general construction of the common group is still missing.
 
 **[Two lists and one finite group](ongoing/six-point/transport/FiniteMoves.md).** The new [comparison](ongoing/six-point/ConfigK.lean) identifies positive-degree stable primitives with homology of an explicit complex of signed bases and intertwines the Adams operation. [Horn.criterion](ongoing/six-point/HornCriterion.lean) reduces arbitrary support to two lists of matrices. The rank may grow. The missing implication asks for one finite group of face identifications on the enlarged pair given such a group on its Adams difference. [Proof guide](ongoing/six-point/transport/Comparison.md)

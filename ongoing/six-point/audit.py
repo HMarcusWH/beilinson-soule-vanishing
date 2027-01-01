@@ -137,9 +137,21 @@ MODULES = (
     "HornCriterion", "HornMatrices", "HornPolynomial", "HornSelect",
     "HornSheets", "HornCover", "HornRead", "HornShifts",
     "HornSubgroup", "HornSurvivor", "HornFlag", "HornRelax",
-    "HornRoutes",
+    "HornRoutes", "CofactorIdentity", "CofactorSpan", "CofactorAction",
+    "CofactorCover", "CofactorModule", "CofactorFinite", "CofactorFaces",
+    "HornColours", "HornFiniteRank", "ConstantDensity", "ConstantLifts",
+    "ConstantMinimal", "ConstantSimple", "ConstantAxes", "ConstantCoordinates",
+    "ConstantExtraction", "ConstantPeel", "ConstantChange", "ConstantSymbols",
+    "ConstantDecomposition", "ConstantTest", "HornConstants", "HornLarge",
+    "SheetMatch", "SheetPrism", "SheetPairs", "SheetAverage",
+    "SheetPrimitive", "SheetOrigin", "SheetSigned", "SheetLeibniz",
+    "SheetBuilt", "HornReduced", "HornFrontier", "CofactorTransversal",
+    "CofactorSchreier", "CofactorReach", "CofactorIndex", "CofactorNormal",
+    "CofactorPreimage", "CofactorCost", "CoefficientSpace", "CoefficientOps",
+    "CoefficientCorner", "CoefficientBuild", "CoefficientDescend", "CoefficientCover",
+    "CoefficientObstruction", "HornUnbounded", "HornGrowth",
 )
-ENDPOINTS = 2713
+ENDPOINTS = 2871
 
 
 def check_batches(export, out, module, names):

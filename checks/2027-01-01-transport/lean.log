@@ -1,16 +1,23 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
-Build completed successfully (2681 jobs).
+Build completed successfully (2682 jobs).
 run lake env [local Python build driver]
-compiling HornSheets
-compiling HornCover
-compiling HornRead
-compiling HornShifts
-compiling HornSubgroup
-compiling HornSurvivor
-compiling HornFlag
-compiling HornRelax
-compiling HornRoutes
-compiled 511 modules
+compiling CofactorTransversal
+compiling CofactorSchreier
+compiling CofactorReach
+compiling CofactorIndex
+compiling CofactorNormal
+compiling CofactorPreimage
+compiling CofactorCost
+compiling CoefficientSpace
+compiling CoefficientOps
+compiling CoefficientCorner
+compiling CoefficientBuild
+compiling CoefficientDescend
+compiling CoefficientCover
+compiling CoefficientObstruction
+compiling HornUnbounded
+compiling HornGrowth
+compiled 561 modules
 compiling SixPointAudit
 Checking batch 1/4
 Exporting SixPointAudit with 840 theorems
@@ -34,11 +41,11 @@ Nanoda checked 858 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
 Checking batch 4/4
-Exporting SixPointAudit with 165 theorems
-291192178 730e67c9f662e44f6d1177d04ec71f2bdde807d0b59c05bc236651c5f1fdd05a
-Checked 39181 declarations with no errors
-Nanoda checked 165 endpoints
+Exporting SixPointAudit with 323 theorems
+307851800 60c02efcf23f6368832cf653d5d5506db295250f2f883c5ac102d9a65916e392
+Checked 40653 declarations with no errors
+Nanoda checked 323 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checked all 2713 theorems across 4 exports
-PASS 2713 joint endpoints
+Checked all 2871 theorems across 4 exports
+PASS 2871 joint endpoints
