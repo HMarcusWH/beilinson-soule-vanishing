@@ -13,6 +13,8 @@ $$
 
 [The 17-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
+[Configuration tests](ongoing/six-point/transport/Configurations.md) give an exact criterion for dropping one input rank. In rank two, a projected bar term gives at most one projective term. A six-point filling of the resulting degree-four cycle suffices for the projected weight-two output. [RayCircuits.four_iff](ongoing/six-point/RayCircuits.lean) isolates what remains in ranks two and three.
+
 [Fixed matrix ranks](ongoing/six-point/transport/Stability.md) now suffice for both formulations. The [finite-field test](ongoing/six-point/ExactResidue.lean) asks for a uniform support bound with the filling in rank $d+1$. The [geometric test](ongoing/six-point/FixedCircuits.lean) uses one rank pair for each degree and weight.
 
 [The one-cycle reduction](ongoing/six-point/transport/Rank.md) needs only a single ordinary integral circuit on determinant-one matrices of rank $q\le n<d$. The projected cycle uses at most $d^2$ terms per input term. [LowerRanks.all_iff](ongoing/six-point/RankCircuit.lean) asks whether its prescribed projection bounds in its own rank. This is open.

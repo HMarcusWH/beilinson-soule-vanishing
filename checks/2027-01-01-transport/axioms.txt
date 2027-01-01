@@ -1948,3 +1948,231 @@ RankCircuit.lean
 'WeightProof.LowerRanks.lower_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.LowerRanks.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.LowerRanks.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintEval.lean
+'WeightProof.Frame.paint_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.paint_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.up_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.up_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.up_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.up_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.up_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.up_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.paint_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.paint_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintPalette.lean
+'WeightProof.Frame.pool_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.pool_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.ready_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.extend_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.find_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintRead.lean
+'WeightProof.Frame.reading_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintTrace.lean
+'WeightProof.Frame.paint_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintFree.lean
+'WeightProof.Frame.integrate_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.rise_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.rise_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.make_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintBasis.lean
+'WeightProof.Frame.room_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.reference_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.reference_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.general_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.general_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintTest.lean
+'WeightProof.Frame.sample_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.sample_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintScalar.lean
+'WeightProof.Frame.restrict_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.restrict_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.scalar_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.restrict_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.restrict_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.scalar_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintRecover.lean
+'WeightProof.Frame.shifted_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.read_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.recover_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintExact.lean
+'WeightProof.Frame.clear_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.clear_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.exact_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.choice_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintRank.lean
+'WeightProof.Frame.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.last_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.clear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.reduces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintDual.lean
+'WeightProof.Frame.lift_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.dual_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.first_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.detects_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintRelation.lean
+'WeightProof.Frame.number_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.predicts_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.compatible_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintCircuits.lean
+'WeightProof.PaintCircuits.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PaintCircuits.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.PaintCircuits.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PaintSingle.lean
+'WeightProof.Frame.trail_append' depends on axioms: [propext]
+'WeightProof.Frame.trail_length' depends on axioms: [propext, Quot.sound]
+'WeightProof.Frame.scan_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.scan_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.scan_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.scan_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.evaluate_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayTransport.lean
+'WeightProof.Frame.agrees_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.lift_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.relative_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayOrbit.lean
+'WeightProof.Frame.ancestry_move' depends on axioms: [propext, Quot.sound]
+'WeightProof.Frame.single_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.integrate_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.rise_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayPair.lean
+'WeightProof.Frame.pair_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.pair_flip' depends on axioms: [propext]
+'WeightProof.Frame.pair_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.pair_corrector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.corrected_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.corrected_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.corrected_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayAscent.lean
+'WeightProof.Frame.pair_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.pair_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.pair_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Frame.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayMarks.lean
+'WeightProof.Rays.turn_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.turn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.turn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.turn_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.turn_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.line_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.line_factor' depends on axioms: [propext, Quot.sound]
+'WeightProof.Rays.admissible_perm' depends on axioms: [propext, Quot.sound]
+'WeightProof.Rays.plane_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayCoordinates.lean
+'WeightProof.Rays.pole_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.pole_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.turn_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.pole_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.affine_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.affine_line' depends on axioms: [propext, Quot.sound]
+'WeightProof.Rays.plane_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayBase.lean
+'WeightProof.Rays.area_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.sl_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.pole_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.pole_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayDiagonal.lean
+'WeightProof.Rays.upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.tor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.special_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.upper_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.keep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.tor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.tor_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.upper_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayTriple.lean
+'WeightProof.Rays.tor_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.finite_at_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.finite_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.plane_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayTest.lean
+'WeightProof.Rays.plane_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.plane_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.upper_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.plane_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.plane_fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayRepeat.lean
+'WeightProof.Rays.signed_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.repeated_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.repeated_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.same_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.repeat_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.constant_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayEvaluation.lean
+'WeightProof.Rays.same_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.same_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.point_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.point_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.point_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.point_fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.point_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayProjective.lean
+'WeightProof.Rays.scalar_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.sl_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.projective_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.repeat_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.point_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayLists.lean
+'WeightProof.Rays.side_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.project_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.atom_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.atom_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.project_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.project_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayFilling.lean
+'WeightProof.Rays.pairing_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.project_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.project_fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.trail_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.project_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.plane_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Rays.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RayCircuits.lean
+'WeightProof.RayCircuits.obstructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.RayCircuits.qualifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.RayCircuits.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.RayCircuits.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.RayCircuits.four_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

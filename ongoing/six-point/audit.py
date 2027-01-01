@@ -73,9 +73,16 @@ MODULES = (
     "RankDifferences", "RankLadder", "RankPrism", "RankCube",
     "RankGeneral", "RankTop", "RankScale", "RankSides",
     "RankReflection", "RankTorus", "RankSpan", "RankSymbol",
-    "RankCircuit",
+    "RankCircuit", "PaintEval", "PaintPalette", "PaintRead",
+    "PaintTrace", "PaintFree", "PaintBasis", "PaintTest",
+    "PaintScalar", "PaintRecover", "PaintExact", "PaintRank",
+    "PaintDual", "PaintRelation", "PaintCircuits", "PaintSingle",
+    "RayTransport", "RayOrbit", "RayPair", "RayAscent",
+    "RayMarks", "RayCoordinates", "RayBase", "RayDiagonal",
+    "RayTriple", "RayTest", "RayRepeat", "RayEvaluation",
+    "RayProjective", "RayLists", "RayFilling", "RayCircuits",
 )
-ENDPOINTS = 1441
+ENDPOINTS = 1607
 
 
 def check_batches(export, out, module, names):

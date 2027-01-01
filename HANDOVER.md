@@ -6,6 +6,8 @@
 
 [The 17-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
+Start with [the configuration tests](ongoing/six-point/transport/Configurations.md). The latest equivalent residual statement is [RayCircuits.all_iff](ongoing/six-point/RayCircuits.lean). The rank-two criterion maps each degree-four bar term to one signed projective pentad or zero. [RayFilling](ongoing/six-point/RayFilling.lean) proves that a six-point filling suffices for this branch. The rank-three branch needs a separate argument in this development.
+
 Read the [quadratic support test](ongoing/six-point/transport/Newton.md) and [the fixed-rank tests](ongoing/six-point/transport/Stability.md). The [single-cycle route](ongoing/six-point/transport/Rank.md) now has input rank strictly below the degree. In degree four this leaves only ranks two and three for the residual test. The triple route now has a fixed input and exterior rank, and the filling stays in the input group. The [finite-field alternative](ongoing/six-point/ExactResidue.lean) needs only a uniform support bound.
 
 The [one-cycle route](ongoing/six-point/transport/Newton.md) needs no auxiliary witnesses. Use [LowerRanks.simple_iff or LowerRanks.all_iff](ongoing/six-point/RankCircuit.lean) for the ordinary and residual versions. The support factor $d^2$ concerns the prescribed output only. No bound on a filling is known.
