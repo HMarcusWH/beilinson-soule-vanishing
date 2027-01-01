@@ -4,7 +4,7 @@
 
 ## Current reduction
 
-[The 22-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
+[The 24-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
 Start with [the two-term test](ongoing/six-point/transport/Plane.md), then [the configuration tests](ongoing/six-point/transport/Configurations.md). The latest equivalent residual statement is [TwoCircuits.all_iff](ongoing/six-point/TwoCircuits.lean). The rank-two criterion maps each degree-four bar term to one signed projective pentad or zero. [RayFilling](ongoing/six-point/RayFilling.lean) proves that a six-point filling suffices for this branch. The [rank-three branch](ongoing/six-point/PlaneRank.lean) is now closed. In degree four, either construct the rank-five two-term filling on all ordinary determinant-one rank-two cycles or prove universal projective filling. For higher degrees see [TwoCircuits.Higher](ongoing/six-point/TwoCircuits.lean).
 

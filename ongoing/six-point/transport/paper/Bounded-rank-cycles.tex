@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/0c9dece9afafb5cc617441e060c609169ea30bb7/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/f071785cabd46fb54a35de479f921c36cea31f52/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -90,7 +90,8 @@ single diagonal group. Two interpolation formulas give the support
 estimate. In degree four a projective plane calculation removes
 rank three. Over algebraically closed fields the remaining test takes
 an ordinary cycle on $\SL_2$ to the difference of two pushforwards
-in $\GL_5$ with coefficients $16$ and $-1$. The stable primitive statements have machine-checked proofs.
+in $\GL_5$ with coefficients $16$ and $-1$. The single-cycle tests also give an equivalent uniform support
+problem over finite fields. The stable primitive statements have machine-checked proofs.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
 
@@ -1530,6 +1531,112 @@ gives the direction used here by ordinary bar cochains, without
 invoking that comparison in Lean.
 
 
+\clearpage
+\section{A finite-field equivalence}\label{sec:finite}
+
+Fix $q\ge2$ and $d\ge2q$. For $d=4$ take $r=2$, $n=5$ and the
+two-term operator $T$ of~\eqref{eq:two}. For $d\ge5$ take $r=d-1$,
+$n=N(r,d)$ and the restriction $T$ of~\eqref{eq:T} to $\SL_r$.
+Both recipes give linear maps
+\[
+        T_R:C_d(\SL_r(R))\longrightarrow C_d(\GL_n(R))
+\]
+natural for commutative rings $R$, since each summand is induced
+by a group homomorphism commuting with change of entries.
+
+\begin{thm}\label{thm:finite}
+The following are equivalent.
+\begin{enumerate}
+\item The stable primitive formulation of~\eqref{eq:BS} holds.
+\item For every $q,d$ as above and every $m$ there is $B$ such
+that for every field $F$ and every degree-$d$ cycle $x$ on
+$\SL_r(F)$ with $|x|\le m$, the chain $T_Fx$ has a filling of
+support at most $B$ in $\GL_n(F)$.
+\item The same holds for finite fields.
+\item The same holds for finite fields, testing only integral
+circuits of support at most $m$ with the size convention of
+Section~\ref{sec:circuit}, and permitting matrices in
+$\GL_n(\overline F)$ in the filling.
+\end{enumerate}
+For $d=4$ alone there is the same equivalence with vanishing in
+that degree and weight two.
+\end{thm}
+\begin{proof}
+Assume the first statement. Over infinite fields every output bounds
+by Theorem~\ref{thm:two} or the computation of the stable class
+of~\eqref{eq:T} and Corollary~\ref{cor:primlift}. Over finite
+fields the groups have zero positive rational homology by averaging.
+
+Suppose uniformity fails for fixed $q,d,m$. Take a sequence $F_i,x_i$
+for which there is no filling of support at most $i$. Fix a free
+ultrafilter on $\mathbb N$, write $R=\prod_i F_i$, and denote its
+ultraproduct quotient by $L$. Call an index set large when it belongs
+to the ultrafilter. Two matrices over $R$ agree in $L$ exactly when
+they agree on a large set. This applies simultaneously to a finite
+list of tuples. Every matrix in $\GL_n(L)$ lifts to $\GL_n(R)$ by
+lifting the entries and the inverse and replacing exceptional
+coordinates by identities. Impose determinant one the same way
+for lifts from $\SL_r(L)$.
+
+List the at most $m$ tuples of each $x_i$, padding by tuples with
+coefficient zero. Assemble the entries at each position to give
+one common finite collection over $R$. Keep the coefficient vectors
+separate. On a large set the coincidences among all normalized
+faces agree with those in $L$. Hence each such vector defines a cycle
+over $L$. This step compares matrices of the differential on the
+given support without taking an ultraproduct of rational coefficients.
+
+The common finite support has a fixed finite set of output tuples
+because $T_R$ is linear. Consider its image support in $L$ and take
+a basis of the subspace of chains on it that are boundaries.
+Choose one filling per basis vector. Lift the finitely many
+filling tuples to $R$. On a large set the coincidences among the
+normalized faces of the lifts and the prescribed output tuples
+are exactly those in $L$, including coincidences away from the
+output support. Every output under consideration therefore bounds
+in its coordinate group using only the listed filling tuples.
+Their number is finite, contradicting the choice of $x_i$ at
+a sufficiently large index. This proves the second assertion.
+The next two implications are immediate.
+
+Assume the fourth assertion. Any ordinary cycle of support at most
+$m$ is a linear combination of at most $m$ of the indicated
+circuits, by successive elimination on its support as in
+Section~\ref{sec:circuit}. Thus the support cost for an arbitrary
+cycle is at most $mB$ in the algebraic closure.
+
+Let $E$ be the algebraic closure of a finitely generated field.
+It is countable and embeds in an ultraproduct $L$ of finite
+fields. Indeed, exhaust $E$ by finitely generated
+$\Z$-subalgebras, choose a closed point of each and use its finite
+residue field. Map an element to its residues where defined, using
+zero elsewhere. In the ultraproduct the resulting map preserves
+the ring operations and one, so is an injection.
+
+For a cycle over $E$, lift its image in $L$ to a chain over $R$
+as above. This yields cycles on a large set of indices. For the
+budget given by the size of the lift, choose their bounded fillings
+over the algebraic closures. List these filling tuples in a fixed
+number of positions, and take their images in the ultraproduct
+$L'$ of the algebraic closures, extending the map from $L$ entrywise.
+Again on a large set all needed coincidences agree with those in
+$L'$. Take the coefficients from one such index. This produces a
+filling of the given output over $L'$. The finitely many matrix
+entries, including those of inverse matrices, generate a finite
+type $E$-subalgebra, which has an $E$-point. Specialization gives
+the desired filling over $E$.
+
+If the conjecture failed, choose a first failing weight over such
+an $E$ by Proposition~\ref{prop:field}. In degree four this contradicts
+Theorem~\ref{thm:two}. In higher degrees use
+Corollary~\ref{cor:lower} and the determinant correction in the
+proof of Theorem~\ref{thm:circuits}, now at rank $d-1$. There
+is a detecting ordinary class on $\SL_{d-1}(E)$, contradicting
+the filling just obtained. The degree-four argument uses no
+higher weights.
+\end{proof}
+
+
 
 \section{The remaining implication}\label{sec:open}
 
@@ -1616,6 +1723,10 @@ Two-term equation &
 \leanlink{TwoChain}{TwoTerm.difference\_iff},
 \leanlink{TwoChain}{TwoTerm.four\_iff},
 \leanlink{TwoCircuits}{TwoCircuits.all\_iff}\\
+Theorem~\ref{thm:finite} &
+\leanlink{FieldFinite}{FieldTest.all\_iff},
+\leanlink{FieldFinite}{FieldTest.exact\_iff},
+\leanlink{FieldFinite}{FieldTest.uniform\_iff}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1691,7 +1802,7 @@ curves and the homology of projective patches},
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/0c9dece9afafb5cc617441e060c609169ea30bb7/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{0c9dece}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/f071785cabd46fb54a35de479f921c36cea31f52/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{f071785}, January 2027.
 \end{thebibliography}
 \end{document}

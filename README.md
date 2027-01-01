@@ -11,7 +11,7 @@ $$
 
 ## New results for review · 1 January 2027
 
-[The 22-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
+[The 24-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
 [Degree four now needs only rank two](ongoing/six-point/transport/Plane.md). Over algebraically closed fields, take an arbitrary ordinary bar cycle $x$ on $\mathrm{SL}_2$. The remaining [two-term test](ongoing/six-point/TwoChain.lean) asks whether $16x-(\rho\otimes\rho)_\#x$ bounds in $\mathrm{GL}_5$, padding both terms. The [rank-three case](ongoing/six-point/PlaneSpan.lean) is resolved by duality and a projective plane calculation.
 
