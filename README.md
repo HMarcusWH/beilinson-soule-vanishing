@@ -13,7 +13,9 @@ $$
 
 [The 17-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
-[Configuration tests](ongoing/six-point/transport/Configurations.md) give an exact criterion for dropping one input rank. In rank two, a projected bar term gives at most one projective term. A six-point filling of the resulting degree-four cycle suffices for the projected weight-two output. [RayCircuits.four_iff](ongoing/six-point/RayCircuits.lean) isolates what remains in ranks two and three.
+[Degree four now needs only rank two](ongoing/six-point/transport/Plane.md). Over algebraically closed fields, take an arbitrary ordinary bar cycle $x$ on $\mathrm{SL}_2$. The remaining [two-term test](ongoing/six-point/TwoChain.lean) asks whether $16x-(\rho\otimes\rho)_\#x$ bounds in $\mathrm{GL}_5$, padding both terms. The [rank-three case](ongoing/six-point/PlaneSpan.lean) is resolved by duality and a projective plane calculation.
+
+[Configuration tests](ongoing/six-point/transport/Configurations.md) give an exact criterion for dropping one input rank. In rank two, a projected bar term gives at most one projective term. A six-point filling of the resulting degree-four cycle suffices for the projected weight-two output. [PlaneCircuits.projective_four](ongoing/six-point/PlaneCircuits.lean) now proves that universal projective pentad filling suffices for the entire degree-four problem.
 
 [Fixed matrix ranks](ongoing/six-point/transport/Stability.md) now suffice for both formulations. The [finite-field test](ongoing/six-point/ExactResidue.lean) asks for a uniform support bound with the filling in rank $d+1$. The [geometric test](ongoing/six-point/FixedCircuits.lean) uses one rank pair for each degree and weight.
 

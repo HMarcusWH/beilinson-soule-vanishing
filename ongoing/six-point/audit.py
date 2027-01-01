@@ -78,11 +78,20 @@ MODULES = (
     "PaintScalar", "PaintRecover", "PaintExact", "PaintRank",
     "PaintDual", "PaintRelation", "PaintCircuits", "PaintSingle",
     "RayTransport", "RayOrbit", "RayPair", "RayAscent",
-    "RayMarks", "RayCoordinates", "RayBase", "RayDiagonal",
-    "RayTriple", "RayTest", "RayRepeat", "RayEvaluation",
-    "RayProjective", "RayLists", "RayFilling", "RayCircuits",
+    "RayLines", "RayMarks", "RayCoordinates", "RayBase",
+    "RayDiagonal", "RayTriple", "RayTest", "RayRepeat",
+    "RayEvaluation", "RayProjective", "RayLists", "RayFilling",
+    "RayCircuits", "GridInverse", "PlaneRelative", "PlaneSymmetry",
+    "PlaneBegin", "PlaneOrbits", "PlaneTriangle", "PlaneErase",
+    "PlaneShear", "PlaneMarks", "PlaneBase", "PlaneLevi",
+    "PlanePairs", "PlaneSwap", "PlaneScale", "PlaneLine",
+    "PlaneCollinear", "PlaneTriple", "PlaneFour", "PlaneLadder",
+    "PlaneIntersection", "PlaneSample", "PlaneFive", "PlanePalette",
+    "PlaneConclusion", "PlaneSpan", "PlaneHodge", "PlaneRank",
+    "PlaneCircuits", "TwoMixed", "TwoPower", "TwoDiagonal",
+    "TwoPure", "TwoChain", "TwoCircuits",
 )
-ENDPOINTS = 1607
+ENDPOINTS = 1783
 
 
 def check_batches(export, out, module, names):
