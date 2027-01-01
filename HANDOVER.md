@@ -4,6 +4,10 @@
 
 ## Current reduction
 
+**[A specialization theorem for the trilogarithm](ongoing/six-point/transport/trilogarithm/).** The 22-term relation specializes at arbitrary places. The induced map on the kernel of the Bloch differential splits extension along the rational line. The proof in Lean treats all residue characteristics. Injectivity of the retraction is the remaining weight-two test, using the external comparison of Kupers, Rudenko and Sierra.
+
+**[Separately cancelling cycles](ongoing/six-point/transport/Trades.md).** A nonzero class carried by such a chain needs at least 32 orbits in degree four by the Lean bound. The tensor argument on paper raises this to 36. Passing from an ordinary cycle to these representatives can enlarge support.
+
 **[The remaining matrix test](ongoing/six-point/transport/Spectra.md).** [Horn.remaining_ranks_iff](ongoing/six-point/HornAllRanks.lean) reduces the stable primitive formulation to the arithmetic case over $\overline{\mathbb Q}$ and a test in degree $d=2q$ on two matched lists of common rank $n\ge d+1$. Every choice of matches must have a word of length $d$ through $2n^2-1$ with a transcendental eigenvalue to survive. The [examples](ongoing/six-point/transport/spectra.py) show why this condition alone cannot detect nonvanishing. The rank here measures the two matched lists. The ordinary bar cycle test has a different rank bound.
 
 **[Finite coefficient spaces and covers](ongoing/six-point/transport/Colours.md).** The [primitive source](ongoing/six-point/SheetSigned.lean) and a [cofactor argument](ongoing/six-point/CofactorModule.lean) show which representations can detect the class. [Horn.growth_iff](ongoing/six-point/HornGrowth.lean) separates vanishing over the algebraic numbers and restricts the remaining test to groups whose entries have infinite-dimensional span over the prime field. In degree four, building the action from ranks at most two on a cover requires index at least three, and at least four in the normal case.

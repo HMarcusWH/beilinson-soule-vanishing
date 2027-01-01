@@ -92,5 +92,14 @@ degree 6 rank 63 checked entries 2646 forced exponent +1 on the line indexed by 
 binary-6 441 rows, 125 columns
 degree 8 rank 255 checked entries 18360 forced exponent +1 on the line indexed by {0,1}
 binary-8 2295 rows, 509 columns
+Running ongoing/six-point/transport/trilogarithm/differential.py
+singular specializations 5000 with leading-term cancellation 375
+12 symbolic five-term columns of rank 9
+a 22 rows, 12 columns
+b 22 rows, 12 columns
+c 22 rows, 12 columns
+U 22 rows, 12 columns
+V 22 rows, 12 columns
+W 22 rows, 12 columns
 5537 snapshot files verified
 PASS

@@ -156,9 +156,14 @@ MODULES = (
     "HornSpectrum", "HornField", "TraceSupport", "HornEigenWord",
     "CofactorTransport", "CofactorShift", "CofactorArrows", "CofactorDeterminants",
     "CofactorBoth", "HornAllFaces", "HornWhole", "CoefficientDouble",
-    "HornAllRanks",
+    "HornAllRanks", "OrderedPeaks", "OrderedCoordinates", "OrderedSigns",
+    "OrderedFilling", "RatioSource", "RatioMoves", "RatioSupport",
+    "SegreBlock", "TrilogCoordinates", "TrilogResidue", "TrilogPoles",
+    "TrilogOrderCases", "TrilogMinimum", "TrilogIdentity", "TrilogQuotient",
+    "TrilogPentagons", "TrilogLogarithms", "TrilogCharacters", "TrilogCohomology",
+    "TrilogLine",
 )
-ENDPOINTS = 2959
+ENDPOINTS = 3220
 
 
 def check_batches(export, out, module, names):
