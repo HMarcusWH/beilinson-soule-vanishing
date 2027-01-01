@@ -1,0 +1,1295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,graphicx,xcolor}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{subtle}{HTML}{4B5C70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={A bounded-rank cycle criterion for rational Beilinson-Soule vanishing}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\textsc{Bounded ranks and rational vanishing}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{exm}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\fwd}{_{\ast}}
+\newcommand{\D}{\partial}
+\newcommand{\Kp}{\mathcal K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\inc}{\iota}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\repl}{\mathsf R}
+\newcommand{\upp}{\mathrm u}
+\newcommand{\lft}{\mathrm{left}}
+\newcommand{\rgt}{\mathrm{right}}
+\newcommand{\symb}{\sigma}
+\newcommand{\eigen}{\Pi}
+\newcommand{\tens}{\otimes}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/d2348253fe3597b5072bb34d2e82492d72245b40/ongoing/six-point/#1.lean}{\lean{#2}}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\small\bfseries ALGEBRAIC K-THEORY}\hfill
+{\color{subtle}\small Research manuscript\enspace/\enspace January 2027}
+\par\smallskip\hrule height .45pt
+\vspace{1.15em}
+{\color{ink}\LARGE\bfseries\noindent A bounded-rank cycle criterion for rational\\[.12em]
+Beilinson--Soul\'e vanishing\par}
+\vspace{.85em}
+
+\begin{abstract}
+\noindent
+For an infinite field and integers $q\ge2$ and $d\ge2q$, we give an
+explicit linear combination of group homomorphisms testing the weight-$q$
+part of rational $K_d$. Its input is a single ordinary bar cycle on
+$\GL_{d-1}$. Each input term contributes at most $d^2$ terms to
+the output, and a filling, if it exists stably, exists in the prescribed
+output group. At a first failing weight it suffices to test integral
+circuits on $\SL_n$ with $q\le n<d$. We prove the rank reduction by
+alternating cochains on frames and a mixed difference taken inside a
+single diagonal group. Two interpolation formulas give the support
+estimate. The stable primitive statements have machine-checked proofs.
+The assertion that every projected cycle bounds remains open.
+\end{abstract}
+
+\section{The cycle criterion}\label{sec:intro}
+
+Write $G_n=\GL_n(F)$ with the discrete topology and take rational
+coefficients. The strong rational Beilinson--Soul\'e conjecture for
+fields asks for
+\begin{equation}\label{eq:BS}
+     K_d(F)_{\Q}^{(q)}=0 \qquad(q>0,\ d\ge 2q).
+\end{equation}
+The motivic cohomology degree is $2q-d$, so the boundary case
+$d=2q$ belongs to the problem \cite{deglise}. We treat the rational
+stable primitive model. Section~\ref{sec:stable} specifies the external
+comparison with Quillen $K$-theory.
+
+The test imposes no primitivity, weight condition or auxiliary
+boundary equation on its input.
+A degree-$d$ chain is a finite rational sum of orbits of ordered
+$(d+1)$-tuples of group elements under simultaneous right translation.
+Its differential deletes one entry at a time with alternating signs.
+For a group homomorphism $f$ write $f_\#$ for the map of chains
+and $f_*$ for the induced map of homology. We write $|x|$ for the
+number of nonzero terms of $x$ after collecting equal orbits.
+Padding a matrix means adjoining an identity block on the right.
+
+Fix $d\ge 2$, $n\ge2$ and $1\le q\le d$. Set
+\[
+           m=nd,\qquad
+           N(n,d)=\max\left\{d+1,\binom{nd}{d}\right\}.
+\]
+Define $R_j:G_n\to G_m$ by $j$ identical blocks followed by padding.
+Let $L_i:G_m\to G_{N(n,d)}$ take the $i$-th exterior power and pad.
+All these maps exist for $1\le i,j\le d$, since $m\ge2d$.
+Define
+\begin{align}
+  y&=\sum_{j=1}^d \frac{(-1)^{j-1}}{j}\binom dj (R_j)_\#x,
+       \label{eq:y}\\
+  T_{q,n,d}x&=\sum_{i=1}^d c_i (L_i)_\#y . \label{eq:T}
+\end{align}
+The constants $c_i$ in~\eqref{eq:T} require only a matrix of order
+$d+1$. Identify $\Q[X]_{\le d}$ with coefficient columns indexed from
+zero. Put
+\begin{equation}\label{eq:M}
+ M_{ab}=2(-1)^{a+b}\binom{d}{2a-b},\qquad
+ \eigen_{q,d}(Z)=\prod_{\substack{1\le j\le d\\j\ne q}}
+                    \frac{Z-2^j}{2^q-2^j}.
+\end{equation}
+A binomial coefficient with lower index outside $[0,d]$ is zero.
+Write $\tau_d$ for truncation through degree $d$ at zero. Then
+\begin{equation}\label{eq:c}
+        c_i=[X]\;\eigen_{q,d}(M)\,\tau_d\big(X^i(1+X)^{d-m}\big).
+\end{equation}
+The symbol $[X]$ extracts the coefficient of $X$ \emph{after} applying
+the matrix polynomial.
+
+\begin{thm}[One ordinary cycle]\label{thm:main}
+Let $F$ be an infinite field. For $d\ge3$ and $1\le q\le d$, the
+weight-$q$ subspace of the stable primitive group in degree $d$ is
+zero if and only if $T_{q,d-1,d}x$ bounds in $G_{N(d-1,d)}$ for
+every degree-$d$ cycle $x$ of $G_{d-1}$. For any $n\ge2$ the
+output in~\eqref{eq:T} satisfies
+\[
+                      |T_{q,n,d}x|\le d^2|x|.
+\]
+\end{thm}
+
+Thus the degree determines both matrix ranks in the first test.
+The length of a possible filling remains unrestricted. In particular,
+the estimate on $T$ supplies no bound on the support of a chain with
+that boundary.
+
+\begin{thm}[First failure]\label{thm:circuits}
+If~\eqref{eq:BS} fails in the stable primitive model, it fails over
+some algebraic closure $F$ of a finitely generated field. For such
+a field one can choose a first failing weight $q\ge2$, a degree
+$d\ge2q$, a rank $q\le n<d$ and an integral circuit $x$ on $\SL_n(F)$
+for which the output in~\eqref{eq:T} does not bound. Here we include
+$\SL_n(F)$ into $G_n$ before forming the output. Conversely, any such
+nonbounding output gives a failure in the specified bidegree.
+\end{thm}
+
+A circuit is a nonzero cycle spanning the space of cycles on its
+support. We give further restrictions on the group generated by its
+entries in Section~\ref{sec:circuit}. A first failing weight is the
+least weight over that field with a failure in \emph{some} forbidden
+degree. There is no induction hypothesis in Theorem~\ref{thm:main}.
+
+\begin{exm}\label{ex:four}
+At $(d,q)=(4,2)$ the repetition coefficients are
+$4,-3,4/3,-1/4$. The two ranks give the following exterior coefficients.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $m$ & $N$ & $c_1$ & $c_2$ & $c_3$ & $c_4$\\
+\midrule
+2 & 8  & 70  & $119/3$ & $-39/2$ & $23/3$ & $-11/6$\\
+3 & 12 & 495 & $231$   & $-137/2$ & $15$   & $-11/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unrestricted ordinary test uses just the second row. Each term
+of $x$ gives at most sixteen terms of $T_{2,n,4}x$.
+\end{exm}
+
+\lead{Relation to earlier work.}
+The stability range and the generation of top homology used below
+are classical consequences of Nesterenko and Suslin \cite{NS}.
+We give a direct rational proof suited to chain-level verification.
+Alternation on frames is also prominent in the unordered resolutions
+of Vasilev and Yagunov \cite{VY}. The relation between rank and
+exterior operations has a substantial history, including work of
+de Jeu \cite{dej}. Our rank statement concerns the \emph{image under
+primitive projection} of ordinary homology. It makes no identification
+of the rank filtration with the Adams filtration. The polynomial in
+\eqref{eq:c} lets us recover individual weights with few terms even
+when the initial cycle is far from primitive.
+
+
+\section{Ordinary and primitive homology}\label{sec:stable}
+
+For a discrete group $G$ let $E_jG=\Q[G^{j+1}]$ carry its diagonal
+right action. Write $R_a$ for right translation by $a$ on this complex,
+distinguishing it from the repetition of matrices by its argument.
+Write $\D$ for raw deletion, with $\D=0$ on $E_0G$, and use
+the usual augmentation $E_0G\to\Q$ when forming the resolution.
+Coning at a fixed vertex contracts the augmented complex. The complex
+$C_*(G)=(E_*G)_G$ computes $H_*(G)=H_*(G,\Q)$. We may identify each
+orbit with the tuple having first entry $1$ by multiplying on the
+right by the inverse of that entry. We retain tuples with repetitions.
+We also use $E_*G$ as a resolution over subgroups $K\le G$.
+It is free over $\Q[K]$ and exact after augmentation. In particular
+\begin{equation}\label{eq:rel}
+ \D z\in\langle R_a u-u:a\in K\rangle
+ \quad\Longrightarrow\quad
+ [z]_G\in\im\big(H_j(K)\longrightarrow H_j(G)\big)
+ \qquad (z\in E_jG).
+\end{equation}
+This holds because the comparison with $E_*K$ is a chain homotopy
+equivalence over $K$. One can retract $G$ onto $K$ equivariantly by
+choosing representatives for the right action and use the usual
+prism between the composite and the identity.
+
+We use the rational K\"unneth decomposition
+\[
+  H_d(G\times H)=\bigoplus_{a+b=d} H_a(G)\otimes H_b(H).
+\]
+To see it in this model take the total complex of $E_*G\otimes E_*H$
+with the sign $(-1)^a$ for the second differential. This is a free
+resolution over $G\times H$, by the contractions on the two factors.
+A comparison in either direction exists by induction on free generators
+and is unique up to equivariant chain homotopy by the same induction.
+On coinvariants the result is the tensor product of the two orbit
+complexes. Splitting each complex over $\Q$ as homology plus contractible
+pairs gives the stated isomorphism. The external product is natural by
+uniqueness of comparisons.
+
+Write $\overline\Delta$ for the diagonal map on positive homology
+minus the two maps from insertion of the identity on the other side.
+It takes values in the sum of terms with $a,b>0$. Put
+\[
+ P_d(G)=\Ker\overline\Delta,\qquad
+ \Hh_d=\varinjlim_n H_d(G_n),\qquad \Kp_d=\varinjlim_n P_d(G_n).
+\]
+All transition maps are induced by padding. Products of groups are
+stabilized in both factors, using equal ranks cofinally. Filtered
+colimits over the ranks are exact and commute with these tensor products.
+Thus $\Kp_d$ is precisely the kernel of the stable reduced diagonal.
+Block sum induces a product on $\Hh_*$, written by juxtaposition. Changes
+of block order or padding convention give conjugate maps after going
+to a common rank. Inner conjugation acts trivially on homology, as one
+sees by applying the prism to equivariant left translation.
+
+\begin{prop}[Repetition]\label{prop:repetition}
+For $d>0$, write $D_j$ for the stable operation of repeating a matrix
+$j$ times. There is a direct sum
+\[
+            \Hh_d=\bigoplus_{s=1}^d A_{d,s},\qquad A_{d,1}=\Kp_d,
+            \qquad D_j|_{A_{d,s}}=j^s\id\quad(j\ge1).
+\]
+The sum for $s\ge2$ is the span of products of two positive-degree
+classes. Let $P:\Hh_d\to\Kp_d$ project onto the first summand.
+\end{prop}
+\begin{proof}
+On primitives repetition acts by $j$, using the iterated diagonal.
+Reordering blocks shows $D_j$ preserves multiplication. Suppose the
+assertion has been proved in lower positive degrees. The positive
+products in degree $d$ are spanned by simultaneous eigenvectors of
+exponents $2,\ldots,d$. The sums for distinct exponents are direct
+by applying $D_2$. With $\mu$ denoting block sum we have
+\[
+                    D_2-2\id=\mu_*\overline\Delta .
+\]
+Thus $(D_2-2\id)x$ belongs to the product span. On that span $D_2-2\id$
+is invertible, so subtracting an element of the span from $x$ gives a
+$2$-eigenvector $u$. Its reduced diagonal is a $2$-eigenvector for
+doubling in both factors, since the diagonal is natural. But in the
+positive bidegrees all the eigenvalues there are $2^s$ for $s\ge2$ by
+induction. Consequently $\overline\Delta u=0$. The same argument
+starts in degree one with empty product span.
+\end{proof}
+
+For $f:G\to G_n$ and $x\in H_d(G)$ define
+\[
+                   \sigma(f,x)=P[f_*x]_{\mathrm{st}}\in\Kp_d .
+\]
+Naturality, stability under padding and invariance under conjugation
+will be used freely. For $f,g$ on the same group one has
+\begin{equation}\label{eq:join}
+          \sigma(f\oplus g,x)=\sigma(f,x)+\sigma(g,x).
+\end{equation}
+Indeed, the mixed part of the diagonal contributes only positive
+products under block sum. This is why the test can start from an
+ordinary class. On a primitive class $x$ the operation $\sigma$ is
+just stabilized pushforward.
+
+\lead{The external comparison.}
+Rational Hurewicz on $B\GL(F)^+$ identifies $K_d(F)_\Q$ in positive
+degree with $\Kp_d$ \cite[Ch.~IV, pp.~11--12]{wei}. Under the
+classifying description of the exterior operations
+\cite[Ch.~IV, \S5]{wei}, Adams square is the second Newton polynomial
+on the defining family. On a primitive the virtual sum acts additively,
+and a constant family induces zero. In the model this gives
+\begin{equation}\label{eq:psi}
+       \psi[u]_{\mathrm{st}}=
+       [(\tens^2)_*u]_{\mathrm{st}}-2[(\bigwedge^2)_*u]_{\mathrm{st}}
+       \qquad (u\in P_d(G_n)).
+\end{equation}
+Here $\tens^2$ denotes tensor square. The two sides of the subtraction
+are stabilized separately. Inserting a trivial summand into the
+input adds two copies of the defining representation to the first
+term and one copy to the exterior square, up to trivial summands.
+This proves compatibility directly. The Lean target is the vanishing
+of $\Ker(\psi-2^q)$ on $\Kp_d$ in the range of~\eqref{eq:BS}.
+The comparison in this paragraph is external to the Lean development.
+
+
+\section{Moving rows and stability}\label{sec:frames}
+
+We prove the rank statements used in the test. The field in this
+section is infinite except in the next lemma.
+
+\begin{lem}[Removing a shear]\label{lem:shear}
+An upper block triangular representation over any field induces the
+same map on rational group homology as its block diagonal part.
+For the pointwise stabilizer of $p$ coordinate rows in $G_r$, the map
+erasing the off-diagonal block induces the identity on the homology
+of the stabilizer itself.
+\end{lem}
+\begin{proof}
+It suffices first to make one cut. Write $g$ for the representation
+and $f$ for its diagonal part. The subgroup $U$ of matrices with
+identity diagonal blocks and arbitrary upper right block is abelian.
+It is normalized by $f$, and $f(a)^{-1}g(a)\in U$. We may take the
+ambient group $H$ to be $G_r$. For the second assertion put the fixed
+rows last, use the stabilizer itself as $H$ and take $g$ to be its
+identity. In this case the bottom right block is the identity.
+
+When $2\ne0$ in $F$, let $t$ act by $1/2$ on the first block and by
+$1$ on the second. It centralizes $f$, belongs to $H$ in either case,
+and $t^{-1}ut=u^2$ for $u\in U$. Squaring acts on $H_i(U)$ by
+$2^i$, since rational homology of an abelian group is the exterior
+algebra of its rationalization. This last assertion also follows by
+passing from finitely generated abelian groups to their filtered union.
+When $2=0$ in $F$, $H_i(U)=0$ for $i>0$ and we take $t=1$.
+
+Here are chain details of how the scalar action is used. Work in
+$C=(E_*H)_U$, on which right translation by $t$ induces the map on
+$H_*(U)$ of the indicated conjugation. This follows by the comparison
+of free resolutions, since $R_t$ intertwines the two $U$-actions.
+The projection $\nu:C\to C_*(H)$ satisfies $\nu R_t=\nu$.
+For $i>0$ the operator
+\[
+             B_i=\frac{R_t-2^i\id}{1-2^i}
+\]
+is a chain map on $C$, inducing zero on $H_i(C)$ and satisfying
+$\nu B_i=\nu$. It commutes with the right action via $f$.
+
+Let $E$ be the difference $f_\#-g_\#$ on the raw source resolution
+with target $C$. It is equivariant via $f$. In degree zero its
+augmentation vanishes, so we can solve $E_0=\D p_0$ equivariantly
+by lifting on a free basis. Suppose in all degrees below $i$ we have
+$E_j=\D p_j+p_{j-1}\D$, allowing the previous operators $B_j$ to
+have been applied to $E$. The map $E_i-p_{i-1}\D$ has values in cycles.
+Apply $B_i$ to $E$ and to the constructed homotopy. The new
+difference in degree $i$ has values in boundaries and can again be
+lifted on a free basis. This completes the induction to any desired
+finite degree. Applying $\nu$ gives the required equality on homology,
+since none of the operators changed the projected difference.
+Successive cuts remove all off-diagonal blocks.
+\end{proof}
+
+For the rest of this section put $G=G_r$ and $V=F^r$, with matrices
+acting on rows from the right. A list of marks in $V$ is admissible
+when it is linearly independent. At the endpoint in
+Section~\ref{sec:corner} we will instead require every sublist of size
+at most $r$ to be independent. Both conventions are hereditary and
+invariant under permutations and changes of basis.
+
+A cochain with $p$ marks in bar degree $b$ assigns to an admissible
+list $L$ of length $p$ a linear form $h(L)$ on $E_bG$, with
+\[
+                       h(La)(R_a z)=h(L)(z).
+\]
+Use $v$ for precomposition by $\D$ and $\delta$ for alternating
+deletion of one mark. They commute, and each squares to zero. The
+empty list is allowed. We may alternate in the marks by the signed
+average over all permutations. This commutes with $v$, and $\delta$
+takes alternating cochains to alternating cochains.
+
+\begin{lem}[Two integrations]\label{lem:two}
+\leavevmode
+\begin{enumerate}
+\item Let $1\le p\le r$. A vertically closed cochain on $p$ marks
+has a vertical primitive if its restriction at the standard list
+vanishes on the homology of the pointwise stabilizer. In degree zero
+this condition means the cochain is zero. For $p\ge2$ an alternating
+cochain satisfies the condition automatically.
+\item Suppose every finite collection of admissible lists of lengths
+at most $p$ admits a common additional mark, placed first.
+If $p\ge1$ and $\delta h=0$ for a cochain on $p$ marks, there is
+an equivariant $k$ with $\delta k=h$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the first part take the list of the last $p$ coordinate rows,
+with stabilizer $K$. Its cochain is a form on $(E_*G)_K$. If it
+vanishes on cycles there it factors through the differential and
+extends linearly to a form in the preceding degree. Translate this
+primitive to every other list using transitivity and $K$-invariance.
+When the given cochain is alternating one may alternate its
+primitive. To verify the automatic vanishing, let $a$ exchange the
+first two marked rows, fixing their coordinate complement. It normalizes
+$K$ and induces the identity on $H_*(K)$, since the block projection
+in Lemma~\ref{lem:shear} is unchanged by the conjugation. Thus the
+functional on stabilizer homology is both fixed and negated.
+
+For the second part call a subset of $V$ generic if it contains the
+common extension set for a finite collection as in the hypothesis.
+These sets have nonempty finite intersections. On the subspace of
+functions $V\to\Q$ constant on some generic set, take their common
+generic value. Extend this functional linearly to all functions,
+obtaining $\eta$. For a raw tuple $s$ with first entry $s_0$ define
+\[
+       k(L)(s)=\eta_{a}\big(h(a s_0,L)(s)\big),
+\]
+using zero in any undefined slot and extending linearly in tuples.
+The use of $s_0$ ensures equivariance without requiring an invariant
+mean. For an admissible list $J$ of length $p$ the condition that
+$a s_0$ extends $J$ holds on a generic set. Expanding
+$(\delta h)(a s_0,J)(s)=0$ there and applying $\eta$ gives
+$\delta k=h$.
+\end{proof}
+
+Finite unions of proper subspaces cannot exhaust $V$. Thus the second
+part applies for $p<r$ with independent lists. With general position
+it applies to any fixed length, by avoiding the spans of \emph{all}
+sublists of size less than $r$ in the given family.
+
+\begin{lem}[Eliminating successive differences]\label{lem:ladder}
+Suppose $h$ is horizontally closed, and choose successive cochains
+$g_1,\ldots,g_s$ on lists of lengths $p,p+1,\ldots,p+s-1$ such that
+\[
+       v g_1=h,\quad v g_{i+1}=\delta g_i\ (i<s),\quad
+       \delta g_s=0.
+\]
+Assume the horizontal integration in Lemma~\ref{lem:two} applies at
+each of these lengths. Then $h=v b$ for some $b$ with $\delta b=0$.
+\end{lem}
+\begin{proof}
+Working backwards, if $\delta g_{i+1}=0$ choose $u$ with
+$\delta u=g_{i+1}$. Replace $g_i$ by $g_i-vu$. Its vertical
+differential is unchanged and its horizontal differential now vanishes.
+The terminal replacement gives $b$.
+\end{proof}
+
+\begin{prop}[Stability range]\label{prop:stable}
+For $d>0$ the map $H_d(G_n)\to H_d(G_{n+1})$ is surjective if
+$n\ge d$ and injective if $n>d$.
+\end{prop}
+\begin{proof}
+Use $r=n+1$ and let $K$ fix the last row. Its inclusion has the same
+homological image as the smaller group by Lemma~\ref{lem:shear}, and
+the smaller group is a retract of $K$. We prove the assertions by
+rational duality.
+
+For surjectivity take an invariant $d$-cocycle $f$ with zero
+restriction class on $K$. View $f$ as a constant cochain on one mark.
+It is horizontally closed. Lemma~\ref{lem:two} gives $v g_1=f$.
+At each step $\delta g_i$ is vertically closed and alternating and
+can therefore be integrated until $g_d$ has bar degree zero.
+Then $\delta g_d=0$ by part one of the lemma at length $d+1\le r$.
+By Lemma~\ref{lem:ladder} there is a horizontally closed primitive
+on one mark. Horizontal integration at length one makes it the
+constant cochain of a global invariant primitive, since deletion of
+a singleton leaves the empty list.
+
+For injectivity, take an arbitrary $d$-cocycle on $(E_*G)_K$.
+Spread it over the orbit of the singleton to give $h$ with $vh=0$.
+The alternating cochain $\delta h$ on two marks is vertically
+closed. Integrate it by the same construction, now using lists up
+to length $d+2\le r$, obtaining $v b=\delta h$ with $\delta b=0$.
+Write $b=\delta c$. Then $h-vc$ is both vertically and horizontally
+closed, so descends to an invariant cocycle on the empty list. Its
+restriction at the standard singleton represents the given class.
+This proves surjectivity on duals.
+\end{proof}
+
+\begin{cor}\label{cor:primlift}
+Every stable primitive in degree $d>0$ lifts to a primitive in
+$H_d(G_d)$. A cycle in rank strictly above $d$ bounds stably if and
+only if it bounds in that rank.
+\end{cor}
+\begin{proof}
+Lift an ordinary class by surjectivity. The mixed diagonal has only
+bidegrees $(a,b)$ with $0<a,b<d$. The maps from rank $d$ on these
+groups are injective by Proposition~\ref{prop:stable}, as are their
+tensor products. Thus vanishing of the stable mixed diagonal is
+reflected in rank $d$. The boundary assertion follows from the same
+proposition and exactness of filtered colimits.
+\end{proof}
+
+
+\section{The last rank and the diagonal group}\label{sec:corner}
+
+Let $G=G_d$, $d>0$, and let $D$ be its diagonal subgroup. We now
+allow lists in general position. The issue at length $d+1$ is that
+independent lists no longer exist, so the automatic vanishing from
+Lemma~\ref{lem:two} is unavailable.
+
+\begin{thm}[Generation in the top rank]\label{thm:top}
+The images of $H_d(G_{d-1})$ and $H_d(D)$ span $H_d(G_d)$.
+\end{thm}
+
+Take a rational functional vanishing on both images. Choose a cocycle
+$f$ representing it, and regard $f$ as an invariant form on $E_dG$.
+The restriction to the one-row stabilizer vanishes in cohomology by
+Lemma~\ref{lem:shear}. Proceed as in the surjectivity proof, starting
+from $g_0=f$ on the empty list. For $1\le p\le d$ we obtain
+alternating equivariant cochains in bar degree $d-p$ with
+\begin{equation}\label{eq:integrate}
+                g_p(L)(\D z)=(\delta g_{p-1})(L)(z).
+\end{equation}
+For $p=1$ the right hand side is $f(z)$. At all later steps
+$\delta g_{p-1}$ is vertically closed because $\delta^2=0$.
+For any $z\in E_0G$, put
+\[
+                    h_z(L)=(\delta g_d)(L)(z),\qquad |L|=d+1 .
+\]
+This is alternating and $G$-invariant. Indeed, the vertical
+differential of $\delta g_d$ is zero by~\eqref{eq:integrate}, and
+$R_a z-z$ is a raw boundary. Equivariance then implies invariance in
+the marks alone. We prove that $h_z$ is identically zero.
+
+\subsection{Mixed differences of the last cochain}
+
+For pairs $(x_i,y_i)$ of rows, $1\le i\le p$, write $\mathcal D$
+for the operator on functions of $p$ marks that sums over all choices,
+with sign $(-1)^{\#\{i:\text{the second choice is used}\}}$. In
+particular, $\mathcal D$ annihilates a function missing any one of
+the variables. Assume every choice is admissible and that there exist
+commuting elements $a_i\in D$ such that
+\[
+        y_i a_i=x_i,\qquad
+        x_j a_i=x_j,\quad y_j a_i=y_j\quad(j>i).
+\]
+For the application we will use $p=d$ and $a_i$ scaling only the
+$i$-th coordinate.
+
+Let $P_a$ be the usual prism between the identity and $R_a$ on raw
+tuples. Explicitly,
+\[
+  P_a(s_0,\ldots,s_b)=
+    \sum_{j=0}^b(-1)^j(s_0,\ldots,s_j,s_j a,\ldots,s_b a).
+\]
+Direct deletion gives
+\begin{equation}\label{eq:prism}
+       \D P_a=R_a-1-P_a\D,\qquad
+       P_aR_b=R_bP_a\quad(ab=ba).
+\end{equation}
+For a collection $I$ of group elements write $U_I$ for the span of
+$R_bu-u$ with $b\in I$.
+
+\begin{lem}\label{lem:mixed}
+Suppose $I\subset D$ fixes both entries of every remaining pair,
+$z\in E_{d-p}G$, and $\D z\in U_I$. Then
+\[
+                   \mathcal D\big(L\mapsto g_p(L)(z)\big)=0 .
+\]
+\end{lem}
+\begin{proof}
+For $p=0$ the assertion says $f(z)=0$ and follows from~\eqref{eq:rel}
+and the hypothesis on $D$. For $p>0$ put $(x,y)=(x_1,y_1)$ and
+$a=a_1$. With $J$ any choice of the other entries, equivariance and
+\eqref{eq:prism} give
+\begin{align*}
+ g_p(x,J)(z)-g_p(y,J)(z)
+   &=g_p(x,J)(z-R_a z)\\
+   &=-g_p(x,J)(\D P_a z)\\
+   &=-(\delta g_{p-1})(x,J)(P_a z).
+\end{align*}
+In the second line $P_a\D z$ lies in $U_I$ because $a$ commutes
+with $I$. It pairs to zero because $I$ fixes $(x,J)$. On taking
+the remaining differences, only the deletion of $x$ survives. Thus
+we are left with the negative of the mixed difference for $g_{p-1}$
+on $P_a z$. Now $\D P_a z\in U_{I\cup\{a\}}$ and all the remaining
+marks are fixed by $I\cup\{a\}$. This proves the induction.
+\end{proof}
+
+If an extra row $v$ gives admissible lists at every corner, deletion
+of any chosen row drops a variable. Lemma~\ref{lem:mixed} therefore
+gives
+\begin{equation}\label{eq:corner}
+        \mathcal D\big(L\mapsto h_z(v,L)\big)
+        =\mathcal D\big(L\mapsto g_d(L)(z)\big)=0
+\end{equation}
+by taking $I=\varnothing$ initially.
+
+\subsection{Choosing the second entries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:top}]
+Change basis to write any list of interest as $(v,e_1,\ldots,e_d)$.
+All coordinates $v_i$ are nonzero since the list with $e_i$ removed
+is independent. Choose
+\[
+          x_i=e_i,\qquad y_i=-v_i e_i
+\]
+and take $a_i$ to scale the $i$-th coordinate by $(-v_i)^{-1}$.
+Rescaling individual rows preserves general position. At every corner
+using $y_i$, the map
+\begin{equation}\label{eq:reflect}
+             u\longmapsto u-\frac{u_i}{v_i}(v+v_i e_i)
+\end{equation}
+exchanges $v$ and $y_i$ and fixes the other chosen rows. Its square is
+the identity since it negates the $i$-th coordinate. Invariance and
+alternation force the value at that corner to be zero. This uses
+rational coefficients even if the field has characteristic two.
+It also covers $x_i=y_i$.
+
+Thus every term of~\eqref{eq:corner} using a second choice vanishes.
+The remaining term gives $h_z(v,e_1,\ldots,e_d)=0$. This proves
+$\delta g_d=0$ on general-position lists, so Lemma~\ref{lem:ladder}
+and the integration at one mark make $f$ a coboundary. Rational
+duality proves the stated generation.
+\end{proof}
+
+
+\begin{cor}\label{cor:lower}
+If $d\ge2$, the composite
+\[
+        H_d(G_{d-1})\longrightarrow\Hh_d
+                         \xrightarrow{\ P\ }\Kp_d
+\]
+is surjective.
+\end{cor}
+\begin{proof}
+Lift a stable primitive to $H_d(G_d)$ using Corollary~\ref{cor:primlift}.
+Apply Theorem~\ref{thm:top}. On the diagonal inclusion use
+\eqref{eq:join} to split the representation into blocks of ranks
+$d-1$ and $1$. Pad the latter to rank $d-1$. Thus every term after
+projection is obtained in that rank.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{corner.pdf}
+\caption{The difference in rank two with $v=(2,3)$. Each vertex
+represents a list with $v$ placed first. A swap in the indicated
+coordinate kills each value using a second choice. Equation~\eqref{eq:corner}
+then gives the value at the original list.}
+\label{fig:corner}
+\end{figure}
+
+The source in this corollary can be nonprimitive. With two extra rows
+$v,w$, the operation~\eqref{eq:reflect} moves $w$ by
+$-(w_i/v_i)(v+v_i e_i)$. A second general row has $w_i\ne0$, so
+the same argument does not in general isolate a single corner.
+
+
+\section{Adams square and exterior polynomials}\label{sec:psi}
+
+For clarity we give the character argument behind the calculation,
+including the point where reduction modulo a prime could otherwise
+lose information. It is the character comparison from the base
+development \cite{weights}. In this section all exterior and tensor
+powers use their standard integral bases.
+
+\begin{lem}[Character comparison]\label{lem:char}
+Let two representations of the matrix monoid be given by integral
+polynomials in the entries. Suppose each commutes with transpose over
+$\Q$ and their traces agree on all rational matrices. On restriction
+to invertible matrices over any field their induced maps on rational
+group homology agree.
+\end{lem}
+\begin{proof}
+Evaluation at the identity gives equal ranks. Over $\Q$ the algebra
+spanned by the joint image is closed under transpose. Invariant
+subspaces have invariant orthogonal complements. The representations
+are therefore semisimple, and equality of characters implies an
+intertwining isomorphism. Indeed the traces agree on the whole
+finite-dimensional image algebra, and evaluating on the central
+idempotents of its semisimple quotient compares the multiplicities of
+the simple summands. Clear denominators to get an integral intertwiner
+$B$ of full rational rank. Its intertwining equation is an identity
+over the integral polynomial ring by density of integral points.
+This proves the assertion in characteristic zero.
+
+In characteristic $p$, first change integral bases by Smith normal
+form to obtain $DA=CD$, with $D$ diagonal and $A,C$ the two
+polynomial actions in these bases. Write $D_{ii}=p^{v_i}u_i$ with
+$p\nmid u_i$. In the equation
+$p^{v_i}u_i A_{ij}=p^{v_j}u_j C_{ij}$ cancel the smaller power
+\emph{in the polynomial ring over $\Z$}. Now reduce. If $v_i<v_j$ then
+$A_{ij}=0$, and if $v_i>v_j$ then $C_{ij}=0$. On equal levels
+$u_i A_{ij}=C_{ij}u_j$. The two associated graded actions for the
+opposite filtrations are conjugate by the reduced unit diagonal.
+Lemma~\ref{lem:shear} gives equality on homology.
+\end{proof}
+
+All character calculations below involve sums, tensor products and
+exterior powers of the defining representation. They therefore have
+the stated transpose compatibility. By~\eqref{eq:join} and
+Lemma~\ref{lem:char}, evaluating a character at a homology class via
+$\sigma$ extends linearly to rational combinations of these characters.
+Indeed one clears denominators and moves negative terms to the
+opposite side to obtain a comparison of two direct sums.
+Identities on diagonal variables suffice for the symmetric character
+identities used here. They are polynomial identities over $\Q$,
+verified on the dense set of diagonalizable matrices over an algebraic
+closure of $\Q$, then transferred by the lemma.
+
+\begin{lem}\label{lem:adamssigma}
+For every $d>0$, $x\in H_d(G)$ and $f:G\to G_n$,
+\begin{equation}\label{eq:Asigma}
+  \psi\sigma(f,x)=\sigma(f\otimes f,x)-2\sigma(\bigwedge^2 f,x).
+\end{equation}
+For $u\in P_d(G)$ one also has
+\begin{equation}\label{eq:derivprim}
+ \sigma(f\otimes g,u)=(\dim g)\sigma(f,u)+(\dim f)\sigma(g,u).
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $\Psi f=f\otimes f-2\bigwedge^2 f$ as a virtual expression. The
+decomposition of the exterior square of a direct sum gives
+$\Psi(f\oplus g)=\Psi f+\Psi g$, since the two tensor cross terms are
+interchanged by a permutation. Trivial summands have zero image in
+positive homology. Thus $[x]_{\mathrm{st}}\mapsto
+\sigma(\Psi\id,x)$ defines a linear operation $B:\Hh_d\to\Kp_d$
+with $BD_2=2B$. It kills all components of exponent at least two by
+Proposition~\ref{prop:repetition}. On the primitive part it agrees
+with~\eqref{eq:psi}, proving~\eqref{eq:Asigma} by applying $B$ to
+$f_*x$. For~\eqref{eq:derivprim}, factor through the diagonal of $G$.
+Primitivity leaves the two inclusions alone. Restricting the tensor
+representation to either one gives copies of the corresponding factor.
+\end{proof}
+
+For $u\in P_d(G_r)$ and a rational functional $\ell$ on $\Kp_d$ set
+\[
+  B_u(X;\ell)=\sum_{i=0}^r
+                 \ell\big(\sigma(\bigwedge^i\id,u)\big)X^i .
+\]
+This polynomial has zero constant term and its linear coefficient
+is $\ell([u]_{\mathrm{st}})$. Use $M_r$ for the matrix of~\eqref{eq:M}
+with $r$ in place of $d$.
+
+\begin{prop}\label{prop:transferM}
+For $B=B_u(X;\ell)$ and $C=B_u(X;\ell\circ\psi)$ one has
+\begin{equation}\label{eq:det}
+   C(-X^2)=(1+X)^r B(-X)+(1-X)^r B(X),\qquad C=M_r B.
+\end{equation}
+Furthermore $M_r$ on polynomials of degree at most $r$ without
+constant term has distinct eigenvalues $2,2^2,\ldots,2^r$.
+\end{prop}
+\begin{proof}
+Write $e_i(A)=\Tr(\bigwedge^i A)$. The character of $\Psi\rho$ at $A$
+is the trace of $\rho(A^2)$. In the identity
+\[
+       \det(1-X^2 A^2)=\det(1+XA)\det(1-XA)
+\]
+evaluate each coefficient by $\ell\circ\sigma(-,u)$.
+Equations~\eqref{eq:Asigma} and~\eqref{eq:derivprim} give the first
+formula, since $e_i(1)=\binom ri$. Extracting coefficients of $X^{2a}$
+gives the second.
+
+For the eigenvalues put $D_X=X\,\dd/\dd X$ and
+\[
+       B_j(X)=(1+X)^r D_X^{j-1}\frac{X}{1+X}
+                          \qquad(1\le j\le r).
+\]
+These are polynomials of degree at most $r$, each with linear
+coefficient one. In the formal series $B_j(X)/(1+X)^r$ the coefficient
+of $X^s$ for $s>0$ is $(-1)^{s-1}s^{j-1}$. Adding the series at $X$
+and $-X$ gives $2^j$ times the same series at $-X^2$. Multiplying
+by $(1-X^2)^r$ proves $M_r B_j=2^j B_j$ by the explicit coefficient
+rule. Distinct eigenvalues give a basis.
+\end{proof}
+
+\begin{cor}\label{cor:spectrum}
+For an infinite field, $\Kp_d$ is the direct sum of the eigenspaces of
+$\psi$ with weights $1,\ldots,d$. The weight-one space is zero when
+$d>1$.
+\end{cor}
+\begin{proof}
+Any class lifts to a primitive in rank $d$. For any polynomial $a$,
+iteration of Proposition~\ref{prop:transferM} gives
+\[
+ \ell\big(a(\psi)[u]_{\mathrm{st}}\big)=[X]\,a(M_d)B_u(X;\ell).
+\]
+Taking $a(Z)=\prod_{j=1}^d(Z-2^j)$ proves the first assertion by
+rational duality. For the second, take a weight-one class and a
+functional supported on that weight. Then $B_u(X;\ell)$ is a multiple
+of $X(1+X)^{d-1}$. Its leading coefficient is evaluation on the
+determinant, a primitive class in $H_d(F^\times)$. An abelian group's
+rational homology has no primitives above degree one. Indeed the
+$(1,d-1)$ component of the diagonal on its exterior algebra, followed
+by multiplication, acts by $d$. Thus the leading coefficient vanishes
+and so does the linear coefficient.
+\end{proof}
+
+
+\section{A short formula on bar cycles}\label{sec:projection}
+
+The two sums defining $T$ serve different purposes. Repetition isolates
+additive degree one, while exterior powers distinguish the Adams weights
+on that part. We now verify the exact identity on stable homology.
+
+\begin{thm}[The output class]\label{thm:output}
+For every infinite field $F$, $d,n\ge2$, $1\le q\le d$ and every
+cycle $x\in C_d(G_n)$,
+\begin{equation}\label{eq:class}
+       [T_{q,n,d}x]_{\mathrm{st}}
+          =\inc\,\eigen_{q,d}(\psi)\,P[x]_{\mathrm{st}}
+                 \quad\text{in }\Hh_d ,
+\end{equation}
+where $\inc:\Kp_d\hookrightarrow\Hh_d$ is inclusion. The right side
+vanishes exactly when the output bounds in $G_{N(n,d)}$.
+\end{thm}
+\begin{proof}
+A finite difference of order $d$ kills polynomials of degree below $d$.
+Applying this fact to $j^{s-1}$, with the constant case taken separately,
+gives
+\[
+          \sum_{j=1}^d(-1)^{j-1}\binom dj j^{s-1}
+            =\begin{cases}1&s=1,\\0&2\le s\le d.\end{cases}
+\]
+Proposition~\ref{prop:repetition} now gives
+$[y]_{\mathrm{st}}=\inc P[x]_{\mathrm{st}}$. Choose a primitive
+$u\in H_d(G_d)$ lifting $P[x]_{\mathrm{st}}$ by
+Corollary~\ref{cor:primlift}. Since $m>d$, the class of $y$ in
+$H_d(G_m)$ equals the padding of $u$ there. In particular it is
+primitive \emph{in that group}. The exterior operations in the second
+sum consequently send it to primitives as well.
+
+Fix $\ell\in\Kp_d^\vee$ and write $B=B_u(X;\ell)$. For the padded
+class we have
+\begin{equation}\label{eq:pad}
+                     B_{[y]}(X;\ell)=(1+X)^{m-d}B.
+\end{equation}
+Indeed, exterior degree $i$ of a rank-$d$ family plus a trivial
+$(m-d)$-plane splits as the sum of $\binom{m-d}{i-k}$ copies of
+exterior degree $k$ of the original family. Apply~\eqref{eq:join}.
+Equation~\eqref{eq:pad} holds before truncation. Since $\deg B\le d$
+we can recover it from only the first $d$ positive coefficients on the
+left, by multiplication by $(1+X)^{d-m}$ modulo $X^{d+1}$.
+
+Writing $b_i=[X^i]B_{[y]}(X;\ell)$, we deduce
+\begin{align*}
+ \ell\big(\eigen_{q,d}(\psi)P[x]_{\mathrm{st}}\big)
+       &=[X]\,\eigen_{q,d}(M_d)B\\
+       &=\sum_{i=1}^d b_i[X]\,\eigen_{q,d}(M_d)
+                        \tau_d\big(X^i(1+X)^{d-m}\big)\\
+       &=\sum_{i=1}^d c_i\,\ell([(L_i)_* [y]]_{\mathrm{st}}).
+\end{align*}
+The first equality uses Proposition~\ref{prop:transferM}. As the output
+is primitive, separation by rational functionals proves~\eqref{eq:class}.
+The last assertion follows from $N(n,d)>d$ and
+Corollary~\ref{cor:primlift}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Corollary~\ref{cor:lower} every stable primitive occurs as
+$P[x]_{\mathrm{st}}$ for a cycle of rank $d-1$. By
+Corollary~\ref{cor:spectrum}, $\eigen_{q,d}(\psi)$ acts as the identity
+on the specified eigenspace and kills the others. Now apply
+Theorem~\ref{thm:output}. Each pushforward in~\eqref{eq:y} and
+\eqref{eq:T} sends a basis term to a single basis term. Each sum has
+$d$ summands. Collection can only decrease the support.
+\end{proof}
+
+\begin{rem}[Independent coefficient computation]
+Proposition~\ref{prop:transferM} gives an alternative way to compute
+the constants that avoids spectral projectors. For $1\le j\le d$ put
+$F_j=(1+X)^m D_X^{j-1}(X/(1+X))$. Solve the $d$ equations
+$\sum_{i=1}^d c_i[X^i]F_j=\delta_{jq}$. Their uniqueness follows
+by truncating the invertible factor $(1+X)^{m-d}$ on the eigenbasis.
+The repetition coefficients solve the analogous system with entries
+$j^s$. These two independent linear solves check the normalizations
+and the sign in~\eqref{eq:M}.
+\end{rem}
+
+
+\section{Field changes and products}\label{sec:product}
+
+\subsection{Restriction of scalars and specialization}
+
+We record explicitly which field changes preserve a possible failure.
+The arguments also apply in positive characteristic.
+
+\begin{prop}\label{prop:field}
+An extension $F\hookrightarrow E$ induces an injection
+$\Kp_d(F)\hookrightarrow\Kp_d(E)$, commuting with $\psi$. If a
+nonzero eigenclass exists over some field, one exists over an
+algebraic closure of a finitely generated field with the same degree
+and weight.
+\end{prop}
+\begin{proof}
+Extension of entries is compatible with the group maps in
+\eqref{eq:psi}. For a finite extension of degree $s$, choose a basis
+and replace each entry by its multiplication matrix. The resulting
+maps $G_n(E)\to G_{sn}(F)$ commute with padding up to coordinate
+permutations. On a matrix over $F$ the composite is conjugate to
+$s$ copies of the initial matrix. On primitives it acts by $s$.
+This proves injectivity for finite extensions without any separability
+condition.
+
+For an arbitrary extension, if a representative becomes zero,
+a witness consists of padding to a finite rank and a finite bounding
+chain. Take the $F$-algebra generated by the entries and inverse entries
+occurring in these data. All chain equalities hold over this subalgebra
+since the matrices and their normalized tuples inject into those over
+$E$. Reduction modulo any maximal ideal gives a witness over a finite
+extension by the field form of the Nullstellensatz. This is impossible
+for a nonzero class by the preceding paragraph.
+
+Finally choose over the original field a single primitive representative,
+a chain witnessing its reduced diagonal, and, after finite padding, a
+chain witnessing the eigenvalue equality. All involve finitely many
+entries, so the subfield generated by these entries supports the
+same equations. The descended class is nonzero since its extension
+is nonzero. Use injectivity once more to pass to the algebraic closure.
+\end{proof}
+
+If $F$ is finite, each $G_n$ has zero rational homology in positive
+degrees by averaging the cone on the homogeneous resolution. The same
+holds for algebraic extensions of finite fields by finite support.
+Together with Corollary~\ref{cor:spectrum}, this removes weight one
+for every field.
+
+
+\subsection{A tensor rule at a first failing weight}
+
+For an infinite field, abbreviate
+\[
+  \Kp_d^{(q)}=\Ker(\psi-2^q),\qquad
+  \sigma_q(f,x)=\eigen_{q,d}(\psi)\sigma(f,x)
+\]
+for $1\le q\le d$, taking the latter to be zero for $q>d$.
+This notation uses the eigenspace. The code can equivalently use the
+quotient by $\im(\psi-2^q)$, since the decomposition in
+Corollary~\ref{cor:spectrum} is direct.
+
+\begin{lem}\label{lem:tens}
+For $a,b>0$ there is a bilinear pairing
+$\Kp_a\times\Kp_b\to\Kp_{a+b}$, denoted by $\star$, with
+\[
+ \sigma(f,u)\star \sigma(g,v)
+   =\sigma\big((s,t)\mapsto f(s)\otimes g(t),u\times v\big)
+\]
+for arbitrary representations and classes of degrees $a,b$.
+It satisfies $\psi(x\star y)=\psi(x)\star\psi(y)$.
+\end{lem}
+\begin{proof}
+Begin on the ordinary homology of two finite general linear groups,
+using their defining representations on the right. Padding the first
+representation adds copies of the second, pulled back from the
+second group. Their image on $u\times v$ is zero because $a>0$.
+The same reasoning applies to the second slot, giving a stable
+bilinear map. Doubling in either slot doubles the answer by
+\eqref{eq:join}. Proposition~\ref{prop:repetition} shows that the map
+factors in each slot through $P$. The formula follows by naturality.
+
+For the Adams identity let $A,B$ denote representations on a common
+group, and $z$ an arbitrary homology class. For $A=B$ the identity
+\[
+ \psi\sigma(A\otimes B,z)=\sigma(\Psi A\otimes\Psi B,z)
+\]
+follows from~\eqref{eq:Asigma} and character comparison on the group
+of matrices of rank $\dim A$. Indeed the characters of
+$\Psi(\id\otimes\id)$ and $(\Psi\id)\otimes(\Psi\id)$ at $T$ are
+both $\Tr(T^2)^2$. Substituting $A\oplus B$ for $A$, subtracting the
+two diagonal cases and dividing by two proves the identity in
+general. Apply it on the product group to the two pullbacks and use
+the first part of the proof.
+\end{proof}
+
+Fix $q\ge2$ and $d\ge2q$. For the next results assume
+\begin{equation}\label{eq:earlier}
+      \Kp_s^{(j)}(F)=0\quad\text{for all }1\le j<q,\ s\ge2j .
+\end{equation}
+This holds at any first failing weight. If $a+b=d$ and $i+j=q$ with
+all indices positive, either $a\ge2i$ or $b\ge2j$. Thus by
+Lemma~\ref{lem:tens} and Corollary~\ref{cor:spectrum} every product of
+classes of positive degrees $a,b$ has zero weight-$q$ component.
+This is the only consequence of~\eqref{eq:earlier} needed below.
+
+\begin{prop}\label{prop:leibniz}
+For any $x\in H_d(G)$ and representations on the same group, under
+\eqref{eq:earlier} we have
+\begin{align}
+  \sigma_q(f\otimes g,x)
+     &=(\dim g)\sigma_q(f,x)+(\dim f)\sigma_q(g,x),\label{eq:leib}\\
+  \sigma_q(\bigwedge^2 f,x)
+     &=(\dim f-2^{q-1})\sigma_q(f,x).\label{eq:lambda2}
+\end{align}
+Moreover, $\sigma_q(f,x)=0$ whenever $\dim f<q$.
+\end{prop}
+\begin{proof}
+Factor the tensor map through the diagonal as in the proof of
+Lemma~\ref{lem:adamssigma}. Under K\"unneth all the additional mixed
+terms now disappear after taking weight $q$, by the preceding
+observation. This proves~\eqref{eq:leib}. Using~\eqref{eq:Asigma}
+gives~\eqref{eq:lambda2}.
+
+For the rank assertion put $r=\dim f$ and evaluate the exterior
+polynomial of $f_*x$ with a functional $\ell$ on weight $q$, using
+$\sigma_q$. The proof of~\eqref{eq:det} used primitivity only for
+the tensor rule. Equation~\eqref{eq:leib} supplies it here on every
+term. Thus $M_r B=2^q B$, which forces $B=0$ if $q>r$ by the
+eigenbasis in Proposition~\ref{prop:transferM}. For $r=0$ the map is
+trivial. Taking the linear coefficient proves the claim.
+\end{proof}
+
+In particular a twist by a character changes no weight-$q$ value under
+these assumptions. This is the rank-one instance of~\eqref{eq:leib}.
+The statement is about arbitrary cycles. Applied only to primitive
+inputs it would not justify the determinant correction below.
+
+
+\section{Minimal rank and source circuits}\label{sec:circuit}
+
+\begin{defn}
+A \emph{cover} here is a group homomorphism with finite kernel and
+finite-index image. We allow an infinite source and an infinite target.
+\end{defn}
+
+\begin{lem}\label{lem:cover}
+Every cover induces a surjection on rational group homology.
+\end{lem}
+\begin{proof}
+For a surjection with kernel of order $b$, replace each entry of
+a homogeneous tuple independently by the mean of its $b$ lifts.
+The total mass in each fiber is one, so deleting an entry commutes
+with this operation. With any lift of a right translation the
+corresponding fibers are permuted bijectively. Thus we get a
+section on orbit chains. For an inclusion of index $a$ use the same
+free resolution of the larger group for both groups. Send a large
+orbit to the sum of its $a$ small orbits divided by $a$. This is a
+chain section since the actions on tuples and their faces are free.
+Compose the two surjections on homology.
+\end{proof}
+
+A weight-$q$ value in degree $d$ is \emph{detected in rank $n$} if
+$\sigma_q(\id,x)\ne0$ for some $x\in H_d(G_n)$. Equivalently one can
+allow $\sigma_q(f,x)$ for any group and representation of rank $n$,
+by pushing forward. This definition concerns detection of a nonzero
+value, without specifying a vector in the eigenspace.
+
+\begin{proof}[Proof of Theorem~\ref{thm:circuits}]
+Proposition~\ref{prop:field} gives an algebraic closure $F$ of a
+finitely generated field with a failure. Choose $q$ least over this
+field and choose a corresponding $d$. We have~\eqref{eq:earlier}
+and $q\ge2$. The set of detecting ranks contains $d-1$ by
+Corollary~\ref{cor:lower}. Its least element $n$ satisfies $q\le n$
+by Proposition~\ref{prop:leibniz}.
+
+Take a detecting class $x_0\in H_d(G_n)$ and form
+\[
+           H=\{(A,t)\in G_n\times F^\times:t^n=\det A\}.
+\]
+Projection to $G_n$ is surjective because $F$ is algebraically closed.
+Its kernel is finite also when the characteristic divides $n$.
+By Lemma~\ref{lem:cover} lift $x_0$ to a class on $H$. The
+representation $(A,t)\mapsto t^{-1}A$ has determinant one and the
+same detection on this lift by the character twist observation.
+Push the lift along that representation to $\SL_n(F)$.
+
+Take a cycle representative. On its finite support the differential
+is an integral matrix. The kernel is spanned over $\Q$ by its circuits.
+Indeed, if a nonzero vector is not a circuit, choose a nonproportional
+kernel vector on its support and eliminate a position to get a
+nonzero vector on strictly smaller support. Subtract a multiple of
+that vector from the original to eliminate another position.
+Induction finishes the decomposition. At least one circuit still
+detects, and clearing denominators preserves this property.
+Theorem~\ref{thm:output} gives its nonbounding output and also
+proves the converse.
+\end{proof}
+
+\lead{An integral size convention.}
+For a circuit on $s$ slots the restricted boundary matrix has rank
+$s-1$. Select $s-1$ independent rows and take signed maximal minors.
+This gives a nonzero integral representative of mass at most
+$s(d+1)^{s-1}$ by the column bound and Hadamard's inequality,
+including $s=1$ by the empty determinant convention.
+The code uses the looser iterated bound obtained from $D_0=d+1$,
+$D_{i+1}=2D_i^2$ for $s$ steps, as it also handles several simultaneous
+boundary equations. The choice of scaling has no effect on the test.
+
+\subsection{Restrictions after arbitrary covers}
+
+Let $x$ be the detecting circuit constructed above. Use the
+representatives with first entry $1$ to form the subgroup $U$ of
+$\SL_n(F)$ generated by all its entries. Its inclusion into $G_n$
+is denoted by $f$. Restricting the tuples to $U$ gives a cycle there,
+since the map of normalized tuples for a subgroup is injective.
+Consequently $f$ detects. After every cover $\phi:H\to U$, the map
+$f\phi$ detects on some class by Lemma~\ref{lem:cover}.
+
+\begin{prop}\label{prop:rigid}
+On any such $H$, let $\mathcal B$ be the smallest family of
+representations containing every representation of rank below $n$
+and every trivial representation, and closed under the following
+operations.
+\begin{enumerate}
+\item Change of basis, direct sum and extensions of two members.
+\item Passage from $A\oplus B$ and $B$ in the family to $A$.
+\item Tensor product of two members and exterior square of a member.
+\end{enumerate}
+Then $f\phi\notin\mathcal B$. In particular it remains irreducible
+on every cover, and cannot be a tensor product of two factors of
+ranks strictly between one and $n$.
+\end{prop}
+\begin{proof}
+For any class of $H$, all the starting representations have zero
+weight-$q$ value by minimality and triviality. Conjugation does not
+change homology. Lemma~\ref{lem:shear} and~\eqref{eq:join} handle
+extensions, direct sums and cancellation. The two formulas in
+Proposition~\ref{prop:leibniz} handle the last operations. Thus every
+member gives zero on every input, contradicting detection if $f\phi$
+belongs to the family. An invariant proper nonzero subspace gives
+an extension of two smaller representations.
+\end{proof}
+
+\begin{prop}\label{prop:partial}
+For $\rho=f\phi$ as above and $0<k<d$ there is no linear map
+$p:E_{k-1}H\to E_kG_n$ such that $\rho_\#-p\D$ in degree $k$ is
+equivariant via $\rho$ and takes values in raw cycles.
+\end{prop}
+\begin{proof}
+If such a map exists, lift $\rho_\#-p\D$ through $\D$ equivariantly
+on a free basis to obtain $p_k$. In degree $k+1$ we now have
+$\D(\rho_\#-p_k\D)=0$, and the expression is equivariant. Repeat
+until the lifting in degree $d$ gives
+$\rho_\#=\D p_d+p_{d-1}\D$ with both homotopies equivariant.
+The induced map in degree $d$ is zero, contradicting detection.
+The initial $p$ itself need not have been equivariant.
+\end{proof}
+
+For example, if $U$ has a free subgroup of finite index, take this
+subgroup as $H$ and $k=1$. Choose paths from $1$ to the images of a
+free basis in the raw target complex. Extend to all words by
+$p(ab)=R_{\rho(b)}p(a)+p(b)$, using the negative translated path
+for an inverse. The boundary of $p(a)$ is $[\rho(a)]-[1]$.
+Extending linearly on vertices gives the forbidden map of
+Proposition~\ref{prop:partial}.
+
+
+
+\section{The remaining implication}\label{sec:open}
+
+The stable geometric question can now be stated without any choice
+of witnesses, any quantification over output ranks or any spectral
+condition on the input. Take the algebraic closure of a finitely
+generated field, $q\ge2$ and $d\ge2q$. For every cycle $x$ on
+$G_{d-1}$, the required assertion is
+\begin{equation}\label{eq:open}
+  \exists\,b\in C_{d+1}\big(G_{N(d-1,d)}\big)
+             \quad \D b=T_{q,d-1,d}x .
+\end{equation}
+By Theorem~\ref{thm:main} and Proposition~\ref{prop:field} this is
+equivalent to the full stable primitive statement. Alternatively it
+suffices to require the corresponding equation for the restrictions
+of Theorem~\ref{thm:circuits} and
+Propositions~\ref{prop:rigid}--\ref{prop:partial}.
+
+There are two distinct support issues. The projection formula controls
+the number of output terms per input term. It neither restricts the
+number of input terms nor constructs $b$. Moreover, clearing some
+orbits of faces of a proposed $b$ does not suffice. The coefficient
+of every orbit introduced by the filling must also agree with the
+right hand side of~\eqref{eq:open}. Already for $q=2,d=4$ the two
+ranks of Example~\ref{ex:four} have unbounded input support. The
+calculation with two extra rows following Corollary~\ref{cor:lower}
+identifies a specific obstruction to simply iterating the proof of
+Theorem~\ref{thm:top}. No assertion of~\eqref{eq:open} in general
+is made here.
+
+
+\section{Formal statements and reproducibility}\label{sec:lean}
+
+The formal development \cite{code} uses Lean 4.35.0. Group homology
+is represented by finitely supported rational functions on nonempty
+tuples. Normalization chooses the first entry as origin. Raw
+differentials and orbit differentials are separate maps. This lets
+the prism calculation retain translations until the subgroup on
+which they vanish has been specified.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\toprule
+Mathematical result & Lean declaration or module\\
+\midrule
+Repetition and primitive projection &
+\leanlink{NewtonDegree}{Newton.all\_degrees},
+\leanlink{PolarProject}{Polar.symbol\_join}\\
+Shear removal and stability &
+\leanlink{FlagBlocks}{Flag.flag\_fwd},
+\leanlink{FrameStability}{Frame.pad\_surj},
+\leanlink{FramePadding}{Frame.pad\_inj}\\
+Mixed differences and the last rank &
+\leanlink{RankCube}{Frame.cube\_top},
+\leanlink{RankSpan}{Frame.top\_span},
+\leanlink{RankSymbol}{Newton.project\_surj}\\
+Adams and exterior polynomials &
+\leanlink{PolarAdams}{Polar.symbol\_psi},
+\leanlink{NewtonDual}{NewtonDual},
+\leanlink{NewtonWeights}{NewtonWeights}\\
+Output class and its size &
+\leanlink{NewtonCircuit}{Newton.compact\_image},
+\leanlink{NewtonCircuit}{Newton.compact\_size}\\
+Tensor rule and rank obstruction &
+\leanlink{PolarLeibniz}{Polar.detect\_tens},
+\leanlink{PolarLeibniz}{Polar.low\_rank}\\
+Circuit and source restrictions &
+\leanlink{SingleCircuits}{SingleCircuits.surviving},
+\leanlink{OneSource}{OneCycle.source\_rigid}\\
+Theorems~\ref{thm:main} and~\ref{thm:circuits} &
+\leanlink{RankCircuit}{LowerRanks.lower\_rank},
+\leanlink{RankCircuit}{LowerRanks.simple\_iff},
+\leanlink{RankCircuit}{LowerRanks.all\_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table lists names relative to \lean{WeightProof}. The formal
+spectral proof uses the base project's rank bound and polynomial
+annihilators. The displayed eigenbasis gives an independent proof of
+the scalar calculation. The extensions are built from the pinned
+project and mathlib. The joint audit records the Lean axiom reports
+and checks its exports with Nanoda and Lean's paranoid checker. The
+test of~\eqref{eq:c} uses the linear solver of the Riemann
+Encabulator and an independent checker for rational certificates.
+It includes altered-sign controls. Finite tests of these coefficients
+do not decide~\eqref{eq:open}.
+
+The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/research/stable-geometry/checks/2027-01-01-transport}{audit records and reproduction commands}.
+The main equivalences concern the stable primitive formulation.
+Neither a plus-construction comparison nor an identification of higher
+Chow groups with Adams eigenspaces is among the verified endpoints.
+
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{deglise}
+F.~D\'eglise,
+\emph{Generic motives and motivic cohomology of fields},
+\href{https://arxiv.org/abs/2408.06233}{arXiv:2408.06233},
+\S5.2.7.
+
+\bibitem{dej}
+R.~de Jeu,
+\emph{A remark on the rank conjecture},
+$K$-Theory \textbf{25} (2002), 215--231.
+\href{https://doi.org/10.1023/A:1015656301533}{doi:10.1023/A:1015656301533}.
+
+\bibitem{NS}
+Yu.~P.~Nesterenko and A.~A.~Suslin,
+\emph{Homology of the full linear group over a local ring, and Milnor's
+$K$-theory}, Math.\ USSR-Izv.\ \textbf{34} (1990), 121--145.
+\href{https://www.mathnet.ru/eng/im1233}{Math-Net.Ru, im1233}.
+
+\bibitem{VY}
+I.~Vasilev and S.~Yagunov,
+\emph{Unordered resolutions and homological stability for linear groups},
+\href{https://arxiv.org/abs/2512.18110}{arXiv:2512.18110}.
+
+\bibitem{wei}
+C.~A.~Weibel, \emph{The $K$-book. An introduction to algebraic
+$K$-theory}, Graduate Studies in Mathematics \textbf{145}, American
+Mathematical Society, 2013.
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf}{Chapter IV}.
+
+\bibitem{weights}
+Beilinson--Soul\'e vanishing project, \emph{Stable weights},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/dc235c8cbb22c42e3461cd88c4626012b677ba47/projects/lean-k-theory}{base manuscript and Lean project},
+December 2026.
+
+\bibitem{code}
+Beilinson--Soul\'e vanishing project,
+\emph{Stable geometry and the one-cycle reduction},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/d2348253fe3597b5072bb34d2e82492d72245b40/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{d234825}, January 2027.
+\end{thebibliography}
+\end{document}
