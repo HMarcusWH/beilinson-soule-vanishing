@@ -10,11 +10,11 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 229 extension modules and 1305 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in two disjoint batches of theorem names. Nanoda checked 42,613 and 37,115 declarations respectively, including shared dependencies in both batches. Lean paranoid accepted both exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+The [joint run](lean.log) covered 240 extension modules and 1364 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in two disjoint batches of theorem names. Nanoda checked 42,613 and 37,437 declarations respectively, including shared dependencies in both batches. Lean paranoid accepted both exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 125 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 136 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
-The [latest reduction in this run](../../ongoing/six-point/SingleRanks.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+The [latest reduction in this run](../../ongoing/six-point/NewtonCircuit.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
 ## Python 3.12 and RE2
 
@@ -29,10 +29,13 @@ cargo build --manifest-path "$RE2/companions/mcp/native/Cargo.toml" --locked --r
 LINEAR="$RE2/target/release/encabulator-linear"
 CHECK="$RE2/verification/check_linear.py"
 python -IB ongoing/six-point/transport/panels.py --native "$LINEAR" --checker "$CHECK"
+python -IB ongoing/six-point/transport/newton.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/check_control.py --native "$LINEAR" --checker "$CHECK"
 ```
 
 Use the executable with the `.exe` suffix on Windows. The [panel log](panels.log) covers 34 regenerated certificates and 34 deliberate failures. There are 202 closed families among all 32,767 nonempty families of four-sets on six vertices. A triangulation of the real projective plane and its suspension test the distinction between no free ridges and nonzero rational top homology.
+
+The [projector log](newton.log) records 103 native solves of linear systems in degrees 4 through 10. The alternate exterior matrix uses coefficients of $(1+t)^m(t\,d/dt)^{k-1}(t/(1+t))$ for each weight $k$. A direct rational calculation agrees with each solve, and the independent checker rejects 103 sign changes. See the [recipe](../../ongoing/six-point/transport/Newton.md).
 
 The [control log](control.log) gives two rank checks. Direct native generation on the full matrix exhausted the work budget. Instead the generator uses successful two-slot contractions to nominate a minor and supplies the kernel vector independently. RE2's Python checker verifies the complete 12,648 by 4,644 matrix with that minor. The native solver also solves the 336 by 15 system after the first contraction. A duplicate pivot is rejected.
 

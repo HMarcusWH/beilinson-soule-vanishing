@@ -66,9 +66,12 @@ MODULES = (
     "FrameAction", "FrameAxes", "FrameProjection", "FrameExchange",
     "FrameStability", "FramePadding", "FrameMarginal", "FramePrimitive",
     "FrameEndpoint", "FixedCircuits", "OneShort", "OneFixed",
-    "SingleRanks", "ExactBounds", "ExactResidue",
+    "SingleRanks", "ExactBounds", "ExactResidue", "NewtonCopies",
+    "NewtonDegree", "NewtonDifference", "NewtonInput", "NewtonPolynomial",
+    "NewtonUnpad", "NewtonDual", "NewtonPad", "NewtonWeights",
+    "NewtonOutput", "NewtonCircuit",
 )
-ENDPOINTS = 1305
+ENDPOINTS = 1364
 
 
 def check_batches(export, out, module, names):

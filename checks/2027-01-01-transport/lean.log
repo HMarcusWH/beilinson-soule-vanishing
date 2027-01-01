@@ -1,38 +1,18 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
-Build completed successfully (2679 jobs).
+Build completed successfully (2680 jobs).
 run lake env [local Python build driver]
-compiling FrameFaces
-compiling FrameFixers
-compiling FrameVertical
-compiling FrameAction
-compiling FrameDesign
-compiling FrameRows
-compiling FrameMean
-compiling FrameOrbit
-compiling FrameHorizontal
-compiling FrameDegree
-compiling FrameDescent
-compiling FrameMarginal
-compiling FrameSurjection
-compiling FrameExtend
-compiling FrameVectors
-compiling FrameInject
-compiling FrameAvoid
-compiling FrameBasis
-compiling FrameAxes
-compiling FrameProjection
-compiling FrameExchange
-compiling FrameStability
-compiling FramePadding
-compiling FramePrimitive
-compiling FrameEndpoint
-compiling OneShort
-compiling FixedCircuits
-compiling ExactBounds
-compiling OneFixed
-compiling ExactResidue
-compiling SingleRanks
-compiled 229 modules
+compiling NewtonCopies
+compiling NewtonDegree
+compiling NewtonDifference
+compiling NewtonInput
+compiling NewtonPolynomial
+compiling NewtonDual
+compiling NewtonUnpad
+compiling NewtonPad
+compiling NewtonWeights
+compiling NewtonOutput
+compiling NewtonCircuit
+compiled 240 modules
 compiling SixPointAudit
 Checking batch 1/2
 Exporting SixPointAudit with 840 theorems
@@ -42,11 +22,11 @@ Nanoda checked 840 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
 Checking batch 2/2
-Exporting SixPointAudit with 465 theorems
-294598085 91d34129ed20e3220320bb2d97c18bdbd5cc55103035144ae110f6a591c5ca20
-Checked 37115 declarations with no errors
-Nanoda checked 465 endpoints
+Exporting SixPointAudit with 524 theorems
+298547045 0b9c214970873d15939c2e88e7ef686bdc301a1e2ba02ad9370a773dee6a0f0e
+Checked 37437 declarations with no errors
+Nanoda checked 524 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checked all 1305 theorems across 2 exports
-PASS 1305 joint endpoints
+Checked all 1364 theorems across 2 exports
+PASS 1364 joint endpoints

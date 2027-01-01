@@ -63,5 +63,11 @@ first edges, vertices, components, full rank (912, 20, 1, 1)
 second edges, vertices, components, full rank (384, 26, 1, 1)
 J edges, vertices, components, full rank (24, 1, 1, 1)
 L edges, vertices, components, full rank (24, 1, 1, 1)
+Running ongoing/six-point/transport/newton.py
+103 exact systems in degrees 4 through 10 agree with the projector
+d=4 slopes 4 -3 4/3 -1/4
+d=4 n=2 w=2 rank=70 exterior factors 119/3 -39/2 23/3 -11/6
+d=4 n=3 w=2 rank=495 exterior factors 231 -137/2 15 -11/6
+d=4 n=4 w=2 rank=1820 exterior factors 2075/3 -881/6 67/3 -11/6
 5537 snapshot files verified
 PASS

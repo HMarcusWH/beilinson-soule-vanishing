@@ -1760,3 +1760,84 @@ ExactResidue.lean
 'WeightProof.ExactBounds.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.ExactBounds.finite_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.ExactBounds.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonCopies.lean
+'WeightProof.Newton.join_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.copy_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.repeat_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.copy_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.copy_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.copy_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.amplify_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.amplify_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.amplify_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonDegree.lean
+'WeightProof.Newton.amplify_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.amplify_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.multi_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.multi_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.merge_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonDifference.lean
+'WeightProof.Newton.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.slope_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.slope_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonInput.lean
+'WeightProof.Newton.size_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.additive_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.additive_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.additive_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonPolynomial.lean
+'WeightProof.Newton.sampled_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.sampled_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.sample_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.even_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.squareMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonUnpad.lean
+'WeightProof.Newton.sample_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.undo_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.unpad_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonDual.lean
+'WeightProof.Newton.series_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.series_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.series_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.series_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.dual_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.square_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonPad.lean
+'WeightProof.Newton.withdraw_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.det_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.value_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.withdraw_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.series_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.series_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonWeights.lean
+'WeightProof.Newton.sample_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.unpad_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonOutput.lean
+'WeightProof.Newton.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.cap_gt' depends on axioms: [propext]
+'WeightProof.Newton.extractor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.stable_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.extractor_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NewtonCircuit.lean
+'WeightProof.Newton.compact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.compact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.compact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.result_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.result_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Newton.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

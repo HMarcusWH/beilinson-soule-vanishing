@@ -1,5 +1,7 @@
 # Fixed ranks for the two tests
 
+**Smaller output.** A separate [polynomial calculation](Newton.md) cuts the size factor of the one-cycle test to $d^2$. The stability proof on this page is also used there.
+
 All homology here has rational coefficients. The new results remove the unknown output rank, including from the finite-field formulation. The remaining support problem is open. The ordinary comparison with rational Quillen K-theory is still external to this development.
 
 ## Where to start

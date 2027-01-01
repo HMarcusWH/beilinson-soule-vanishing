@@ -4,9 +4,9 @@
 
 ## Current reduction
 
-Start with [the fixed-rank tests](ongoing/six-point/transport/Stability.md). The single-cycle route has input rank at most the degree. The triple route now has a fixed input and exterior rank, and the filling stays in the input group. The [finite-field alternative](ongoing/six-point/ExactResidue.lean) needs only a uniform support bound.
+Read the [quadratic support test](ongoing/six-point/transport/Newton.md) and [the fixed-rank tests](ongoing/six-point/transport/Stability.md). The single-cycle route has input rank at most the degree. The triple route now has a fixed input and exterior rank, and the filling stays in the input group. The [finite-field alternative](ongoing/six-point/ExactResidue.lean) needs only a uniform support bound.
 
-The [one-cycle route](ongoing/six-point/transport/OneCycle.md) needs no auxiliary witnesses. Use [SingleRanks.Remaining](ongoing/six-point/SingleRanks.lean) for ordinary cycles and [OneFixed](ongoing/six-point/OneFixed.lean) for the output and vanishing equivalence. The power bound concerns the prescribed output only. No bound on a filling is known.
+The [one-cycle route](ongoing/six-point/transport/Newton.md) needs no auxiliary witnesses. Use [Newton.simple_iff or Newton.all_iff](ongoing/six-point/NewtonCircuit.lean) for the ordinary and residual versions. The support factor $d^2$ concerns the prescribed output only. No bound on a filling is known.
 
 For the three-chain formulation use [the transport guide](ongoing/six-point/transport/README.md) and [FixedCircuits.Remaining](ongoing/six-point/FixedCircuits.lean). A nonzero stable class must be detected on one connected component in each of the three primitive directions and both orders of the exterior images. Every finite-index subgroup of a detecting image also detects a class. Contributions from the [stable diagonal image](ongoing/six-point/transport/Torus.md) can be discarded. A direction with only virtually free or [virtually triangularizable](ongoing/six-point/transport/Flags.md) images suffices. The [weight test](ongoing/six-point/transport/Weights.md) now tracks the direction of the original class and rules out ranks below its weight at a first failure. The unrestricted statement and the external Quillen comparison are open.
 
