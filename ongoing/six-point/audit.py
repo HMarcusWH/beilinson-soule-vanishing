@@ -69,9 +69,13 @@ MODULES = (
     "SingleRanks", "ExactBounds", "ExactResidue", "NewtonCopies",
     "NewtonDegree", "NewtonDifference", "NewtonInput", "NewtonPolynomial",
     "NewtonUnpad", "NewtonDual", "NewtonPad", "NewtonWeights",
-    "NewtonOutput", "NewtonCircuit",
+    "NewtonOutput", "NewtonCircuit", "RankSigns", "RankAverage",
+    "RankDifferences", "RankLadder", "RankPrism", "RankCube",
+    "RankGeneral", "RankTop", "RankScale", "RankSides",
+    "RankReflection", "RankTorus", "RankSpan", "RankSymbol",
+    "RankCircuit",
 )
-ENDPOINTS = 1364
+ENDPOINTS = 1441
 
 
 def check_batches(export, out, module, names):

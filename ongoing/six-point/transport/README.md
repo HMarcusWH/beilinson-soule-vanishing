@@ -2,14 +2,14 @@
 
 The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component in each test must have nonzero homology image even after stabilization and removal of the diagonal image. The result holds with no bound on input size.
 
-[Quadratic support test](Newton.md) · [Fixed ranks](Stability.md) · [One-cycle reduction](OneCycle.md) · [Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
+[Removing the top rank](Rank.md) · [Quadratic support test](Newton.md) · [Fixed ranks](Stability.md) · [One-cycle reduction](OneCycle.md) · [Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
 
 ## Two different support tests
 
 Write $s_z,s_a,s_b$ for collected support of the cycle, primitive witness and exterior witness. For degree $d\ge4$ put $h(d)=\max(4,d/2+1)$ in even degree and $h(d)=1$ in odd degree.
 
 * [Small diagonal](../AnchorBudget.lean) gives an explicit filling in the original group if $s_a<2(d-4)+3(h(d)+d)$. In degree four this covers every $s_a\le23$, with no bound on the other two supports. In particular it closes $(4,16,2)$.
-* [Quadratic support test](Newton.md) · [Fixed ranks](../AnchorSupport.lean) give the logarithmic estimate through **total support 29** over all weights in the [fixed-rank test](../Growth.md). No change of representatives or output rank is charged to that statement.
+* [The fixed-rank bounds](../AnchorSupport.lean) give the logarithmic estimate through **total support 29** over all weights in the [fixed-rank test](../Growth.md). No change of representatives or output rank is charged to that statement.
 * [Clean stable circuits](../AnchorCircuits.lean) in degree four with nonzero stable class must have $s_z\ge4, s_a\ge24, s_b\ge16$, hence total support at least **44**. Cleaning can enlarge supports. The latter bound does not give a theorem for every original input through 43.
 
 The numbers are necessary conditions. No actual first surviving support profile is asserted.

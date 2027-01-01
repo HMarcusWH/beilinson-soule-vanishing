@@ -10,11 +10,11 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 240 extension modules and 1364 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in two disjoint batches of theorem names. Nanoda checked 42,613 and 37,437 declarations respectively, including shared dependencies in both batches. Lean paranoid accepted both exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+The [joint run](lean.log) covered 255 extension modules and 1441 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in two disjoint batches of theorem names. Nanoda checked 42,613 and 37,657 declarations respectively, including shared dependencies in both batches. Lean paranoid accepted both exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 136 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 151 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
 
-The [latest reduction in this run](../../ongoing/six-point/NewtonCircuit.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
+The [latest reduction in this run](../../ongoing/six-point/RankCircuit.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
 ## Python 3.12 and RE2
 
