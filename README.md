@@ -15,7 +15,8 @@ $$
 
 * [All input lengths for fields through 32](ongoing/six-point/Descent.md) count six-tuples over the algebraic closure. Over the field of order 41 a cycle on three pentad rows needs four terms. The [31 certificates](ongoing/six-point/certificates.jsonl) include the extra rows and their signs.
 * [Short cycles](ongoing/six-point/Short.md) and [two rational rows](ongoing/six-point/Pairs.md) treat different input sizes. [Counting via rooted forests](ongoing/six-point/Forest.md) reduces the leading constant in the logarithm of the number of systems from six to one.
-* [All weights](ongoing/six-point/Stable.md) reduces the problem to witnessed bar cycles using exterior square. The [Lean equivalence](ongoing/six-point/Tensor.lean) leaves a boundary implication to prove. The proposed finite-field growth bounds remain open.
+* [All weights](ongoing/six-point/Stable.md) reduces the problem to witnessed bar cycles using exterior square. The [Lean equivalence](ongoing/six-point/Tensor.lean) leaves a boundary implication to prove. The unrestricted finite-field growth bounds remain open.
+* [Uniform growth in Lean](ongoing/six-point/Growth.md) proves the logarithmic estimate for total support at most four in every tested weight. It also proves equivalence of uniform support, uniform mass and a fixed-rank boundary test over algebraically closed fields. For integral mass at most $m$, only weights through $2m+4$ can have a nonzero target.
 
 ## Where to start
 

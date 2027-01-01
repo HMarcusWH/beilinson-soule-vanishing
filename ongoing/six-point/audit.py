@@ -1,4 +1,4 @@
-"""Build the three Lean files and check their joint export in a temporary directory."""
+"""Build the Lean extension modules and check their joint export in a temporary directory."""
 
 import os
 from pathlib import Path
@@ -12,9 +12,24 @@ PROJECT = HERE.parents[1] / "projects" / "lean-k-theory"
 CHECKER = HERE.parent / "finite-enlargement" / "lean" / "check_enlargement.py"
 
 
+MODULES = (
+    "Descent", "Patterns", "Tensor", "Cone", "Progression", "Coset",
+    "Elimination", "SmallBudget", "Four", "Threshold", "Abelian", "Growth",
+    "Residue", "Closed", "Approximation", "PatternTransfer", "WitnessTransfer",
+    "Restriction", "Compact", "Specialize", "Equivalence", "KernelPrism",
+    "WedgeKernel", "Scalar", "Range", "Simultaneous",
+)
+ENDPOINTS = 132
+
+
 def main():
     os.chdir(PROJECT)
-    subprocess.run(["lake", "build", "WeightProof"], check=True)
+    sources = {p.stem: p.read_text(encoding="utf-8") for p in HERE.glob("*.lean")}
+    if set(sources) != set(MODULES):
+        raise ValueError(f"unlisted or missing modules: {set(sources) ^ set(MODULES)}")
+    mathlib = sorted({m for src in sources.values()
+                      for m in re.findall(r"^import (Mathlib\.\S+)", src, re.M)})
+    subprocess.run(["lake", "build", "WeightProof", *mathlib], check=True)
     with tempfile.TemporaryDirectory() as work:
         out = Path(work).resolve()
         os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + (
@@ -26,9 +41,9 @@ def main():
                             str(src)], check=True)
 
         imports, names = [], []
-        for module in ("Descent", "Patterns", "Tensor"):
+        for module in MODULES:
             src = HERE / (module + ".lean")
-            source = src.read_text(encoding="utf-8")
+            source = sources[module]
             ns, = re.findall(r"^namespace (\S+)", source, re.M)
             expected = [ns+"."+s for s in re.findall(r"^theorem (\w+)", source, re.M)]
             printed = [s if "." in s else ns+"."+s
@@ -38,8 +53,8 @@ def main():
             build(src)
             imports.append(f"import {module}\n")
             names.extend(printed)
-        if len(set(names)) != 16:
-            raise ValueError("expected 16 distinct theorems")
+        if len(set(names)) != ENDPOINTS or len(names) != ENDPOINTS:
+            raise ValueError(f"expected {ENDPOINTS} distinct theorems")
         joint = out / "SixPointAudit.lean"
         joint.write_text("".join(imports), encoding="utf-8")
         build(joint)

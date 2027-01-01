@@ -2,7 +2,7 @@
 
 1 January 2027 · Proof for review
 
-**Status.** The reduction below leaves a quantitative estimate open. It includes higher weights and uses ordinary group chains throughout. It requires neither an identification of rank and motivic spectral sequences nor the projective comparison for weight two. The specialization and counting arguments here have not been formalized in Lean.
+**Status.** The reduction below leaves a quantitative estimate open. It includes higher weights and uses ordinary group chains throughout. It requires neither an identification of rank and motivic spectral sequences nor the projective comparison for weight two. The [uniform growth guide](Growth.md) describes the Lean proofs of the uniform equivalences and the estimate through total support four. The quantitative counting and specialization arguments in §§5–6 remain on paper.
 
 The input includes two boundary witnesses. This allows a filling test at rank $n$ in degree $n$, with the largest witness at rank $\binom n2$. Compare the [exterior interpolation test](../../foundation/source/roadmap/LINEAR-LAYERS.md#5-a-support-bound-equivalent-to-the-full-target), which takes arbitrary input cycles and uses output rank $\binom{n^2}n$. The witnesses can be very large even for short cycles.
 
@@ -69,6 +69,8 @@ Since $h\ge n$, stability at rank $h$ gives the witness $b$ for a weight-$w$ cla
 **Formal scope.** The bar convention and the primitive identity come from HMarcusWH/math at [0364b3e, Slat](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat.lean#L5-L77) and [pfwd_pair](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Slat/Homology.lean#L114-L125). The scalar computation also follows by applying [Linearizes.leib](https://github.com/HMarcusWH/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/RegImage/Stable/Stable.lean#L181-L195) to two copies of the standard representation using [Modular.over_field](../../projects/lean-k-theory/WeightProof/Fields.lean). The local project proves [Integral.sq_compat and psi_ι](../../projects/lean-k-theory/WeightProof/Tensor.lean), [all_fields_iff](../../projects/lean-k-theory/WeightProof/AllFields.lean) and [Specialization.closure_all](../../projects/lean-k-theory/WeightProof/Specialization.lean). Its [existing chain test](../../projects/lean-k-theory/WeightProof/Certificates.lean) allows padding and retains the tensor term. The comparison, products, residues, rank stability and quantitative implications used here are paper inputs or arguments.
 
 ## 4. Uniform bounds from vanishing
+
+[Compact.lean](Compact.lean) and [Equivalence.lean](Equivalence.lean) formalize the fixed-rank argument in this section and its converse. They use simultaneous transfer on the rational spaces of input coefficients. [Elimination.lean](Elimination.lean) provides the quantitative conversion between the two uniform bounds.
 
 Assume statement 1. For any **fixed** integral coefficient lists for $z,a,b$, the conditions (1) and the existence of an output with cost at most $j$ are first-order field conditions. Enumerate equality patterns of the finitely many tuples after taking orbit representatives. Matrix inverses can be witnessed by auxiliary matrices. For rational outputs retain precisely the patterns with a consistent linear system over $\mathbb Q$. For integral mass enumerate signed occurrences and, when $z\ne0$, the bounded positive multiples $D$. This never encodes arbitrary rational arithmetic in a finite field.
 
@@ -147,7 +149,7 @@ We obtain a witnessed input over $\mathbb F_Q$ with cost above the bound in §2.
 
 ## 7. What remains
 
-For a fixed $n,m$ the finite-group cone gives a polynomial bound in $Q$ with exponent $n^2$. The open task is to replace it by one of the logarithmic bounds in §2, or prove vanishing directly. Neither the finite existence of $a,b$ nor a finite collection of successful fillings bounds that maximum as $Q$ varies. A degree-four argument by itself would still leave the diagonal tests in every larger even degree.
+For a fixed $n,m$ the finite-group cone gives a polynomial bound in $Q$ with exponent $n^2$. For total support at most four, [Range.log_four](Range.lean) now proves the rational logarithmic bound. At general budgets [Simultaneous.lean](Simultaneous.lean) reduces uniformity to finitely many weights per integral mass budget. The open task is to prove that remaining assertion, one of the full logarithmic bounds in §2, or vanishing directly. Neither the finite existence of $a,b$ nor a finite collection of successful fillings bounds that maximum as $Q$ varies. A degree-four argument by itself would still leave the diagonal tests in every larger even degree.
 
 ## 8. Lean verification of the exterior reduction
 

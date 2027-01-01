@@ -6,7 +6,8 @@
 
 1. Read the [all-weight test](ongoing/six-point/Stable.md) for a route independent of the projective comparison. For even degree $n=2w\ge4$ check a primitive witness and an exterior-square witness at rank $\binom n2$. One needs a **uniform** bound for filling the original cycle at rank $n$. The [formal reduction](ongoing/six-point/Tensor.lean) allows padding unconditionally and states the hypotheses for removing it.
 2. For the projective degree-four route see the [exact minima](ongoing/six-point/Descent.md) and [short-cycle reductions](ongoing/six-point/Short.md). The bound by the number of occupied rows fails at 41. The [forest argument](ongoing/six-point/Forest.md) gives a sufficient endpoint estimate and reduces the fixed-length question to finitely many geometric generic inputs. It does not construct fillings on all those components.
-3. Run `python -IB tools/check.py --six-point` and see the [verification record](checks/2027-01-01/README.md). The 16 new Lean statements cover the exterior reduction, a zero-pattern inequality and a conditional descent argument. The specialization and comparison proofs are on paper.
+3. Run `python -IB tools/check.py --six-point` and see the [verification record](checks/2027-01-01/README.md). The [uniform growth proof guide](ongoing/six-point/Growth.md) maps the 132 checked statements to their scope. The quantitative diagram count and specialization argument for the logarithmic converse in Stable §§5–6 and the external comparisons still require review.
+4. For the precise open assertion see [Simultaneous.Remaining](ongoing/six-point/Simultaneous.lean). Fix integral mass $m$ and weight $2\le q\le 2m+4$. Find a field-independent support bound for the surviving triples of support at least five with nonzero exterior boundary outside the restricted cases. This suffices at all weights by `logarithmic_of_remaining`. The finite range of weights depends on $m$.
 
 ## December background
 
