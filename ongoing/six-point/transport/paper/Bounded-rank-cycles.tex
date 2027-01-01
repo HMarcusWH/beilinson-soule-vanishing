@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/f071785cabd46fb54a35de479f921c36cea31f52/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/591012b5e9030b62ac256cc23148debb9810831a/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -91,7 +91,11 @@ estimate. In degree four a projective plane calculation removes
 rank three. Over algebraically closed fields the remaining test takes
 an ordinary cycle on $\SL_2$ to the difference of two pushforwards
 in $\GL_5$ with coefficients $16$ and $-1$. The single-cycle tests also give an equivalent uniform support
-problem over finite fields. The stable primitive statements have machine-checked proofs.
+problem over finite fields. With the arithmetic case over the algebraic
+numbers separated out, a single bounded relation in every sufficiently
+long list of outputs suffices. We show that one nonconstant class
+would force a continuum of independent classes at fixed input
+support. The stable primitive statements have machine-checked proofs.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
 
@@ -1637,6 +1641,244 @@ higher weights.
 \end{proof}
 
 
+\section{Two copies of the input field}\label{sec:twin}
+
+Keep the operators $T$, ranks $r,n$ and degrees $q,d$ from
+Section~\ref{sec:finite}. For any field $F$, let
+\[
+  U=F^{\mathbb N}/\mathcal U,\qquad V=U^{\mathbb N}/\mathcal U
+\]
+for a fixed nonprincipal ultrafilter. Write $s:F\to U$ for the
+constant inclusion. There are two embeddings
+\[
+      L,R:U\longrightarrow V,\qquad
+      L(a)=[j\mapsto a],\qquad R([a_j])=[j\mapsto s(a_j)] .
+\]
+They agree on $F$. Our formulation of the independent-copy argument
+of~\cite{swap} works directly with ordinary chains and keeps track
+of the cost of the descent.
+
+\begin{lem}\label{lem:copy}
+The map $U\otimes_F U\to V$ given by $a\otimes b\mapsto R(a)L(b)$
+is injective. The field $J=\operatorname{Frac}(U\otimes_F U)$
+therefore embeds in $V$ and has an involution $\sigma$ interchanging
+the two copies. Denote by $\ell:U\to J$ the embedding from the
+second factor.
+\end{lem}
+\begin{proof}
+Expand a tensor as $\sum_i a_i\otimes b_i$ with the $b_i$ linearly
+independent over $F$. If its image is zero, write $a_i=[a_{ij}]$.
+For a large set of $j$ the equality
+$\sum_i s(a_{ij})b_i=0$ holds in $U$. Every $a_{ij}$ vanishes on
+this same set, giving $a_i=0$. The flip of the tensor product extends
+to the fraction field. This construction needs no symmetry of the
+iterated ultrafilter.
+\end{proof}
+
+Define the cost of a boundary to be the minimum support of a filling
+and give any nonboundary cost $+\infty$. Write $f_\#$ for entrywise
+change of field on chains. For an ordinary cycle $x$ on $\SL_r(U)$,
+define
+\begin{align*}
+ A(x)&=\min_{\substack{y\in Z_d(\SL_r(F))\\ |y|\le |x|}}
+       \operatorname{cost}_{U}\big(T_Ux-s_\# T_Fy\big),\\
+ B(x)&=\operatorname{cost}_{V}\big(L_\#T_Ux-R_\#T_Ux\big).
+\end{align*}
+
+\begin{prop}\label{prop:descend}
+For every such $x$ one has $A(x)\le B(x)\le 2A(x)$.
+\end{prop}
+\begin{proof}
+Subtract the two images of an $A(x)$-filling. Its constant terms
+cancel. This gives the second inequality whenever $A(x)$ is finite.
+
+For the other direction, take a $B(x)$-filling. Lift $x$ term by
+term to matrices over $\prod_j F$, preserving the determinant on
+all coordinates as in Section~\ref{sec:finite}. Normalize the
+lifted tuples. This adds no terms. On a large set of coordinates
+$j$ the resulting $x_j$ are cycles, because the finite list of
+collisions between their faces agrees there with the list for $x$.
+Over $\prod_j U$ represent $L_\# T_U x$ by the constant chain and
+$R_\# T_U x$ by the termwise image of the lifted output under $s$.
+Lift the filling the same way. On a large set its entire boundary
+is $T_U x-s_\# T_F x_j$, by naturality of $T$ and the same
+collision argument. Choose $j$ in both large sets. The support
+of $x_j$ is at most $|x|$, and that of the filling is at most
+$B(x)$.
+\end{proof}
+
+In what follows take one ground field $F$ for each characteristic,
+the algebraic closure of its prime field. Call the assertion that
+every output $T_Fx$ bounds over $\overline{\Q}$ the \emph{arithmetic
+assertion}, with the indicated quantifiers on $(q,d)$. This assertion
+is kept explicit in Lean. In the classical interpretation it follows
+from the calculation for number fields and continuity, using the
+comparison in Section~\ref{sec:stable}. See
+\cite[Remarks 6.7 and 6.8]{gallauer}. In positive characteristic a
+finite list of entries of the algebraic closure of a prime field
+already lies in a finite field, where averaging applies.
+
+\begin{thm}\label{thm:copies}
+The stable primitive conjecture is equivalent to the arithmetic
+assertion together with the following test for each ground field $F$
+and all $(q,d)$ under consideration. For every integral circuit $x$
+on $\SL_r(U)$ the chain
+\[
+ T_J\big(\ell_\# x-\sigma_\#\ell_\# x\big)
+\]
+bounds over $J$. The difference inside the parentheses is
+anti-invariant as a chain. The same equivalence holds for degree
+four and weight two alone.
+\end{thm}
+\begin{proof}
+The direct implication follows by applying
+Theorem~\ref{thm:finite} over $J$ and $\overline{\Q}$.
+Conversely, use the circuit decomposition to pass to all ordinary
+cycles. Map the proposed boundary to $V$. Lemma~\ref{lem:copy}
+identifies its two terms with the two used in $B(x)$. By
+Proposition~\ref{prop:descend} and the result over the constants,
+$T_Ux$ bounds in $U$.
+
+Every countable algebraically closed field $E$ of the given
+characteristic embeds into $U$. Choose $F\hookrightarrow E$ and
+exhaust $E$ by finitely generated $F$-algebras. Choose an $F$-point
+of each by the Nullstellensatz. Evaluating where defined and taking
+the ultraproduct gives a unital map of fields. A filling in $U$
+for any input over $E$ specializes back to $E$ as in
+Section~\ref{sec:finite}. This settles the tests over the algebraic
+closures of the finitely generated fields, which suffices by the
+last paragraph of the proof of Theorem~\ref{thm:finite}.
+\end{proof}
+
+\section{Independent outputs at a fixed support size}\label{sec:spread}
+
+The next argument gives a different quantitative target. It permits
+an arbitrary rational dependency between several outputs. In
+particular, it does not prescribe which inputs have nonzero
+coefficients.
+
+\begin{lem}\label{lem:escape}
+Let $F$ be any field, let $x\in Z_d(\SL_r(U))$ with $|x|\le m$,
+and suppose $B(x)=+\infty$. There exist cycles
+$x_i\in Z_d(\SL_r(F))$, $i\in\mathbb N$, of support at most $m$
+and finite sets $D_i$ of normalized degree-$d$ tuples on $\GL_n(F)$
+with the following properties.
+\begin{enumerate}
+\item All $x_i$ come from a single lift of $x$ by evaluating at
+a sequence of coordinates.
+\item $D_i$ contains every tuple in $T_Fx_j$ for $j<i$.
+\item For every rational chain $y$ supported on $D_i$,
+$T_Fx_i-y$ has no filling of support at most $i$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Let $X$ be the termwise lift of $x$ used in
+Proposition~\ref{prop:descend}, with evaluations $X_j$. Fix a finite
+set $D$ and an integer $k\ge0$. Suppose that on a large set of $j$
+one has
+\[
+    \D v_j=T_FX_j-y_j,\qquad |v_j|\le k,\qquad
+    \Supp(y_j)\subset D .
+\]
+List the tuples of $v_j$ in $k$ slots, inserting tuples with
+coefficient zero if necessary. At exceptional indices use only
+zero coefficients. This gives $k$ tuples over $\prod_j F$.
+Consider their faces, all output tuples for $T(X)$ and all
+constant tuples in $D$. On a large set the equality pattern
+among these rows agrees with that in $U$. Take the coefficients of
+$v_j$ and $y_j$ from one index in that set where the equation
+holds. They give a filling over $U$ of $T_U x-s_\#y_j$. Even
+though $y_j$ need not be a projected cycle, the two embeddings have
+equal effect on it. Taking the difference of the two fillings
+contradicts $B(x)=+\infty$.
+
+The ultrafilter therefore selects the complementary set of indices
+for each $D,k$. At step $i$ use $k=i$ and take $D$ to be the
+union of all previous output supports. Intersect the selected set
+with the large set where $X_j$ is a cycle and choose one coordinate.
+\end{proof}
+
+A consequence we shall use twice is that any nonzero rational
+combination of distinct $T_F x_i$, all with indices at least $k$,
+has no filling of size at most $k$. Indeed, divide a proposed
+filling by the last nonzero coefficient. The earlier terms are
+supported on $D_i$ for that last index $i$.
+
+\begin{thm}\label{thm:many}
+Under the hypotheses of Lemma~\ref{lem:escape}, the image of
+cycles of support at most $m$ under $T_U$ contains a family of
+$2^{\aleph_0}$ linearly independent classes modulo boundaries.
+\end{thm}
+\begin{proof}
+For each subset $A$ of $\mathbb N$, let $j_A(t)$ be $t$ plus a
+natural number encoding $A\cap[0,t)$. Fix an injective encoding
+of the finite subsets. On any finite list of distinct $A$ the
+indices $j_A(t)$ are eventually pairwise distinct and all at
+least $t$.
+
+By part 1 of the lemma the cycles $x_{j_A(t)}$ have simultaneous
+tuple representatives with fixed rational coefficients, obtained
+by reindexing $X$. Taking their ultraproduct gives a cycle $u_A$
+of size at most $m$. If a nonzero finite combination of $T_U u_A$
+bounds by $k$ terms, lift that filling and compare the finitely many
+rows. On a large set of $t$ the corresponding combination of
+$T_F x_{j_A(t)}$ bounds by at most $k$ terms. Take $t\ge k$ where
+the indices in question are distinct. This contradicts the preceding
+consequence of the lemma.
+\end{proof}
+
+\begin{thm}\label{thm:rank}
+The following are equivalent.
+\begin{enumerate}
+\item The stable primitive conjecture holds.
+\item The arithmetic assertion holds and for every ground field $F$
+and all fixed $q,d,m$, the set of outputs $T_U x$ for cycles of
+size at most $m$ contains no continuum of linearly independent
+classes modulo boundaries.
+\item The arithmetic assertion holds and for each $q,d,m$ there
+exist integers $N\ge1$ and $k\ge0$ such that over any finite
+field $E$, any $N$ cycles $z_1,\ldots,z_N$ on $\SL_r(E)$ of
+degree $d$ and support at most $m$ admit a relation
+\begin{equation}\label{eq:depend}
+ \D v=\sum_{i=1}^{N} c_i\, T_E z_i
+ \quad\text{over }\GL_n(\overline E),\qquad
+ |v|\le k,\qquad 0\ne(c_i)\in\Q^N .
+\end{equation}
+\end{enumerate}
+The same holds in degree four and weight two alone.
+\end{thm}
+\begin{proof}
+The first assertion gives the second and gives the third with
+$N=1$ by Theorem~\ref{thm:finite}. The second forces $B(x)<\infty$
+by Theorem~\ref{thm:many}. Proposition~\ref{prop:descend} and the
+argument of Theorem~\ref{thm:copies} then apply.
+
+Assume the third assertion. We first prove that~\eqref{eq:depend}
+holds with the same $m,N,k$ over any countable algebraically closed
+field $F$. Embed $F$ into an ultraproduct of finite fields $E_j$
+as in Section~\ref{sec:finite}. Lift each of the $N$ inputs with
+at most $m$ terms. On a large set of $j$ they are all cycles.
+Choose a relation there with a filling over $\overline E_j$
+of support at most $k$. With $k$ slots for the filling, compare
+all normalized faces and all $N$ output supports in the
+ultraproduct of the $\overline E_j$. Take the coefficients of both
+the relation and the filling from a single good coordinate.
+This preserves the condition that the coefficient vector is nonzero.
+Specializing the finitely many entries and their inverses back to
+$F$ gives the asserted relation. Identifications upon specialization
+can only decrease the support size.
+
+Apply this to a ground field $F$. If $B(x)=+\infty$ for some
+$x$ of size at most $m$, choose $N$ distinct indices at least
+$k$ in Lemma~\ref{lem:escape}. Their cycles violate the relation
+just proved. Hence $B(x)$ is always finite, and the same descent
+proves the first assertion.
+\end{proof}
+
+The proof uses the freedom to choose $N$ independently of the
+field size. A dimension estimate in which $N$ grows with $|E|$
+would not give the fixed finite list needed for the specialization.
+
 
 \section{The remaining implication}\label{sec:open}
 
@@ -1666,8 +1908,8 @@ the identity of the reduced diagonals nor the projective plane
 argument constructs a solution to~\eqref{eq:two}. The
 calculation with two extra rows following Corollary~\ref{cor:lower}
 identifies a specific obstruction to simply iterating the proof of
-Theorem~\ref{thm:top}. No assertion of~\eqref{eq:open} in general
-is made here.
+Theorem~\ref{thm:top}. The alternative in Theorem~\ref{thm:rank}
+leaves open the uniform dependency bound~\eqref{eq:depend}.
 
 
 \section{Formal statements and reproducibility}\label{sec:lean}
@@ -1727,6 +1969,16 @@ Theorem~\ref{thm:finite} &
 \leanlink{FieldFinite}{FieldTest.all\_iff},
 \leanlink{FieldFinite}{FieldTest.exact\_iff},
 \leanlink{FieldFinite}{FieldTest.uniform\_iff}\\
+Two independent copies &
+\leanlink{TwinTensor}{Twin.injective},
+\leanlink{TwinSeparate}{Twin.separate},
+\leanlink{TwinCircuits}{Twin.circuits\_iff}\\
+Independent outputs &
+\leanlink{SpreadFamily}{Spread.continuum},
+\leanlink{SpreadRank}{Spread.sparse\_iff}\\
+Theorem~\ref{thm:rank} &
+\leanlink{SpreadRelation}{Spread.reflect\_relation},
+\leanlink{SpreadRank}{Spread.rank\_iff}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1799,10 +2051,19 @@ Beilinson--Soul\'e vanishing project, \emph{Exterior relations on
 curves and the homology of projective patches},
 \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/papers/Exterior-webs/main.tex}{manuscript}, December 2026.
 
+\bibitem{gallauer}
+M.~Gallauer, \emph{TT-geometry of Tate motives over algebraically
+closed fields}, \href{https://arxiv.org/abs/1708.00834}{arXiv:1708.00834}.
+
+\bibitem{swap}
+Beilinson--Soul\'e vanishing project, \emph{One quadratic extension
+in each characteristic},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/SWAP.md}{research note}, 26 December 2026.
+
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/f071785cabd46fb54a35de479f921c36cea31f52/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{f071785}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/591012b5e9030b62ac256cc23148debb9810831a/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{591012b}, January 2027.
 \end{thebibliography}
 \end{document}

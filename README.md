@@ -11,7 +11,7 @@ $$
 
 ## New results for review · 1 January 2027
 
-[The 24-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
+[The 27-page manuscript](ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) gives the proof of the new reduction. [Source and build instructions](ongoing/six-point/transport/paper/README.md) · [Verification](checks/2027-01-01-transport/README.md)
 
 [A rank criterion for arbitrary support](ongoing/six-point/transport/Independent.md) now asks for **one nonzero rational relation** among any $N$ outputs over a finite field, with a bounded filling of that relation. The length $N$ and the filling budget may depend on the weight, degree and input support limit. [Spread.rank_iff](ongoing/six-point/SpreadRank.lean) keeps the ground case over the algebraic numbers explicit. A single failure of the [two-copy test](ongoing/six-point/TwinUniversal.lean) over the constants would force a [continuum of independent classes](ongoing/six-point/SpreadFamily.lean) at fixed support.
 
