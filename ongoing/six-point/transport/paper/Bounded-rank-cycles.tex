@@ -58,7 +58,7 @@
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
-\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/07f7fd9e448f41694235dfcc381ad2984acc7383/ongoing/six-point/#1.lean}{\lean{#2}}}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/52dd63292308882dba40b2a28208ffb865196acf/ongoing/six-point/#1.lean}{\lean{#2}}}
 \setlength{\emergencystretch}{1.2em}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{1.6pt}
@@ -100,7 +100,10 @@ long list of outputs suffices. We show that one nonconstant class
 would force a continuum of independent classes at fixed input
 support. We also obtain a determinant test for short fillings and
 an interpolation formula for symmetric powers.
-The cycle equivalences and index argument are formalized in Lean.
+A second complex uses signed bases and additive chains. In this
+complex a test at arbitrary support becomes an implication about two
+lists of unbounded rank and one finite group. The cycle equivalences,
+index argument and comparison of the two algebraic models are formalized in Lean.
 The assertion that every projected cycle bounds remains open.
 \end{abstract}
 
@@ -233,6 +236,15 @@ the input rank and derive the projection from the second Adams
 operator within the stable primitive model. The polynomial in
 \eqref{eq:c} lets us recover individual weights with few terms even
 when the initial cycle is far from primitive.
+
+\lead{An alternative with two lists.}
+Theorem~\ref{thm:bases} replaces the primitive projection by a
+chain complex in which block sum is already addition.
+Theorem~\ref{thm:finitecoset} then makes both the Adams condition
+and the desired vanishing into the same extension problem applied
+to different pairs of lists. Its formulation~\eqref{eq:descent}
+uses only finite matrices, signs and permutations, with an
+existential choice of the common extra summand.
 
 
 \section{Ordinary and primitive homology}\label{sec:stable}
@@ -2993,6 +3005,439 @@ corollary to the recovered tests.
 \end{proof}
 
 
+\section{Additive chains of signed bases}\label{sec:completion}
+
+There is another way to keep the size of the input under control.
+We now let the rank vary and later fix the \emph{number of lists}
+at two. We first construct the chain model. The proof of the
+comparison in this section is algebraic.
+
+Write $P_n\subset G_n$ for the finite signed permutation group.
+In degree $j$ consider lists $a=(a_0,\ldots,a_j)$ in $G_n$, for
+all $n\ge0$. Allow identity padding at every vertex by the same
+size. Two lists of equal rank are identified if
+\begin{equation}\label{eq:basis}
+                 a_i g=p_i b_i\quad(0\le i\le j),
+         \qquad g\in G_n,\quad p_i\in P_n.
+\end{equation}
+Thus the list specifies a family of signed bases of one space.
+After padding, comparison in a common rank is an equivalence
+relation. Block sum makes the resulting set $M_j$ a commutative
+monoid. The permutation of two summands works at every vertex.
+Each constant list is the identity $0$, and $M_0$ is trivial.
+Every map of vertex sets acts by reindexing. Put
+\[
+  W_j=L(M_j),\qquad
+  L(M)=\Q[M]/\langle [a+b]-[a]-[b]:a,b\in M\rangle .
+\]
+This is the rationalization of ordinary group completion by the
+universal property of additive functions. We keep unnormalized
+chains, with differential $\D=\sum_i(-1)^i d_i$ for deletion $d_i$.
+
+\begin{thm}\label{thm:bases}
+The natural map sending a homogeneous bar tuple to its list induces
+an isomorphism
+\[
+                    \Kp_j \xrightarrow{\ \sim\ } H_j(W)
+                         \qquad(j>0).
+\]
+It intertwines $\psi$ with the endomorphism induced by the
+following chain map, with both functors applied to every entry.
+\begin{equation}\label{eq:basedpsi}
+                \Psi[a]=[a^{\tens 2}]-2[\Lambda^2a].
+\end{equation}
+\end{thm}
+
+For \eqref{eq:basedpsi}, a signed permutation acts on a tensor
+basis by a signed permutation. On the wedge basis a reversed
+pair contributes the additional minus sign. These assertions
+hold also in characteristic two. In the tensor square of $a\oplus b$
+there are two mixed blocks, interchanged by a permutation of
+tensor coordinates. In its wedge square there is one mixed block.
+The differences therefore add under block sum. They kill constant
+lists and commute with every reindexing. On ordinary representatives
+the action agrees with~\eqref{eq:psi}. The comparison on homology
+will follow from the two cochain calculations below.
+
+\subsection{The bar direction for a commutative monoid}
+
+Use multiplicative notation for a moment. For a commutative monoid
+$M$ let $\delta$ be the inhomogeneous bar coboundary on functions
+$M^p\to\Q$ vanishing when any argument is $1$. Thus
+$\delta f(a,b)=f(b)-f(ab)+f(a)$ in degree one. Let $S$ act by
+squaring all arguments.
+
+\begin{lem}\label{lem:monoid}
+In bar degree $p>0$, $(S-2^p)f=\delta b$ for every cocycle $f$,
+with $b$ again normalized.
+\end{lem}
+\begin{proof}
+Write $\iota:M\to G=M^{\rm gp}$ for the group completion. Add
+$j+1$ ordered marks in $G$ to the arguments of a bar cochain.
+Use alternating omission $A$ of marks and the modified coboundary
+$D$ in the monoid direction, whose first face translates every
+mark by $\iota(m_1)$ when forgetting $m_1$. These coboundaries
+commute. The mark complex augmented by the unmarked functions
+is contracted by inserting $1$ as first mark.
+
+We give the contraction needed for $D$-closed cochains in positive
+bar degree when marks are present. For any finite family of
+$(t,m)\in G\times M$ one can arrange
+\begin{equation}\label{eq:clear}
+           \alpha(\iota(m)t)=m\alpha(t),\qquad \alpha:G\to M .
+\end{equation}
+Indeed, clear a common denominator for all marks used. Choose
+preimages in $M$ for the resulting elements. Each required
+equality now holds in $G$, so one common multiplier makes all of
+them hold in $M$. Define evaluation on the subspace of functions
+of $\alpha$ constant subject to some finite family of conditions
+\eqref{eq:clear}, by taking that constant. Finite unions of the
+conditions are consistent. Extend this linear functional to all
+functions of $\alpha$ and denote it by $\mu$.
+
+Write $K$ for a nonempty mark list with first entry $t$. For
+$Df=0$ set
+\[
+ b(K;m_1,\ldots,m_{p-1})=
+ \mu_\alpha f\big(K/\iota(c);c,m_1,\ldots,m_{p-1}\big),
+ \qquad c=\alpha(t).
+\]
+In computing $Db$ the first face uses $m_1c$ by~\eqref{eq:clear}.
+The identity $Df=0$ evaluated with $c$ prepended then gives
+$Db=f$. The construction preserves normalization in the remaining
+variables. In bar degree zero the kernel of $D$ is precisely
+the translation-invariant cochains of the marks, because the
+image of $M$ generates $G$.
+
+Consequently the two computations of the cohomology of this
+first-quadrant double complex identify the monoid bar cohomology
+with $H^*(G,\Q)$. Equivalently, one can move a closed cochain one
+step at a time by $f=Db\mapsto Ab$, returning by the mark
+contraction. These comparisons commute with simultaneous squaring
+of arguments and marks, which commutes with both differentials.
+No equivariance of the chosen extensions of evaluation is required.
+For an abelian group the squaring endomorphism acts by $2^p$ on
+$H_p$ and hence on its dual. This follows, for example, by passing
+to the directed union of finitely generated subgroups, on which
+the rational homology is exterior on degree one. This proves the
+lemma including the normalization of the primitive.
+\end{proof}
+
+
+\subsection{Deletion and strict additivity}
+
+Return to additive notation for $M_j$. Use the space $C^{p,j}$
+of functions on $M_j^p$ that vanish when any argument is $0$.
+The deletion coboundary $V$ acts simultaneously on the $p$ lists.
+It commutes with the monoid bar coboundary $\delta$, and both
+commute with simultaneous doubling $S$ of the lists. We record
+the vertical calculation with its passage through finite ranks.
+
+\begin{lem}\label{lem:mixedslots}
+In positive degree $j$, the vertical cohomology in one slot
+identifies by evaluation with $\Hh_j^\vee$. In $p\ge2$ slots
+it is annihilated by
+\[
+           J_j(S)=\prod_{a=2}^j\frac{S-2^a}{2-2^a}.
+\]
+\end{lem}
+\begin{proof}
+Pull back to homogeneous bar tuples in $G_n^p$ using the $p$
+coordinate projections. The induced map from closed cochains
+to functionals on homology is compatible with padding. If the
+functional is zero in every rank, choose a primitive in each rank
+by extending a functional from boundaries. The primitives can
+be made invariant under independent left multiplication by $P_n^p$
+at each vertex. Average over those finite groups. This operation
+commutes with deletion since the average over the forgotten factor
+has total mass one. It preserves the given right invariance.
+
+To descend the primitives, choose a linear functional on rational
+sequences that returns the eventual value on eventually constant
+sequences. For each family of lists use one common presentation,
+pad to every larger rank, evaluate the primitives and apply the
+functional. Any values may be used in the finitely many earlier
+ranks. Two presentations agree in all sufficiently large ranks.
+Deletion is a finite sum. Thus the resulting primitive has the
+prescribed coboundary. Normalize by applying $\prod_i(1-Z_i)$,
+where $Z_i$ replaces slot $i$ by the zero list. These operators
+commute with $V$ and fix the coboundary in the indicated product.
+
+For one slot every stable functional is obtained in this way
+by starting with cocycle representatives in the finite ranks.
+Averaging does not change their values on cycles. On chains the
+homotopy uses the prism with vertices up to the cut unchanged
+and vertices from the cut onwards independently averaged, taking
+both versions of the cut vertex. The interior faces cancel in pairs
+and the homotopy respects common right translation. Normalization
+in one slot subtracts a constant cocycle, which vanishes in
+positive cohomological degree.
+
+For multiple slots apply K\"unneth to the finite-rank test groups
+and then take the colimit. A tensor with any degree-zero factor
+is killed by the zero-slot condition. Every other tensor has
+positive degrees summing to $j$. By Proposition~\ref{prop:repetition}
+simultaneous doubling has exponents between $p$ and $j$ on their
+span. It follows that $J_j(S)$ kills every pulled-back functional
+when $p\ge2$. The first paragraph supplies the primitive.
+\end{proof}
+
+Define $D_a(S)=(S-2^a)/(2-2^a)$ for $a\ge2$, and define polynomials
+\[
+ R_{p,0}=1,\qquad
+ R_{p,j}=D_{p+1}R_{p+1,j-1}J_j
+                  \quad (p,j\ge1).
+\]
+Each polynomial takes value one at $S=2$.
+
+\begin{lem}\label{lem:additive}
+If $p,j\ge1$, $x\in C^{p,j}$ and $\delta Vx=0$, then
+$\delta(R_{p,j}x-Vb)=0$ for some $b\in C^{p,j-1}$.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{lem:mixedslots} write $\delta J_j x=Va$ in $p+1$
+slots. Then $\delta Va=0$. By induction there is a $\delta$-closed
+$y$ with $Vy=V R_{p+1,j-1}a$. At vertical degree zero this holds
+with $y=0$ since $M_0$ is trivial. By Lemma~\ref{lem:monoid}
+there is a normalized $b$ with $\delta b=D_{p+1}y$. Therefore
+\[
+        \delta Vb=D_{p+1}Vy
+        =D_{p+1}R_{p+1,j-1}\delta J_j x
+        =\delta R_{p,j}x .
+\]
+This concludes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bases}]
+Extend a functional on $\Kp_j$ to $\Hh_j$ by primitive projection
+and represent it by a vertical cocycle in one slot. Apply
+Lemma~\ref{lem:additive}. The resulting cochain is strictly additive
+and hence a functional on $W_j$. Its values on primitive cycles
+are unchanged because doubling acts by two on them. This proves
+injectivity of the displayed comparison.
+
+Conversely, an additive cocycle zero on primitives is zero on
+ordinary stable homology. Indeed, it scales by two under doubling,
+so the other summands of Proposition~\ref{prop:repetition} pair
+to zero. Lemma~\ref{lem:mixedslots} writes it as $Vx$. Since
+$\delta Vx=0$, Lemma~\ref{lem:additive} in degree $j-1$ makes
+$x$ additive without changing $Vx$, as $R_{1,j-1}Vx=Vx$.
+When $j=1$ the primitive $x$ is already zero. Thus every functional
+on $H_j(W)$ annihilating the image vanishes. Algebraic duals
+separate proper subspaces, so the comparison is surjective as
+well. Its compatibility with the Adams operation was verified
+on representatives at the start of the section.
+\end{proof}
+
+
+\subsection{Relation with topological group completion}
+
+For clarity we describe the external topological interpretation of
+the complex. This argument is separate from the algebraic proof
+of Theorem~\ref{thm:bases}. Retain the ranks for a moment, so that
+the simplicial monoid $U$ is formed using \eqref{eq:basis} alone.
+There is a strict map of simplicial monoids from the disjoint
+union of the bar nerves of the $G_n$ to $U$, using block sum.
+In each rank the map induces an isomorphism on rational homology.
+Indeed the source uses homogeneous tuples in $G_n$, and the target
+uses tuples in $P_n\backslash G_n$, in both cases modulo common
+right translation. Before coinvariants both augmented complexes are
+acyclic by insertion. Both are projective resolutions over
+$\Q[G_n]$, since the stabilizers of tuples are finite. The map
+respects the augmentation.
+
+The group completion theorem therefore gives a rational homology
+isomorphism on the group completions, since in each case one
+inverts the rank-one component. The source group completion is
+the $K$-theory space of vector spaces, by the split exact comparison
+\cite[Ch.~IV, \S\S4,7]{wei}. The connected components of the two
+group completions are simple spaces, so this is also a rational
+homotopy isomorphism on the identity components.
+
+For a discrete commutative monoid $M$ the map $BM\to B(M^{\rm gp})$
+is a weak equivalence. Indeed its pulled-back universal cover is
+the nerve of the category with objects $t\in M^{\rm gp}$ and
+arrows $t\to t+\iota(m)$ indexed by $m\in M$. The category is
+filtered. Two objects have a common successor by clearing a
+denominator, and parallel arrows become equal after adding a
+common element. Its nerve is contractible. Applying this comparison
+in each simplicial degree and realizing the bar construction gives
+$\Omega B|U|\simeq |U^{\rm gp}|$. The rank map splits off the
+constant simplicial group $\Z$. Quotienting by its section is
+exactly imposing padding, by the universal property of group
+completion. The remaining simplicial abelian group therefore has
+rational chain complex $W$.
+
+Under this identification the homology map to $H_j(W)$ sends
+a bar simplex to its list. In fact for a simplicial abelian group
+the map from free chains to additive chains carries the Hurewicz
+image of a Moore representative to that representative itself.
+This explains the comparison on primitives directly. The Adams
+identification still uses the classifying description in
+Section~\ref{sec:stable}.
+
+
+\section{Two lists and one finite group}\label{sec:finitegroup}
+
+The complex above permits us to move all support into the rank
+of two lists. A witness can be made equally short. In the following
+statement an element of $M_d$ is called a stable list.
+For two representatives $A,B$ of the same rank define
+\[
+       C_i(A,B)=\bigcap_{j\ne i} A_j^{-1}P_n B_j
+                       \quad(0\le i\le d).
+\]
+Call $A,B$ matched if every $C_i$ is nonempty. The corresponding
+difference then has each separate face zero in $W_{d-1}$.
+
+\begin{defn}\label{def:extends}
+For stable lists $a,b\in M_d$ write $E(a,b)$ if for some positive
+integer $k$ and some $u\in M_d$ the lists $u+ka,u+kb$ have
+representatives $X,Y$ of the same rank $m$ such that
+\begin{equation}\label{eq:finitecoset}
+     C_i(X,Y)\cap H v\ne\varnothing\quad(0\le i\le d)
+     \quad\text{for one finite subgroup }H\le G_m
+                 \text{ and one }v\in G_m.
+\end{equation}
+The integer multiples denote repeated block sums. We apply $E$
+to representatives by passing to their stable lists.
+\end{defn}
+
+\begin{thm}\label{thm:finitecoset}
+For every field and every $d>0$, any class in $\Kp_d$ is
+represented in $H_d(W)$, up to a positive integral multiple, by a
+difference $[A]-[B]$ of two matched lists. For any such pair
+\[
+                 [A]-[B]\in\D W_{d+1}\quad\Longleftrightarrow\quad
+                    E(A,B).
+\]
+Consequently in degree $d$ the vanishing of the weight-$q$ part
+is equivalent to the implication below for every rank and every
+matched pair.
+\begin{equation}\label{eq:descent}
+ \begin{split}
+   E(D_q(A,B),D_q(B,A))&\quad\Longrightarrow\quad E(A,B),\\
+   D_q(A,B)&=A^{\tens 2}\oplus(\Lambda^2 B)^{\oplus2}
+                                      \oplus B^{\oplus 2^q}.
+ \end{split}
+\end{equation}
+In the test of~\eqref{eq:BS} it suffices to take $q\ge2$,
+$d=2q$ and the algebraic closures of finitely generated fields.
+\end{thm}
+
+The choices in the conclusion may differ from those in the
+hypothesis. For any choices $g_i\in C_i(A,B)$ and a fixed $j$,
+the differences $g_i g_l^{-1}$ for $i,l\ne j$ lie in
+$A_j^{-1}P_n A_j$. Thus finiteness for any proper subfamily
+already holds on the original pair. The condition in
+\eqref{eq:finitecoset} concerns a single group for the entire family,
+after permitting a common extra summand. Related project notes
+\cite{onesimplex,finitefaces} encode a bar cycle as a relative
+simplex with finite proper faces. Here we retain the signed bases
+and obtain the criterion also for the witness.
+
+\subsection{Normalization and exact matching}
+
+\begin{lem}\label{lem:horn}
+Every class in $H_d(W)$, $d>0$, has a representative $x$ with
+$d_i x=0$ for every $i$. If such an $x$ bounds, it has a filling
+$y$ with $d_i y=0$ for $0\le i\le d$ and
+$d_{d+1}y=(-1)^{d+1}x$.
+\end{lem}
+\begin{proof}
+Let $s_i$ repeat vertex $i$. On a chain $z$ of degree $n$ with
+$d_j z=0$ for $j<i$, $i<n$, the simplicial identities give
+\[
+           \D s_i z+s_i\D z=(-1)^i s_i d_i z .
+\]
+Indeed the two identity faces cancel in $\D s_i z$, the earlier
+ones vanish, and the later ones match the terms of $s_i\D z$
+of index greater than $i$. Thus replacing $z$ by $z-s_i d_i z$
+removes its $i$th face and preserves the earlier zero faces.
+For cycles the change is a boundary. Repeat up through $i=n-1$.
+The cycle equation forces the last face to vanish as well.
+For a filling with $\D z=x$, every $s_i x$ is a cycle, since
+each nonidentity face factors through a deletion of $x$.
+The same steps therefore preserve the prescribed boundary and
+leave only the last face.
+\end{proof}
+
+\begin{lem}\label{lem:twolists}
+Any $z\in W_n$ is of the form $([a]-[b])/k$, where $k>0$
+is integral. For any set of indices $I$ for which $d_i z=0$,
+the two lists can be chosen with $d_i a=d_i b$ in $M_{n-1}$
+for every $i\in I$. They have representatives in one rank with
+these identifications realized by~\eqref{eq:basis}.
+\end{lem}
+\begin{proof}
+Clear denominators and collect positive and negative terms by
+block sum. In any commutative monoid equality $[r]=[s]$ in $L(M)$
+means
+\[
+                       c+lr=c+ls
+\]
+for some $l>0$ and $c\in M$. Indeed equality after tensoring an
+abelian group with $\Q$ means equality up to torsion, and equality
+in group completion is equality after adding a common element.
+For $d_i z=0$ apply this observation to $r=d_i a$, $s=d_i b$.
+Repeat each list $l$ times and add a common lift of $c$ through
+$d_i$, obtained by repeating a vertex. This preserves all previous
+equalities and multiplies $k$ by $l$. After the last step use
+a rank at least as large as each of the finitely many padding
+ranks witnessing the equalities. Further padding preserves
+\eqref{eq:basis}.
+\end{proof}
+
+
+\subsection{Reading off the finite group}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finitecoset}]
+The representation assertion follows from Theorem~\ref{thm:bases}
+and Lemmas~\ref{lem:horn} and~\ref{lem:twolists}. Suppose
+$x=[a]-[b]$ has zero individual faces and bounds. Apply the same
+two lemmas to its filling, absorbing the last-face sign by
+interchanging the lists. We obtain two degree-$(d+1)$ lists whose
+faces agree except possibly the last. If their last faces are $S,T$,
+then $[S]-[T]=k([a]-[b])$ for some $k>0$. Thus for some $c,l$,
+$l>0$, one has
+\[
+           c+lS+klb=c+lT+kla=:u
+                \quad\text{in }M_d.
+\]
+Repeat the two extended lists $l$ times and add to each a lift
+of $c+kla+klb$ through the last deletion. The other face matches
+are preserved. The last faces are now $u+kla,u+klb$.
+
+Choose a common rank realizing the other matches and denote the
+last vertices by $L,R$. Write $X,Y$ for the restrictions to the
+first $d+1$ vertices. Each match at $i\le d$ uses a
+$g_i\in C_i(X,Y)$ with $L g_i R^{-1}\in P_m$. Thus the $g_i$
+lie in $(L^{-1}P_m L)L^{-1}R$, as required.
+
+Conversely, suppose~\eqref{eq:finitecoset} holds and choose
+$g_i=h_i v\in C_i(X,Y)$ with $h_i\in H$. Append $h$ to $X$ and
+$hv$ to $Y$ for each $h\in H$, then sum all the resulting blocks.
+After deletion of $i\le d$, the first block indexed by $h$
+matches the second indexed by $h h_i$, since $h g_i=h h_i v$.
+Right multiplication by $h_i$ permutes the summands. All those
+faces therefore cancel. The last deletion leaves
+$|H|([X]-[Y])=|H|k([a]-[b])$. This proves the equivalence
+over $\Q$. In particular the implication from a boundary to $E$
+only required the separate faces of the difference to vanish in $W$.
+
+Finally \eqref{eq:basedpsi} gives
+\[
+     [D_q(A,B)]-[D_q(B,A)]=(\Psi-2^q)([A]-[B]).
+\]
+Each face of this difference is zero if $A,B$ are matched.
+The preceding equivalence makes the hypothesis of
+\eqref{eq:descent} exactly the eigenvalue condition on the
+original class. The criterion follows, including its restriction
+to a single degree by Corollary~\ref{cor:edge} and field descent
+by Proposition~\ref{prop:field}.
+\end{proof}
+
+
 \section{The remaining implication}\label{sec:open}
 
 The stable geometric question can now be stated without any choice
@@ -3033,6 +3478,13 @@ for all input caps. Corollary~\ref{cor:three} accounts for the
 three moving rows that still need to be removed if one uses
 the parity calculation in rank two.
 
+Theorem~\ref{thm:finitecoset} fixes the number of signed lists
+at two. It moves the dependence on support into the rank. Even
+in degree four we lack a way to turn the finite group for the
+Adams difference into a common finite group for the original
+two lists. Using a different finite group for each proper
+subfamily of the face identifications would lose this condition.
+
 
 \section{Formal statements and reproducibility}\label{sec:lean}
 
@@ -3042,6 +3494,19 @@ tuples. Normalization chooses the first entry as origin. Raw
 differentials and orbit differentials are separate maps. This lets
 the prism calculation retain translations until the subgroup on
 which they vanish has been specified.
+
+Sections~\ref{sec:amplify}--\ref{sec:interpolate} give mathematical
+proofs. The finite replay checks $9,061$ stationary restrictions,
+$60$ common right actions and $864$ mixed differences. The
+Encabulator solves six rational staircase equations, including
+the degree-four three-row matrix of size $558$ by $150$.
+An independent checker rejects all six sign changes.
+These matrices use formal positions and a simplex boundary as
+input. They check the face calculation without testing an unknown
+homology class. For Proposition~\ref{prop:rowprice} the planted
+$24$-row system of~\cite{frob} admits product $16$ with
+$M=4096$. Binary telescopes of lengths one through $32$ attain
+equality, where the proposed recovery fails.
 
 \begin{center}
 \small
@@ -3114,6 +3579,12 @@ One degree per weight &
 \leanlink{EdgeTests}{BoundaryDegree.all\_iff},
 \leanlink{EdgeTests}{BoundaryDegree.finite\_iff},
 \leanlink{EdgeExchange}{BoundaryDegree.rank\_iff}\\
+Signed bases and Adams comparison &
+\leanlink{ConfigComparison}{ConfigComparison},
+\leanlink{ConfigK}{ConfigK.comparison\_adams}\\
+Two lists and one finite group &
+\leanlink{HornPair}{Horn.pair\_class},
+\leanlink{HornCriterion}{Horn.criterion}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -3129,21 +3600,9 @@ Encabulator and an independent checker for rational certificates.
 It includes altered-sign controls. Finite tests of these coefficients
 do not decide~\eqref{eq:open}.
 
-Sections~\ref{sec:amplify}--\ref{sec:interpolate} give mathematical
-proofs. The finite replay checks $9,061$ stationary restrictions,
-$60$ common right actions and $864$ mixed differences. The
-Encabulator solves six rational staircase equations, including
-the degree-four three-row matrix of size $558$ by $150$.
-An independent checker rejects all six sign changes.
-These matrices use formal positions and a simplex boundary as
-input. They check the face calculation without testing an unknown
-homology class. For Proposition~\ref{prop:rowprice} the planted
-$24$-row system of~\cite{frob} admits product $16$ with
-$M=4096$. Binary telescopes of lengths one through $32$ attain
-equality, where the proposed recovery fails.
-
-The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/07f7fd9e448f41694235dfcc381ad2984acc7383/checks/2027-01-01-transport}{audit records and reproduction commands}.
-The main equivalences concern the stable primitive formulation.
+The repository links the \href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/52dd63292308882dba40b2a28208ffb865196acf/checks/2027-01-01-transport}{audit records and reproduction commands}.
+The topological discussion following Theorem~\ref{thm:bases}
+is external to the formal comparison. The main equivalences concern the stable primitive formulation.
 Neither a plus-construction comparison nor an identification of higher
 Chow groups with Adams eigenspaces is among the verified endpoints.
 
@@ -3233,10 +3692,20 @@ G.~Hochschild and J.-P.~Serre,
 \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/hochschild-serre.pdf}{Cohomology of group extensions},
 \emph{Trans. Amer. Math. Soc.} \textbf{74} (1953), 110--134.
 
+\bibitem{onesimplex}
+Beilinson--Soul\'e vanishing project, \emph{One relative simplex
+for an arbitrary rational group cycle},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/ONE-SIMPLEX.md}{research note}, 29 December 2026.
+
+\bibitem{finitefaces}
+Beilinson--Soul\'e vanishing project, \emph{Detection on one simplex
+with finite proper faces},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/FINITE-FACES.md}{research note}, 29 December 2026.
+
 \bibitem{code}
 Beilinson--Soul\'e vanishing project,
 \emph{Stable geometry and the one-cycle reduction},
-\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/07f7fd9e448f41694235dfcc381ad2984acc7383/ongoing/six-point}{Lean sources and verification programs},
-revision \texttt{07f7fd9}, January 2027.
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/52dd63292308882dba40b2a28208ffb865196acf/ongoing/six-point}{Lean sources and verification programs},
+revision \texttt{52dd632}, January 2027.
 \end{thebibliography}
 \end{document}
