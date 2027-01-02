@@ -1,6 +1,6 @@
 # Reading a kernel class one degree higher
 
-[Socket.index_form](../SlotIndex.lean) is a rational homology statement for every field $F$, every $F$-vector space $V$ and every degree $d>0$. Its hypotheses include an explicit trace condition on two homomorphisms. No conjectural vanishing enters its proof.
+[Socket.index_form](../SlotIndex.lean#L29) is a rational homology statement for every field $F$, every $F$-vector space $V$ and every degree $d>0$. Its hypotheses include an explicit trace condition on two homomorphisms. No conjectural vanishing enters its proof.
 
 Write $W=\prod_{n\ge0}V$. Let $G$ be the group of automorphisms of $W$ supported on finitely many initial blocks. Let $U$ be the subgroup of those elements $g$ for which $g-1$ has finite rank. Write $\pi:G\to P=G/U$.
 
@@ -10,7 +10,7 @@ $$
 B\bigl(\phi_*([1,a]\times x)\bigr)=l(i_*x).
 $$
 
-[Pass.trace_of_commute](../PassProduct.lean) supplies a trace when $r,s:H\to G$ and $T\in G$ satisfy $\phi(a,1)=\pi(T)$, $\phi(1,h)=\pi r(h)$, $Tr(h)=s(h)T$, $r(h)=s(h)i(h)$ and $[s(H),i(H)]=1$.
+[Pass.trace_of_commute](../PassProduct.lean#L49) supplies a trace when $r,s:H\to G$ and $T\in G$ satisfy $\phi(a,1)=\pi(T)$, $\phi(1,h)=\pi r(h)$, $Tr(h)=s(h)T$, $r(h)=s(h)i(h)$ and $[s(H),i(H)]=1$.
 
 ## Proof map
 

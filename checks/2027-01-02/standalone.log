@@ -1,0 +1,44 @@
+Lean 4.35.0 Restricted.lean
+'BeilinsonSoule.Restricted.Times4.decision' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.Restricted.Times8.decision' does not depend on any axioms
+Lean 4.35.0 Panels.lean
+'BeilinsonSoule.Panels.Held.decision' does not depend on any axioms
+'BeilinsonSoule.Panels.Omitted.decision' depends on axioms: [propext, Quot.sound]
+Lean 4.35.0 CornerPanels.lean
+'BeilinsonSoule.CornerPanels.Full.decision' depends on axioms: [propext, Quot.sound]
+'BeilinsonSoule.CornerPanels.Dimension.decision' does not depend on any axioms
+'BeilinsonSoule.CornerPanels.Drop0.decision' does not depend on any axioms
+'BeilinsonSoule.CornerPanels.Drop1.decision' does not depend on any axioms
+'BeilinsonSoule.CornerPanels.Drop2.decision' does not depend on any axioms
+Lean 4.37.1 Reduction.lean
+'RE2Brief.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.replaceOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.allGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RE2Brief.attach' does not depend on any axioms
+'RE2Brief.translateGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.37.1 Transfer.lean
+'Transfer.commonLift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.sharedSection' does not depend on any axioms
+'Transfer.unmarked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.lowerStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.factorOnRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.sumCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.correction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.37.1 Boardman.lean
+Lean 4.37.1 CompositionData.lean
+Lean 4.37.1 Composition.lean
+Lean 4.37.1 ObstructionTransport.lean
+Lean 4.37.1 QuotientLayers.lean
+Lean 4.37.1 ObstructionIso.lean
+Lean 4.37.1 FilteredContraction.lean
+Lean 4.37.1 IndexedCompression.lean
+Lean 4.37.1 IntegralCoordinates.lean
+Lean 4.37.1 CompressionLayers.lean
+Lean 4.37.1 Completion.lean
+Lean 4.37.1 formal-original.lean
+Lean 4.37.1 formal-reduced.lean
+Lean 4.37.1 formal-registered-crossing.lean
+Lean 4.37.1 formal-registered-direct.lean
+Lean 4.37.1 formal-schur.lean
+PASS 10 supplemental Lean files (compiler only)

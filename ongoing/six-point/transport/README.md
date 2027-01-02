@@ -47,6 +47,6 @@ The proof of Step 4 uses [a raw lift](../AnchorFlow.lean), [local coordinate cha
 
 ## What is left
 
-[PolarCircuits.all_iff](../PolarCircuits.lean) is an equivalence with the repository's stable primitive vanishing proposition. It tests the actual weight after removal of any linear subspace that misses the original direction. Its right side is open. A proof still has to fill every surviving integral circuit over algebraic closures of finitely generated fields, after some finite padding. There is also an external comparison with rational Quillen K-theory and Adams operations.
+[PolarCircuits.all_iff](../PolarCircuits.lean#L134) is an equivalence with the repository's stable primitive vanishing proposition. It tests the actual weight after removal of any linear subspace that misses the original direction. Its right side is open. A proof still has to fill every surviving integral circuit over algebraic closures of finitely generated fields, after some finite padding. There is also an external comparison with rational Quillen K-theory and Adams operations.
 
 The [control family](Control.md) explains why an argument using only two separated abstract embeddings and the primitive identity cannot give the desired contradiction. An argument for the actual exterior square must use more structure. The [finite-field test](../StableBounds.lean) remains an alternative.

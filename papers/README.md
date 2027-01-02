@@ -1,10 +1,12 @@
 # Reading guide
 
-The conjecture is open here. These are research drafts for review. The [handover](../HANDOVER.md) distinguishes paper arguments, formal theorems, exact examples and open implications.
+The 35 manuscripts span 524 pages. These are research drafts for review. The conjecture remains open. The [handover](../HANDOVER.md) distinguishes paper arguments, formal theorems, exact examples and open implications.
+
+[January papers](#january-manuscripts) · [Arithmetic and projective cycles](#arithmetic-and-projective-cycles) · [Rational configurations](#rational-configurations) · [Flags](#flags-and-correspondences) · [Elliptic geometry](#elliptic-geometry) · [Stable algebra](#stable-algebra-and-higher-weights)
 
 ## January manuscripts
 
-The four manuscripts total 88 pages. The [January catalogue](january.csv) records the PDF and TeX digests, page counts and companion guides. The [joint proof record](../checks/2027-01-01-transport/) identifies the Lean statements checked for this release.
+The four manuscripts total 88 pages. The [PDF inspection](../REPRODUCING.md#papers-and-historical-records) checks their page counts and pinned repository links. The [January catalogue](january.csv) records the PDF and TeX digests, page counts and companion guides. The [joint proof record](../checks/2027-01-01-transport/) identifies the Lean statements checked for this release.
 
 | Manuscript | Main result | Files |
 | --- | --- | --- |
@@ -13,7 +15,7 @@ The four manuscripts total 88 pages. The [January catalogue](january.csv) record
 | [Trilogarithm specialization](../ongoing/six-point/transport/trilogarithm/Specialization.pdf) | The 22-term relation specializes at all places, giving a retraction on the differential kernel | [TeX](../ongoing/six-point/transport/trilogarithm/Specialization.tex) · [Guide](../ongoing/six-point/transport/trilogarithm/) |
 | [Bounded-rank cycles](../ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) | One ordinary cycle test per weight, signed bases and support bounds | [TeX](../ongoing/six-point/transport/paper/Bounded-rank-cycles.tex) · [Section map](../ongoing/six-point/transport/paper/) |
 
-The [January index](../JANUARY.md) gives the connection to each Lean module. The supplied [amplification materials](../ongoing/six-point/transport/amplification/) and [curve brief](../ongoing/six-point/transport/jets/Universal-exclusion.md) are separate research inputs. These files live with the active work and do not affect the frozen reading copies below.
+Start with the [January proof map](../JANUARY.md) for what is formalized and the [module index](../ongoing/six-point/MODULES.md) for individual Lean files. [Typesetting instructions](../REPRODUCING.md#building-the-manuscripts) cover the figures, required fonts and separate headers. The supplied [amplification materials](../ongoing/six-point/transport/amplification/) and [curve brief](../ongoing/six-point/transport/jets/Universal-exclusion.md) are separate research inputs. These files live with the active work and do not affect the frozen reading copies below.
 
 ## Earlier reading copies
 

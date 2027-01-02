@@ -1,0 +1,22 @@
+test_build_includes_the_extra_library (test_audit.AuditControls.test_build_includes_the_extra_library) ... ok
+test_compilation_receipt (test_audit.AuditControls.test_compilation_receipt) ... ok
+test_compiler_reports (test_audit.AuditControls.test_compiler_reports) ... ok
+test_dependency_order (test_audit.AuditControls.test_dependency_order) ... ok
+test_incomplete_export (test_audit.AuditControls.test_incomplete_export) ... ok
+test_two_incompatible_roots_use_separate_exports (test_audit.AuditControls.test_two_incompatible_roots_use_separate_exports) ... ok
+test_windows_batch_limit (test_audit.AuditControls.test_windows_batch_limit) ... ok
+test_empty_input_is_not_verification (test_audit.CertificateExample.test_empty_input_is_not_verification) ... ok
+test_published_example_and_exclusive_output (test_audit.CertificateExample.test_published_example_and_exclusive_output) ... ok
+test_archived_fallback_requires_identical_bytes (test_audit.GuideControls.test_archived_fallback_requires_identical_bytes) ... ok
+test_bad_line_range (test_audit.GuideControls.test_bad_line_range) ... ok
+test_exact_case_and_links (test_audit.GuideControls.test_exact_case_and_links) ... ok
+test_missing_section (test_audit.GuideControls.test_missing_section) ... ok
+test_qualified_lean_name_and_line (test_audit.GuideControls.test_qualified_lean_name_and_line) ... ok
+test_unreachable_and_ignored_cache (test_audit.GuideControls.test_unreachable_and_ignored_cache) ... ok
+test_text_fallback_keeps_signs_and_inline_hyphens (test_audit.PaperControls.test_text_fallback_keeps_signs_and_inline_hyphens) ... ok
+test_only_text_newlines_are_normalized (test_audit.ReplayControls.test_only_text_newlines_are_normalized) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.192s
+
+OK

@@ -12,7 +12,7 @@ paired-configurations,projects/paired-configurations/lean,PentadAudit.lean,leanp
 polynomial-flags,projects/polynomial-flags/lean,ProductAudit.lean,leanprover/lean4:v4.35.0,46,projects/polynomial-flags/README.md,ProductAudit,check_products.py
 six-tuples,projects/six-tuples/lean,SixAudit.lean,leanprover/lean4:v4.35.0,86,projects/six-tuples/README.md,SixAudit,check_six.py
 structural-replay,projects/structural-replay/lean,TransferAudit.lean,leanprover/lean4:v4.35.0,47,projects/structural-replay/README.md,Research,
-structural-replay-ii,projects/structural-replay-ii/lean,SourceAudit.lean,leanprover/lean4:v4.35.0,67,projects/structural-replay-ii/README.md,SourceAudit,check_research.py
+structural-replay-ii,projects/structural-replay-ii/lean,SourceAudit.lean,leanprover/lean4:v4.35.0,67,projects/structural-replay-ii/README.md,SourceAudit OAI,check_research.py
 structural-replay-iii,projects/structural-replay-iii/lean,GridAudit.lean,leanprover/lean4:v4.35.0,101,projects/structural-replay-iii/README.md,GridAudit,check_grid.py
 symplectic-flags,projects/symplectic-flags/lean,StarAudit.lean,leanprover/lean4:v4.35.0,27,projects/symplectic-flags/README.md,StarAudit,check_stars.py
 two-completions,projects/two-completions/lean,ExchangeAudit.lean,leanprover/lean4:v4.35.0,70,projects/two-completions/README.md,ExchangeAudit,check_exchange.py

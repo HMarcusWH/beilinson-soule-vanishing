@@ -1,8 +1,10 @@
 # Handover · 2 January 2027
 
-**The conjecture is open here.** This release contains four January manuscripts, the Lean proofs of the results listed below, exact examples and reproducible checks. It builds on [PR 1 at dc235c8](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47). The full comparison to rational Quillen $K$-theory and its Adams operations is external to this Lean project. None of the equivalences below proves its own remaining hypothesis.
+**The conjecture is open here.** This release contains four January manuscripts, the Lean proofs of the results listed below, exact examples and reproducible checks. The [research release at c00a996](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/c00a99645ee52a364fbe2027eb2fcb6761fb4186) incorporates the earlier [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/pull/1). The full comparison to rational Quillen $K$-theory and its Adams operations is external to this Lean project. None of the equivalences below proves its own remaining hypothesis.
 
-[January proof map](JANUARY.md) · [Earlier reductions, geometry and arithmetic](BACKGROUND.md) · [Papers and TeX](papers/README.md) · [Verification record](checks/2027-01-01-transport/) · [Methods from the three repositories](ongoing/six-point/transport/Sources.md)
+[January proof map](JANUARY.md) · [Earlier reductions, geometry and arithmetic](BACKGROUND.md) · [Papers and TeX](papers/README.md) · [Verification records](checks/README.md) · [Lean by topic](ongoing/six-point/MODULES.md) · [Methods from the three repositories](ongoing/six-point/transport/Sources.md)
+
+Read the [2 January checkpoint](checks/2027-01-02/README.md) for completed replays, pending compiler checks and the commands to resume verification.
 
 ## Resume in a clean checkout
 
@@ -10,13 +12,19 @@ Use Python 3.12 from the repository root.
 
 ```sh
 python -IB tools/check.py
-python -IB tools/transport_index.py
+python -IB tools/transport_index.py --find WordConjugacy
 python -IB ongoing/six-point/transport/words/words.py
 python -IB tools/check.py --six-point --replay --enlargement
 python -IB tools/replay_contributions.py
 ```
 
-The first two commands check files and recorded evidence. The third is a short test of the latest result. The fourth includes that test in the larger suite. To check the proofs themselves, install the [Lean 4.35.0 prerequisites](REPRODUCING.md#lean) and run `python -IB ongoing/six-point/audit.py`. The active extension uses [WeightProof](projects/lean-k-theory/) as its Lake root. Its 646 modules and 3379 named theorems include PR 1. The [index](checks/2027-01-01-transport/theorems.tsv) locates every declaration in that run, together with the axiom report and export batch. The [19 Lake projects](projects/README.md) have overlapping material and separate entry points.
+The first command checks the preserved inputs, guides and recorded evidence. The second locates the three conjugacy theorems. The third is a short test of the latest result. The fourth includes that test in the larger suite. The last checks the separate three-place and five-bridge packets.
+
+For a fresh kernel check use the [joint audit instructions](REPRODUCING.md#january-proof-extension). The extension uses [WeightProof](projects/lean-k-theory/) as its Lake root. Its 646 modules and 3,379 named theorems include PR 1. The [index](checks/2027-01-01-transport/theorems.tsv) locates every declaration in that run, together with the axiom report and export batch. The [19 Lake projects](projects/README.md) have overlapping material and separate entry points.
+
+## Read the formal target
+
+[AllFields.lean](projects/lean-k-theory/WeightProof/AllFields.lean#L25-L29) defines `WeightProof.BeilinsonSoule`. The statement says that the motivic subspace of the model is zero over every field when $q>0$ and $2q\le d$. [Fields.lean](projects/lean-k-theory/WeightProof/Fields.lean#L122-L130) proves the weight-one case. In the equivalences below, read the definition on the right before applying either direction.
 
 ## Last result and its precise limit
 
@@ -37,10 +45,10 @@ For the formulation closest to the conjecture, read [Bounded-rank cycles](ongoin
 
 | Lean result | Precise remaining input |
 | --- | --- |
-| [BoundaryDegree.all_iff](ongoing/six-point/EdgeTests.lean) | For every ordinary rational bar cycle over an algebraic closure of a finitely generated field, fill its prescribed output. At $q=2$ use $\mathrm{SL}_2$ and $16\rho_*x-(\rho\otimes\rho)_*x$ padded to $\mathrm{GL}_5$. At $q\ge3$ use $\mathrm{SL}_{2q-1}$ and the [Newton operator](ongoing/six-point/transport/Newton.md). |
-| [Jets.all_iff](ongoing/six-point/JetTest.lean) | For every integral finitely generated $\mathbb Z$-algebra $A$ and input cycle, find **one** maximal ideal $I$ and budget $m$ so its projected output modulo $I^N$ bounds with at most $m$ terms for arbitrarily large $N$. Reduction gives all smaller orders. The ideal and budget may depend on the input. |
-| [Incidence.all_iff](ongoing/six-point/IncidenceTest.lean) | Give a filling over a finite polynomial presentation, a residue solution, polynomial syzygies $BF=0$ and matrices with $JU+VB=1$ there. Here $J$ is the Jacobian of $F$ in the new variables. |
-| [Horn.remaining_ranks_iff](ongoing/six-point/HornAllRanks.lean) | Establish the separate arithmetic case over $\overline{\mathbb Q}$ and fill the remaining matched lists at ranks above the degree. See the [spectral condition and false positives](ongoing/six-point/transport/Spectra.md). |
+| [BoundaryDegree.all_iff](ongoing/six-point/EdgeTests.lean#L63-L67) | For every ordinary rational bar cycle over an algebraic closure of a finitely generated field, fill its prescribed output. At $q=2$ use $\mathrm{SL}_2$ and $16\rho_*x-(\rho\otimes\rho)_*x$ padded to $\mathrm{GL}_5$. At $q\ge3$ use $\mathrm{SL}_{2q-1}$ and the [Newton operator](ongoing/six-point/transport/Newton.md). |
+| [Jets.all_iff](ongoing/six-point/JetTest.lean#L55-L57) | For every integral finitely generated $\mathbb Z$-algebra $A$ and input cycle, find **one** maximal ideal $I$ and budget $m$ so its projected output modulo $I^N$ bounds with at most $m$ terms for arbitrarily large $N$. Reduction gives all smaller orders. The ideal and budget may depend on the input. |
+| [Incidence.all_iff](ongoing/six-point/IncidenceTest.lean#L51-L53) | Give a filling over a finite polynomial presentation, a residue solution, polynomial syzygies $BF=0$ and matrices with $JU+VB=1$ there. Here $J$ is the Jacobian of $F$ in the new variables. |
+| [Horn.remaining_ranks_iff](ongoing/six-point/HornAllRanks.lean#L78-L84) | Establish the separate arithmetic case over $\overline{\mathbb Q}$ and fill the remaining matched lists at ranks above the degree. See the [spectral condition and false positives](ongoing/six-point/transport/Spectra.md). |
 
 A concrete first experiment is to fix a residue filling, encode every face identification including new rows, and test the syzygy and Jacobian conditions. A relation between rows at a point need not be a polynomial syzygy. A failure at that presentation need not obstruct another one. The [lifting lemma](ongoing/six-point/IncidenceLift.lean) handles later orders once a suitable presentation has been found. The [local replay](ongoing/six-point/transport/jets/contact.py) includes delayed failures.
 
@@ -48,7 +56,7 @@ The [curve proposal](ongoing/six-point/transport/jets/Universal-exclusion.md) mo
 
 ## Independent weight-two route
 
-[Trilogarithm specialization](ongoing/six-point/transport/trilogarithm/) proves the specialization law and a retraction on the differential kernel. [Trilog.homotopy_iff](ongoing/six-point/TrilogLine.lean) leaves **injectivity** of evaluation over all fields. The implication for weight two uses an external comparison. The earlier projective approach, including the 56-relation minimum and the one-prime and quaternionic examples, has a [separate inventory of open steps](BACKGROUND.md).
+[Trilogarithm specialization](ongoing/six-point/transport/trilogarithm/) proves the specialization law and a retraction on the differential kernel. [Trilog.homotopy_iff](ongoing/six-point/TrilogLine.lean#L169-L179) leaves **injectivity** of evaluation over all fields. The implication for weight two uses an external comparison. The earlier projective approach, including the 56-relation minimum and the one-prime and quaternionic examples, has a [separate inventory of open steps](BACKGROUND.md).
 
 ## Publication and maintenance
 

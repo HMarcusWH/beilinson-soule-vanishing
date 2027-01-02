@@ -60,6 +60,6 @@ The rank claim uses the original spectral tangent theorem applied to $T_q$ on po
 
 Take any subspace $S\subset W_{d,q}$ missing $T_q(\mathrm{id},[z])$. The inverse image of $S$ in cycles contains boundaries and is reflected by padding. Use this inverse image in the [component argument](../AnchorDetection.lean). In each direction there must be a single component with a class detected outside $S$. This holds on every finite-index subgroup of that component image by [transfer](../PolarTest.lean). The component can depend on the subspace and the direction.
 
-[PolarCircuits.all_iff](../PolarCircuits.lean) proves that restricting to these circuits, together with vanishing in earlier weights, is equivalent to the full stable primitive statement. Its reverse implication uses induction on the weight over each algebraic closure, including a new invocation of the integral circuit decomposition in the induction step. It never assumes vanishing in the weight under test.
+[PolarCircuits.all_iff](../PolarCircuits.lean#L134) proves that restricting to these circuits, together with vanishing in earlier weights, is equivalent to the full stable primitive statement. Its reverse implication uses induction on the weight over each algebraic closure, including a new invocation of the integral circuit decomposition in the induction step. It never assumes vanishing in the weight under test.
 
 **Open step.** These conditions constrain a hypothetical first counterexample. They do not prove that the necessary components are absent, or that all such circuits bound.

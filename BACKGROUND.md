@@ -4,21 +4,34 @@
 
 This is the detailed background to the January reductions. It preserves the input conventions, individual bounds, arithmetic examples, failed approaches and formalization questions. The newer single-degree and local tests are collected in the [current handover](HANDOVER.md). The universal vanishing statement remains open.
 
+## Find a topic
+
+[Support tests](#other-formulations-of-the-support-problem) · [Six-point growth](#the-six-point-growth-problem) · [Arithmetic enlargement](#what-enlargement-now-covers) · [Fixed matrices and three places](#fixed-matrices-and-three-places) · [Open questions](#detailed-results-and-unresolved-steps)
+
+| If you want to work on… | Start here | Outstanding question |
+| --- | --- | --- |
+| Six-point support | [One-prime source](contributions/one-prime/paper.tex) and [normalization test](contributions/one-prime/chart.py) | Can the [joint search](ongoing/six-point/README.md) be turned into a uniform construction for all input lengths? |
+| General projective cycles | [Relation proof](papers/Fifty-six.pdf) and [loop fillings](contributions/BS-Loop-Fillings.md) | How can classes in the ambient group be killed beyond the arithmetic cases? |
+| Geometry of curve fields | [Products of trees](papers/Loop-gluing.pdf) | What kills the remaining graph kernel and the four-dimensional apartment cokernel? |
+| Mixed elliptic pencils | [Quartic fillings](papers/Quartic-fillings.pdf) and [mixed lifts](foundation/source/roadmap/MIXED-LIFTS.md) | Can one pass from special supports to arbitrary mixed cycles? |
+| Arbitrary fields and weights | [Stable weights](projects/lean-k-theory/README.md) and [binary pencils](ongoing/binary-pencils/README.md) | Can the remaining classes be reduced to the established tests? |
+| Verification | [Foundation theorem index](foundation/checks/theorems.tsv) and [Lean entry points](projects/README.md) | Which comparisons, arithmetic checks and geometric maps still need formal proofs? |
+
 ## Other formulations of the support problem
 
-Start with [the two-term test](ongoing/six-point/transport/Plane.md), then [the configuration tests](ongoing/six-point/transport/Configurations.md). An earlier equivalent residual statement is [TwoCircuits.all_iff](ongoing/six-point/TwoCircuits.lean). The rank-two criterion maps each degree-four bar term to one signed projective pentad or zero. [RayFilling](ongoing/six-point/RayFilling.lean) proves that a six-point filling suffices for this branch. The [rank-three branch](ongoing/six-point/PlaneRank.lean) is now closed. In degree four, either construct the rank-five two-term filling on all ordinary determinant-one rank-two cycles or prove universal projective filling. For higher weights use [BoundaryDegree.Require](ongoing/six-point/EdgeTests.lean).
+Start with [the two-term test](ongoing/six-point/transport/Plane.md), then [the configuration tests](ongoing/six-point/transport/Configurations.md). An earlier equivalent residual statement is [TwoCircuits.all_iff](ongoing/six-point/TwoCircuits.lean#L49). The rank-two criterion maps each degree-four bar term to one signed projective pentad or zero. [RayFilling](ongoing/six-point/RayFilling.lean) proves that a six-point filling suffices for this branch. The [rank-three branch](ongoing/six-point/PlaneRank.lean) is now closed. In degree four, either construct the rank-five two-term filling on all ordinary determinant-one rank-two cycles or prove universal projective filling. For higher weights use [BoundaryDegree.Require](ongoing/six-point/EdgeTests.lean#L38).
 
 For the amplification calculation read [Amplification](ongoing/six-point/transport/amplification/) and the manuscript. Removing stationary rows in the weight-two calculation leaves three moving labels of lengths $(2,1,1)$. Their shuffles still carry the whole coefficient. Seek a relation on this remaining class. The [Lean index pairing](ongoing/six-point/transport/Index.md) is now applied to adjacent degrees. [PoleTrace](ongoing/six-point/PoleTrace.lean) supplies the compatible lifts.
 
-Start with [Independent outputs](ongoing/six-point/transport/Independent.md). [Twin.circuits_iff](ongoing/six-point/TwinCircuits.lean) tests conjugate copies of one integral circuit. [Spread.rank_iff](ongoing/six-point/SpreadRank.lean) permits a single dependence in a list of finite-field inputs. Both include the ground statement over the algebraic numbers. The uniform dependency bound remains open. The next step is to bound the number of outputs independent modulo fillings of a prescribed size. The proof of [Spread.continuum](ongoing/six-point/SpreadFamily.lean) describes what a counterexample would require.
+Start with [Independent outputs](ongoing/six-point/transport/Independent.md). [Twin.circuits_iff](ongoing/six-point/TwinCircuits.lean#L87) tests conjugate copies of one integral circuit. [Spread.rank_iff](ongoing/six-point/SpreadRank.lean#L95) permits a single dependence in a list of finite-field inputs. Both include the ground statement over the algebraic numbers. The uniform dependency bound remains open. The next step is to bound the number of outputs independent modulo fillings of a prescribed size. The proof of [Spread.continuum](ongoing/six-point/SpreadFamily.lean#L73) describes what a counterexample would require.
 
-For a quantitative route with one input at a time start with [Finite](ongoing/six-point/transport/Finite.md) and [FieldTest.all_iff](ongoing/six-point/FieldFinite.lean). The finite-field question uses only one ordinary integral circuit in a single rank per degree. Its prescribed output has fixed rank. The cost of a filling must be bounded uniformly in the size of the finite field. The last section of the guide explains a convergence issue with turning the exact rows of the earlier rational descent manuscript into a finite filling.
+For a quantitative route with one input at a time start with [Finite](ongoing/six-point/transport/Finite.md) and [FieldTest.all_iff](ongoing/six-point/FieldFinite.lean#L91). The finite-field question uses only one ordinary integral circuit in a single rank per degree. Its prescribed output has fixed rank. The cost of a filling must be bounded uniformly in the size of the finite field. The last section of the guide explains a convergence issue with turning the exact rows of the earlier rational descent manuscript into a finite filling.
 
 Read the [quadratic support test](ongoing/six-point/transport/Newton.md) and [the fixed-rank tests](ongoing/six-point/transport/Stability.md). The [single-cycle route](ongoing/six-point/transport/Rank.md) now has input rank strictly below the degree. The triple route now has a fixed input and exterior rank, and the filling stays in the input group. The [finite-field alternative](ongoing/six-point/ExactResidue.lean) needs only a uniform support bound.
 
 The [one-cycle route](ongoing/six-point/transport/Newton.md) needs no auxiliary witnesses. Use [LowerRanks.simple_iff or LowerRanks.all_iff](ongoing/six-point/RankCircuit.lean) for the ordinary and residual versions. The support factor $d^2$ concerns the prescribed output only. No bound on a filling is known.
 
-For the three-chain formulation use [the transport guide](ongoing/six-point/transport/README.md) and [FixedCircuits.Remaining](ongoing/six-point/FixedCircuits.lean). A nonzero stable class must be detected on one connected component in each of the three primitive directions and both orders of the exterior images. Every finite-index subgroup of a detecting image also detects a class. Contributions from the [stable diagonal image](ongoing/six-point/transport/Torus.md) can be discarded. A direction with only virtually free or [virtually triangularizable](ongoing/six-point/transport/Flags.md) images suffices. The [weight test](ongoing/six-point/transport/Weights.md) now tracks the direction of the original class and rules out ranks below its weight at a first failure. The unrestricted statement and the external Quillen comparison are open.
+For the three-chain formulation use [the transport guide](ongoing/six-point/transport/README.md) and [FixedCircuits.Remaining](ongoing/six-point/FixedCircuits.lean#L46). A nonzero stable class must be detected on one connected component in each of the three primitive directions and both orders of the exterior images. Every finite-index subgroup of a detecting image also detects a class. Contributions from the [stable diagonal image](ongoing/six-point/transport/Torus.md) can be discarded. A direction with only virtually free or [virtually triangularizable](ongoing/six-point/transport/Flags.md) images suffices. The [weight test](ongoing/six-point/transport/Weights.md) now tracks the direction of the original class and rules out ranks below its weight at a first failure. The unrestricted statement and the external Quillen comparison are open.
 
 The [independent-embedding example](ongoing/six-point/transport/Control.md) satisfies the primitive and second witness equations with scalar five at degree four. It has a nonzero volume pairing at every block stage. Any proposed proof needs to identify what it uses specifically about the actual general linear groups or the exterior-square representation.
 
@@ -112,6 +125,15 @@ For example, the last two rows cannot be used to claim that the original Fox mat
 ## Detailed results and unresolved steps
 
 ### A. The exact relation problem
+
+The four constructions below concern the same 192-pentad input. The number of changed bridges is measured against the original short construction. Large lengths are given by their number of decimal digits.
+
+| Construction | Added relations | Changed bridges | Largest unreduced letter count |
+| --- | ---: | ---: | ---: |
+| [Short solution](contributions/BS-Higher-Incidence.md) | 57 | 0 | 8 letters |
+| [Original proof of the minimum](papers/Fifty-six.pdf) | 56 | 9 | 3,625 digits |
+| [Shorter spelling of the same correction](contributions/five-bridges/README.md) | 56 | 9 | 61 digits |
+| [Revised correction](papers/BS-Five-Bridges.pdf) | 56 | 5 | 57 digits |
 
 An ordered triple circulation gives $DT=dF$, where $D$ is a matrix of Fox columns and $F$ is a vector of four-point faces. The desired correction satisfies $dQ=dT$ and $DQ=0$. Writing $V=T-Q$ isolates the requirement for closed triangle coefficients with $DV=dF$. In the 192-pentad test it is impossible to solve this on the original matrix even with arbitrarily many triangle points. The rank defect on the specified 96 rows is 56. A further projected equation gives a lower bound of 57 when every projected column admits the stated common left factor.
 

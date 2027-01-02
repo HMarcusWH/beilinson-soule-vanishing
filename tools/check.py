@@ -1,7 +1,7 @@
 """Verify the frozen research packages, then optionally replay selected calculations.
 
 Run python -IB tools/check.py [--replay] [--enlargement] [--six-point] [--foundation] from any directory.
-The default check needs Python 3.12 and no third-party packages.
+The default checks use the Python standard library. See REPRODUCING.md for optional tools.
 """
 from argparse import ArgumentParser
 from collections import Counter
@@ -12,7 +12,6 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,16 +34,17 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def manifest():
+def manifest(filename="snapshot.sha256", expected=5537):
     recorded = {}
-    manifest_path = ROOT/"tools"/"snapshot.sha256"
+    manifest_path = ROOT / "tools" / filename
     for line in manifest_path.read_text(encoding="utf-8").splitlines():
         key, name = line.split("  ", 1)
         require(name not in recorded, f"Duplicate manifest path {name}")
         src = local(ROOT, name)
-        require(digest(src) == key, f"Modified snapshot file {name}")
+        require(digest(src) == key, f"Modified file in {filename}: {name}")
         recorded[name] = key
-    print(len(recorded), "snapshot files verified", flush=True)
+    require(len(recorded) == expected, f"Wrong number of files in {filename}")
+    print(len(recorded), f"files verified against {filename}", flush=True)
     return recorded
 
 
@@ -70,10 +70,12 @@ def bundles(recorded):
             match = re.fullmatch(r"([0-9a-f]{64}) [ *](.+)", line)
             require(match, f"Unexpected format in {name}")
             key, entry = match.groups()
-            path = local(file.parent, entry)
-            require(recorded.get(path.relative_to(ROOT).as_posix()) == key,
+            # Every key in recorded has already been resolved inside ROOT and hashed.
+            relative = (Path(name).parent / entry).as_posix()
+            require(recorded.get(relative) == key,
                     f"Inner checksum mismatch in {name} for {entry}")
             checks["digests"] += 1
+    require(len(meta) == 29 and all_files == 5476, "Archive catalogue is incomplete")
     print(len(meta), "archives with", all_files, "members verified")
     print(checks["manifests"], "inner manifests with", checks["digests"],
           "digest entries verified")
@@ -94,7 +96,9 @@ def check_january():
         require(digest(pdf) == row["pdf_sha256"] and digest(tex) == row["tex_sha256"],
                 f"Manuscript digest mismatch for {pdf.name}")
         seen.add(pdf)
-    require(len(seen) == 4, "Expected four January manuscripts")
+    require(len(seen) == 4 and sum(int(row["pages"]) for row in rows) == 88,
+            "Expected four January manuscripts totalling 88 pages in the catalogue")
+    manifest("january-inputs.sha256", 6)
     print(len(seen), "January manuscript and source pairs verified")
 
 
@@ -114,30 +118,6 @@ def check_reading_list():
     require(seen == {f.name for f in (ROOT/"papers").glob("*.pdf")},
             "The PDF catalogue and papers directory do not agree")
     print(len(seen), "reading copies match their sources")
-    index = ROOT/"tools"/"lean-projects.csv"
-    with index.open(encoding="utf-8", newline="") as f:
-        lean = list(csv.DictReader(f))
-    for row in lean:
-        path = ROOT/row["directory"]
-        local(path, "lean-toolchain")
-        local(path, "lakefile.toml")
-        local(ROOT, row["guide"])
-        if row["entry"]:
-            local(path, row["entry"])
-    print(len(lean), "Lake project entries checked")
-    for doc in [*ROOT.glob("*.md"), ROOT/"papers"/"README.md",
-                ROOT/"contributions"/"README.md", ROOT/"projects"/"README.md",
-                *sorted((ROOT/"ongoing").glob("*/*.md")),
-                *sorted((ROOT/"ongoing"/"six-point"/"transport").rglob("*.md")),
-                *sorted((ROOT/"checks").glob("*/README.md"))]:
-        for href in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)",
-                               doc.read_text(encoding="utf-8")):
-            if href.startswith(("http://", "https://", "#", "mailto:")):
-                continue
-            path = (doc.parent/unquote(href.split("#")[0])).resolve()
-            require(path.is_relative_to(ROOT) and path.exists(),
-                    f"Broken local link in {doc.relative_to(ROOT)} to {href}")
-    print("Guide links verified", flush=True)
 
 
 def run(folder, script, *args, isolated=False):
@@ -158,12 +138,14 @@ def main():
     parser.add_argument("--foundation", action="store_true",
                         help="Also run the six foundation checks with pinned packages")
     options = parser.parse_args()
-    require(sys.version_info >= (3, 11), "Use Python 3.12")
+    require(sys.version_info >= (3, 11), "Use Python 3.11 or later (tested with 3.12)")
     require(__debug__, "Run without optimization")
     recorded = manifest()
     bundles(recorded)
     check_reading_list()
     check_january()
+    for script in ("lean_projects.py", "transport_index.py", "transport_sources.py", "check_links.py"):
+        run("tools", script, isolated=True)
     if options.replay:
         root = "projects/fifty-six"
         run(root, "check56.py", isolated=True)
@@ -185,8 +167,6 @@ def main():
             run("ongoing/finite-enlargement", script, isolated=True)
         run("tools", "verify_hecke.py", isolated=True)
     if options.six_point:
-        run("tools", "transport_index.py", isolated=True)
-        run("tools", "transport_sources.py", isolated=True)
         for script in ["short/check.py", "pairs/check.py", "replay.py", "bar.py",
                        "transport/panels.py", "transport/control.py", "transport/newton.py",
                        "transport/interpolation.py", "transport/face_price.py",

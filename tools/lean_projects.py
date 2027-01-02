@@ -62,7 +62,7 @@ def catalogue():
         manifest = json.loads((path / "lake-manifest.json").read_bytes())
         require(lake["name"] == manifest["name"], f"{project}: wrong Lake manifest")
         targets = {lib["name"] for lib in lake["lean_lib"]}
-        selected = [row["build_target"]] if row["build_target"] else lake["defaultTargets"]
+        selected = row["build_target"].split() or lake["defaultTargets"]
         require(selected and set(selected) <= targets, f"{project}: unlisted build target")
         packages = {(p["name"], p["url"], p["rev"]) for p in manifest["packages"]}
         if pins is None:
@@ -106,10 +106,11 @@ def check_inventory(row, out):
 def check_project(row, exports):
     project, entry = row["project"], row["entry"]
     names = queries(row)
-    target = row["build_target"]
+    # Some imported libraries contain modules outside the audit's dependency closure.
+    targets = row["build_target"].split()
     print(f"Building {project} in {row['directory']}", flush=True)
     with chdir(ROOT / row["directory"]):
-        subprocess.run(["lake", "build"] + ([target] if target else []), check=True)
+        subprocess.run(["lake", "build", *targets], check=True)
         if names:
             cmd = ["lake", "env", "lean"]
             # The first transfer package has a standalone entry outside its Lake targets.

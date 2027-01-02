@@ -1,22 +1,34 @@
 # Reproducing the research
 
+[Offline checks](#start-with-a-clean-checkout) · [Lean](#lean) · [RE2 and sources](#re2-and-the-three-source-repositories) · [Arithmetic examples](#finite-enlargement-and-one-extra-prime) · [Early packets](#early-contributions) · [Bridge packets](#three-places-and-five-bridges) · [Foundation](#the-original-research-checks) · [Papers](#papers-and-historical-records)
+
 ## Start with a clean checkout
 
-Use Git and Python 3.12. Run commands from the repository root unless a directory change is shown. All five commands use the standard library. Run them with assertions enabled. They check the preserved files, the arithmetic enlargements, the six-point and bar calculations, the original 56-word calculation and the three-place and five-bridge contributions, respectively.
+Use a Git checkout and Python 3.12. Start each section at the repository root unless a directory change is shown. Keep Python assertions enabled. These commands work offline with the standard library.
 
 ```sh
 python -IB tools/check.py
-python -IB tools/check.py --enlargement
-python -IB tools/check.py --six-point
-python -IB tools/check.py --replay
+python -IB tools/check.py --six-point --replay --enlargement
 python -IB tools/replay_contributions.py
 ```
 
-The `--six-point` option redoes the 243 polynomial systems, two-row tests, support profiles, 31 signed certificates and degree-four bar checks. It also checks the panel families, the four control circuits, 103 projector systems, stationary interpolation, the independent equation test, the matched-matrix examples, the trilogarithm differential, singular specializations, [local lifting and cost controls](ongoing/six-point/transport/jets/) and [word diagram fillings](ongoing/six-point/transport/words/). See [Six-point support](ongoing/six-point/README.md) for the search interface. For the separate Lean checks, install the pinned dependencies in `projects/lean-k-theory` and run `python -IB ongoing/six-point/audit.py` from the repository root. The audit builds WeightProof and the direct mathlib imports of the 646 extension files, checks each file with warnings as errors, then exports all 3379 theorems for the independent checkers. This reuses that project without changing its sources. See the [run record](checks/2027-01-01-transport/README.md).
+| Check | What success means |
+| --- | --- |
+| Default | The frozen inputs, manuscript files, Lake catalogue, local links and recorded theorem and reference indexes agree. No compiler is started. |
+| `--six-point` | The finite support, group chain, specialization, local and word tests have run, including negative controls. |
+| `--replay` | The 56-relation proof and binary pencil example have been checked. |
+| `--enlargement` | The quaternionic and one-prime packets, seven-column programs and Hecke computations have been checked. |
+| `replay_contributions.py` | The three-place and five-bridge packets agree with the earlier inputs and their saved results. |
 
-The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 29 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in the paper and Lean catalogues. It also checks the PDF and TeX digests in the [January catalogue](papers/january.csv) independently of the frozen set. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
+The options to `check.py` can be run separately. Each replay checks the original snapshot again at the end. A successful command ends with `PASS`. See [the tool index](tools/README.md) for individual scripts and [verification records](checks/README.md) for the scope of each run.
 
-The `--replay` option checks exact projectivities and closed coefficients, the input recovered from the original pentads, both short counterexamples, five deliberately damaged inputs, the word decoder, both certificate generators and the binary pencil example. It rechecks all snapshot hashes afterwards. It does not install dependencies, access the network, run Lean or verify the general conjecture.
+### What the default check reads
+
+The [snapshot](tools/snapshot.sha256) identifies 5,537 files. The checker recomputes the member digest of each of the 29 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and verifies the four PDF and TeX pairs in the [January catalogue](papers/january.csv). It checks local Markdown destinations and headings with exact case. The [companion guide](projects/README.md#archived-companion-links) explains how to follow references from the preserved excerpts.
+
+The [supplementary manifest](tools/january-inputs.sha256) covers the five January inputs and the vector figure for the bounded-rank paper. Run `python -IB -m unittest discover -s tools/tests -v` for the [regression controls](tools/tests/test_audit.py), including the documented field-of-order-25 example and deliberate errors in temporary copies.
+
+The `sha256` field in [bundles.json](tools/bundles.json) records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Git holds the extracted members. The original ZIP compression and timestamps are unnecessary for replay.
 
 ## Quick checks of the January results
 
@@ -28,7 +40,86 @@ python -IB ongoing/six-point/transport/jets/contact.py
 python -IB ongoing/six-point/transport/trilogarithm/differential.py
 ```
 
-The [index checker](tools/transport_index.py) verifies the byte digests of the extension sources, import order, named theorem list, permitted axiom reports and export partition against the [recorded run](checks/2027-01-01-transport/). It runs as part of `--six-point`. It reads the stored logs without starting either kernel checker. The second command checks the [pinned source references](checks/2027-01-01-transport/donors.tsv) without network access. To validate their contents against local Git objects see the [four-checkout replay](checks/2027-01-01-transport/README.md#pinned-source-passages). The other three commands use rational arithmetic and the checked-in certificates. The word test includes the rank-five sign twist, long flags, rank-eight comparison and the failure to preserve trace in degree one.
+The [index checker](tools/transport_index.py) verifies the byte digests of the extension sources, import order, named theorem list, permitted axiom reports and export partition against the [recorded run](checks/2027-01-01-transport/). It runs in the default check. It reads the stored logs without starting either kernel checker. The second command checks the [pinned source references](checks/2027-01-01-transport/donors.tsv) without network access. To validate their contents against local Git objects see the [four-checkout replay](checks/2027-01-01-transport/README.md#pinned-source-passages). The other three commands use rational arithmetic and the checked-in certificates. The word test includes the rank-five sign twist, long flags, rank-eight comparison and the failure to preserve trace in degree one.
+
+The `--six-point` option redoes the 243 polynomial systems, two-row tests, support profiles, 31 signed certificates and degree-four bar checks. It also checks the panel families, the four control circuits, 103 projector systems, stationary interpolation, the independent equation test, the matched-matrix examples, the trilogarithm differential, singular specializations, [local lifting and cost controls](ongoing/six-point/transport/jets/) and [word diagram fillings](ongoing/six-point/transport/words/). See [Six-point support](ongoing/six-point/README.md) for the search interface.
+
+The `--replay` option checks exact projectivities and closed coefficients, the input recovered from the original pentads, both short counterexamples, five deliberately damaged inputs, the word decoder, both certificate generators and the binary pencil example.
+
+## Lean
+
+### January proof extension
+
+Use Elan, Git, Python 3.12 and the [pinned Lean 4.35.0 toolchain](projects/lean-k-theory/lean-toolchain). Check that `leanexport`, `nanoda_bin` and `leanchecker-paranoid` are available inside the Lake environment. Downloading dependencies requires a network connection or a populated cache. The Mathlib cache command is optional. The audit builds the project and direct Mathlib imports itself.
+
+```sh
+cd projects/lean-k-theory
+lake exe cache get
+cd ../..
+python -IB ongoing/six-point/audit.py --reports ../six-point-run
+python -IB tools/transport_index.py --reports ../six-point-run
+```
+
+Use a **new directory** for each proof run. Paths are relative to the directory you run the command from. The first Python command builds every extension file from source in a fresh temporary directory. It treats warnings as errors, checks the printed axiom names, imports the files together and passes disjoint name lists to [the exporter](ongoing/finite-enlargement/lean/check_enlargement.py). Nanoda and Lean paranoid read each export. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The second command compares the generated evidence with the published index.
+
+| Saved file | What to inspect |
+| --- | --- |
+| `lean.log` | All 646 completed modules and the five export batches. Expect `Checked all 3379 theorems across 5 exports` and `Joint audit complete`. |
+| `axioms.txt` | One block per module, ordered by imports, with each named theorem and its axiom dependencies |
+| `sources.sha256` | Exact source bytes used for each module, with repository-relative paths |
+
+The 3,379 names split into 840, 850, 858, 828 and 3 to fit Windows command-line limits. Each closure can include shared declarations. The digest of an export can vary between runs. Read the [original record](checks/2027-01-01-transport/README.md) to compare the scope of the runs.
+
+The default uses one compiler at a time. Add `--jobs 2` to compile independent modules concurrently if memory permits. Allow several hours for a clean run and space for Mathlib, compiled files and the largest temporary export. `--reports` is optional. Without it the script prints the reports and removes the temporary files. After an interrupted run, keep the partial log for diagnosis and choose a new directory before retrying.
+
+For a quick lookup without Lean, use the [module map](ongoing/six-point/MODULES.md) or `python -IB tools/transport_index.py --find Jets.all_iff`. See [contributing](CONTRIBUTING.md#maintaining-the-january-extension) to stage new evidence.
+
+### Other builds
+
+There are [19 independent Lake roots](projects/README.md). Several use overlapping module names and different definitions. Keep each in its own directory. The [catalogue](tools/lean-projects.csv) names the build target, audit file and verifier. From the repository root, choose one of the following commands.
+
+```sh
+python -IB tools/lean_projects.py --list
+python -IB tools/lean_projects.py --project finite-enlargement --exports
+python -IB tools/lean_projects.py --project fifty-six --project binary-pencils
+python -IB tools/lean_projects.py --all --exports
+```
+
+`--list` reads metadata. A project selection builds with Lake and checks any explicit entry-file axiom reports. `--exports` additionally runs Nanoda and Lean paranoid on proof exports. `--all` processes the roots in catalogue order. It may need substantial time and disk space if each project fetches its own Mathlib dependencies. The active extension requires the separate [joint audit](#january-proof-extension).
+
+Most roots use their packaged verifier. Three use the packaged compiler inventory and batching functions with the shared exporter. These are `foundation`, `lean-incidence` and `lean-k-theory`. The runner explicitly passes each proof closure to `leanchecker-paranoid --from-export`. The original scripts also offer an unscoped replay that can require substantially more memory. The two incidence projects keep `BSCountermodel` in a separate export because it has incompatible definitions. For `structural-replay`, the runner builds `Research`, compiles `TransferAudit.lean` and uses the shared exporter on the 47 named queries. For `structural-replay-ii`, it builds `SourceAudit` and the full `OAI` library. Nine supplied OAI modules lie outside the imports of `SourceAudit`. Those nine receive a compiler check in that root. The proof export is for the 67 named queries.
+
+To follow a small package by hand, start in the [enlargement project](ongoing/finite-enlargement/README.md).
+
+```sh
+cd ongoing/finite-enlargement/lean
+lake exe cache get
+lake build EnlargementAudit
+lake env lean EnlargementAudit.lean
+python -IB check_enlargement.py ../../../../enlargement-export
+```
+
+The last command leaves a large temporary export in the chosen directory. Compare the [21 statements](ongoing/finite-enlargement/statements.txt) with the [original audit](ongoing/finite-enlargement/audit.log). The [56-relation project](projects/fifty-six/README.md) has its own [statements](projects/fifty-six/statements.txt). Start again at the repository root.
+
+```sh
+cd projects/fifty-six/lean
+lake exe cache get
+lake build IncidenceAudit
+lake env lean IncidenceAudit.lean
+python -IB check_incidence.py ../scratch
+```
+
+The [foundation](foundation/README.md), [pencil test](ongoing/binary-pencils/README.md) and [stable weights model](projects/lean-k-theory/README.md) have distinct entry points. A successful build establishes the Lean statements as written, with their parameters, hypotheses and models. External comparisons and the Python computations require separate checks.
+
+### Standalone Lean files
+
+Ten files lie outside both the Lake builds and the extension. Use Elan with Lean 4.35.0 and 4.37.1 installed, and a checkout of [RE2 at 9f10857a](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c). Replace the path with that checkout.
+
+```sh
+python -IB tools/lean_projects.py --standalone ../Riemann-Encabulator-2
+```
+
+The command compiles three original panel files with Lean 4.35.0. It uses Lean 4.37.1 for the [reduction](contributions/re2/Reduction.lean), [transfer](contributions/transfer/Transfer.lean) and five [obstruction inputs](foundation/checks/bs-obstruction/). The required Boardman imports compile into a temporary directory. This is a compiler check. The joint extension and independent Lake exports have separate scopes.
 
 ## Finite enlargement and one extra prime
 
@@ -45,9 +136,10 @@ The operator check uses [quotient.py](contributions/one-prime/quotient.py) for t
 
 ### Regeneration
 
-For fresh basis and certificate generation use Python 3.12 and SymPy 1.14.0. The Python interpreter under a Windows virtual environment is `.venv-followup\Scripts\python.exe`. A clean environment can be prepared with `python -m venv .venv-followup`.
+For fresh basis and certificate generation use Python 3.12 and SymPy 1.14.0. On Windows replace `.venv-followup/bin/python` with `.venv-followup\Scripts\python.exe`.
 
 ```sh
+python -m venv .venv-followup
 .venv-followup/bin/python -m pip install sympy==1.14.0
 .venv-followup/bin/python -IB contributions/finite-enlargement/run.py --rebuild
 .venv-followup/bin/python -IB contributions/one-prime/run.py --full
@@ -65,6 +157,33 @@ For the additional source comparisons the parent directory must contain Git clon
 python -IB contributions/finite-enlargement/source_check.py /path/to/parent
 python -IB contributions/one-prime/source_check.py /path/to/parent
 ```
+
+## Early contributions
+
+The [packet index](contributions/README.md) connects the supplied notes to their replays. Use Python 3.12 with SymPy 1.14.0. The [portable runner](tools/replay_early.py) checks the source snapshot first, then copies the programs and required inputs into fresh temporary directories. Choose one or more packets with `--project` or run all four with `--all`.
+
+```sh
+python -m venv .venv-followup
+.venv-followup/bin/python -m pip install sympy==1.14.0
+.venv-followup/bin/python -IB tools/replay_early.py --project structural --project loop
+.venv-followup/bin/python -IB tools/replay_early.py --project transfer
+.venv-followup/bin/python -IB tools/replay_early.py --project termination
+```
+
+On Windows use `.venv-followup\Scripts\python.exe`. The transfer replay includes the axiom log from Lean 4.37.1 through Elan. The termination replay uses a C++20 compiler and checks that changing one group weight produces a nonzero residue. The default compiler is `g++`. Set `CXX` or pass `--cxx` with the path to `g++` or `clang++` with the C++ standard library headers and runtime available. The runner compares CSV files byte for byte and converts CRLF to LF when comparing newly generated text, JSON and TSV files. The original Unix drivers and their inputs are preserved.
+
+For the other two early packets, run
+
+```sh
+python -IB contributions/higher-incidence/run.py --variants
+python -IB contributions/re2/anchor.py
+python -IB contributions/re2/seam.py
+python -IB contributions/re2/descent.py
+```
+
+The [higher-incidence driver](contributions/higher-incidence/run.py) regenerates the 57-word correction and checks the four gluing offsets. See the [later 56-word construction](projects/fifty-six/README.md) for the improvement. The three brief scripts test the elementary examples. For the linear certificates, finite receipts and two composed proofs follow the [original RE2 kit](contributions/re2/README.md) with its own [pinned revision](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/f90f802c2f7c275b2c979cc412bfe827d7e65563). The full review uses `ENCABULATOR_LEAN` set to the absolute path of the Lean 4.37.1 compiler.
+
+For the optional source checks in `structural`, `termination`, `loop` and `higher-incidence`, run `python -IB check_sources.py /path/to/parent` **inside each packet directory**. The parent must contain the three Git clones named `zeta-23-lean`, `math` and `gln` with the pinned revisions available locally.
 
 ## Three places and five bridges
 
@@ -103,51 +222,19 @@ git diff --exit-code
 
 The last Python command runs the four foundation audits, exhaustive enumeration and the plan checks in [foundation/source](foundation/source/). It includes a tracked Markdown link check, so run from a Git clone. See [the original workflow](foundation/source/.github/workflows/research.yml) and [the historical check list](foundation/checks/summary-checks.txt) for the detailed commands. The nested workflow is part of the source snapshot. It does not register a workflow at the repository root.
 
-## Lean
+### Foundation evidence and campaign regressions
 
-### January proof extension
-
-Use Elan, Git, Python 3.12 and the toolchain pinned in [lean-toolchain](projects/lean-k-theory/lean-toolchain). Run from the repository root. The independent audit requires `leanexport`, `nanoda_bin` and `leanchecker-paranoid` in the Lake environment. The first dependency download needs network access or a populated cache.
+The registry replay uses the [original RE2 checker tree at d6bd63f7](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/d6bd63f748196c6728807f4a00d954a2ed86b5ff). Set `ENGINE` to the **absolute** path of that checkout. With the foundation environment active, run
 
 ```sh
-cd projects/lean-k-theory
-lake exe cache get
-lake build WeightProof
-cd ../..
-python -IB ongoing/six-point/audit.py
+cd foundation/source
+python -IB tests/audit_evidence.py --engine "$ENGINE" --python-only --require-recheck
+python -IB tests/test_evidence.py "$ENGINE"
+python -IB tests/test_campaign2.py
+python -IB tests/test_campaign3.py
 ```
 
-The [audit driver](ongoing/six-point/audit.py) builds each extension file with warnings as errors in a temporary directory, imports all modules together and passes disjoint lists of names to the [export and checker routine](ongoing/finite-enlargement/lean/check_enlargement.py). The names are split to fit Windows command-line limits. Each exported closure can contain shared dependencies. Expect five batches and a final line `Checked all 3379 theorems across 5 exports`. The [published log](checks/2027-01-01-transport/lean.log) also records local build-driver messages. Compiler caches and exports are omitted from this repository. Leave sufficient disk space for the mathlib cache and the temporary exports.
-
-For a new run, preserve the per-module axiom output as well as the batch summaries. The [contributor instructions](CONTRIBUTING.md) explain how the recorded index is refreshed. To locate a theorem without building, search the [tab-separated index](checks/2027-01-01-transport/theorems.tsv). Its line numbers refer to the sources in the same revision.
-
-### Other builds
-
-Pick a project in [the project index](projects/README.md). Each Lake root has a toolchain and a dependency file. The primary roots use Lean 4.35.0. With Elan, Git, Lake and the required network or cached dependencies available, the [enlargement audit](ongoing/finite-enlargement/README.md) builds as follows.
-
-```sh
-cd ongoing/finite-enlargement/lean
-lake exe cache get
-lake build EnlargementAudit
-lake env lean EnlargementAudit.lean
-```
-
-From that same directory, `python -IB check_enlargement.py ../../../../enlargement-export` also checks the closed export with the three tools listed below. See the [21 statements](ongoing/finite-enlargement/statements.txt) and [results](ongoing/finite-enlargement/audit.log). The exported dependencies use only `propext`, `Classical.choice` and `Quot.sound` as permitted axioms. The earlier incidence audit is a separate build. Start again at the repository root.
-
-```sh
-cd projects/fifty-six/lean
-lake exe cache get
-lake build IncidenceAudit
-lake env lean IncidenceAudit.lean
-```
-
-The [recorded theorem statements](projects/fifty-six/statements.txt) show each hypothesis. If `leanexport`, `nanoda_bin` and `leanchecker-paranoid` are available on the Lake path, the following command checks the closed export as well.
-
-```sh
-python -IB check_incidence.py ../scratch
-```
-
-Use the [foundation build instructions](foundation/README.md) for the larger project. The scripts for special topics and the [pencil test](ongoing/binary-pencils/README.md) have distinct entry points. The upstream model under `projects/lean-k-theory` uses its own [audit procedure](projects/lean-k-theory/README.md). A successful build establishes the Lean statements as written, with their parameters, hypotheses and models. It does not certify external comparisons or the Python computations automatically.
+The last command runs additional polynomial cycle regressions when `Singular` is on `PATH`. Its output states whether those ran. These are separate from `tools/check.py --foundation`. The [archived workflow](foundation/source/.github/workflows/research.yml) lists 43 further `roadmap` commands for the same checkout. In those commands replace `--engine engine` with `--engine "$ENGINE"` and retain the five `--full` flags. The `four_patterns.py --full` step invokes `g++` with C++17 support. Run them in a scratch copy to keep generated files separate. Return to the repository root for the following sections.
 
 ## RE2 and the three source repositories
 
@@ -166,6 +253,41 @@ The source audit requires the commits pinned in [references.csv](projects/fifty-
 
 ## Papers and historical records
 
-The [January manuscripts](papers/README.md#january-manuscripts) include their TeX sources. Run `tectonic --untrusted` with the corresponding source filename in a scratch copy of its directory, including the vector figure for the bounded-rank paper. The first run may download a TeX bundle. A local rebuild can vary in PDF metadata. The digest check uses the exact copies supplied by this repository. Kernel verification and the rational replays are independent of typesetting.
+The optional [PDF check](tools/check_papers.py) needs the Git commits cited by the January papers. A shallow clone may omit them. In a separate environment, run
 
-The [reading guide](papers/README.md) links to the correct TeX working directory for each manuscript. Run a TeX engine from that directory with the source file indicated in the guide, using a scratch copy when the PDF is kept beside its source. The snapshot uses byte-preserving Git attributes because even a line-ending conversion changes stored checksums. Retain the original evidence when repairing or extending a calculation. Record the command, dependencies, exact input, output and a failing control in a new directory.
+```sh
+python -m venv .venv-papers
+.venv-papers/bin/python -m pip install pypdf==6.21.4 fonttools==4.60.1
+.venv-papers/bin/python -IB tools/check_papers.py
+```
+
+On Windows use `.venv-papers\Scripts\python.exe`. The check inventories all 102 tracked PDFs and opens each distinct file, including figures and supplied inputs. It checks for page content and local file links. For the January papers it also checks the catalogue page counts, unresolved reference markers and 101 distinct links to pinned Git blobs. Visual review of mathematical typesetting and independent review of the arguments remain separate.
+
+### Building the manuscripts
+
+To rebuild and compare **all 35** catalogued manuscripts, install [Tectonic](https://tectonic-typesetting.github.io/) and Poppler's `pdftoppm` on `PATH`, set up the fonts described below and extend the same environment.
+
+```sh
+.venv-papers/bin/python -m pip install reportlab==4.4.9
+.venv-papers/bin/python -IB tools/check_papers.py --rebuild
+```
+
+This optional command typesets each paper in a new temporary directory and compares page counts. It renders each pair with the longest edge set to 920 pixels and reports how many match exactly. For different renders it compares extracted body text page by page after normalizing Unicode, whitespace and end-of-line hyphenation within words. It separates the four overlaid headers and checks their numbering. A text match leaves the mathematical notation and layout for visual review.
+
+To work on a single title, use a **scratch copy of the source directory**. Copy the whole directory so that TeX can find any subsidiary files. For most titles run `tectonic --untrusted` followed by the TeX filename in the [reading guide](papers/README.md). Tectonic may need its TeX bundle on the first run. For example, from a copy of the [bounded-rank source directory](ongoing/six-point/transport/paper/) run
+
+```sh
+tectonic --untrusted Bounded-rank-cycles.tex
+```
+
+| Manuscripts | Files and extra steps |
+| --- | --- |
+| [Bounded-rank cycles](ongoing/six-point/transport/paper/) | Include the [vector figure](ongoing/six-point/transport/paper/corner.pdf) beside the TeX file. |
+| [Quartic fillings](papers/Quartic-fillings.pdf) | In a copy of [mixed-paper](foundation/source/roadmap/mixed-paper/), install `reportlab==4.4.9` in a Python environment, run `python -IB draw_path.py` to create `path.pdf`, then `tectonic --untrusted main.tex`. The separate TeX inputs are required. |
+| [Three places](contributions/three-place/), [Five bridges](contributions/five-bridges/), [Finite enlargement](contributions/finite-enlargement/), [One prime](contributions/one-prime/) | Use XeLaTeX or Tectonic with Latin Modern Roman and Latin Modern Sans available by family name. Compile the listed source for the body. The supplied PDFs have a separate running header and page number. |
+
+If `fontspec` cannot find Latin Modern, check that the OpenType fonts from the [Latin Modern package](https://ctan.org/pkg/lm) are visible to your TeX engine. For Tectonic with Fontconfig, a private `fonts.conf` pointing to the font directory and a writable cache can be selected with `FONTCONFIG_FILE`. The TeX bundle alone may only resolve fonts by filename.
+
+The [finite-enlargement](contributions/finite-enlargement/finish.py) and [one-prime](contributions/one-prime/finish.py) packets include optional header scripts that read `paper.pdf` and use PyMuPDF and ReportLab. The three-place and five-bridge packets supply the typeset bodies and finished PDFs. Expect differences in metadata, font rendering and line breaks between engines. Use the original PDFs for digest checks. Keep generated files outside the preserved tree.
+
+For new calculations, record the command, dependencies, exact input, output and a failing control in a new directory. The repository uses byte-preserving Git attributes because even a line-ending conversion changes stored checksums.

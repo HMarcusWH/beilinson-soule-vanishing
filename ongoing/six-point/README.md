@@ -1,14 +1,18 @@
 # Six-point support and stable Adams weights
 
+[Research handover](../../HANDOVER.md) · [All 646 modules by topic](MODULES.md) · [Theorem index](../../checks/2027-01-01-transport/theorems.tsv) · [Reproduction](../../REPRODUCING.md#january-proof-extension)
+
 **2 January 2027 · Research for review.** The signed-basis test covers all weights. Two complementary tests use projective configurations in degree four and ordinary group chains in all degrees. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
 
 **Latest companion.** [Word functions](transport/words/) investigates the [free-group criterion](../../foundation/source/roadmap/FREE-GROUPS.md). [Coefficient fillings](WordCone.lean) work for every normalized input. [Finite flags](WordFlag.lean) and [conjugacies](WordConjugacy.lean) give sufficient hypotheses for actual diagram boundaries. This companion and the signed-basis equivalence use different relations.
 
 ## Lean entry points
 
+This directory extends the [WeightProof project](../../projects/lean-k-theory/). Run the audit from the repository root. Files stay in this directory so their imports and the manuscript links remain stable. For a guided route through the later comparisons, use the [transport guide](transport/README.md).
+
 | Start here | Question left open |
 | --- | --- |
-| [Local fillings](transport/jets/) · [Jets.all_iff](JetTest.lean) | Does each input have a single closed point with bounded cost at all precisions? |
+| [Local fillings](transport/jets/) · [Jets.all_iff](JetTest.lean#L55) | Does each input have a single closed point with bounded cost at all precisions? |
 | [Lifting a solution](IncidenceTest.lean) | Can one construct a finite presentation whose residue solution admits the required splitting? |
 | [One degree per weight](EdgeTests.lean) | Does the prescribed image of every ordinary cycle bound? |
 | [Signed bases](HornAllRanks.lean) | Can one enlarge the remaining matched pairs into the permitted subgroup cases? |
@@ -66,35 +70,24 @@ Use Python 3.12 from the repository root. See the [run record](../../checks/2027
 ```sh
 python -IB tools/check.py --six-point
 python -B ongoing/six-point/verify.py ongoing/six-point/certificates.jsonl
-python -IB ongoing/six-point/audit.py
+python -IB ongoing/six-point/audit.py --reports ../six-point-run
 ```
 
-The first command checks the [theorem and source index](../../checks/2027-01-01-transport/theorems.tsv), recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit, group-chain, specialization, local and word checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3379 theorems across 646 files. They do not include the finite enumerations or the full geometric implications.
+The first command checks the [theorem and source index](../../checks/2027-01-01-transport/theorems.tsv), recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit, group-chain, specialization, local and word checks including deliberate failures. The second checks just the positive certificates. The third needs a new report directory and uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3,379 theorems across 646 files. They do not include the finite enumerations or the full geometric implications.
 
 ## Search one cycle
 
-Save this example as `input.json` in a working directory. It is the three-term cycle over the field of order 25 from [Descent §3](Descent.md#3-exact-values-through-32).
-
-```json
-{
-  "base": {"p": 5, "modulus": [2, 0, 1]},
-  "extension": {"p": 5, "modulus": [2, 0, 1]},
-  "root": 5,
-  "cycle": [
-    [-1, [-1, 0, 1, 2, 5]],
-    [-1, [-1, 0, 1, 5, 7]],
-    [1, [-1, 0, 1, 6, 7]]
-  ]
-}
-```
-
-Run these commands from the repository root with the input in the current directory. Use fresh paths for output.
+The [example input](example-25.json) is the three-term cycle over the field of order 25 from [Descent §3](Descent.md#3-exact-values-through-32). From the repository root, choose a fresh output path and run
 
 ```sh
-python -B ongoing/six-point/solve.py input.json 2 > filling.json
-python -B ongoing/six-point/verify.py filling.json
-python -B ongoing/six-point/three.py input.json
+python -B ongoing/six-point/solve.py ongoing/six-point/example-25.json 2 --output ../filling-25.json
+python -B ongoing/six-point/verify.py ../filling-25.json
+python -B ongoing/six-point/three.py ongoing/six-point/example-25.json
 ```
+
+The verifier should report `3 signed pentads, 2 terms`. With budget `1` the search exits with `No filling within budget in the specified finite field`. The [replay](replay.py) checks this example against `q25-n3` and rejects a changed coefficient, an incorrect partition, a repeated point and an invalid root.
+
+For your own input, copy [example-25.json](example-25.json) to a working directory and edit the field and the signed terms. Omit `--output` to print the certificate to standard output.
 
 * [solve.py](solve.py) returns a shortest solution through the requested budget **in the specified field**. It reports failure for budget one on this example. For a fixed field the search is exhaustive, with exponential worst-case work. [three.py](three.py) ignores the extension and root fields and decides the algebraic-closure question through cost three under [Descent §6](Descent.md#6-a-complete-test-for-three-columns-over-the-algebraic-closure).
 * [field.py](field.py) uses a monic irreducible modulus in increasing degree order, defaulting to $X$ for a prime field. In the power basis, encode $\sum a_i\alpha^i$ by $\sum a_ip^i$ with digits from $0$ to $p-1$. Infinity is $-1$. The root is the image of the base generator in the extension. The checker verifies this root and tests irreducibility by trial division. This format is intended for small fields.

@@ -18,10 +18,22 @@ The [historic instructions](foundation/source/AGENTS.md), [claim records](founda
 
 ## Maintaining the January extension
 
-1. Put new modules in [ongoing/six-point](ongoing/six-point/). Give each file one namespace, declare named theorems at the start of a line and include the corresponding `#print axioms` queries in declaration order. Add modules after their imports in [audit.py](ongoing/six-point/audit.py) and update its endpoint count.
-2. Run the [joint proof audit](REPRODUCING.md#january-proof-extension). Preserve the per-module reports and batch summaries. Remove machine-specific paths from public logs. The recorded [axiom report](checks/2027-01-01-transport/axioms.txt) uses the filename on its own line followed by the printed reports in source order.
-3. After the reviewed proof run, update the matching `lean.log` and `axioms.txt` together. Run `python -IB tools/transport_index.py --write` to derive the index and digests, then `python -IB tools/transport_index.py` to compare them. This indexing step cannot establish that a log came from a particular compiler invocation. Keep the actual audit evidence.
-4. Update examples and deliberate failures, run `python -IB tools/check.py --six-point` and refresh the [handover](HANDOVER.md), [proof map](JANUARY.md) and [run record](checks/2027-01-01-transport/). If the paper depends on new declarations, point its source links at a commit containing them. When publishing a revised January manuscript, update its PDF and TeX digests and page count in [the January catalogue](papers/january.csv) after checking the rendered pages.
+1. Put new modules in [ongoing/six-point](ongoing/six-point/). Give each file one namespace. Declare named theorems at the start of a line and include the corresponding `#print axioms` queries in declaration order. List each module after its imports in [audit.py](ongoing/six-point/audit.py) and update `ENDPOINTS`. For a new topic, give its first module and guide in [transport_index.py](tools/transport_index.py).
+2. Run the [joint proof audit](REPRODUCING.md#january-proof-extension). Choose a fresh directory outside the repository. The following commands stage the reports, theorem table and module map together. The checked-in files remain intact.
+
+```sh
+python -IB ongoing/six-point/audit.py --reports ../candidate-audit
+python -IB tools/transport_index.py --reports ../candidate-audit --write
+```
+
+3. Read the log through the final batch and check the axiom reports. Check source hashes, theorem names, line numbers and export coverage. Review the differences against the [previous evidence](checks/2027-01-01-transport/). A recheck of unchanged sources should also pass `python -IB tools/transport_index.py --reports ../candidate-audit`.
+4. For a new proof release, preserve the earlier evidence. Put the reviewed `lean.log`, `axioms.txt`, `sources.sha256` and `theorems.tsv` together under a dated directory in `checks/`. Publish `MODULES.md` under `ongoing/six-point/`. Update the record path and links in the index tool, the [verification directory](checks/README.md) and the guides. Remove machine-specific paths from public logs. Never update source hashes to make an older proof log appear current.
+5. For a navigation-only change to the topic map, `python -IB tools/transport_index.py --write` derives both indexes using the existing evidence and requires the recorded source hashes to match. Review the diff, then run `python -IB tools/check.py --six-point`. The structural check by itself cannot establish that a log came from a particular compiler invocation.
+6. Refresh the [handover](HANDOVER.md), [proof map](JANUARY.md) and examples, including deliberate failures. When revising a manuscript, pin its source links to commits containing the declarations. Update the PDF and TeX digests and page count in the [January catalogue](papers/january.csv) after checking the rendered pages.
+
+## Maintaining the guides
+
+Link a new guide from an existing page so that readers can reach it from the root. Use exact filename case and stable headings. For a qualified theorem or definition, link its name to the declaration line in the Lean file. The link checker reports stale labels and line numbers. Run `python -IB tools/check.py` and `python -IB -m unittest discover -s tools/tests -v` from a clean checkout. For a paper revision, add the [PDF check](REPRODUCING.md#papers-and-historical-records). For a new Lake root, update [the project table](projects/README.md) and [the catalogue](tools/lean-projects.csv) together. The current roots share one toolchain and dependency set. Document any deliberate change to that convention and the matching check.
 
 ## Sources and reuse
 

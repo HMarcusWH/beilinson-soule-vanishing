@@ -4,9 +4,9 @@
 
 The input can now be an ordinary rational cycle $x$ on $\mathrm{GL}_n(F)$ with $\partial x=0$. There is **no diagonal chain and no exterior chain to find**. A fixed recipe using tensor squares, exterior squares, block sums and padding produces a second ordinary cycle $T_{w,d,n}x$. The outstanding task is to bound this second cycle by a chain after some finite padding. The size of that filling is unrestricted.
 
-* [OneCycle.all_iff](../OneTarget.lean) gives this formulation over algebraic closures of finitely generated fields.
-* [SingleCircuits.all_iff](../SingleCircuits.lean) restricts the input further to an integral circuit on determinant-one matrices. It suffices to work at the first weight and least rank with a surviving class.
-* [PolarCircuits.all_iff](../PolarCircuits.lean) remains available for using the actual supports of diagonal and exterior witnesses.
+* [OneCycle.all_iff](../OneTarget.lean#L100) gives this formulation over algebraic closures of finitely generated fields.
+* [SingleCircuits.all_iff](../SingleCircuits.lean#L75) restricts the input further to an integral circuit on determinant-one matrices. It suffices to work at the first weight and least rank with a surviving class.
+* [PolarCircuits.all_iff](../PolarCircuits.lean#L134) remains available for using the actual supports of diagonal and exterior witnesses.
 
 All three equivalences concern the repository's stable primitive model. Their right sides are open. The comparison with Quillen K-theory is external to these files.
 
@@ -42,7 +42,7 @@ in ordinary stable homology, where $\iota$ includes primitives. In particular we
 
 ## Why the window ends at $nd$
 
-[PolarWidth.symbol_bound](../PolarWidth.lean) holds in every characteristic. For a representation $f:G\to\mathrm{GL}_n(F)$, a class $x\in H_d(G,\mathbb Q)$ and every exterior power of $f$, its projected class has only weights $1,\ldots,nd$. The estimate uses the original rank $n$, even for exterior powers of much higher dimension.
+[Polar.symbol_bound](../PolarWidth.lean#L94) holds in every characteristic. For a representation $f:G\to\mathrm{GL}_n(F)$, a class $x\in H_d(G,\mathbb Q)$ and every exterior power of $f$, its projected class has only weights $1,\ldots,nd$. The estimate uses the original rank $n$, even for exterior powers of much higher dimension.
 
 Here is the induction. Project the rational character evaluator onto the weight-$w$ quotient for $w>nd$. For each pair of exterior characters $e_i,e_j$, the mixed contribution to the product is built from products of classes in degrees $p,q>0$ with $p+q=d$. By induction their weights add to at most $np+nq=nd$. Thus the projected evaluator obeys the derivation rule on every such pair. It scales by $2^w$ on the characters evaluated at the square. For any rational linear functional on the quotient put $P(X)=\sum_i L(e_i)X^i$, with $L$ the scalar evaluator obtained by composition. The [exterior identity](../PolarLambda.lean) gives $P(0)=0$ and
 

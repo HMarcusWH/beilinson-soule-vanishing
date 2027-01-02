@@ -2,21 +2,24 @@
 
 1–2 January 2027 · Built on [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47).
 
-[Current handover](../../HANDOVER.md) · [January proof map](../../JANUARY.md) · [Theorem index](theorems.tsv) · [Source digests](sources.sha256)
+[Current handover](../../HANDOVER.md) · [January proof map](../../JANUARY.md) · [Module map](../../ongoing/six-point/MODULES.md) · [Theorem index](theorems.tsv) · [Source digests](sources.sha256)
 
 ## Lean 4.35.0
 
 From the repository root with the [pinned Lean toolchain and external checkers](../../projects/lean-k-theory/README.md) available, run
 
 ```sh
-python -IB ongoing/six-point/audit.py
+python -IB ongoing/six-point/audit.py --reports ../six-point-run
+python -IB tools/transport_index.py --reports ../six-point-run
 ```
 
-The [joint run](lean.log) covered 646 extension modules and 3379 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in five disjoint batches of theorem names. Nanoda checked 42,613, 38,262, 39,507, 45,657 and 7,210 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all five exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+Use a fresh output directory. The second command compares the new reports with the published evidence. See [the procedure](../../REPRODUCING.md#january-proof-extension) for options.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 542 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+The [original joint run](lean.log) covered 646 extension modules and 3,379 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in five disjoint batches of theorem names. Nanoda checked 42,613, 38,262, 39,507, 45,657 and 7,210 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all five exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-Use `python -IB tools/transport_index.py` for a quick consistency check of the stored records. It compares all extension source digests, declared theorem names, axiom queries, the [per-module report](axioms.txt) and the [export partitions](lean.log). The only reported dependencies on axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`. The table lists named theorems only. To check the actual proofs use `audit.py` above.
+For the recorded run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 542 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+
+Use `python -IB tools/transport_index.py` for a quick consistency check of the stored records. It compares all extension source digests, declared theorem names, axiom queries, the [per-module report](axioms.txt) and the [export partitions](lean.log). The only reported dependencies on axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`. The table lists the 3,379 public theorem declarations selected by the audit. Lean also compiles 369 private theorems. A private helper can occur in an exported dependency closure without being selected as a separate endpoint. To check the actual proofs use `audit.py` above.
 
 ### What the audit includes
 

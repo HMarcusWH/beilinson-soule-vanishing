@@ -4,15 +4,15 @@
 
 ## The exact equation
 
-Let $F$ be algebraically closed, take discrete groups and work over $\mathbb Q$. Let $\rho$ denote the standard two-dimensional representation of $\mathrm{SL}_2(F)$. Set $i(g)=\mathrm{diag}(g,I_3)$ and $t(g)=\mathrm{diag}(g\otimes g,1)$. Then [TwoTerm.four_iff](../TwoChain.lean) proves that the following statement is equivalent to degree four, weight two, in the stable primitive formulation.
+Let $F$ be algebraically closed, take discrete groups and work over $\mathbb Q$. Let $\rho$ denote the standard two-dimensional representation of $\mathrm{SL}_2(F)$. Set $i(g)=\mathrm{diag}(g,I_3)$ and $t(g)=\mathrm{diag}(g\otimes g,1)$. Then [TwoTerm.four_iff](../TwoChain.lean#L62) proves that the following statement is equivalent to degree four, weight two, in the stable primitive formulation.
 
 > Every ordinary degree-four bar cycle $x$ on $\mathrm{SL}_2(F)$ has a degree-five rational chain $b$ on $\mathrm{GL}_5(F)$ such that
 >
 > $$\partial b=16i_\# x-t_\# x.$$
 
-There is no bound on input size. Each term contributes at most two terms to the right side before collection. No primitivity or spectral witness for $x$ is required. The construction proves an equivalence. Finding $b$ for all inputs remains open. Over all fields the test need only run over algebraic closures of finitely generated fields, by [TwoCircuits.four_iff](../TwoCircuits.lean).
+There is no bound on input size. Each term contributes at most two terms to the right side before collection. No primitivity or spectral witness for $x$ is required. The construction proves an equivalence. Finding $b$ for all inputs remains open. Over all fields the test need only run over algebraic closures of finitely generated fields, by [TwoCircuits.four_iff](../TwoCircuits.lean#L42).
 
-A six-point filling of the projective image of $x$ also suffices by [RayFilling](../RayFilling.lean) and [TwoChain](../TwoChain.lean). In particular [PlaneCircuits.projective_four](../PlaneCircuits.lean) requires only the universal projective pentad assertion. The necessity of this stronger assertion is outside this proof. Higher degrees still require [TwoCircuits.Higher](../TwoCircuits.lean).
+A six-point filling of the projective image of $x$ also suffices by [RayFilling](../RayFilling.lean) and [TwoChain](../TwoChain.lean). In particular [PlaneCircuits.projective_four](../PlaneCircuits.lean#L49) requires only the universal projective pentad assertion. The necessity of this stronger assertion is outside this proof. Higher degrees still require [TwoCircuits.Higher](../TwoCircuits.lean#L36).
 
 ## Why rank two is enough
 

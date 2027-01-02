@@ -2,7 +2,7 @@
 
 **Sharper rank range.** [Removing the top input rank](Rank.md) permits $n=d-1$ in the ordinary test and $q\le n<d$ in the residual test. The recipe is unchanged.
 
-[Newton.simple_iff](../NewtonCircuit.lean) reduces the stable primitive formulation to a **single ordinary cycle** in rank $d$. [Newton.all_iff](../NewtonCircuit.lean) instead tests only [residual integral circuits](../SingleCircuits.lean) in ranks $q\le n\le d$ on determinant-one matrices. Use either formulation over algebraic closures of finitely generated fields, for all $q\ge2$ and $d\ge 2q$.
+[Newton.simple_iff](../NewtonCircuit.lean#L60) reduces the stable primitive formulation to a **single ordinary cycle** in rank $d$. [Newton.all_iff](../NewtonCircuit.lean#L86) instead tests only [residual integral circuits](../SingleCircuits.lean) in ranks $q\le n\le d$ on determinant-one matrices. Use either formulation over algebraic closures of finitely generated fields, for all $q\ge2$ and $d\ge 2q$.
 
 The target must be an ordinary boundary **in the displayed rank**. This remains open. The bound below controls the size of the cycle one has to fill. No bound on a chain filling it follows here.
 

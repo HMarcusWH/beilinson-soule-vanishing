@@ -10,10 +10,10 @@ Let $q\ge2$ be the weight, $d\ge 2q$ the degree and $F$ an algebraic closure of 
 
 | Lean entry point | Input | What must be proved |
 | --- | --- | --- |
-| [SingleRanks.simple_iff](../SingleRanks.lean) | An ordinary rational $d$-cycle in $\mathrm{GL}_d(F)$ | Its [prescribed projection](../OneShort.lean) bounds in the stated output group. |
-| [SingleRanks.all_iff](../SingleRanks.lean) | A [residual integral circuit](../SingleCircuits.lean) in $\mathrm{SL}_n(F)$ with $q\le n\le d$ | The same conclusion for the projection of its inclusion. |
-| [FixedCircuits.all_iff](../FixedCircuits.lean) | A [residual triple](../PolarCircuits.lean) with $r=\max(7,d+1,2^{q-1}+2)$ and $N=\max(r,\binom r2)$ | The first entry already bounds in $\mathrm{GL}_r(F)$. |
-| [ExactBounds.all_iff](../ExactResidue.lean) | Integral triple circuits over **finite fields** with $r=d+1$, $N=\max(r,\binom r2)$ and total support at most $m$ | For each $q,d,m$ there is a uniform support bound for a filling over the algebraic closure in rank $r$. |
+| [SingleRanks.simple_iff](../SingleRanks.lean#L47) | An ordinary rational $d$-cycle in $\mathrm{GL}_d(F)$ | Its [prescribed projection](../OneShort.lean) bounds in the stated output group. |
+| [SingleRanks.all_iff](../SingleRanks.lean#L63) | A [residual integral circuit](../SingleCircuits.lean) in $\mathrm{SL}_n(F)$ with $q\le n\le d$ | The same conclusion for the projection of its inclusion. |
+| [FixedCircuits.all_iff](../FixedCircuits.lean#L88) | A [residual triple](../PolarCircuits.lean) with $r=\max(7,d+1,2^{q-1}+2)$ and $N=\max(r,\binom r2)$ | The first entry already bounds in $\mathrm{GL}_r(F)$. |
+| [ExactBounds.all_iff](../ExactResidue.lean#L84) | Integral triple circuits over **finite fields** with $r=d+1$, $N=\max(r,\binom r2)$ and total support at most $m$ | For each $q,d,m$ there is a uniform support bound for a filling over the algebraic closure in rank $r$. |
 
 The finite-field version needs no restrictions on separation or earlier weights. Its necessity even gives a uniform bound for all rational inputs over **all** fields, with a filling defined over the input field. No effective value for this bound follows.
 
@@ -23,7 +23,7 @@ For an infinite field and $d>0$, [surjection](../FrameStability.lean) and [injec
 
 $$H_d(\mathrm{GL}_n(F))\longrightarrow H_d(\mathrm{GL}_{n+1}(F))$$
 
-is onto for $n\ge d$ and injective for $n>d$. These ranges suffice here. The classical stability theorem of [Nesterenko and Suslin](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=1233&wshow=paper) gives sharper information. The proofs here are internal to Lean, using the repository's homogeneous chains.
+is onto for $n\ge d$ and injective for $n>d$. These ranges suffice here. The classical stability theorem of [Nesterenko and Suslin](https://www.mathnet.ru/eng/im1233) gives sharper information. The proofs here are internal to Lean, using the repository's homogeneous chains.
 
 Take independent lists of rows in $F^{n+1}$ as auxiliary marks. An equivariant cochain on marked chains has two commuting coboundaries, the ordinary bar coboundary $v$ and alternating deletion of marks $\delta$. To solve $v b=f$ for a fixed list, work on the stabilizer. A closed cochain on a list of length at least two which is skew under exchange of its first two marks kills every stabilizer cycle. Indeed the swap acts trivially on stabilizer homology by [shear removal](../FrameProjection.lean) and [exchange](../FrameExchange.lean). This gives a vertical primitive by linear extension on the coinvariants. Spread to the orbit and take half the difference with the transposed primitive.
 

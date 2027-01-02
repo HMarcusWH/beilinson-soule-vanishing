@@ -41,6 +41,6 @@ A bar cycle of degree $d>0$ maps to the class of the sum of its lists. This defi
 
 ## What this verifies
 
-[ConfigK.all_iff](../ConfigK.lean) translates the repository's full stable primitive statement to absence of the eigenvalue $2^q$ on $H_d(W)$ for positive $q$ and $2q\le d$. Its single-degree version uses [injectivity of multiplication by the variable](Degrees.md). The [next reduction](FiniteMoves.md) replaces the homology language by a problem on two lists and finite groups.
+[ConfigK.all_iff](../ConfigK.lean#L73) translates the repository's full stable primitive statement to absence of the eigenvalue $2^q$ on $H_d(W)$ for positive $q$ and $2q\le d$. Its single-degree version uses [injectivity of multiplication by the variable](Degrees.md). The [next reduction](FiniteMoves.md) replaces the homology language by a problem on two lists and finite groups.
 
 The comparison here has two independent algebraic sides. The topology identifying the stable primitive formulation with rational homotopy of Quillen's plus construction and the classical Adams operations remains external. The ordinary group completion used in $W$ should also be distinguished from applying the topological group completion theorem to a category. The manuscript explains the relationship.
