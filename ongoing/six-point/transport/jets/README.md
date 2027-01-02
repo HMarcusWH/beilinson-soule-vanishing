@@ -1,6 +1,6 @@
 # Local fillings and the degree of a boundary witness
 
-[Initial proposal](Universal-exclusion.md) · [Lean audit](../../../../checks/2027-01-01-transport/) · [Methods](../Sources.md)
+[Manuscript](Local-fillings.pdf) · [TeX](Local-fillings.tex) · [Initial proposal](Universal-exclusion.md) · [Lean audit](../../../../checks/2027-01-01-transport/) · [Methods](../Sources.md)
 
 One test of the conjecture uses a single closed point for each input. A second uses a presentation with a soluble linear system there. Both are equivalences. The universal existence of the required point or presentation is open.
 
@@ -51,3 +51,7 @@ python -IB ongoing/six-point/transport/jets/contact.py
 * Over $\mathbb F_2[t]/t^N$, the unnormalized degree-one bar chain $[1+t]$ needs exactly $1+\lceil\log_2 N\rceil$ terms to fill. The manuscript proves minimality. The replay verifies the upper witnesses. This control lies outside the conjectural degree range.
 
 Neither example supplies a certificate for an arbitrary projected cycle.
+
+## Build the paper
+
+Run `tectonic --untrusted Local-fillings.tex` here with the standard TeX bundle available. The links to the Lean sources use revision [9e43303](https://github.com/HMarcusWH/beilinson-soule-vanishing/tree/9e43303236d37f4be3acb689668624cba1776c5d/ongoing/six-point). The supplied proposal is retained byte for byte with SHA-256 `3f4c25e441619574384f50c71e3801ef4573d421fddbaabdcc9dfe1dd291a8f5`.
