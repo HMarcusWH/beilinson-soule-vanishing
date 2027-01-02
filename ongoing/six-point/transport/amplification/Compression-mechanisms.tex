@@ -1,0 +1,761 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{teal}{HTML}{006A6B}
+\definecolor{quiet}{HTML}{495F70}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Research note},pdftitle={Compressing bar fillings for Beilinson-Soule vanishing}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} ALGEBRAIC K-THEORY\quad / \quad PROOF STRATEGY}
+\fancyhead[R]{\small\sffamily\color{teal}1 JANUARY 2027}
+\fancyfoot[L]{\small\sffamily\color{quiet}Compressing bar fillings}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\cost}{\operatorname{fill}}\newcommand{\st}{\mathrm{st}}
+\newcommand{\heading}[1]{\par\noindent{\color{ink}\sffamily\bfseries #1}\enspace}
+\newcommand{\pagehead}[2]{\clearpage\noindent{\large\sffamily\bfseries\color{teal}#1}\quad{\LARGE\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\src}[2]{\href{https://github.com/#1}{#2}}
+\newcommand{\repo}[2]{\src{HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/#1}{#2}}
+\theoremstyle{plain}\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\linespread{1.055}\setlength{\parskip}{4pt}\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{1.4em}\raggedbottom
+\renewcommand{\labelitemi}{\(\bullet\)}
+\renewcommand{\S}{\ensuremath{\mathsection}}
+\newcommand{\linkfirst}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarCircuits.lean\#L119}{#1}}
+\newcommand{\linkobstruct}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarObstruction.lean\#L42}{#1}}
+\newcommand{\linkproduct}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarLeibniz.lean\#L52}{#1}}
+\newcommand{\linklambda}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarLambda.lean\#L71}{#1}}
+\newcommand{\linklower}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarMinimal.lean\#L77}{#1}}
+\newcommand{\linkblock}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarBlock.lean\#L79}{#1}}
+\newcommand{\linktwist}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/PolarTwist.lean\#L63}{#1}}
+\newcommand{\linkpolar}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/RankCircuit.lean\#L71}{#1}}
+\newcommand{\linkrank}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/RankSymbol.lean\#L57}{#1}}
+\newcommand{\linkprism}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/RankPrism.lean\#L24}{#1}}
+\newcommand{\linkfinite}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/FieldFinite.lean\#L91}{#1}}
+\newcommand{\linktorus}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/TorusWeight.lean\#L60}{#1}}
+\newcommand{\linkanchor}[1]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/a506bfaf1a480bf3737cd5ff5334a3d5b97b91d3/ongoing/six-point/AnchorGauges.lean\#L109}{#1}}
+\newcommand{\linkweight}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Transcendence/MixedTate/KTheory/StableWeight.lean\#L269}{#1}}
+\newcommand{\linksym}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Langlands/SymmetricPower/Basis.lean\#L107}{#1}}
+\newcommand{\linkregular}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/AlgebraicGeometry/CycleClass/Thom/PolynomialRegularSequence.lean\#L49}{#1}}
+\newcommand{\linkkoszul}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/Regular/ParameterKoszulResolution.lean\#L16}{#1}}
+\newcommand{\linkbar}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/CategoryTheory/BigradedDG/BarFiltration.lean\#L647}{#1}}
+\newcommand{\linkcech}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/Cech/AcyclicIntersectionColumns.lean\#L23}{#1}}
+\newcommand{\linkresolution}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/AcyclicCoverTotalVanishing.lean\#L42}{#1}}
+\newcommand{\linknewton}[1]{\href{https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/LinearAlgebra/Determinant/NewtonIdentities.lean\#L48}{#1}}
+\newcommand{\linkprismtwo}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ArtinConjecture/GaloisFields/HomologicalAlgebra/ListCochains/PrismOperator.lean\#L30}{#1}}
+\newcommand{\linkgreedy}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ZilberPink/MumfordTateComplexity/PeriodTheorem/GreedyBasis.lean\#L32}{#1}}
+\newcommand{\linkcarrier}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ArtinConjecture/AllFields/Chains/AcyclicCarriers.lean\#L219}{#1}}
+\newcommand{\linkcorner}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ArtinConjecture/AllFields/Chains/Cuts/Corner.lean\#L230}{#1}}
+\newcommand{\linkexact}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/HomologicalAlgebra/DoubleComplex/TotalCohomologyOfExactRows.lean\#L125}{#1}}
+\newcommand{\linkpowers}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Algebra/LambdaOperations/AdamsPowerSeries.lean\#L55}{#1}}
+\newcommand{\linktrace}[1]{\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/Purity/SymmetricPowerTraces.lean\#L105}{#1}}
+\newcommand{\linkcost}[1]{\href{https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/research/S5Transfer/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/Copy/Cost.lean\#L37}{#1}}
+\newcommand{\linkcancel}[1]{\href{https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Native/S5/BackgroundCancellation.lean\#L78}{#1}}
+\newcommand{\linkpivot}[1]{\href{https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Common/ValuationQuotientPivots.lean\#L76}{#1}}
+\newcommand{\linkquotient}[1]{\href{https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Common/QuotientImageFiltration.lean\#L22}{#1}}
+\newcommand{\linkstrict}[1]{\href{https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/research/S5Transfer/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/StrictComparison.lean\#L86}{#1}}
+\newcommand{\linkdetprice}[1]{\href{https://github.com/HMarcusWH/zeta-23-lean/blob/f2df1d937f1da73bd216174cf21344da90aeea81/Zeta23/Step4Compression/Common/PivotDeterminantPrice.lean\#L73}{#1}}
+\newcommand{\sy}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\hh}{\mathbf h}
+\newcommand{\mm}{\mathbf m}
+\newcommand{\ten}{\otimes}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tip}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{teal!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\status}[1]{\par\noindent{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\ptr}[1]{\par\smallskip\noindent\textcolor{quiet}{\small\sffamily Source pointers}\quad{\small #1}\par}
+\newcommand{\paperlink}[1]{\repo{transport/paper/Bounded-rank-cycles.tex}{#1}}
+\begin{document}
+\status{BEILINSON--SOUL\'E VANISHING\quad / \quad RESEARCH GUIDE}
+\vspace{2mm}
+\noindent{\huge\bfseries\color{ink}Compressing bar fillings\\[1mm]in arbitrary degree\par}
+\vspace{2mm}
+\noindent{\large\color{quiet}A symmetric-power construction and a determinant test}\par
+\medskip
+\noindent The most promising target is to control the representations on
+overlaps of local splittings. A second route counts only independent face
+equations that can change coefficient ratios. Either route would imply the
+original strict inequality. The common geometric step is open.
+
+\tip{\textbf{The concrete gain.} For a hypothetical first counterexample of
+rank $r$, weight $q$ and input support $m$, the construction on pages 2--3
+represents a multiple of size $(q-1)!\,h^{r+q-1}$ by a degree-$d$ cycle of
+at most $2dm$ terms in rank $O(h^{r-1})$. The coefficients come from the
+original input up to signs and collection. This is a representative of
+the obstruction. A filling is still required.}
+
+\medskip
+\heading{Recommended route.}
+Use the $q$ powers of $h$ separating the multiplier from the rank. Resolve
+the short cycle into cycles on a fixed list of groups, with the irreducible
+constituents that can contribute to weight $q$ drawn from fixed lists.
+Ordinary block additivity then charges at most the dimension of the
+representations. Pages 4--7 give the local construction, the exact sufficient
+estimate and the gluing conditions.
+
+\heading{Alternative route.}
+Use a matrix of face equations. A paired face has zero cost in a determinant
+estimate. A binary merge costs at most one bit. Instead of bounding the
+number of simplices, find a basis of row equations of total cost strictly
+below the logarithm of the multiplier. Pages 8--9 show how to count the
+cost, discard justified residuals and choose unequal powers.
+
+\heading{Where to start.}
+Page 10 gives a rank-two construction with three independent integer
+parameters. Page 11 lists the work needed for a proof and the tests that
+would disqualify an argument. Page 12 links the source results from the
+three requested repositories to the steps where they apply.
+
+\medskip
+\status{STATUS AND SCOPE}
+\noindent This is a proof strategy with derived lemmas. The local-to-global
+estimate on page 6 is a proposed theorem. No general filling, new Lean
+verification or computational validation is claimed. The target is the
+repository's rational stable primitive model. Comparing that model with
+Quillen $K$-theory and its Adams operations remains a separate input.
+
+\ptr{\paperlink{Project manuscript at \texttt{a506bfa}}, especially
+\S\S 5--8 and 11--14. Clickable links throughout point to pinned source files.}
+
+\pagehead{01}{The multiplier from symmetric powers}
+\status{PROJECT INPUTS AND A DERIVATION}
+\noindent Work by contradiction over an algebraic closure $F$ of a finitely
+generated field. Choose the first failing weight $q\ge2$ over $F$, a failing
+degree $d\ge2q$, and the least detecting rank $r$ in that degree and weight.
+By the \paperlink{rank and circuit reductions}, $q\le r<d$. We may take a
+finite integral degree-$d$ cycle $x$ on a group $G$ with a representation
+$\rho:G\to\SL_r(F)$ and
+\[
+  \xi=\sigma_q(\rho,[x])\ne0,\qquad m=|x|.
+\]
+Here $\pi_q$ denotes primitive projection followed by weight-$q$ projection
+on stable rational homology, and $\sigma_q(W,[x])=\pi_q[W_\#x]$.
+No primitivity of $x$ is required.
+
+\heading{Why the first weight matters.}
+For a positive bidegree $a+b=d$ and weights $i+j=q$, either $a\ge2i$ or
+$b\ge2j$. The lower-weight hypotheses therefore kill the mixed terms.
+On finite representations of $G$, $L(W)=\sigma_q(W,[x])$ is additive on
+exact sequences and satisfies
+\[
+       L(A\otimes B)=(\dim B)L(A)+(\dim A)L(B).
+\]
+The project proves this by the shear and product formulas.
+For $V=F^r$ with action $\rho$, the exterior eigenpolynomial in \S\S5,7 gives
+\[
+ \frac{\sum_i L(\Lambda^i V)X^i}{(1+X)^r}
+          =\xi\sum_{k\ge1}(-1)^{k-1} k^{q-1} X^k .
+\]
+In the representation Grothendieck ring, the Koszul identity in every
+characteristic is
+\[
+    \left(\sum_i[\Lambda^i V](-z)^i\right)
+    \left(\sum_a[\sy^a V]z^a\right)=1 .
+\]
+Apply the product rule coefficientwise. The two dimension series are
+$(1-z)^r$ and $(1-z)^{-r}$. Hence
+\[
+ L(\sy^a V)=P(a)\xi,\qquad
+ P(a)=\sum_{k=1}^a k^{q-1}\binom{r+a-k-1}{r-1}.
+\]
+This polynomial has degree $t=r+q-1$ and leading coefficient $(q-1)!/t!$.
+Indeed its generating function is $(1-z)^{-r}(z\,d/dz)^{q-1}(z/(1-z))$.
+The denominator has order $t+1$ at $1$ and the numerator there is $(q-1)!$.
+Its degree is at most $q-1$, so coefficient extraction gives a polynomial
+even at $a=0$.
+
+\heading{Use separate slot sizes.} For $\hh=(h_1,\ldots,h_t)$ of positive
+integers put $h_S=\sum_{i\in S}h_i$. Mixed finite differences give exactly
+\begin{equation}\label{amp}
+ \sum_{S\subseteq[t]}(-1)^{t-|S|} L(\sy^{h_S} V)
+       =M(\hh)\xi,\qquad M(\hh)=(q-1)!\prod_{i=1}^t h_i .
+\end{equation}
+Only the leading monomial survives. Its mixed difference is $t!\prod_i h_i$.
+
+\ptr{\linkfirst{First-weight induction}, \linkobstruct{no split},
+\linkproduct{Leibniz rule}, \linklambda{exterior law},
+\linksym{symmetric-power basis} and \linkpowers{Newton series}.}
+
+\pagehead{02}{A short cycle carrying the multiplier}
+\status{EXPLICIT CHAIN IDENTITY}
+\noindent Put $H=\sum_i h_i$. Take the direct sums of
+$\sy^{H-h_I}\rho$ for even and odd $|I|$ separately. Write these
+representations as $E$ and $O$. They have equal dimension $N$ since the
+$t$th difference kills the dimension polynomial of degree $r-1$.
+For equal $h_i=h$, $N=O_{r,q}(h^{r-1})$. By direct-sum additivity
+\[
+                 \pi_q[E_\#x-O_\#x]=M(\hh)\xi .
+\]
+Choose any isomorphism $s:E\to O$ of the underlying spaces, and put
+$B(g)=s^{-1}O(g)s$. This does not assume an equivariant isomorphism.
+
+\heading{Keep the right translations.}
+Use homogeneous tuples modulo simultaneous right translation with
+alternating deletion $\partial$. Write $R_a$ for raw right translation,
+and $p$ for passage to orbits. Normalize a tuple by multiplying on the
+right by the inverse of its first entry. Lift $x$ to
+$X=\sum_\sigma c_\sigma(1,g_1,\ldots,g_d)$ using these representatives.
+For each tuple put $a_\sigma=g_1$ and
+$w_\sigma=(1,g_2g_1^{-1},\ldots,g_dg_1^{-1})$. All deletions except the
+first are already normalized. As $x$ is a cycle,
+\begin{equation}\label{offset}
+           \partial X=\sum_\sigma c_\sigma(R_{a_\sigma}-1)w_\sigma.
+\end{equation}
+For two vertex maps $f,g$ into the same group use the raw prism
+\[
+ P_{f,g}(v_0,\ldots,v_j)
+  =\sum_{i=0}^j(-1)^i(fv_0,\ldots,fv_i,gv_i,\ldots,gv_j).
+\]
+It satisfies $\partial P+P\partial=g_\#-f_\#$. Set
+$C_a=B(a)E(a)^{-1}$ and $B_C(v)=B(v)C$. In a translated prism one
+may right multiply the whole target tuple by $E(a)^{-1}$. Equations
+\eqref{offset} and the prism formula now give
+\begin{align}
+ Z_{\hh}&=\sum_\sigma c_\sigma p
+       \big(P_{E,B}-P_{E,B_{C_{a_\sigma}}}\big)(w_\sigma),\label{seam}\\
+ E_\#x-B_\#x&=Z_{\hh}-\partial p P_{E,B}X .\nonumber
+\end{align}
+Consequently $\partial Z_{\hh}=0$, $\pi_q[Z_{\hh}]=M(\hh)\xi$ and
+$|Z_{\hh}|\le2dm$. Its $\ell^1$ norm is at most $2d\|x\|_1$.
+
+\tip{\textbf{What has changed.} Only the transition matrices $C_a$ at
+the first deleted faces occur in the correction. The other vertices still
+involve $E$ and $B$. Properties of the $C_a$ alone do not control the
+subgroups generated by the mixed tuples.}
+
+\ptr{\linkprism{Raw tube identity}, \linkanchor{compatible gauges} and
+\linkprismtwo{list prism homotopy}. The heterogeneous formula above keeps
+the translation error explicitly.}
+
+\pagehead{03}{Choosing the transition matrices}
+\status{LOCAL ALGEBRA THAT WORKS IN EVERY CHARACTERISTIC}
+\noindent The term $\sy^{H-h_I}V$ has a useful interpretation. In the
+polynomial algebra $S=\sy(V)$, choose $t$ linear forms $l_i\in V$. In
+total degree $H$ the Koszul complex for $l_i^{h_i}$ has terms
+\[
+ K_j=\bigoplus_{|I|=j} S_{H-h_I}.
+\]
+The map out of the $I$ summand multiplies by $l_i^{h_i}$ upon deleting
+$i\in I$, with the alternating sign. The even and odd spaces are precisely
+the spaces of $E$ and $O$ on page 3.
+
+\heading{Genericity for a finite input.}
+Let $\mathcal A$ contain $1$ and the finitely many offsets $a_\sigma$.
+Choose $l_i$ so that for any $r$ distinct slots, and an independent choice
+$a_i\in\mathcal A$ in each of them, the forms $\rho(a_i)l_i$ are independent.
+Each determinant is a nonzero polynomial in separate vector variables
+because each $\rho(a_i)$ is invertible. There are finitely many conditions
+over an infinite field. The same choice works for all positive $\hh$.
+The list can be enlarged before the choice if additional offsets are needed.
+
+\begin{lem}[Exactness for mixed choices]
+The degree-$H$ complex is exact for every such choice of translated forms.
+\end{lem}
+\begin{proof}
+Choose $r$ of the slots, indexed by $J$. Their forms are coordinates
+$z_i$. The powers form a regular sequence, as seen successively on
+monomials. The quotient has top nonzero degree $\sum_{i\in J}(h_i-1)$.
+Filter the full complex by the number of exterior indices outside $J$.
+Every graded piece is a shifted copy of the $J$ complex in a degree
+$H-h_I\ge h_J$ for $I\subseteq [t]\setminus J$. These complexes are exact.
+The finite filtration proves the claim.
+\end{proof}
+
+\heading{From exactness to an isomorphism.}
+Choose a splitting of the base complex. The differential $D$ and the
+associated contraction $s'$ satisfy $D s'+s'D=1$ and $(s')^2=0$.
+Thus $D+s'$ maps the even space isomorphically to the odd one. Use this
+isomorphism for $s$ on page 3. Transporting the splitting by $\rho(a)$
+gives $s_a=O(a)sE(a)^{-1}$ and $C_a=s^{-1}s_a$. Each transition now
+compares two exact complexes on the same graded spaces.
+
+\tip{\textbf{The obstruction is compatibility.} A split exact complex
+at every vertex supplies no equivariant splitting by itself. A proof must
+compare the transported splittings on faces, retain the corrections on
+intersections and control the class of their sum.}
+
+\ptr{\linkregular{Polynomial regular sequences},
+\linkkoszul{Koszul resolutions for regular parameters} and
+\linkbar{descending a filtered representative}. See also
+\href{https://webusers.imj-prg.fr/~marc.chardin/publications/textes/06.MEGA92.pdf}{Chardin on homogeneous Koszul complexes}.}
+
+\pagehead{04}{Where the first local obstruction occurs}
+\status{A FILTRATION AND ITS LIMIT}
+\heading{Up to $q-1$ moving slots.}
+Change the forms one slot at a time between $s$ and $s_a$. More generally,
+compare choices differing only on $J$, where $|J|=k\le q-1$. There are
+$t-k\ge r$ fixed slots. Filter by the number of exterior indices in $J$.
+The graded complexes are identical for the choices being compared and
+are exact by the preceding argument with $r$ fixed slots.
+
+One can choose contractions respecting this filtration with identical
+graded contractions. To see it, split the graded complexes into boundary
+vectors and their chosen preimages. Lift the preimages and take their
+actual differentials for the lifted boundary vectors. Together these
+are bases by the associated graded test. Sending each lifted boundary
+vector back to its preimage gives the required contraction. The resulting
+even-to-odd maps agree on the associated graded. Their relative transition
+is block unipotent in this chart.
+
+\heading{The first uncovered case has $q$ moving slots.}
+There remain $r-1$ independent fixed forms. Put them in coordinates
+$z_1,\ldots,z_{r-1}$, with last coordinate $z_r$. For each graded
+piece the fixed Koszul homology in degree zero is the high-degree part
+of
+\[
+          F[z_1,\ldots,z_r]/(z_i^{h_i}:i\text{ fixed}).
+\]
+In each occurring degree, setting $z_r=1$ identifies this space with
+\[
+       A=F[u_1,\ldots,u_{r-1}]/(u_i^{h_i}:i\text{ fixed}),
+       \qquad \dim_F A=\prod_{i\text{ fixed}} h_i .
+\]
+Indeed the degree is at least the sum of the fixed $h_i$, so every surviving
+monomial in the $u_i$ has a unique homogenization. Each moving form has
+nonzero $z_r$ coefficient. Its power acts by multiplication by a unit of
+$A$. These multiplication operators commute and are simultaneously
+triangular in a monomial basis ordered by degree.
+
+\heading{What to prove next.}
+A cycle wholly in one triangular group has zero primitive projection in
+degree $d>1$ by shear, block additivity and the rank-one calculation.
+One still needs to show that the \emph{actual mixed cycles} of page 3
+can be decomposed into such pieces or into the controlled pieces on
+page 6. Splittings chosen for different sets of fixed slots need not
+agree. With $k>q$ moving slots the fixed quotient has more than one free
+variable, so the one-point description no longer applies.
+
+\tip{\textbf{A useful scaling check.} The fixed quotient contributes
+$\prod_{i\text{ fixed}}h_i$ dimensions. If each of the $q$ moving powers
+contributes a further factor $h_i$, this recovers the full multiplier.
+At least one such factor must be removed or cancelled.}
+
+\ptr{\linkblock{Block reduction}, \linktwist{character twists} and
+\linklower{minimal-rank exclusion}.}
+
+\pagehead{05}{A sufficient estimate on the remaining cycles}
+\status{MAIN PROPOSED THEOREM\quad / \quad OPEN GEOMETRIC INPUT}
+\noindent Set $h_i=h$ and write $Z_h$ for \eqref{seam}. For each hypothetical
+first counterexample it suffices to obtain the following decomposition along
+an unbounded sequence of positive integers $h$. All chains are finite, and
+all matrices may be padded to a common finite rank for each $h$.
+\begin{equation}\label{decomp}
+ Z_h=\partial B_h+R_h+\sum_\nu a_{\nu,h}(f_{\nu,h})_\# w_{j(\nu,h)} .
+\end{equation}
+Here $R_h$ is a cycle with a separate proof of $\pi_q[R_h]=0$.
+The $w_j$ are a fixed finite list of degree-$d$ cycles on fixed groups
+$\Gamma_j$. Each $f_{\nu,h}$ is a representation of the corresponding
+$\Gamma_j$ over $F$. The sums and the representation dimensions can grow.
+
+\heading{The critical restriction.}
+In composition series of the $f_{\nu,h}$, discard constituents known to
+act by zero on weight $q$. Every constituent of dimension $<r$ is allowed
+to be discarded by minimality. Require each remaining constituent, up to
+conjugation and character twist, to occur in a fixed finite list for its
+$\Gamma_j$. Let $b_{\nu,h}$ count the remaining constituents with multiplicity.
+Require
+\begin{equation}\label{costineq}
+              \sum_\nu |a_{\nu,h}|\, b_{\nu,h}=o(h^{r+q-1}).
+\end{equation}
+Neither the length nor the mass of $B_h$ is constrained.
+
+\begin{prop}[Why this closes the conjecture]\label{growth}
+If \eqref{decomp}--\eqref{costineq} hold for every first-failure candidate,
+the stable primitive conjecture follows.
+\end{prop}
+\begin{proof}
+Choose a rational linear functional on stable weight $q$ taking $\xi$
+to one. Its absolute values on the fixed constituent and cycle pairs
+have a finite maximum $C$, enlarged to at least one. Shear and block
+additivity replace each representation by its composition factors.
+Twists preserve the value by the first-weight rule. Applying the functional
+to \eqref{decomp} gives
+\[
+           (q-1)!\,h^{r+q-1}\le C\sum_\nu |a_{\nu,h}|\, b_{\nu,h}.
+\]
+This contradicts \eqref{costineq}. No continuity assumption on a homology
+functional is used.
+\end{proof}
+
+\heading{A manageable target.}
+If each dimension is $O(h^{r-1})$, it is sufficient that the total absolute
+coefficient sum be $O(h^{q-1})$. This saves one power. More generally
+$o(h^q)$ suffices. To fix the source groups when tuple counts are bounded,
+take a subsequence with the same face coincidences, introduce a generator
+for each matrix label and impose the normalized face relations. A basis
+of the rational cycle kernel gives fixed source cycles. Coefficients and
+the varying representations still require their own estimates.
+
+\ptr{\linkproduct{First-weight evaluation} and \linktwist{twist invariance}.
+Uniform support alone says nothing about the values on varying constituents.}
+
+\pagehead{06}{How to glue the local calculations}
+\status{A SUFFICIENT OVERLAP CRITERION}
+\heading{Expand every change of chart.}
+For vertex maps $f,g,g'$ let $P_{f,g,g'}$ be the signed staircase
+triangulation of the product of a triangle with the input simplex, with
+the triangle first. Cancellation of internal faces gives
+\[
+ P_{f,g'}-P_{f,g}
+ =P_{g,g'}-\partial P_{f,g,g'}+P_{f,g,g'}\partial .
+\]
+This rewrites a transition in \eqref{seam} as smaller transitions through
+the intermediate choices of slots. Keep the final term on the right,
+which uses faces of $w_\sigma$. For higher intersections the same product
+formula has the sign $(-1)^k$ on the input boundary for a $k$-simplex
+of choices. Perform these operations on raw tuples before taking orbits.
+
+For an offset $a$, choose a path of splittings
+$s^{(0)}=s,\ldots,s^{(t)}=s_a$ changing one slot per step. Put
+$g_i(v)=B(v)s^{-1}s^{(i)}$. Then $g_0=B$ and $g_t=B_{C_a}$.
+Telescope $P_{E,g_0}-P_{E,g_t}$ using the formula above. If two
+adjacent comparisons use different splittings at the same configuration,
+insert a separate step between those splittings. This step can have
+nontrivial faces even when the configuration stays fixed.
+
+\heading{A precise criterion for the residual $R_h$.}
+Let $U=\bigcup_i U_i$ be a finite union of subcomplexes of the homogeneous
+orbit bar complex, each spanned by tuples and closed under all face maps.
+The indexing set is finite but the charts may be infinite. All use the
+common single vertex. Suppose that $R_h$ is supported in $U$ and that
+$\pi_q$ kills the image of $H_d(U_i,\Q)$ for every chart. For
+$U_I=\bigcap_{i\in I}U_i$ it suffices to show
+\begin{equation}\label{intersection}
+ \widetilde H_{d-p}(U_I,\Q)=0
+       \qquad (p\ge1,\ |I|=p+1,\ p\le d).
+\end{equation}
+Indeed, use the alternating \v Cech double complex
+$D_{p,j}=\bigoplus_{|I|=p+1}\widetilde C_j(U_I,\Q)$.
+The augmented rows are exact, tuple by tuple, by coning the simplex of
+charts containing that tuple. Taking vertical homology first, condition
+\eqref{intersection} leaves only column zero in total degree $d$.
+Thus $\bigoplus H_d(U_i)\to H_d(U)$ is onto. It is enough also to verify
+vanishing on that diagonal at the second page, by the alternating maps
+on intersection homology.
+
+\heading{The degree-sensitive test.}
+It is sufficient that each positive-dimensional tuple occur in at most $q$
+charts and that all multiple intersections have reduced rational homology
+zero above $q$. Indeed then $p\le q-1$ on positive chains and
+$d-p\ge q+1$. The argument stops exactly where $d=2q-1$ could contribute.
+
+One possible realization of the second hypothesis is a full subgroup bar
+complex generated by at most $q$ commuting units. Its rational homology is
+exterior on a vector space of dimension at most $q$. Mere containment in
+such a bar complex does not suffice. The local unit calculation on page 5
+neither constructs this cover nor bounds its multiplicities.
+
+\ptr{\linkcech{Intersection columns}, \linkexact{exact augmented rows},
+\linkcorner{filtered cycle lifting}, \linkcarrier{local null homotopies}.}
+
+\pagehead{07}{Counting independent face equations}
+\status{DETERMINANT LEMMA\quad / \quad ALTERNATIVE SUFFICIENT ROUTE}
+\noindent This route can be used without the finite list of representations
+on page 6. Let $u,v$ be finite integral cycles in one padded rank, with
+$\pi_q[u]=M\xi$ and $\pi_q[v]=\xi$, $M>1$ an integer. In particular use
+$u=Z_{\hh}$, $v=\rho_\#x$. Let $A$ be a finite list of actual boundary
+columns. One may also include columns separately proved to be cycles killed
+by $\pi_q$. Look for equations in variables $z,a,b$ whose solutions imply
+\[
+                      Az-au+bv=R,\qquad \pi_q[R]=0 .
+\]
+For example, impose all rows outside a union $U$ satisfying page 7.
+The left side is always a cycle, so the criterion on $U$ applies.
+Require at least one rational solution with $a=1$. The value of $b$ can
+be left free. No a priori filling of $u-Mv$ is assumed.
+
+\heading{Price of a row.}
+Write the retained homogeneous system as $C=[A'\mid -u'\mid v']$,
+where primes here denote the coefficients in the system.
+Clear denominators and divide each nonzero row by its integer content.
+Choose any consistent signs for the auxiliary columns. For a row $w$ set
+\[
+ h(w)=\max\left(\sum_i \max(w_i,0),\,\sum_i\max(-w_i,0)\right),\qquad
+ \kappa(C)=\min_{\mathcal B}\sum_{w\in\mathcal B}\log_2 h(w)
+\]
+where $\mathcal B$ ranges over rational row bases consisting of actual rows.
+
+\begin{thm}[Strict inequality]\label{price}
+If the conditions above hold and $\kappa(C)<\log_2 M$, then $\xi=0$.
+\end{thm}
+\begin{proof}
+Suppose $\xi\ne0$. Projecting shows that every solution has $b=Ma$.
+In particular $v'$ is independent modulo the auxiliary columns, since
+otherwise a solution with $(a,b)=(0,1)$ would exist. Also
+$u'-Mv'\in\operatorname{span} A'$ by the required solution.
+Choose independent columns $A_0$ spanning $A'$ and a minimizing row basis.
+On these rows the square determinants satisfy
+\[
+      |\det[A_0\mid u']|=M|\det[A_0\mid v']|\ge M .
+\]
+For the upper bound keep the original column signs, including $-u'$.
+Each restricted row divided by $h(w)$ is a convex combination of
+$e_i-e_j$ with a dummy coordinate $e_0=0$. Indeed the positive and
+negative parts each have mass at most one. Pad each by mass at zero
+and take their product distribution. Matrices of these differences
+have determinants $0,\pm1$. Expand along a row with at most one entry
+or, if all rows have two entries, use the all-ones null vector.
+Multilinearity therefore bounds the determinant by $2^{\kappa(C)}$.
+\end{proof}
+
+\heading{Direct recovery over finite fields.}
+For the original test on page 11 take $u=(D_n)_\#y$, $v=(J_n)_\#y$,
+clearing one common denominator. Use only boundary columns, impose
+all face equations and exhibit a solution with $(a,b)=(1,2^n)$.
+If $\kappa<n$, both $u$ and $v$ lie in the column span. Indeed, if
+$v$ were independent modulo that span, the exhibited solution would
+give the same determinant contradiction with $M=2^n$. This works
+even when the ambient rational homology is zero. It recovers two
+fillings on the chosen columns.
+
+\ptr{\linkpivot{Quotient pivots}, \linkdetprice{determinant accounting}
+and \linkgreedy{greedy basis selection}. The signed row estimate is derived here.}
+
+\pagehead{08}{How to save a bit}
+\status{WAYS TO SATISFY THE STRICT INEQUALITY}
+\heading{1. Split paired faces before computing rank.}
+A row $z_i-z_j=0$ has $h=1$. A row $z_i+z_j-z_k=0$ has $h=2$.
+The relation $z_i-2z_j=0$ also costs one bit. If a candidate solution
+splits a large face sum into separately vanishing groups, impose each
+group as a row. Their sum recovers the original condition, and the same
+solution remains feasible. With signs oriented to make its nonzero
+coefficients positive, opposite equal contributions pair for free.
+For a primitive mixed-sign row of absolute mass $s\ge2$,
+$\log_2 h\le\log_2(s-1)\le s-2$.
+
+There is a further saving at the endpoint. Keep $v'$ in the equations
+and in all rank computations, but use the smaller price
+$\log_2\max(1,h(w_{\mathrm{aux},a}))$, where only the $b$ entry
+is omitted when measuring the row. The upper determinant on page 8
+never uses that column. The lower determinant needs only integrality
+and nonvanishing. Divide by the content of the \emph{full} row first.
+
+\heading{2. Keep independent rows only.}
+Scan by increasing $h$, retaining a row exactly when rank rises. For the
+distinct heights $H_j$ and ranks $r_j$ of rows of height at most $H_j$,
+\[
+                 \kappa=\sum_j (r_j-r_{j-1})\log_2 H_j,\quad r_0=0
+\]
+with indexing starting at $j=1$. This is minimal since no independent
+set can use more than $r_j$ of the first $j$ levels. For the full unsplit
+matrix $C$ of cycle columns, the rank still needed after the cheap rows
+is the dimension of $\operatorname{im} C$ supported on the remaining
+rows $T$. It is at most $\dim\ker(\partial_d|_{\Q^T})$ by $\partial^2=0$.
+Use the actual face basis for this argument, before row transformations.
+
+\heading{A way to omit expensive rows.}
+Join two tuples of $T$ if they share a face. Any cycle supported on $T$
+splits over the resulting components since their boundaries have disjoint
+supports. Normalize each tuple by its first vertex. If all the labels in
+each component preserve a common flag with successive quotient dimensions
+$<r$, shear and minimality kill that component. In the first-failure
+argument one may then impose just the rows outside $T$. The flag may
+vary between components.
+
+\heading{3. Cancel a common integer factor only once.}
+For the chosen $A_0$ on the selected rows of page 8, the gcd $D$ of its
+maximal minors divides both augmented determinants by expansion in
+the last column. Take $D=1$ for no auxiliary columns. In a putative
+nonzero case, $M D\le2^{\kappa}$. A proved common divisor gives an extra
+$\log_2 D$ saving. Charging the same divisor twice would invalidate the test.
+
+\heading{4. Vary one slot at a time.}
+If a construction gives
+$\kappa\le C+\sum_i \gamma_i\log_2 h_i$ with one $\gamma_i<1$,
+hold the other powers fixed and grow only that slot. For a finite maximum
+of such costs, choose $w_i\ge0$, $\sum_i w_i=1$ with
+$\max_\nu \gamma_\nu\cdot w<1$ and use $h_i=2^{\lfloor n w_i\rfloor}$.
+Equation~\eqref{amp} absorbs fixed losses. Feasibility and the proof that
+all residuals are killed must hold along the same sequence.
+
+\tip{\textbf{Why the default construction stalls.} The chain of equations
+$z_{j+1}=2z_j$ for $0\le j<n$ has $n$ independent rows of height two.
+It costs exactly $n$ bits for multiplier $2^n$. Subdividing these equations
+with free equalities preserves the obstruction.}
+
+\ptr{\linkquotient{Quotient filtrations}, \linkcost{fixed losses under repetition}
+and \linkstrict{strict comparison}.}
+
+\pagehead{09}{The first case to put on a board}
+\status{DEGREE FOUR\quad / \quad WEIGHT TWO\quad / \quad RANK TWO}
+\noindent In this degree the project's two-term reduction permits
+$\rho:G\to\SL_2(F)$ and $\xi=\sigma_2(\rho,[x])$. There are three slots.
+Write $S^a=\sy^a\rho$. Then
+\[
+ P(a)=\binom{a+2}{3},\qquad
+ E=S^{3h}\oplus 3S^h,\qquad
+ O=3S^{2h}\oplus S^0,\qquad N=6h+4 .
+\]
+Here $3S^a$ means three copies in a direct sum. The exact polynomial identity
+\[
+          \binom{3h+2}{3}-3\binom{2h+2}{3}
+                        +3\binom{h+2}{3}=h^3
+\]
+shows that the cycle $Z_h$ has projection $h^3\xi$ and at most $8m$
+terms. The degree-$3h$ Koszul sequence on the three powers of distinct
+binary linear forms is
+\[
+  0\longrightarrow S^0\longrightarrow 3S^{h}
+    \longrightarrow 3S^{2h}\longrightarrow S^{3h}\longrightarrow0
+\]
+as vector spaces with the indicated polynomial degrees. The arrows depend
+on the forms. These are not asserted to be maps of $G$-representations.
+
+\heading{Resolve the three kinds of change.}
+Changing one form leaves two coordinates, so the common graded complex
+is exact. Changing two leaves the algebra $F[u]/u^h$. For a fixed pair of
+choices per moving slot, the two ratios of unit multipliers generate an
+abelian group of rational rank at most two. This explains why chart
+intersections of that form would be valuable. Changing all three leaves
+no fixed coordinate. One must track the triangle and higher prism
+corrections, and determine whether any triple intersection contributes
+in degree two. In the two-chart intersections it is degree three that
+matters. In a larger cover, fourfold intersections also require degree one.
+
+\heading{Two precise ways to finish this case.}
+First, obtain \eqref{decomp} with surviving constituents from a fixed
+finite list, rank $O(h)$ per summand and total absolute coefficient
+$O(h)$. The right side in the proof of Proposition~\ref{growth} is then
+$O(h^2)$ against $h^3$. Second, take $h=2^b$ and seek a feasible system
+as on page 8 with at most $3b-1$ independent binary merges and all other
+basis equations free. Both conditions remain open.
+
+\tip{\textbf{A sharper diagnostic.} For unequal sizes use
+$(h_1,h_2,h_3)=(1,1,H')$. The multiplier is $H'$ and the parity rank
+is $2H'+8$. A construction whose charged equations stay bounded in
+$H'$ wins. The number of raw prisms is already bounded, so the issue
+is which mixed transitions remain after gluing.}
+
+\ptr{\linktorus{Torus action}, \paperlink{two-term test in \S11}
+and \linkprism{relative translation formula}.}
+
+\pagehead{10}{Proof obligations and stopping rules}
+\status{RESEARCH ORDER}
+\heading{A. Fix the exact input reduction.}
+Use the least failing weight over the chosen algebraic closure, the least
+detecting rank and one integral detecting circuit. Keep all lower weights
+in the induction hypothesis. For the all-degree route do this directly
+for $d\ge2q$. No polynomial-shift comparison is required.
+
+\heading{B. Construct a common family of charts.}
+Use \eqref{seam} with the Koszul splitting on the actual finite input.
+Make the intermediate choices compatible with deletion and the
+translations in \eqref{offset}. Record the exact transitions comparing
+two splittings for the same mixed configuration. Each time a new
+choice is introduced, include the next prism boundary. A contractible
+space of vector-space splittings alone provides no contraction of
+the discrete bar complex.
+
+\heading{C. Isolate the classes still visible on overlaps.}
+Try the criterion on page 7 first. If some intersection homology is
+nonzero, compute the alternating maps between the intersections.
+Vanishing after those maps is enough. Otherwise use the remaining
+cycles as the terms on page 6 or retain their actual rows on page 8.
+A cycle in one flag stabilizer and a sum of chains in different flag
+stabilizers require separate arguments.
+
+\heading{D. Prove one strict saving.}
+For the growth approach, bound the multiplicity of the varying constituents
+that survive the projection. A fixed number of generators of a group gives
+no bound on their possible representation types. For the row approach,
+exhibit a feasible solution with the first endpoint equal to one, justify
+all omitted rows for every solution, and give a row basis meeting the
+strict cost test. Neither route assumes generic matrices satisfy all
+required cancellations.
+
+\heading{E. Return to the original support inequality.}
+Either successful route excludes every first failure. The project's
+uniform equivalence then supplies, for each fixed $d,q,m$, a filling of
+the projected $y=Tx$ in the prescribed rank $R$ with at most $K$ terms.
+Let $c_n$ be the worst minimum support, over finite inputs with fillings
+allowed over their algebraic closures, of
+\[
+       (D_n)_\#y-2^n(J_n)_\#y\quad\text{in rank }2^n R ,
+\]
+where $D_n$ repeats $2^n$ blocks and $J_n$ pads by identities. Push the
+same filling through both maps. With $\beta_d^2=d+2$ for even $d$ and
+$d+4$ for odd $d$, this gives
+\[
+      c_n\le2K,\qquad
+      c_n/n<\log 2/\log\beta_d\quad
+      \text{whenever } n>2K\log\beta_d/\log 2.
+\]
+Thus the argument reaches the original strict inequality indirectly.
+It does not supply an explicit $K$ or a uniform compression algorithm.
+
+\heading{A direct alternative for the original test.}
+Fix $n$ and suppose page 8 recovers both endpoints on at most $K'$
+columns uniformly in the field and the input. For $\ell\ge1$ push the
+filling of $u$ through $D_\ell$ and that of $v$ through $J_\ell$.
+Since each family composes by adding indices, subtraction with coefficient
+$2^{n+\ell}$ gives $c_{n+\ell}\le2K'$. Thus even a very large uniform
+$K'$ works if the independent rows cost less than $n$ bits. This is
+the version to try when working directly over finite fields.
+
+\ptr{\linkpolar{Rank-circuit equivalence}, \linkrank{rank reduction},
+\linkfinite{finite and uniform criteria}, \linkfirst{first weight suffices}.}
+
+\pagehead{11}{Where to look in the three repositories}
+\status{SOURCE MAP\quad / \quad LINKS OPEN AT THE RELEVANT DECLARATIONS}
+\noindent Each entry gives the argument to transfer and the limitation
+that matters here. The references are to source inspected at these
+revisions. No independent build of the donor repositories is claimed.
+
+\medskip
+\heading{HMarcusWH/zeta-23-lean\quad\texttt{f2df1d9}}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \linkpivot{ValuationQuotientPivots} and
+\linkdetprice{PivotDeterminantPrice} select generators modulo a prescribed
+target before accounting for the determinant. On pages 8--9 the analogue
+is the auxiliary column span and its integer content. The valuation-ring
+lemmas do not provide the signed row estimate.
+\item \linkcancel{BackgroundCancellation} suggests applying a functional
+which kills lower polynomial degrees. Equation~\eqref{amp} uses mixed
+finite differences, so the highest term can be tracked exactly.
+\item \linkcost{TensorRate / Copy / Cost} absorbs a fixed loss through
+repetition. \linkstrict{StrictComparison} uses strictness simultaneously
+for the relevant price functions. The bar problem still needs a feasible
+construction with the same bound on all required rows.
+\end{itemize}
+
+\heading{HMarcusWH/math\quad\texttt{a2bbc6f}}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \linkweight{StableWeight} separates the mixed contribution to
+doubling. Its grading is specific to that construction. Use the target
+project's \linkobstruct{first-weight vanishing argument} for the Adams
+grading here.
+\item \linksym{SymmetricPower / Basis} gives the monomial count.
+\linknewton{NewtonIdentities}, \linkregular{PolynomialRegularSequence}
+and \linkkoszul{ParameterKoszulResolution} provide algebraic entry points
+for pages 2 and 4.
+\item \linkbar{BarFiltration} lowers filtration when the leading class
+is a boundary. \linkcech{AcyclicIntersectionColumns} and
+\linkresolution{AcyclicCoverTotalVanishing} explain how to organize
+local calculations. Their ambient complexes differ from the bar charts.
+\end{itemize}
+
+\heading{constantterm/gln\quad\texttt{9924a35}}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \linkpowers{AdamsPowerSeries} and \linktrace{SymmetricPowerTraces}
+suggest checking the multiplier on generating series. The Grothendieck
+ring argument on page 2 also covers positive characteristic.
+\item \linkprismtwo{PrismOperator}, \linkcarrier{AcyclicCarriers},
+\linkcorner{Cuts / Corner} and \linkexact{TotalCohomologyOfExactRows}
+supply models for choices, overlap corrections and a finite descent
+through a double complex. Carrier acyclicity needs a separate proof.
+\item \linkgreedy{PeriodTheorem / GreedyBasis} supplies the pattern of
+taking the first level that increases span. On page 9 the filtration is
+by the signed mass of each actual row.
+\end{itemize}
+
+\noindent\textcolor{teal}{\sffamily\bfseries Bottom line.}
+The proposed geometric result is a bound on the contributions that remain
+after gluing. The local exactness, multiplier and determinant lemmas
+identify what a proof of that result must control.
+\end{document}

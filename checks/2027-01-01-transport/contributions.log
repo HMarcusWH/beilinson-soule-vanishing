@@ -1,0 +1,27 @@
+three-place 10 digests verified
+five-bridges 49 digests verified
+All 15 original bridge inputs and the source table match.
+PASS 128 independent recoveries, 64 nonzero obstructions and cancellations, 8 open faces rejected
+PASS 3002 labelled multigraphs, 37 forests, including isolated vertices in the component count
+PASS two matching test and torsion control
+PASS 45 formal periodic slab checks. Zero incidence can leave a nonzero projected cube cycle.
+69 file digests passed
+PASS 90 names across Lean sources, audit target, statement listing and axiom log. Static check only.
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 532 2426 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9118 triangles
+PASS 56 new words. No new generators.
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+11 length bit count 189 decimal digits 57
+12 length bit count 189 decimal digits 57
+42 length bit count 189 decimal digits 57
+47 length bit count 189 decimal digits 57
+53 length bit count 185 decimal digits 56
+PASS 56 words
+obstruction 5 6 7 36 25 actual chain identity
+trivalent 15 11 12 36 41 actual chain identity
+stress 480 422 515 3024 2624 actual chain identity
+PASS 5 modified conjugator, spelling, cycle, coefficient and triangle controls
+PASS five-bridge correction matches byte for byte.
+PASS

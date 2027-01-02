@@ -26,6 +26,14 @@ The [seven-column programs](ongoing/finite-enlargement/Seven-columns.md), [Lean 
 
 The collection omits local development caches, downloaded toolchains, credentials, personal conversation records and unrelated or third-party literature PDFs. Technical documentation and research contributions are preserved. Citation links identify the external literature. No publication or endorsement by an external journal is implied.
 
+## January extension and inputs
+
+The research after [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47) lives under [ongoing/six-point](ongoing/six-point/). It extends the existing WeightProof project. Git tracks these additions separately from the 5,537-file snapshot. The [source digests](checks/2027-01-01-transport/sources.sha256), [theorem index](checks/2027-01-01-transport/theorems.tsv) and [verification record](checks/2027-01-01-transport/) describe the extension at this revision. The four [January papers](papers/README.md#january-manuscripts) are research manuscripts with their own sources.
+
+The two [amplification proposals and original files](ongoing/six-point/transport/amplification/) are preserved with their supplied bytes. The Frobenius ZIP gives a checker checksum different from the one at its cited revision. The replay note identifies the exact bytes used. The [curve proposal](ongoing/six-point/transport/jets/Universal-exclusion.md) has SHA-256 `3f4c25e441619574384f50c71e3801ef4573d421fddbaabdcc9dfe1dd291a8f5`. It includes a trailing blank line. The [local filling manuscript](ongoing/six-point/transport/jets/) develops the proposal and records its unresolved steps.
+
+The [January source map](ongoing/six-point/transport/Sources.md) identifies specific donor arguments as well as the updated [math tree](https://github.com/HMarcusWH/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185). The [passage index](checks/2027-01-01-transport/donors.tsv) binds 282 distinct references in 248 files to Git objects and SHA-256 digests, including four whole RE2 files. The native replays use [RE2 Alpha 15](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/516c0ddca8cbd3c64a26b61930420b1e7869f54f). Its `verification/check_linear.py` has SHA-256 `6b8d2689fc5192c45e5a95a9090c75559ca8d46dd1aa5daba32d9413e27f0a67`. The earlier pins below still identify the inputs to the earlier projects.
+
 ## External dependencies
 
 | Project | Revision or record | Use |
@@ -33,7 +41,7 @@ The collection omits local development caches, downloaded toolchains, credential
 | [zeta-23-lean](https://github.com/HMarcusWH/zeta-23-lean/tree/f2df1d937f1da73bd216174cf21344da90aeea81) | f2df1d93 | Rank arguments, finite certificates and verification |
 | [math](https://github.com/HMarcusWH/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15) | 0364b3e0 | Stable homology model, group actions and relation chains |
 | [gln](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) | 9924a353 | Coinvariants, filtrations and Fox derivatives |
-| [RE2](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c) | 9f10857a | Alpha.12 calculation and replay code for the recent packets |
+| [RE2](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c) | 9f10857a | Alpha.12 calculations for the December packets |
 | [RE2 release record](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/312cd70ce7b1c7e50c802fd6eb198ad41b45606b) | 312cd70c | Publication record and download information |
 
 Earlier scripts may specify earlier revisions. Use each project's own metadata for its certificates. The original source includes its own [literature record](foundation/source/literature.md). The [56-relation source map](projects/fifty-six/README.md), [quaternionic sources](contributions/finite-enlargement/donors.csv) and [one-prime sources](contributions/one-prime/donors.csv) describe the uses of individual passages. The two BSD passages in the last map use a pinned copy in HMarcusWH/math. At comparison time the [upstream manuscript](https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026) matched Git blob `04e0b4a41be2fdc88596c83f35bddeaec91e2a3f` in the [object record](contributions/one-prime/github-blobs.json).

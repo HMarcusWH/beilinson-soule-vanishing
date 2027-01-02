@@ -1,0 +1,530 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,graphicx,xcolor}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{subtle}{HTML}{4B5C70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Specialization of the 22-term relation for the trilogarithm}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\textsc{Specialization of the trilogarithm}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{exm}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\fwd}{_{\ast}}
+\newcommand{\D}{\partial}
+\newcommand{\Kp}{\mathcal K}
+\newcommand{\kk}{\mathscr K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\inc}{\iota}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\repl}{\mathsf R}
+\newcommand{\upp}{\mathrm u}
+\newcommand{\lft}{\mathrm{left}}
+\newcommand{\rgt}{\mathrm{right}}
+\newcommand{\symb}{\sigma}
+\newcommand{\eigen}{\Pi}
+\newcommand{\tens}{\otimes}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/ecd050ed962f8923c25d9412dce0b6e34dc2dcc0/ongoing/six-point/#1.lean}{\lean{#2}}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\small\bfseries POLYLOGARITHMS}\hfill
+{\color{subtle}\small Research manuscript\enspace/\enspace January 2027}
+\par\smallskip\hrule height .45pt
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cc}[1]{\left[#1\right]}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\sym}[1]{\left\{#1\right\}_2}
+\newcommand{\barv}[1]{\overline{#1}}
+\vspace{1.15em}
+{\color{ink}\LARGE\bfseries\noindent Specialization of the 22-term relation\\[.12em]
+for the trilogarithm\par}
+\vspace{.8em}
+
+\begin{abstract}
+Let a place of fields act on trilogarithm symbols by reduction of
+units and by zero on the other symbols. We prove that this map
+respects the 22-term relation of Goncharov over any field, including
+in residue characteristics two and three. We homogenize a symmetric
+formula of Gangl. The cubic equation in the resulting coordinates
+makes it possible to reduce at a place even when all four diagonal
+parameters approach one. The argument works with integral symbols.
+Over the rationals it gives a specialization on the kernel of the
+Bloch differential. At zero on a rational function field it answers
+the specialization question of Kupers, Rudenko and Sierra,
+Remark~10.10. We give a Lean formalization of the symbol calculation,
+the differential and its split specialization.
+\end{abstract}
+
+\section{Statement and conventions}
+
+Here is the presentation we use. For a field $F$, let $B_3^*(F)$
+be the abelian group on symbols $[x]$ for $x\in F$, with $[0]=0$.
+Put $Z=[1]$. Impose inversion $[1/x]=[x]$ for $x\ne0$, and
+\begin{equation}\label{eq:three}
+  [x]+[1-x]+[1-1/x]=Z \qquad (x\ne0,1).
+\end{equation}
+Finally, set
+\[
+  U=1-a+ac,\qquad V=1-b+ab,\qquad W=1-c+bc.
+\]
+For $abcUVW\ne0$, impose
+\begin{equation}\label{eq:22}
+\begin{aligned}
+ [-abc]+\sum_{\cyc}
+ \left([U]+\cc{\frac{U}{ca}}+\cc{\frac{W}{Ub}}
+                 +\cc{-\frac{Wa}{U}}+[a]\right)
+ =3Z+\sum_{\cyc}\left(\cc{\frac{U}{c}}+
+                 \cc{\frac{W}{Ubc}}\right).
+\end{aligned}
+\end{equation}
+The sums rotate $a,b,c$ and $U,V,W$ together. We use $B_3(F)$ for
+$B_3^*(F)\otimes\Q$. This is precisely the presentation
+in~\cite[Definition 7.20]{KRS}. The star fixes our integral convention
+without making an identification with other integral Bloch groups.
+
+Let $F\dashrightarrow k$ be a place with valuation ring $R$, maximal
+ideal $\mathfrak m$ and residue field embedded in $k$. A bar
+denotes reduction. Call $x$ small if $x\in\mathfrak m$, and a pole
+if $x\notin R$. The word unit means a unit of $R$.
+\begin{thm}\label{thm:main}
+For every such place there is a homomorphism
+\[
+ \spc_R:B_3^*(F)\longrightarrow B_3^*(k),\qquad
+ [x]\longmapsto
+ \begin{cases}
+     [\bar x]&x\in R^\times,\\
+     0&\text{otherwise}.
+ \end{cases}
+\]
+If $k\to R$ is a section, extension of symbols followed by
+specialization is the identity. Over $\Q$ these maps restrict to
+the kernels of the Bloch differentials, with the same splitting.
+\end{thm}
+
+Taking $F=k(t)$ and $R=k[t]_{(t)}$ gives the specialization asked
+for in~\cite[Remark 10.10]{KRS} via the presentation theorem
+\cite[Theorem 7.26]{KRS}. Section~\ref{sec:kernel} explains exactly
+what this gives for Beilinson--Soul\'e vanishing in weight two.
+Our proof treats all valuations together. There is no assumption
+of discreteness or of a choice of uniformizer.
+
+\section{A homogeneous form of the relation}
+
+For four pairs $(p_i,q_i)$ of nonzero elements of $F$, require a
+common sum $p_i+q_i=t$ and the equation
+\begin{equation}\label{eq:cubic}
+  q_2q_3q_4-p_1q_3q_4+p_1p_2q_4-p_1p_2p_3=0.
+\end{equation}
+Put $x_i=-p_i/q_i$ and $e_{ij}=p_i/q_j$. Multiplying the cubic
+by $t$ telescopes to $\prod q_i-\prod p_i=0$. Hence
+$\prod x_i=1$. The cubic itself is symmetric under permutations
+of the pairs. Indeed the change under an adjacent swap is a signed
+monomial times the difference of the two common sums. This proves
+symmetry even when $t=0$. In particular, for any ordering $i,j,k,l$,
+\begin{equation}\label{eq:path}
+     1-e_{ij}+e_{ij}e_{jk}-e_{ij}e_{jk}e_{kl}=0 .
+\end{equation}
+
+\begin{lem}\label{lem:chart}
+Assume inversion. Relation~\eqref{eq:22} for all allowed triples
+is equivalent to
+\begin{equation}\label{eq:four}
+ \sum_i[x_i]+\sum_{i\ne j}[e_{ij}]
+   =3Z+\sum_{ij\mid kl}
+                 \left([x_i x_j]+\cc{\frac{p_i p_j}{q_k q_l}}\right)
+\end{equation}
+for all four pairs as above. The last sum has three terms indexed
+by the partitions into two pairs. Either side of a partition may
+be listed first.
+\end{lem}
+\begin{proof}
+Complementing a pair inverts the two arguments, by the product
+identity. For a triple $a,b,c$ take the pairs
+\[
+       (aW,U),\quad (bU,V),\quad (cV,W),\quad (1,abc).
+\]
+Their sum is $1+abc$ and direct substitution gives~\eqref{eq:cubic}.
+Conversely, from four pairs put
+\[
+       a=p_1/q_3,\qquad b=p_2/q_1,\qquad c=p_3/q_2 .
+\]
+Then $U=q_1/p_4$, $V=q_2/p_4$ and $W=q_3/p_4$. For example, multiply
+$1-p_1/q_3+p_1p_3/(q_3q_2)=q_1/p_4$ by $p_4q_3q_2$ and use
+the cubic in order $4,1,3,2$.
+The displayed chart thus recovers the pairs up to a single scalar.
+For clarity, the four $x_i$ give the three cyclic negative arguments
+and the inverse of $-abc$. The off-diagonal entries are the cyclic
+orbits of $a,U^{-1},U/(ca),W/(Ub)$, up to inversion. For instance
+$e_{13}=a$, $e_{41}=1/U$, $e_{24}=U/(ca)$, $e_{31}=cV/U$.
+Taking the pairs $14,24,34$ gives on the right the cyclic orbits
+of $U/c$ and $W/(Ubc)$ up to inversion. This proves the equivalence.
+\end{proof}
+
+If $t\ne0$, then $(1-x_i)/(1-x_j^{-1})=p_j/q_i$.
+The product of two such fractions on disjoint pairs accounts for
+the last type of symbol. Thus~\eqref{eq:four} on this chart is
+Gangl's symmetric expression~\cite[\S3.1.2]{Gangl}. The cubic keeps
+track of the additional data at $t=0$, where the four $x_i$ alone
+carry no information about the $e_{ij}$.
+
+\section{Specializing the four pairs}\label{sec:cases}
+
+During this section brackets denote the proposed values of symbols
+in $B_3^*(k)$. Multiplication of an argument by a unit of residue
+one leaves its bracket unchanged, even for a pole. Inversion is
+immediate. In~\eqref{eq:three} we may reduce directly if $x$ and
+$1-x$ are units. If $x$ is small, a pole, or a unit of residue one,
+exactly one of the three symbols specializes to $Z$ and the other
+two disappear. In particular, if $p+q=1$ with $pq\ne0$ we have
+\begin{equation}\label{eq:sum}
+             [-p/q]+[p]+[q]=Z .
+\end{equation}
+It remains to prove~\eqref{eq:four} with the specialized brackets.
+
+\subsection{There is a zero and a pole among the diagonals}
+
+Suppose some $x_i$ is a nonunit. As $\prod x_i=1$ we may arrange that
+$x_1$ is small and $x_2$ a pole. Then $t\ne0$ and we may divide all
+entries by $t$. From $p_i+q_i=1$ we get
+\[
+  \bar p_1=\bar q_2=0,\qquad \bar q_1=\bar p_2=1 .
+\]
+For $\{i,j\}=\{3,4\}$ we claim
+\begin{equation}\label{eq:splitmixed}
+ [x_1x_i]=[e_{1i}],\qquad
+ \cc{\frac{p_1p_i}{q_2q_j}}=[e_{ji}].
+\end{equation}
+For the first equality, if $q_i$ is small then $p_i/q_1$ has
+residue one. Otherwise $q_i^{-1}$ and $p_i/q_i=q_i^{-1}-1$ are
+integral, so both sides are zero. For the second, the argument on
+the left equals $q_1q_i/(p_2p_j)$ by the product identity. Now
+use inversion.
+
+For the partition $12\mid34$ we have
+\begin{equation}\label{eq:splitlast}
+ [x_1x_2]=[e_{12}],\qquad
+ \cc{\frac{p_1p_2}{q_3q_4}}=[e_{32}]+[e_{42}] .
+\end{equation}
+The first follows from $\bar p_2=\bar q_1=1$. If $q_3$ is small,
+$p_3$ has residue one and $e_{32}$ is a pole. Write the argument
+on the left of the second equality as
+$(q_1/p_3)(q_2/p_4)$, giving $[e_{42}]$. The case of small $q_4$
+is symmetric. If neither is small the left argument is small.
+The two right arguments are poles, since
+\[
+       e_{32}^{-1}=p_1\frac{p_2}{q_1}\frac{1}{q_3}\frac{p_4}{q_4}
+\]
+is small and the same holds with $3,4$ exchanged.
+
+Cancel~\eqref{eq:splitmixed} and~\eqref{eq:splitlast}. The
+remaining terms on the left are $[e_{21}]=Z$, the two zero symbols
+$[x_1],[x_2]$, and, for $i=3,4$,
+\[
+ [x_i]+[e_{i1}]+[e_{2i}]=[x_i]+[p_i]+[q_i]=Z
+\]
+by~\eqref{eq:sum}. This proves~\eqref{eq:four} in the first case.
+
+\subsection{All four diagonals are units}
+
+Order the indices so that $q_i/q_j\in R$ whenever $i<j$. Let $r$
+be the size of the first equivalence class, so that
+$q_i/q_1$ is a unit exactly for $1\le i\le r$. When
+$q_i/q_j$ is small, $e_{ij}$ is small, $e_{ji}$ is a pole and
+$\bar x_j=1$. The last assertion follows from
+$1-x_j=(1-x_i)q_i/q_j$. In the order $1,2,3,4$ the three successive
+edges are integral. Thus~\eqref{eq:path} precludes $r=1$.
+
+\lead{Two minimal denominators.}
+Here $\bar x_3=\bar x_4=1$. Reducing~\eqref{eq:path} in orders
+$1,2,3,4$ and $2,1,3,4$ gives $\bar e_{12}=\bar e_{21}=1$.
+Edges between the two blocks give zero. On the right
+$[x_1x_2]=Z$ by the product identity and
+$[x_1x_3]+[x_1x_4]=[x_1]+[x_2]$ by inversion.
+The second symbol of the first partition is zero because
+$(p_1/q_3)(p_2/q_4)$ is small. The other two are $[e_{34}]$
+and $[e_{43}]$, after omitting the factor $e_{12}$. Both sides
+therefore equal $4Z+[x_1]+[x_2]+[e_{34}]+[e_{43}]$.
+
+\lead{Three minimal denominators.}
+Now $\bar x_4=1$. Pair each index $i\le3$ with $4$. The first
+symbol in each partition becomes $[x_i]$ and the second has a pole.
+All edges incident to $4$ give zero. For an ordering $i,j,k$
+of the first three indices, reduction of~\eqref{eq:path} gives
+\[
+  1-\bar e_{ij}+\bar e_{ij}\bar e_{jk}=0.
+\]
+Write $y=\bar e_{ij}$. Then $y\ne0,1$, $\bar e_{jk}=1-1/y$
+and $\bar e_{ki}=1/(1-y)$ by cycling the same argument. These
+three edges contribute $Z$ by~\eqref{eq:three}. The opposite
+orientation also contributes $Z$. With $[x_4]$ this accounts
+for precisely $3Z$.
+
+\lead{Four minimal denominators.}
+Divide all $p_i,q_i$ by $q_1$. They are now units. Their reductions
+have a common sum and satisfy the cubic, so Lemma~\ref{lem:chart}
+applies over $k$, including if that sum reduces to zero.
+
+This proves the assertion about $B_3^*$ in Theorem~\ref{thm:main}.
+The assertion about a section follows on generators.
+
+\section{The differential}
+
+Write $D(x)$ for a dilogarithm symbol. We use $D(0)=0$,
+$D(1-x)=-D(x)$, $D(1/x)=-D(x)$ for $x\ne0$, and the pentagon
+\[
+  D(a)+D(b)+D(c)+D(d)+D(e)=0
+\]
+whenever
+\[
+  1-a=eb,\ \ 1-b=ac,\ \ 1-c=bd,\ \ 1-d=ce,\ \ 1-e=da .
+\]
+This last relation is equivalent to
+\begin{equation}\label{eq:five}
+ D(x)-D(y)+D(z)-D(zw)+D(w)=0,\quad xz=y,\quad(1-y)w=1-x .
+\end{equation}
+Use the pentagon $(x,1-y,z,1-zw,w)$ in either direction.
+In particular $x,y$ may coincide or be zero or one.
+
+To check agreement with the usual rational five-term presentation
+\cite[Definition 7.10]{KRS}, suppose first that $F$ is infinite.
+Start with just~\eqref{eq:five} for distinct $x,y\ne0,1$.
+Adding the relation with $x,y$ interchanged gives
+$I(zw)=I(z)+I(w)$ for $I(z)=D(z)+D(1/z)$. Here $z,w,zw$
+may be any nonzero elements different from one, since
+$x=(1-w)/(1-wz)$ and $y=xz$. Applying the same identity to
+$z^{-1},zw$ gives $2I(z)=0$. Next, adding the relation for
+$1-x,1-y$ shows that $D(x)+D(1-x)$ is constant. Iterating
+$x\mapsto 1-1/x$ three times shows that three times that
+constant is zero. This proves both symmetries rationally.
+Set $D(0)=D(1)=0$. When $x=0$ one has $y=0,w=1$, and when
+$y=1$ one has $x=z=1$. The other cases $x=1$, $y=0$, or
+$x=y\ne0,1$ follow from $w=0$, $z=0$, or $z=w=1$, respectively,
+after the first two cases have been removed. This proves the
+extended relation. For finite $F$ the target used below is zero
+in either convention, since $F^\times\otimes\Q=0$.
+
+\begin{lem}\label{lem:pent}
+The rule of Theorem~\ref{thm:main} specializes the above
+dilogarithm symbols.
+\end{lem}
+\begin{proof}
+The two symmetries survive by distinguishing small arguments, poles
+and units. If $a$ is small in a pentagon then $eb$ is a unit with
+residue one, so $D(e)+D(b)$ specializes to zero. If $c$ is integral
+then $b$ has residue one, hence $d$ is integral and $\bar d=1-\bar c$.
+If $d$ is integral use $1-e=da$ and $1-d=ce$ instead.
+If both are poles the two terms vanish. This settles a small
+argument by cyclic symmetry. In its absence, an integral $a$ forces
+its two neighbours to be integral by $1-a=eb$. Repeat this and
+specialize the pentagon. If all arguments are poles every term
+vanishes.
+\end{proof}
+
+Denote the rational space with these dilogarithm relations by
+$B_2^{\mathrm{sym}}(F)$ and write $\ell(x)$ for the image of
+$x\in F^\times$ in the rationalized multiplicative group of $F$.
+We use the target
+\[
+          L(F)=B_2^{\mathrm{sym}}(F)\otimes_{\Q}
+                          (F^\times\otimes_{\Z}\Q).
+\]
+
+\begin{prop}\label{prop:delta}
+The formula $\delta[x]=D(x)\otimes\ell(x)$ for $x\ne 0$ defines a
+linear map $B_3(F)\to L(F)$.
+\end{prop}
+\begin{proof}
+Inversion is immediate. In~\eqref{eq:three} the last symbol has
+dilogarithm $D(x)$ and logarithm $\ell(1-x)-\ell(x)$, giving zero
+in total. Here $\ell(-1)=0$. We give a short certificate
+for~\eqref{eq:22}. Inside the next display only, parentheses
+$\langle u\rangle$ mean $D(u)$. Put
+\begin{align*}
+ A_a&=\langle-abc\rangle-\langle-Wa/U\rangle
+       +\langle W/(Ubc)\rangle-\langle W/(bc)\rangle+\langle U\rangle,\\
+ B_a&=\langle U\rangle-\langle c\rangle-\langle U/c\rangle
+             +\langle U/(ca)\rangle+\langle a\rangle,\\
+ C_a&=\langle W/(Ub)\rangle-\langle W/(bc)\rangle
+       +\langle U/c\rangle-\langle V\rangle-\langle U/(Vc)\rangle,\\
+ D_a&=\langle-Wa/U\rangle+\langle-Ub/V\rangle
+       +\langle V/(Wab)\rangle-\langle V/(Wa)\rangle+\langle b\rangle .
+\end{align*}
+All four rows vanish. Indeed use~\eqref{eq:five} and inversion
+with the following tuples.
+\[
+\begin{array}{c|cccc}
+       &x&y&z&w\\ \hline
+ A_a &-abc&-Wa/U&W/(Ubc)&U\\
+ B_a &U&c&c/U&a\\
+ C_a &W/(Ub)&W/(bc)&U/c&Vc/U\\
+ D_a &-Wa/U&-V/(Ub)&V/(Wab)& b
+\end{array}
+\]
+The two required equations hold by multiplication and substitution
+of $U,V,W$. Denominators in this table stay nonzero throughout
+the allowed parameter space. Expand the logarithms in the image
+of the left side minus the right side of~\eqref{eq:22}. The formal
+coefficients of $\ell(a)$ and $\ell(U)$ are respectively
+\[
+            A_b+D_a-B_b,\qquad A_a-A_b-C_a .
+\]
+The other four are cyclic permutations. Each vanishes separately,
+which proves the assertion even when some of the logarithms are
+dependent.
+\end{proof}
+
+\section{The kernel and rational extensions}\label{sec:kernel}
+
+Write $H^1(F)=\ker(\delta:B_3(F)\to L(F))$.
+There is an elementary reason that closed elements specialize.
+On $R^\times$ the assignment $u\mapsto\ell(\bar u)$ is a
+homomorphism into $k^\times\otimes\Q$. Extend it to a homomorphism
+$\chi:F^\times\to k^\times\otimes\Q$ by divisibility of the target.
+After applying Lemma~\ref{lem:pent} on the first factor and $\chi$
+on the second, we have
+\[
+       D(x)\otimes\ell(x)\longmapsto
+           \begin{cases}
+              D(\bar x)\otimes\ell(\bar x)& x\in R^\times,\\
+              0&\text{otherwise}.
+           \end{cases}
+\]
+The value on the diagonal is independent of the extension.
+This proves that $\spc_R$ maps $H^1(F)$ to $H^1(k)$. A section
+preserves the differential on generators. The splitting on $B_3$
+therefore restricts, completing the proof of Theorem~\ref{thm:main}.
+
+\begin{cor}\label{cor:obstruction}
+For every field $k$ and $a\in k$, writing $s_a$ for specialization
+at $t=a$ and $j$ for extension, there is a direct sum
+\[
+            H^1(k(t))=jH^1(k)\oplus\ker s_a .
+\]
+Using~\cite[Theorem 10.9]{KRS}, projection to the quotient identifies
+$\ker s_a$ with
+\[
+      \bigoplus_{p}
+       K_4^{(2)}(k[t]/p)_{\Q}\big/\im K_4^{(2)}(k)_{\Q}
+\]
+where $p$ runs through the nonzero prime ideals of $k[t]$.
+In particular, $K_4^{(2)}(E)_{\Q}=0$ for all fields $E$ if and only
+if $s_0$ is injective for every $k$.
+\end{cor}
+\begin{proof}
+Use $s_a j=1$ for the direct sum. The second assertion follows
+from the stated exact sequence, with the same $H^1$ by the
+presentations above. For the last assertion use the equivalence
+of surjectivity of $j$ with injectivity of its retraction and
+\cite[Corollary 10.13]{KRS}.
+\end{proof}
+
+The splitting gives a concrete test for the obstruction. For a closed
+sum $\sum_i c_i[f_i(t)]$, subtract the constant extension of its
+specialization at zero. The result is a representative in the kernel.
+Our theorem verifies this operation on the quotient. Showing that
+the result is always zero requires a further generation theorem.
+
+\section{Formalization and reproducibility}
+
+\small
+The Lean modules are in the namespace \lean{WeightProof.Trilog}.
+The following links point to the source files of the corresponding
+declarations.
+\begin{itemize}\setlength{\itemsep}{2pt}\raggedright
+\item \leanlink{TrilogCoordinates}{Trilog.equivalence} proves
+Lemma~\ref{lem:chart}. The predicate \lean{Shape} includes the
+cubic. The implementation uses additive identities in an arbitrary
+abelian group.
+\item \leanlink{TrilogIdentity}{Trilog.sp22} proves preservation of
+the relation for a place. A place can be built from a valuation
+subring and a local residue homomorphism by
+\leanlink{TrilogQuotient}{Trilog.from\_ring}.
+\leanlink{TrilogQuotient}{Trilog.section\_split}
+uses the actual quotient of finite formal sums over a coefficient
+ring, so it applies in particular over $\Z$.
+\item \leanlink{TrilogPentagons}{Trilog.dilog\_specializes} proves
+Lemma~\ref{lem:pent}. The proof of
+\leanlink{TrilogLogarithms}{Trilog.onDiag\_valid} checks the
+four families of rows and the six coefficients.
+\item The quotient \lean{B2Log} uses pairs of arguments modulo
+the two sets of relations, the presentation of the tensor product
+used here. In \leanlink{TrilogCharacters}{Trilog.extended\_log}
+the divisible target is the rational space of functions in the
+first variable satisfying the dilogarithm identities. This packages
+the specialization on both factors into one extension.
+\leanlink{TrilogCohomology}{Trilog.closed\_specializes} and
+\leanlink{TrilogCohomology}{Trilog.cohomology\_split}
+prove preservation and splitting on the actual kernel.
+\item \leanlink{TrilogLine}{Trilog.evaluation\_zero} works in
+the field of fractions of $k[t]$. The theorem
+\leanlink{TrilogLine}{Trilog.homotopy\_iff} gives the equivalence
+involving the section and its retraction. The comparison with the
+ordinary five-term presentation, the cited results of~\cite{KRS}
+and the resulting statements about Quillen groups are external to
+the formalization.
+\end{itemize}
+
+The separate script \texttt{differential.py} expands the polynomial
+equations of the twelve five-term columns after clearing monomial
+denominators. The resulting integer matrix has 22 rows and rank nine.
+Each logarithmic target has a solution on three columns by the
+formulas in Proposition~\ref{prop:delta}. The script checks those
+solutions and six independently generated solver certificates.
+A second test specializes 5,000 triples of Laurent polynomials
+over $\Q$, including 375 with a leading cancellation in $U$, $V$ or
+$W$. These tests require no computer algebra library and are
+separate from the Lean proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Gangl}
+H.~Gangl, \emph{Functional equations for higher logarithms},
+\S3.1.2, \href{https://arxiv.org/abs/math/0207222}{arXiv:math/0207222}.
+\bibitem{KRS}
+A.~Kupers, D.~Rudenko and I.~Sierra,
+\emph{The Goncharov Lie coalgebra of a field},
+\href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+\end{thebibliography}
+\end{document}

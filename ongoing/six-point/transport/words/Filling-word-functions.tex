@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,graphicx,xcolor}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{subtle}{HTML}{4B5C70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Filling word functions on parallel arrows}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\textsc{Filling word functions}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exm}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\D}{\partial}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/aa74d905260865a909d8f6c82c936a30fafb7779/ongoing/six-point/#1.lean}{\lean{#2}}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\small\bfseries ALGEBRAIC K-THEORY}\hfill
+{\color{subtle}\small Research manuscript\enspace/\enspace January 2027}
+\par\smallskip\hrule height .45pt
+\newcommand{\RR}{\mathcal R}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\End}{\operatorname{End}}
+\vspace{1.15em}
+{\color{ink}\LARGE\bfseries\noindent Filling word functions on parallel arrows\par}
+\vspace{.8em}
+
+\begin{abstract}
+We study the simplicial spaces of matrix coefficients and of
+characters of free groups presented by parallel arrows. Every
+normalized coefficient cycle on $m$ arrows of rank $r$ extends to
+a coefficient on $m+1$ arrows of rank at most $2^m r$, zero on
+every other face. In particular the coefficient complex is acyclic
+in positive degrees over any field. For two lists with a common
+flag on each deletion and identical
+graded maps, we give a filling in the rational representation group
+using at most $m$ pairs of rank $r$. The flags may vary with the
+deletion. We give finite criteria, a second construction when the
+flags have two steps, and a rank-preserving construction for certain
+irreducible faces. Explicit examples separate these hypotheses
+and show why arbitrary coefficients cannot replace characters. The results concern a representation
+complex used
+in the study of Beilinson--Soul\'e vanishing. The problem for the relevant weight projections remains open.
+\end{abstract}
+
+\section{Loops and two kinds of functions}\label{sec:setup}
+
+Let $k$ be a field. Give a graph two objects, called source and
+target, and one arrow from source to target for each $j$ in a
+finite set $I$ of size $m\ge1$. Make all arrows invertible.
+The group $P_I$ of loops at the source is free of rank $m-1$,
+by contracting any one arrow. A letter $(a,b)$ denotes the
+journey out along $a$ and back along $b$. We use column vectors.
+Thus a diagram $A=(A_j)_{j\in I}$ of isomorphisms between two
+copies of $V$ gives the action
+\[
+             \rho_A(a,b)=A_b^{-1}A_a .
+\]
+Expressions in letters are composed as maps. Write $w$ for
+a loop and say that a word avoids $i$ if its chosen expression
+uses no arrow $i$ in either direction.
+
+Consider the $k$-spaces
+\begin{align*}
+ \RR(I)&=\{w\mapsto \ell(\rho_A(w)v)\},\\
+ \TT(I)&=\lin_k\{w\mapsto\Tr(\rho_A(w))\}\subseteq\RR(I).
+\end{align*}
+Here $V$ ranges over finite-dimensional spaces, $v\in V$ and
+$\ell\in V^*$. A sum of coefficients is a coefficient by direct
+sum. A trace is a coefficient by using left multiplication on
+$\End(V)$, starting at the identity and evaluating by the trace.
+Rank here means the dimension of the space realizing a coefficient.
+The realization just given for a trace has rank $(\dim V)^2$.
+
+Relabelling the arrows pushes loops forward and pulls functions
+back. Write $\RR_d=\RR(\{0,\ldots,d\})$, and similarly for $\TT$.
+These are simplicial vector spaces. A face restricts the allowed
+arrows by one deletion. The differential is the alternating sum
+of faces, beginning with a plus sign. A normalized cycle in
+positive degree is zero on every separate face, by the normalized
+chain description~\cite{norm}. When adding a new arrow we
+put it first.
+
+\begin{thm}\label{thm:coeff}
+If $f(w)=\ell(\rho_A(w)v)$ is zero on every word avoiding at
+least one arrow, there is an extension in $\RR(I\sqcup\{*\})$
+of rank at most $2^m\dim V$. It agrees with $f$ on the old
+letters and is zero on all faces omitting an old letter, even
+when the new arrow is used. Consequently
+$H_d(\RR)=0$ for every $d>0$.
+\end{thm}
+
+Write $\VV(I)$ for the Grothendieck group, with rational
+coefficients, of the category of finite-dimensional representations of this
+groupoid. A morphism is a pair of linear maps commuting with
+the arrows. Exactness is measured at both vertices. We denote the class of a diagram by $[A]$. Relabelling
+again gives a simplicial object. In positive characteristic ordinary traces lose multiplicities.
+Our fillings also give equalities in the rational group, where
+these multiplicities are retained.
+
+\begin{defn}\label{def:layers}
+Say that two diagrams $A,B$ on the same spaces satisfy the
+two-step condition if there are subspaces $L_i$ at the source
+and $M_i$ at the target, one pair for each $i\in I$, with
+\begin{equation}\label{eq:layers}
+  A_j L_i=M_i,\qquad
+  (B_j-A_j)L_i=0,\qquad
+  (B_j-A_j)V\subseteq M_i
+               \quad(j\ne i).
+\end{equation}
+Zero and full subspaces are allowed.
+\end{defn}
+
+\begin{thm}\label{thm:trace}
+Under~\eqref{eq:layers} there are two diagrams $F,G$ on
+$I\sqcup\{*\}$, on spaces of dimension $2^m\dim V$ and
+both with new arrow the identity, such that
+\[
+   d_*([G]-[F])=[B]-[A],\qquad
+   d_i([G]-[F])=0\quad(i\in I).
+\]
+Here $d_*$ deletes the new arrow. These identities also hold
+for the differences of ordinary characters in every characteristic.
+For $m\ge2$ they give a filling of $[B]-[A]$. The condition can
+be decided by linear algebra on the original spaces.
+\end{thm}
+
+The value of the second construction is its simultaneous control
+of the subspaces on all the faces. For a smaller filling, one can
+change the arrows one at a time.
+
+\begin{thm}\label{thm:small}
+Suppose that, for each deletion $i$, the retained diagrams have
+a common pair of finite flags at the source and target. Assume the
+retained arrows identify the flags and induce identical maps on
+corresponding graded pieces for $A$ and $B$. Then $[B]-[A]$
+is the alternating boundary of a sum of at most $m$ differences
+of diagrams of the original rank. Every unwanted face of each
+difference vanishes separately. The flag assumption is equivalent
+to one equality of doubled diagram classes per deletion.
+\end{thm}
+
+We give the proofs over arbitrary fields. In discussing homology we
+take $m\ge2$. The alternating boundary identities themselves also
+make sense for $m=1$.
+
+
+\section{Making the subspaces coordinate subspaces}\label{sec:cube}
+
+Suppose given pairs of subspaces $L_i,M_i$ with $A_jL_i=M_i$
+for $j\ne i$. For $S\subseteq I$ take the two sums
+\[
+           L_S=\sum_{i\in S} L_i,\qquad M_S=\sum_{i\in S} M_i .
+\]
+In each slot choose projections $p_S,q_S$ with respective
+kernels $L_S,M_S$. Thus $p_Sx\equiv x\bmod L_S$ and similarly
+for $q_S$. In particular $p_\varnothing=q_\varnothing=1$.
+There are no compatibility requirements on the complements.
+Use the space
+\[
+ W=\bigoplus_{S\subseteq I} V,\qquad
+ s(x)=(p_Sx)_S,\qquad t(x)=(q_Sx)_S
+\]
+at the two vertices. Both maps are injective by the empty slot.
+For each $i$ let $K_i\subseteq W$ consist of the vectors whose
+$S$-slots vanish whenever $i\in S$. Thus
+\[
+                   s^{-1}K_i=L_i,\qquad t^{-1}K_i=M_i .
+\]
+In each case inclusion in one direction uses all the indicated
+slots, and the converse uses just the singleton.
+
+\begin{lem}\label{lem:cube}
+For $j\in I$ the formula
+\begin{equation}\label{eq:cube}
+ (F_j y)_S=A_j y_S+(q_S A_j-A_j p_S)y_{S\setminus\{j\}}
+\end{equation}
+defines an isomorphism satisfying $F_j s=tA_j$. It carries
+$K_i$ onto $K_i$ for every $i\ne j$.
+\end{lem}
+
+\begin{proof}
+Fix $j$ and write $A=A_j$, $T=S\setminus\{j\}$,
+$c_S=q_S A-Ap_S$. Since $A L_T=M_T$, we have
+\[
+                 c_S L_T=0,\qquad c_T V\subseteq M_T .
+\]
+For the latter assertion reduce $q_T A x-Ap_T x$ modulo $M_T$.
+The reverse formula, interchanging $p,q$ and replacing $A$
+by $A^{-1}$, has correction $-A^{-1}c_S A^{-1}$. Its
+composition with~\eqref{eq:cube} gives in slot $S$
+\[
+ y_S+A^{-1}c_S y_T-A^{-1}c_S A^{-1}(A y_T+c_T y_T)=y_S.
+\]
+The term involving $c_T$ vanishes by the two inclusions above.
+This also covers $T=S$. Reversing the roles gives the other
+composition. For the chart identity use $c_S p_T=c_S$ to get
+$Ap_S x+c_S p_T x=q_S A x$. Finally if $i\ne j$ and $i\in S$,
+then $i\in T$. The forward and reverse formulas therefore
+preserve $K_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coeff}]
+For the coefficient in the theorem put
+\[
+ \begin{split}
+ L_i&=\lin_k\{\rho_A(w)v: w\text{ avoids }i\},\\
+ M_i&=\sum_{a\ne i} A_a L_i .
+ \end{split}
+\]
+For $j\ne i$, each return $A_j^{-1}A_a$ with $a\ne i$ preserves
+$L_i$, whence $A_j L_i=M_i$. The empty word gives $v\in L_i$,
+and the hypothesis gives $L_i\subseteq\Ker\ell$ for each $i$.
+
+Use Lemma~\ref{lem:cube} and add $F_*=\id_W$. Take $s(v)$ as
+initial state and $\lambda(y)=\ell(y_I)$ as output. Since
+$\ell$ kills $L_I$, we have $\lambda s=\ell$. Intertwining
+on old arrows gives the prescribed function on old words. On a
+word missing $i$, the initial state lies in $K_i$ and stays there
+under every forward and reverse step, including the new arrow.
+The output kills $K_i$. The dimension is $2^m\dim V$.
+
+Finally every homology class has a normalized representative by
+simplicial normalization~\cite{norm}. For such a cycle the
+extension just constructed has alternating differential exactly
+that representative, with sign $+1$ from the first face.
+\end{proof}
+
+\section{A simultaneous lift for two steps}\label{sec:two}
+
+\begin{proof}[Proof of the boundary identity in Theorem~\ref{thm:trace}]
+Write $D_j=B_j-A_j$. Use the construction of
+Lemma~\ref{lem:cube} with the subspaces in~\eqref{eq:layers}.
+Define
+\[
+  \delta_j(y)=D_j y_{I\setminus\{j\}},\qquad
+  G_j=F_j+t\delta_j,\qquad F_*=G_*=\id_W.
+\]
+We have $\delta_j s=D_j$, since $D_j$ kills every $L_i$
+with $i\ne j$. Thus $G_j s=tB_j$. On the quotient by the
+images of $s$ and $t$, the two maps $F_j,G_j$ induce the same
+isomorphism. It follows that $G_j$ is invertible. Explicitly,
+\[
+           G_j^{-1}=F_j^{-1}-s B_j^{-1}\delta_j F_j^{-1}.
+\]
+On the old arrows we have a pair of short exact sequences with
+respective subdiagrams $A,B$ and the same quotient. Subtracting
+gives the claimed old face.
+
+Now omit $i$. For $j\ne i$, the map $\delta_j$ vanishes on
+$K_i$ because its input slot contains $i$. Its image lies in
+$M_i$, so $t\delta_j$ lands in $K_i$. Thus the two diagrams on
+this deletion agree on $K_i$ and modulo $K_i$, including the
+new arrow. Subtract their short exact sequences to obtain zero.
+The character statement follows by additivity for each of the
+actual sequences, before tensoring with $\Q$.
+\end{proof}
+
+\lead{A direct trace calculation.}
+There is a useful version of the argument without any injections.
+For one arrow write $Fs=s'A$, $Gs=s'B$, $G-F=s'\delta$ and
+$B-A=\delta s$. For an inverse the new difference map is
+$-B^{-1}\delta F^{-1}$ and $s,s'$ exchange roles. For two
+successive arrows it is $B_2\delta_1+\delta_2 F_1$. These
+identities follow by multiplication. Thus around any old loop
+the two differences are $s\delta_w$ and $\delta_w s$, which
+have the same trace. On a side the trace difference is zero by
+the common subspace and quotient. This proof works in all
+characteristics.
+
+\begin{prop}\label{prop:test}
+Let $r=\dim V$. The two-step condition holds if and only if
+\begin{equation}\label{eq:test}
+   D_a\,\rho_A(w) A_j^{-1} D_j=0
+\end{equation}
+whenever $a,j\ne i$, the word $w$ avoids $i$ and $|w|<r$.
+Length counts pairs of arrows.
+\end{prop}
+
+\begin{proof}
+For each deletion let
+\[
+ R_i=\lin_k\{\rho_A(w) A_j^{-1}D_j x:
+            j\ne i,\ w\text{ avoids }i,\ x\in V\}.
+\]
+Every admissible $L_i$ contains this space. Conversely $R_i$
+is stable under all retained returns. Consequently $A_aR_i$ is
+independent of $a\ne i$, and this common space contains all the
+$D_j V$ for $j\ne i$. Taking $L_i=R_i$ and $M_i=\sum_{a\ne i}A_aR_i$
+therefore works exactly when every retained difference kills $R_i$.
+
+Restrict the spanning formula to $|w|<b$, starting with the zero
+space at $b=0$. Equality at consecutive stages implies that all the
+initial vectors are present and that the space is closed under the
+retained returns. At most $r$ strict increases are possible.
+This proves~\eqref{eq:test} and finishes Theorem~\ref{thm:trace}.
+\end{proof}
+
+\section{Changing one arrow at a time}\label{sec:small}
+
+Write $I=\{0,\ldots,m-1\}$. Let $C^{(j)}$ use $B_a$ for $a<j$
+and $A_a$ for $a\ge j$. If $C$ is an old list, write $(X,C)$
+for the list with $X$ inserted first. Consider the chain
+\begin{equation}\label{eq:small}
+   \sum_{j=0}^{m-1}
+      \bigl([(A_j,C^{(j+1)})]-[(A_j,C^{(j)})]\bigr).
+\end{equation}
+
+\begin{proof}[Proof of the filling assertion in Theorem~\ref{thm:small}]
+Upon deleting the new arrow the sum telescopes from $[A]$ to $[B]$.
+In the $j$th difference, deleting old arrow $j$ leaves literally
+identical lists. On deleting $i\ne j$ every entry in the two lists
+comes from one of the retained pairs $A_a,B_a$, and the added
+entry $A_j$ is among those choices. The two lists have identical
+graded diagrams for the flags chosen for $i$. Their classes agree.
+This accounts for each face of each difference.
+\end{proof}
+
+If desired, combine the positive terms by direct sum and do the
+same for the negative terms. This gives one pair of rank at most
+$mr$ in $\VV$. The construction uses the same rank for each
+individual term as the input. The simultaneous construction
+in Section~\ref{sec:two} instead gives fixed coordinate subspaces
+for all sides, a common quotient on the old face, and a single
+prescribed new identity arrow.
+
+\subsection{Which flags exist?}
+
+For a fixed $i$ form two diagrams on the doubled set of retained
+arrows. On $(j,0),(j,1)$ let $U_i$ use $A_j,B_j$, respectively,
+and let $V_i$ use $A_j,A_j$.
+
+\begin{prop}\label{prop:double}
+For the deletion $i$, the flag condition in
+Theorem~\ref{thm:small} is equivalent to $[U_i]=[V_i]$ in the
+rational exact diagram group.
+\end{prop}
+
+\begin{proof}
+The flags give identical graded diagrams for the two doubled lists.
+For the converse, the category has finite length since the vector
+spaces are finite dimensional. By Jordan--H\"older its Grothendieck
+group is free on simple objects, so the equality preserves every
+simple multiplicity. On each simple factor of $V_i$ the two copies
+of every retained arrow agree. This property is invariant under
+isomorphism, and hence holds on every factor of $U_i$. A
+composition series for $U_i$ gives the required common flags.
+This proves the remaining assertion of Theorem~\ref{thm:small}.
+\end{proof}
+
+There is an elementary finite algorithm even without computing
+simple factors. Fix $i$ and write $E_j=A_j^{-1}D_j$ for $j\ne i$.
+Set $R^0=V$ and iterate
+\begin{equation}\label{eq:flags}
+ R^{b+1}=\lin_k\{\rho_A(w)E_jx:
+      j\ne i,\ w\text{ avoids }i,\ x\in R^b\}.
+\end{equation}
+For $m\ge2$ the subspaces form a decreasing sequence by monotonicity,
+and all are stable under the retained returns. If the sequence
+reaches zero, take $R^b$ and $A_aR^b$ for any retained $a$ as
+the two flags. Each $D_j$ takes $R^b$ into $A_j R^{b+1}$, so
+the grades agree. Conversely any admissible descending flags
+$P^b,Q^b$ starting at $V$ satisfy $R^b\subseteq P^b$ by induction.
+Thus a nonzero stationary stage rules out the flags. The shortest
+length is exactly the first $b$ with $R^b=0$. Each update uses
+only words of length less than $r$ by the same span argument as
+in Proposition~\ref{prop:test}. That proposition tests $R^2=0$.
+
+\subsection{A different condition on irreducible faces}
+
+\begin{prop}\label{prop:conjugacy}
+If for each $i$ there is an invertible $S_i$ with
+$B_jS_i=S_iA_j$ for all $j\ne i$, then
+\[
+   \D\bigl([(\id,B)]-[(\id,A)]\bigr)=[B]-[A].
+\]
+\end{prop}
+\begin{proof}
+Each $S_i$ identifies the retained lists and still commutes with
+the new identity arrow. The unwanted diagrams are isomorphic.
+\end{proof}
+
+The use of the same $S_i$ at both vertices is essential to this
+argument. For separate changes of basis $s_i,t_i$ and proposed
+new arrows $X,Y$, the missing equation is $Y s_i=t_i X$ for
+all $i$. Isomorphisms after each deletion alone need not supply
+this compatibility.
+
+\section{The cost of passing from coefficients to characters}\label{sec:ob}
+
+Assume $k$ algebraically closed of characteristic zero. In each
+degree the character map gives an isomorphism
+\[
+             k\otimes_{\Q}\VV_d\ \simeq\ \TT_d .
+\]
+Indeed the diagrams are equivalent to representations of the
+loop group after identifying the vertices by one arrow. For any
+finite set of distinct simple modules the image of the group
+algebra on their sum is the product of their full matrix algebras
+by the density theorem~\cite{density}. A diagonal matrix unit in
+one factor separates its trace from the others. Since group
+elements span this algebra, this proves independence as functions
+on loops. The isomorphism respects all faces and degeneracies.
+
+In particular the doubled equality in Proposition~\ref{prop:double}
+can be decided by comparing characters on return words of length
+at most $2r^2-1$ when $r>0$. Form the pairs of word matrices of
+$U_i,V_i$ in $\End(V)\oplus\End(V)$ and start with the pair
+of identities. The spans at consecutive lengths agree as soon
+as one is stable under every retained letter. Starting at dimension
+one gives the asserted bound. Equality of traces on the final
+span tests the character identity, and extension from $\Q$ to
+$k$ is faithful.
+
+This is the exact representation complex in the free-group
+test of~\cite{free}. For example the successive ratios
+$A_{a-1}^{-1}A_a$ give free generators, and deleting an interior
+arrow multiplies two consecutive ratios. That test asks for
+boundaries of particular weight projections. Its proposed comparison
+with stable primitives has separate hypotheses. The signed-basis
+complex of~\cite{bounded} uses different relations.
+
+\begin{cor}\label{cor:ob}
+Over any field put $\UU=\RR/\TT$. For $d>0$ the connecting
+map gives an isomorphism
+\[
+              H_{d+1}(\UU)\ \xrightarrow{\ \sim\ }\ H_d(\TT).
+\]
+For a normalized character cycle $z$, its inverse image is
+represented by the coefficient extension in Theorem~\ref{thm:coeff}
+taken modulo $\TT$.
+\end{cor}
+\begin{proof}
+Apply the long exact sequence to
+$0\to\TT\to\RR\to\UU\to0$ and use the vanishing in degrees $d,d+1$.
+If $\D f=z$, then $\bar f$ is a cycle in $\UU$ mapping to $[z]$.
+More explicitly, $\bar f=\D\bar g$ if and only if $f-\D g$
+is a character combination for some $g$. If $z=\D h$ with $h$
+in $\TT$, apply acyclicity in degree $d+1$ to $f-h$.
+\end{proof}
+
+\begin{exm}\label{ex:det}
+Work over $\Q$. In degree one, using $A_0^{-1}A_1$ as generator,
+the function $z(u)=2^u-1$ on $\Z$ belongs to $\TT_1$ and vanishes
+on both faces. Yet it is no character boundary.
+
+To see this, define a functional on degree-one traces by assigning
+to the character $u\mapsto\Tr(M^u)$ the value $v_2(\det M)$.
+This rule extends linearly. Indeed, in a common splitting field
+the sequences $\lambda^u$ for distinct nonzero eigenvalues are
+independent by the Vandermonde determinant. A relation therefore
+vanishes on each eigenvalue with multiplicity. Applying the same
+weights to $v_2(N_{K/\Q}(\lambda))/[K:\Q]$ for that splitting
+field $K$ proves the assertion. The functional kills the alternating
+boundary of a three-arrow diagram, since
+\[
+   \det(A_1^{-1}A_2)\det(A_0^{-1}A_2)^{-1}
+                  \det(A_0^{-1}A_1)=1 .
+\]
+Its value on $z$ is one.
+
+For an explicit coefficient lift take $A_0=1$, $A_1=\diag(2,1)$,
+$v=(1,1)^{\mathsf T}$ and $\ell=(1,-1)$. In the nonempty
+source slots project onto the first coordinate line along $kv$.
+For the target singleton slots use the same image and the kernels
+spanned by $(2,1)^{\mathsf T}$ and $(1,1)^{\mathsf T}$, in that
+order. Use zero in the full target slot. In~\eqref{eq:cube}
+the values of the lifted coefficient on $F_0F_1$ and $F_1F_0$
+are $-1$ and $2$, returning by the new identity after each arrow.
+A trace combination would give equal values. This example lies
+outside the Beilinson--Soul\'e range.
+\end{exm}
+
+\section{Examples and controls}\label{sec:examples}
+
+We use $\Q$ throughout this section. For a list $A$ put
+\[
+  \tau(A)=\Tr\bigl((A_{m-1}^{-1}A_{m-2})\cdots
+                            (A_{m-1}^{-1}A_0)\bigr).
+\]
+Distinct values certify that the difference of the original
+diagrams is nonzero as a chain. All examples below are boundaries.
+
+\subsection{Flags of unbounded length}
+
+Take $m\ge3$ and $V=\Q^m$, with indices read modulo $m$. Let
+$E_{a,b}$ take the $b$th basis vector to the $a$th and kill the
+others. Put $A_j=1$, $B_j=1+E_{j+1,j}$. On deleting $i$,
+order the basis from $i+1$ cyclically to $i$. All retained arrows
+are lower unitriangular. The descending flag of final segments
+works. The product of the $m-1$ differences, applied in the order
+of this path, sends $e_{i+1}$ to $e_i$. Hence at least $m$ steps
+are necessary for a common flag in these coordinates.
+
+We have $\tau(A)=m$ and $\tau(B)=m-1$. In expanding the latter
+trace, a nonempty product of matrix units contributes only if it
+goes once around the cycle. This forces the occurrence of each
+forward edge $0,\ldots,m-2$ and the final factor $-E_{0,m-1}$
+from the inverse. There is exactly one such term. Thus
+Theorem~\ref{thm:small} applies well beyond the two-step case.
+
+\subsection{Five irreducible faces}
+
+Take $m=r=5$. Put
+\[
+ A_j=1+E_{j+1,j}+2E_{j,j+1},\qquad
+ B_0=1-E_{1,0}-2E_{0,1},\qquad B_j=A_j\quad(j\ne0)
+\]
+with indices modulo five. For deletion $i$ let $S_i$ negate
+$e_1,\ldots,e_i$ and fix the other basis vectors. The two sign
+changes across the cuts of this cyclic ordering have exactly the
+required effect on the retained edges. For $i=0$ take $S_0=1$.
+Proposition~\ref{prop:conjugacy} applies and $\tau(A)=38$,
+$\tau(B)=36$.
+
+For each deletion the retained ratios of $A$ generate all of
+$M_5(\Q)$. The exact check below finds $25$ independent word
+matrices of length at most four, returning along the last retained
+arrow. Each face is therefore absolutely irreducible. A common
+flag on such a face would force equality of every retained arrow,
+since there are no proper nonzero subdiagrams. If this held for
+all faces in one pair of frames the entire lists would agree,
+contradicting the two traces. In particular the flag criterion
+is sufficient and fails to be necessary, even after independent
+changes of bases on the two original diagrams.
+
+\subsection{Five prescribed subspaces with no common identification}
+
+Let $V=\Q^3\oplus\Q^5$ with bases $f_0,f_1,f_2$ and
+$e_0,\ldots,e_4$. In the first summand consider the two lists
+of column vectors
+\[
+\begin{split}
+ u&=(f_0,f_1,f_2,(1,1,1)^{\mathsf T},(1,2,3)^{\mathsf T}),\\
+ v&=(f_0,f_1,f_2,(1,1,1)^{\mathsf T},(1,3,7)^{\mathsf T}).
+\end{split}
+\]
+Set $H_i=\langle e_1,\ldots,e_i\rangle$, $H_0=0$ and take
+$L_i=\Q u_i+H_i$, $M_i=\Q v_i+H_i$. No invertible $X$ carries
+all $L_i$ onto the corresponding $M_i$. Its leading block would
+map $u_i$ into $\Q v_i$ for every $i$. The first four constraints
+make this block scalar and the fifth forces zero. Then $X$
+kills $L_0$, since $M_0$ lies in the first summand.
+
+For each $j$ the four retained lines on each side form a projective
+frame. Let $C_j$ carry the retained source lines to their target
+partners, normalized to send the first retained vector exactly
+to its partner in increasing order. Define
+\[
+  R_j(a)=C_j\oplus(1+aE_{j+1,j}),\qquad
+  A_j=V_j U_j R_j(1),\qquad B_j=V_j U_j R_j(1+[j=0]).
+\]
+Here the index on $e$ wraps modulo five. The shear $U_j$ adds
+$(1,j,j^2)^{\mathsf T}$ to the image of $e_0$ and fixes the other
+basis vectors. The shear $V_j$ sends $x$ in the first summand to
+$x+(x_1-jx_2)e_1$ and fixes the second summand.
+
+For $i\ne j$ the map $R_j(1)$ carries $L_i$ onto $M_i$.
+Both shears preserve every $M_i$, since none uses $e_0$ and
+the only one missing $e_1$ has first summand $\Q f_0$.
+The only difference is $D_0=e_1e_0^*$. This proves
+\eqref{eq:layers}. It gives a simultaneous extension of rank
+$256$, and~\eqref{eq:small} has just one nonzero pair of rank
+eight. The absence of a common identification refers only to the
+five specified subspaces. Other choices are allowed.
+
+In fact the two lists are absolutely irreducible and distinct.
+The computation gives $64$ independent word matrices of length
+at most five in each case and
+\[
+               \tau(A)=155/12,\qquad \tau(B)=143/12.
+\]
+The successive dimensions in the proof of Proposition~\ref{prop:test},
+starting with the span of the initial vectors and stopping just
+before the first repetition, are
+\[
+         (0),\quad (1),\quad (1,2),\quad (1,3),\quad (1,3,4).
+\]
+The prescribed flags need not be minimal.
+
+\section{Verification and scope}\label{sec:lean}
+
+\lead{Lean.}
+The modules use the namespace \lean{WeightProof.Recognizable}.
+Loops are lists of pairs. Statements on all lists suffice because
+the evaluations respect cancellation. The explicit extensions
+and deletion identities are formalized. The normalization argument,
+the abelian category interpretation and the homological comparison
+in this note are on paper.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Construction & Selected declarations (linked to source)\\
+\midrule
+Coefficient extension &
+  \leanlink{WordCone}{Recognizable.cone\_coefficients},
+  \leanlink{WordCone}{cone\_size}\\
+Word traces &
+  \leanlink{WordTrace}{Recognizable.trace\_boundary}\\
+Simultaneous diagram pair &
+  \leanlink{WordBoundary}{Recognizable.diagram\_boundary}\\
+Finite two-step test &
+  \leanlink{WordReach}{Recognizable.test\_iff},
+  \leanlink{WordFinite}{short\_iff}\\
+Small filling from the test &
+  \leanlink{WordSwitch}{Recognizable.small\_boundary}\\
+Finite flags &
+  \leanlink{WordFlag}{Recognizable.flag\_boundary}\\
+Face conjugacies &
+  \leanlink{WordConjugacy}{Recognizable.conjugate\_boundary}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rational quotient
+\leanlink{WordClass}{Recognizable.Classes} uses only relations
+$[G]-[F]=[B]-[A]$ from common quotient diagrams, with $A,B$
+the respective subdiagrams via the same two injections.
+Such relations hold in $\VV$, so any proved boundary descends.
+We do not need an identification of the two quotients. In the
+conjugacy argument one compares each list with the constant
+identity list, which is fixed by conjugation. The flag hypothesis
+in Lean strips off one common quotient at a time until the
+remaining maps coincide.
+
+\lead{Exact calculations.}
+The accompanying
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/aa74d905260865a909d8f6c82c936a30fafb7779/ongoing/six-point/transport/words/words.py}{verification program}
+uses rational elimination, starting each word span at the identity
+and multiplying only the retained basis elements by the generators.
+It checks both compositions for the unperturbed cube, the chart
+and side identities, the smaller fillings and the two cyclically
+permuted values in Example~\ref{ex:det}. It tests the long flags for $3\le m\le10$.
+The eight additional linear certificates from
+\href{https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/516c0ddca8cbd3c64a26b61930420b1e7869f54f}{RE2 Alpha 15}
+are five projective
+frames, a dual certificate excluding the common identification,
+and one matrix unit in each of the two full algebras. Independence
+of all the columns is checked separately. Changing a sign in each
+certificate causes rejection by the independent checker.
+
+\lead{Open point.}
+A normalized character cycle may have vanishing restrictions
+without any specified common flags. Even when there are
+isomorphisms on the faces, one must still solve the simultaneous
+equations for the new arrows to use Proposition~\ref{prop:conjugacy}.
+Corollary~\ref{cor:ob} describes exactly what restoring the
+character condition costs in homology. We have no general
+vanishing of this obstruction on the weight projections
+of~\cite{free}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bounded}
+Beilinson--Soul\'e vanishing project, \emph{A bounded-rank cycle
+criterion for rational Beilinson--Soul\'e vanishing},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/cfea3dbf3ab62d23f44d42e2ed4e90a8190f62d3/ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf}{companion manuscript}.
+
+\bibitem{free}
+Beilinson--Soul\'e vanishing project,
+\emph{Detection by semisimple lists and a single trace equation},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/dc235c8cbb22c42e3461cd88c4626012b677ba47/foundation/source/roadmap/FREE-GROUPS.md}{research note}, 29 December 2026.
+
+\bibitem{density}
+P.~Etingof et al., \emph{Introduction to representation theory},
+\href{https://ocw.mit.edu/courses/18-712-introduction-to-representation-theory-fall-2010/24d8b3fa2ce48e48ee6c2d8d5e3562f6_MIT18_712F10_replect.pdf}{MIT lecture notes}, Theorem 2.5.
+
+\bibitem{norm}
+The Stacks Project Authors, \emph{Simplicial objects and chain
+complexes}, \href{https://stacks.math.columbia.edu/tag/0194}{Tag 0194},
+Lemma 14.23.9.
+\end{thebibliography}
+\end{document}

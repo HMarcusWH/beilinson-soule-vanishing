@@ -1,0 +1,10 @@
+singular specializations 5000 with leading-term cancellation 375
+12 symbolic five-term columns of rank 9
+a 22 rows, 12 columns
+b 22 rows, 12 columns
+c 22 rows, 12 columns
+U 22 rows, 12 columns
+V 22 rows, 12 columns
+W 22 rows, 12 columns
+6 RE2 native solves regenerated
+6 independent replays and 6 sign errors rejected

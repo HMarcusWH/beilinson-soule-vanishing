@@ -2,7 +2,7 @@
 
 1 January 2027 · Proof for review
 
-**Status.** The reduction below leaves a quantitative estimate open. It includes higher weights and uses ordinary group chains throughout. It requires neither an identification of rank and motivic spectral sequences nor the projective comparison for weight two. The [uniform growth guide](Growth.md) describes the Lean proofs of the uniform equivalences and the estimate through total support 21. The [variable-rank proof](Full.md) provides a separate all-degree equivalence without a stability assumption. The quantitative counting and specialization arguments in §§5–6 remain on paper.
+**Status.** The reduction below leaves a quantitative estimate open. It includes higher weights and uses ordinary group chains throughout. It requires neither an identification of rank and motivic spectral sequences nor the projective comparison for weight two. The [uniform growth guide](Growth.md) describes the Lean proofs of the uniform equivalences and the [estimate through total support 29](AnchorSupport.lean). The [variable-rank proof](Full.md) provides a separate all-degree equivalence without a stability assumption. The quantitative counting and specialization arguments in §§5–6 remain on paper.
 
 The input includes two boundary witnesses. This allows a filling test at rank $n$ in degree $n$, with the largest witness at rank $\binom n2$. Compare the [exterior interpolation test](../../foundation/source/roadmap/LINEAR-LAYERS.md#5-a-support-bound-equivalent-to-the-full-target), which takes arbitrary input cycles and uses output rank $\binom{n^2}n$. The witnesses can be very large even for short cycles.
 

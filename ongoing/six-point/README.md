@@ -1,6 +1,47 @@
 # Six-point support and stable Adams weights
 
-**1 January 2027 · Research for review.** There are two ways to continue. The first uses projective configurations to test degree four. The second uses ordinary group chains to address every remaining weight. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
+**2 January 2027 · Research for review.** The signed-basis test covers all weights. Two complementary tests use projective configurations in degree four and ordinary group chains in all degrees. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
+
+**Latest companion.** [Word functions](transport/words/) investigates the [free-group criterion](../../foundation/source/roadmap/FREE-GROUPS.md). [Coefficient fillings](WordCone.lean) work for every normalized input. [Finite flags](WordFlag.lean) and [conjugacies](WordConjugacy.lean) give sufficient hypotheses for actual diagram boundaries. This companion and the signed-basis equivalence use different relations.
+
+## Lean entry points
+
+| Start here | Question left open |
+| --- | --- |
+| [Local fillings](transport/jets/) · [Jets.all_iff](JetTest.lean) | Does each input have a single closed point with bounded cost at all precisions? |
+| [Lifting a solution](IncidenceTest.lean) | Can one construct a finite presentation whose residue solution admits the required splitting? |
+| [One degree per weight](EdgeTests.lean) | Does the prescribed image of every ordinary cycle bound? |
+| [Signed bases](HornAllRanks.lean) | Can one enlarge the remaining matched pairs into the permitted subgroup cases? |
+
+The first three are equivalent to the full stable primitive statement. In the last formulation one must also discharge the arithmetic case over the algebraic numbers. The [joint run](../../checks/2027-01-01-transport/) records the precise scope.
+
+**[A specialization theorem for the trilogarithm](transport/trilogarithm/).** The 22-term relation specializes at arbitrary places. The induced map on the kernel of the Bloch differential splits extension along the rational line. The proof in Lean treats all residue characteristics. Injectivity of the retraction is the remaining weight-two test, using the external comparison of Kupers, Rudenko and Sierra.
+
+**[Separately cancelling cycles](transport/Trades.md).** A nonzero class carried by such a chain needs at least 32 orbits in degree four by the Lean bound. The tensor argument on paper raises this to 36. Passing from an ordinary cycle to these representatives can enlarge support.
+
+### Transport and comparison
+
+- [The finite word test](transport/Spectra.md) excludes all paired ranks up to the degree and confines the remaining pairs to those with a short spectral witness for every matching, subject to the stated arithmetic case.
+- [The signed-basis comparison](transport/Comparison.md) gives a [two-list criterion](transport/FiniteMoves.md).
+- [Projection and subgroup detection](transport/Routes.md) permit infinite groups and arbitrary matched inputs.
+- [Finite coefficient spaces and covers](transport/Colours.md) restrict the remaining representations.
+- [One degree per weight](transport/Degrees.md) gives the current test, with no hypothesis at lower weights.
+- [The index pairing](transport/Index.md) reads a kernel functional one degree higher.
+- [Amplification](transport/amplification/) records the two supplied notes and further work on the cost of independent rows and moving labels.
+- [The rank criterion](transport/Independent.md) allows one bounded relation among a list of projected cycles.
+- [The finite-field criterion](transport/Finite.md) needs just one ordinary cycle, with one determinant-one input rank for each degree.
+- [The two-term test](transport/Plane.md) reduces degree four to rank two with output in rank five.
+- [Vector and projective configuration tests](transport/Configurations.md) now link a bar cycle to projective filling in rank two.
+- Read the [paper](transport/paper/Bounded-rank-cycles.pdf) for the proof of the reduction.
+- [The top input rank drops out](transport/Rank.md). The [quadratic support test](transport/Newton.md) needs just one cycle.
+- [The fixed-rank tests](transport/Stability.md) remove the unknown output rank.
+- [The one-cycle test](transport/OneCycle.md) needs only an ordinary cycle and gives a prescribed output.
+- [The component test](transport/README.md) applies to arbitrary supports.
+- [TorusCircuits](TorusCircuits.lean) uses the [Adams weight of the diagonal subgroup](transport/Torus.md).
+- [Virtual vanishing](AnchorVirtual.lean) excludes a direction with only virtually free image groups.
+- [Invariant flags](transport/Flags.md) also permit virtually triangularizable images in the same test.
+- [Weight detection](transport/Weights.md) adds an exact first-weight test in all characteristics.
+- [The control circuit](transport/Control.md) has two different embeddings from those in the conjecture.
 
 ## Results and dependencies
 
@@ -13,14 +54,14 @@
 | How many projective systems must be considered? | At most $\exp(m\log m+O_n(m))$ for $m$ six-tuples and $n$ signed input pentads. For each fixed $n$, an eventual upper bound of $\log q/\log\log q$ on the minimum in the worst case would suffice. | [Forest](Forest.md). The implication to $K_4^{(2)}$ still uses the [projective comparison](../../foundation/source/campaign6/Comparison.md). |
 | How can all weights be tested? | A primitive of rank $r$ satisfies the weight-$w$ equation exactly when its exterior-square image equals $(r-2^{w-1})$ times its class after stabilization. | [Stable](Stable.md), [Lean proof](Tensor.lean) and [degree-four bar check](bar.py). Removing padding uses homology stability. Products, residues and comparison with Quillen K-theory are external. |
 | What is equivalent to the entire stable primitive statement? | A bound on rank and support over finite fields for all degrees, or qualitative filling after padding on separated circuits. Both remain open. | [Proof guide](Full.md), [finite test](StableBounds.lean), [circuit test](FullCircuits.lean) |
-| Which cases of uniform growth are proved? | All weights through total rational support 21, a growing range with weight, and structural cases of arbitrary support. The cycle is zero for $q\ge2m+5$ at integral mass $m$. | [Growth](Growth.md), [support cutoff](Survivors.lean) and [equivalences](Equivalence.lean). |
-| What suffices for the unrestricted case? | Bound [surviving integral circuits](Circuits.md) starting at $(4,16,2)$ in the fixed-rank inequalities, or prove existence for them over algebraic closures of finitely generated fields. | [Both tests](Survivors.lean) are open. Lean proves equivalence to uniform boundedness. |
+| Which cases of uniform growth are proved? | All weights through total rational support 29, a growing range with weight, and structural cases of arbitrary support. The cycle is zero for $q\ge2m+5$ at integral mass $m$. | [Growth](Growth.md), [support cutoff](Survivors.lean) and [equivalences](Equivalence.lean). |
+| What suffices for the unrestricted case? | Bound [surviving integral circuits](Circuits.md) beyond the [support bounds](AnchorSupport.lean), or prove existence for them over algebraic closures of finitely generated fields. | [Both tests](Survivors.lean) are open. Lean proves equivalence to uniform boundedness. |
 
 For the all-weight route the targeted estimate takes a concrete form. Fix even $n\ge4$ and a total support budget $m$ for a cycle and its two boundary witnesses. For all sufficiently large prime powers $Q$, construct a rational filling of the original cycle in $\mathrm{GL}_n(\overline{\mathbb F}_Q)$ using at most $\log Q/(n\log\log Q)$ simplices. [Stable §§1–6](Stable.md) gives the quantifiers and an alternative using integral mass. In degree four the input ranks are 4 and 6. The finite-group average alone gives a polynomial bound in $Q$ and does not settle this question.
 
 ## Run the checks
 
-Use Python 3.12 from the repository root. See the [run record](../../checks/2027-01-01/README.md) for the Lean 4.35.0 setup.
+Use Python 3.12 from the repository root. See the [run record](../../checks/2027-01-01-transport/README.md) for the Lean 4.35.0 setup.
 
 ```sh
 python -IB tools/check.py --six-point
@@ -28,7 +69,7 @@ python -B ongoing/six-point/verify.py ongoing/six-point/certificates.jsonl
 python -IB ongoing/six-point/audit.py
 ```
 
-The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 395 theorems across 82 files. They do not include the finite enumerations or the full geometric implications.
+The first command checks the [theorem and source index](../../checks/2027-01-01-transport/theorems.tsv), recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit, group-chain, specialization, local and word checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3379 theorems across 646 files. They do not include the finite enumerations or the full geometric implications.
 
 ## Search one cycle
 

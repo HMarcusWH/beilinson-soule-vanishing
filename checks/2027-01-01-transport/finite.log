@@ -1,0 +1,143 @@
+5537 snapshot files verified
+29 archives with 5476 members verified
+49 inner manifests with 5792 digest entries verified
+31 reading copies match their sources
+19 Lake project entries checked
+Guide links verified
+4 January manuscript and source pairs verified
+Running tools/transport_index.py
+646 source files, 3379 theorems, 5 recorded exports, index verified
+Running tools/transport_sources.py
+282 unique references in 248 files, reference index verified
+Running ongoing/six-point/short/check.py
+243 systems: {'integral': 224, 'split': 19}
+Prime branches: {2: 17, 3: 8, 5: 3, 7: 3, 13: 1, 53: 1}
+Single-pair identities, even projectivities and negative controls passed.
+Running ongoing/six-point/pairs/check.py
+Quadratic identities, exceptional fields and two negative controls passed.
+Two-row primitive coefficient magnitudes through q=32: {11: [(1, 5)], 16: [(1, 5)], 25: [(1, 2)], 31: [(1, 5)]}
+Running ongoing/six-point/replay.py
+2 0 []
+3 0 []
+4 1 []
+5 0 []
+7 1 []
+8 1 []
+9 1 []
+11 2 [6]
+13 2 []
+16 4 [6]
+17 3 [5]
+19 5 [4, 8]
+23 6 [6, 8, 12]
+25 7 [3, 3, 11]
+27 8 [4, 6, 10, 24]
+29 9 [5, 7, 7, 12, 25]
+31 11 [4, 6, 8, 12, 20, 46]
+32 11 [6, 8, 8, 14, 22, 40]
+PASS 31 signed certificates, chart and negative controls
+Running ongoing/six-point/bar.py
+degree 4, F3 to F9: {'input_support': 20, 'output_support': 2, 'input_mass': 22, 'output_mass': 6}
+D=1: ten target rows, two signed simplices, minimum support and mass both 2
+rational rescaling and degeneracies checked, all four perturbations rejected
+Running ongoing/six-point/transport/panels.py
+All 32,767 nonempty families on six vertices. Closed by size {5: 6, 8: 15, 9: 25, 11: 60, 12: 35, 13: 45, 14: 15, 15: 1}
+34 rational ranks verified locally
+Running ongoing/six-point/transport/control.py
+d,c (3, 2) support (6, 372, 36) rows (12, 840, 93) volume -12 contraction [(414, 945, 858), (7, 36, 36), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (14, 3, 1, 1)
+first edges, vertices, components, full rank (168, 12, 1, 1)
+second edges, vertices, components, full rank (96, 19, 1, 1)
+J edges, vertices, components, full rank (6, 1, 1, 1)
+L edges, vertices, components, full rank (6, 1, 1, 1)
+d,c (4, 2) support (24, 4260, 180) rows (60, 11532, 552) volume 48 contraction [(4464, 12144, 11004), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+d,c (4, 3) support (24, 4260, 240) rows (60, 11532, 720) volume 48 contraction [(4524, 12312, 11172), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+d,c (4, 5) support (24, 4260, 360) rows (60, 11532, 1056) volume 48 contraction [(4644, 12648, 11508), (15, 336, 336), (1, 0, 0)]
+diagonal edges, vertices, components, full rank (48, 3, 1, 1)
+first edges, vertices, components, full rank (912, 20, 1, 1)
+second edges, vertices, components, full rank (384, 26, 1, 1)
+J edges, vertices, components, full rank (24, 1, 1, 1)
+L edges, vertices, components, full rank (24, 1, 1, 1)
+Running ongoing/six-point/transport/newton.py
+103 exact systems in degrees 4 through 10 agree with the projector
+d=4 slopes 4 -3 4/3 -1/4
+d=4 n=2 w=2 rank=70 exterior factors 119/3 -39/2 23/3 -11/6
+d=4 n=3 w=2 rank=495 exterior factors 231 -137/2 15 -11/6
+d=4 n=4 w=2 rank=1820 exterior factors 2075/3 -881/6 67/3 -11/6
+Running ongoing/six-point/transport/interpolation.py
+39752 connected Gram tests and 91 sharp paths
+9061 stationary-row restrictions, 60 right actions, 8720 unweighted failures
+864 mixed differences, 36 diagrams per four-simplex for each triple
+d3-k2 48 rows, 14 columns
+d3-k3 105 rows, 36 columns
+d4-k2 130 rows, 30 columns
+d4-k3 558 rows, 150 columns
+d4-k4 792 rows, 240 columns
+d5-k2 320 rows, 62 columns
+Running ongoing/six-point/transport/face_price.py
+planted 24 rows, rank 4 price product 16 multiplier 4096 both recovered
+32 binary telescopes attained equality, no false recoveries
+Running ongoing/six-point/transport/spectra.py
+matched reflection entries 302188
+degree 2 rank 3 checked entries 18 forced exponent +1 on the line indexed by {0,1}
+binary-2 9 rows, 5 columns
+degree 4 rank 15 checked entries 300 forced exponent +1 on the line indexed by {0,1}
+binary-4 75 rows, 29 columns
+degree 6 rank 63 checked entries 2646 forced exponent +1 on the line indexed by {0,1}
+binary-6 441 rows, 125 columns
+degree 8 rank 255 checked entries 18360 forced exponent +1 on the line indexed by {0,1}
+binary-8 2295 rows, 509 columns
+Running ongoing/six-point/transport/trilogarithm/differential.py
+singular specializations 5000 with leading-term cancellation 375
+12 symbolic five-term columns of rank 9
+a 22 rows, 12 columns
+b 22 rows, 12 columns
+c 22 rows, 12 columns
+U 22 rows, 12 columns
+V 22 rows, 12 columns
+W 22 rows, 12 columns
+Running ongoing/six-point/transport/jets/contact.py
+elliptic arc through precision 32 and 31 delayed discrepancies detected
+split 144 rows, 192 columns
+degree1-0 1 rows, 1 columns
+degree1-1 2 rows, 2 columns
+degree1-2 3 rows, 3 columns
+degree1-3 4 rows, 4 columns
+degree1-5 6 rows, 6 columns
+degree1-8 9 rows, 9 columns
+degree1-13 14 rows, 14 columns
+degree1-21 22 rows, 22 columns
+degree1-32 33 rows, 33 columns
+degree1-48 49 rows, 49 columns
+degree1-64 65 rows, 65 columns
+Running ongoing/six-point/transport/words/words.py
+two-letter coefficient lift gives -1 and 2 on cyclic rotations
+flags of lengths 3 to 10, 328 filtered switch sides
+five irreducible faces of rank 5, conjugate after extension, traces 38 and 36
+20 simultaneous filtration checks
+reach dimensions [[0], [1], [1, 2], [1, 3], [1, 3, 4]]
+loop (0, 1, 2, 3) returning on 4 gives traces 155/12 and 143/12
+256 dimensional lift, both old restrictions and all side identities
+rank 8 switch filling, 5 identical sides and 20 filtered sides
+four-lines-0 13 rows, 13 columns
+four-lines-1 13 rows, 13 columns
+four-lines-2 13 rows, 13 columns
+four-lines-3 13 rows, 13 columns
+four-lines-4 13 rows, 13 columns
+five-lines-dual 14 rows, 15 columns
+64 independent matrices through length 5
+first-algebra 64 rows, 64 columns
+64 independent matrices through length 5
+second-algebra 64 rows, 64 columns
+5537 snapshot files verified
+PASS

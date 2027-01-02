@@ -1,0 +1,242 @@
+5537 snapshot files verified
+29 archives with 5476 members verified
+49 inner manifests with 5792 digest entries verified
+31 reading copies match their sources
+19 Lake project entries checked
+Guide links verified
+Running foundation/source/tests/audit_claims.py
+C-CORR-1 rests on unverified citations: I-GY, I-HI
+L1       rests on unverified citations: I-GY, I-HI
+P0       rests on unverified citations: I-GY, I-HI
+A        rests on unverified citations: I-GY, I-HI
+A-LEAN   rests on unverified citations: I-GY, I-HI
+A3       rests on unverified citations: I-GY, I-HI, I-TR
+A4       rests on unverified citations: I-GY, I-HI, I-TR
+H        rests on unverified citations: I-CAN, I-DEC, I-GY
+H-LEAN   rests on unverified citations: I-CAN, I-DEC, I-GY
+H5       rests on unverified citations: I-CAN, I-DEC, I-GY
+X4       rests on unverified citations: I-CAN, I-DEC, I-GY
+HM-E     rests on unverified citations: I-CAN, I-DEC, I-GY
+DEV-E    rests on unverified citations: I-CAN, I-DEC, I-GY, I-HI
+CON-E    rests on unverified citations: I-GY
+R        rests on unverified citations: I-REG
+X6       rests on unverified citations: I-REG
+L-CIRC   rests on unverified citations: I-REG
+STACK-E  rests on unverified citations: I-REG
+K        rests on unverified citations: I-KUN
+K-CTRL   rests on unverified citations: I-KUN
+F        rests on unverified citations: I-END, I-SOULE
+X7       rests on unverified citations: I-END, I-SOULE
+D1       rests on unverified citations: I-LOC
+D2       rests on unverified citations: I-LOC
+X8       rests on unverified citations: I-LOC
+A-CORR   rests on unverified citations: I-END, I-REG
+LOOP-E   rests on unverified citations: I-KUN, I-LOC, I-REG
+LOC-E    rests on unverified citations: I-LOC
+ENGINE   rests on unverified citations: I-CUBE
+K2-LAB   rests on unverified citations: I-CUBE
+K2-SYM   rests on unverified citations: I-CUBE
+W1-CTRL  rests on unverified citations: I-CUBE
+RG-E     rests on unverified citations: I-REG
+E-LAB    rests on unverified citations: I-CUBE, I-LOC
+E-NOTARGET rests on unverified citations: I-CUBE, I-LOC
+audit ok: 77 claims, acyclic, no unconditional claim depends on open/conditional claims
+Running foundation/source/tests/test_workspace.py
+ok test_unconditional_frontier
+ok test_conditional_reductions
+ok test_weight3_needs_only_weak_h1
+ok test_coniveau_support
+ok test_lean_sources_clean
+Running foundation/source/tests/test_roadmap.py
+ok test_curve_acceptance
+ok test_group_law
+ok test_torsion_of_known_curves
+ok test_infinite_order_certificate
+ok test_miller_on_ramified_and_split_fibres
+ok test_divisor_check_catches_a_wrong_function
+ok test_secant_identity
+ok test_rational_points_have_bounded_height
+ok test_canonical_sparse_matrix
+ok test_evidence_registry_digests
+Running foundation/source/tests/test_links.py
+ok test_relative_links_resolve
+Running foundation/source/verify.py --enumerate
+PASS. 339 manifest entries matched in Campaigns 4–22.
+PASS. Rebuilt 177 columns, both tensor ranks, dual and lift. Mutation rejected.
+PASS. Minimum detected support [54, 56, 78, 86] with weights [-1, 1, -1, 1]
+PASS. Exterior kernel pairs in 2Z. Achieved 2. Original target recovered with 37 old columns and four new ones.
+base 15 10 5 5 5 8 0
+wide2 81 51 30 27 30 46 0
+wide3 96 53 43 32 43 48 0
+cyclic 66 43 23 22 23 33 0
+wide4 102 53 49 34 48 48 1
+extended 156 75 81 52 81 70 0
+lift 26 34 54
+PASS. Distinct native requests: 115
+Finite checks passed. Universal correction remains open.
+Running foundation/source/tests/test_plan.py
+ok test_w2_degree_two_over_F3
+ok test_w2_identities
+ok test_w3_family_E
+ok test_w3_local_closure_over_Z
+ok test_w3_z_c2_reducers
+ok test_w3_z_c2_mixed_point
+ok test_w3_z_c2_independent_kernel
+ok test_w3_z_c2_certificates_match_edges
+ok test_all_rank_local_and_finite_bases
+ok test_weight_three_degree_two_F2
+ok test_higher_degree_and_weight
+ok test_rank_six
+ok test_orbit_cuts
+ok test_w3_edge_and_invariant_models
+ok test_w3_split
+ok test_w3_exterior_terms
+ok test_elliptic_sums
+ok test_optimized_replays_fail_before_work
+ok test_elliptic_generation
+ok test_elliptic_witness
+rows=128 columns=38 entries=798 selected=5
+((-3, -2, 2), (-4, 0, 1)) -2
+((-3, -2, 3), (-4, 0, 2)) 1
+((-3, -1, 0), (-4, -2, 2)) -2
+((-3, -1, 1), (-4, -2, 3)) 1
+((-2, -1, 3), (-3, 1, 2)) -1
+rows=1796 columns=557 entries=3751 selected=557
+five-cubes 557 [('F', 220), ('P', 45), ('Q', 115), ('R', 15), ('T', 162)]
+verified 324 target terms, zero extra rows
+radius, blocks, rank W, pencils, rank outside, rank all, filled 5 50 47 38 21 24 3
+1796 557 3751 324
+Signed boundary, matrix, target and solution match
+ok test_pencil_filling
+80 fibre triples, 270 marked triples, 2160 incidences, 3240 squares
+odd: 1080 incidences, 1620 square columns, ranks 174 and 906, gap 0
+ok test_pencil_switch
+odd marking sums: ranks D, plus, minus, L, C, stacked 39 15 24 220 400 496
+ok test_marking_moments
+one-row triangles: 1080 columns, 540 switches, ranks 39 501 gap 0
+mixed block: 272 triangles, ranks and gap (15, 105, 0)
+ok test_auxiliary_markings
+signed cone and four-prism examples 18
+21504 graph squares checked, 129024 remaining switch heights
+peak switch: ranks 496 511 solution terms 134
+ok test_high_switches
+E[3] formal 68 24 20 20
+line triples 4064 disjoint quartets 7816
+0 pencils by size [(3, 102), (6, 1)]
+237276/625 pencils by size [(3, 67), (4, 7)]
+1728 pencils by size [(3, 72), (4, 4)]
+0 triples 66 J 230 64 K 2 columns 453 internal 0 0 outside rows 1098 ranks 150 148
+237276/625 triples 52 J 177 50 K 2 columns 214 internal 10 1 outside rows 677 ranks 82 80
+1728 triples 48 J 172 48 K 0 columns 156 internal 0 0 outside rows 656 ranks 74 74
+quartic-four: ranks 162 4 gap 0
+ok test_quartic_four
+ok test_elliptic_volume
+ok test_odd_lower_lift
+candidate edges 238 choices 303
+regular vertices and box counts [(0, 8), (6, 1), (12, 1), (15, 1), (18, 4), (24, 11), (27, 4), (28, 2), (30, 36), (33, 16), (34, 2), (35, 17), (36, 80), (37, 4), (38, 40), (39, 178), (40, 189)]
+extreme points fixed: 240 columns, rank 39
+direct energy replays 729
+peak switch: ranks 496 511 solution terms 134
+rank profile [((0, 3), 45), ((243, 3), 120), ((324, 3), 180), ((567, 3), 180), ((972, 2), 15)]
+192 states, 8 slots, 24 edges, 32 triangles. Triangle rank 17, incidence rank 7.
+ok test_fibre_energy
+extra plane 001 consistent rank 23
+extra plane 010 consistent rank 23
+extra plane 022 consistent rank 23
+rectangle columns 18 ranks before/after sigma rows (17, 18)
+five-torsion ranks [28, 16, 12, 28] lifts 48
+ok test_finite_lift_and_torsion
+char 0 weight 3 inputs, kernel, candidates, ranks (18, 8, 26, 24, 24)
+char 0 weight 4 inputs, kernel, candidates, ranks (60, 41, 95, 123, 123)
+char 2 weight 3 inputs, kernel, candidates, ranks (15, 7, 22, 21, 21)
+char 2 weight 4 inputs, kernel, candidates, ranks (50, 34, 80, 102, 102)
+char 3 weight 3 inputs, kernel, candidates, ranks (18, 8, 26, 24, 24)
+char 3 weight 4 inputs, kernel, candidates, ranks (60, 41, 95, 123, 123)
+ok test_translate_chains
+free labels, 27 blocks, all orders, overlap and determinants verified
+singleton boundary, five deletions and repeated roots verified
+ok test_pencil_triangle
+ok test_exterior_maps
+ok test_stable_flags
+ok test_two_punctures
+ok test_double_boundaries
+ok test_anchor_pairs
+ok test_puncture_transfer
+ok test_active_cubes
+ok test_matrix_loops
+ok test_translated_boxes
+ok test_four_patterns
+ok test_grid_tangents
+ok test_residue_source
+ok test_fibre_residues
+ok test_residue_returns
+ok test_flag_overlaps
+ok test_terminal_colours
+ok test_short_apex
+ok test_exterior_exchange
+ok test_common_source
+ok test_source_factorization
+ok test_flag_transfers
+ok test_translated_gluing
+ok test_terminal_flags
+ok test_terminal_grids
+ok test_grid_blocks
+ok test_strict_grids
+ok test_determinant_links
+ok test_paired_stars
+ok test_odd_star
+ok test_star_kernel
+ok test_rank_two
+ok test_shared_faces
+ok test_column_pool
+ok test_terminal_differential
+ok test_pole_window
+ok test_plucker_reduction
+ok test_pole_descent
+ok test_projective_symbols
+ok test_determinant_symbols
+ok test_trace_fibres
+ok test_bounded_relations
+ok test_picard_flags
+ok test_uniform_generation
+ok test_high_traces
+ok test_mixed_quartics
+ok test_flag_incidence
+ok test_short_nerve
+ok test_quartic_fibres
+ok test_low_commutators
+ok test_flag_cut
+faces=10 columns=4 rank=3 kernel=1 nonzero_projections=8 engine=False
+ok test_four_marks
+ok test_split_fillings
+ok test_linear_layers
+ok test_two_fields
+ok test_cubic_circuits
+ok test_pencil_moving
+ok test_cyclic_quartics
+ok test_cyclic_frames
+ok test_degree_descent
+ok test_cubic_window
+ok test_support_search
+ok test_mixed_atlas
+ok test_bar_intersections
+ok test_support_selector
+ok test_cyclic_characters
+ok test_projective_periods
+ok test_affine_windows
+ok test_log_periods_and_boxes
+ok test_alpha11_reduction
+ordered flags 2160 tested axes 12960
+profile [((0, ('axis', 'pair')), 45), ((243, ()), 120), ((324, ()), 180), ((567, ()), 180), ((972, ('sum',)), 15)]
+full solution times two 198 rows in parity sum 54
+ok test_closed_switch_rows
+Lean spin mask 0x69969669ff0000fff0f00f0fcccc3333aaaa5555 27 vertices checked
+determinants [(0, 25), (1, 120), (2, 60), (3, 5)] circuits [((0, 2, 2, 2, 2), 15), ((1, 1, 2, 2, 2), 10)]
+pentad 120 terms, both identities pass and wrong sign rejected
+square 108 terms, both identities pass and wrong sign rejected
+double deletion 30 labels and 1640 nonzero tensor entries
+ok test_ruling_graph_and_sums
+ok test_pair_terms_and_diagonal
+ok test_w3_tables_quick_rows
+5537 snapshot files verified
+PASS

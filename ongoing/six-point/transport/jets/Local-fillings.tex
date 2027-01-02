@@ -1,0 +1,1007 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,graphicx,xcolor}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{subtle}{HTML}{4B5C70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Local fillings and the degree of a boundary witness}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\textsc{Local fillings and boundary witnesses}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{exm}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\fwd}{_{\ast}}
+\newcommand{\D}{\partial}
+\newcommand{\Kp}{\mathcal K}
+\newcommand{\kk}{\mathscr K}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\inc}{\iota}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\repl}{\mathsf R}
+\newcommand{\upp}{\mathrm u}
+\newcommand{\lft}{\mathrm{left}}
+\newcommand{\rgt}{\mathrm{right}}
+\newcommand{\symb}{\sigma}
+\newcommand{\eigen}{\Pi}
+\newcommand{\tens}{\otimes}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\leanlink}[2]{\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/9e43303236d37f4be3acb689668624cba1776c5d/ongoing/six-point/#1.lean}{\lean{#2}}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\small\bfseries ALGEBRAIC K-THEORY}\hfill
+{\color{subtle}\small Research manuscript\enspace/\enspace January 2027}
+\par\smallskip\hrule height .45pt
+\newcommand{\al}{\alpha}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\HC}{\operatorname{HC}}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Kerop}{\operatorname{ker}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\vspace{1.15em}
+{\color{ink}\LARGE\bfseries\noindent Local fillings and the degree\\[.12em]
+of a boundary witness\par}
+\vspace{.8em}
+
+\begin{abstract}
+Let a rational bar chain on a linear group be defined over an integral
+affine scheme. For each fixed support budget, failure of a filling at
+the geometric generic point forces a common nonzero element to vanish
+in every ring admitting such a filling. Over a smooth curve we bound
+the order of this vanishing for each individual pattern. In rank $n$
+a nonboundary needs at least $(1/(2n^2)-o(1))\log_2 N$ terms at
+precision $N$. The constant is independent of the bar degree.
+For ordered projective pentads the corresponding constant is $1/2$.
+The estimates also have arithmetic versions.
+
+In the range $d\ge 2q>0$ the weight-$q$ part of rational $K_d$
+on each finite jet of a smooth curve injects into the residue group.
+Thus a first counterexample to Beilinson--Soul\'e vanishing would
+admit fillings at every finite order, yet require logarithmically
+growing support at every point of an open curve. In positive
+characteristic we prove a matching upper bound in order of growth.
+We give a separate equivalence using one tower of finite local rings
+per input, formalized for stable primitive homology in Lean.
+We do not exclude the logarithmic case.
+\end{abstract}
+
+\section{The local problem}\label{sec:setup}
+Take rational coefficients throughout. For a discrete group $G$,
+$C_d(G)$ has as basis the ordered $(d+1)$-tuples modulo simultaneous
+right translation. We use the alternating deletion differential $\D$
+and retain degeneracies. Write $|v|$ for the number of basis vectors
+with nonzero coefficient after collection. For a commutative ring $S$,
+a chain $z\in C_d(\GL_n(S))$ and a map $f:S\to R$, write
+\[
+  \cost_f(z)=\min\{\,|v|:v\in C_{d+1}(\GL_n(R)),\ \D v=f\fwd z\,\},
+  \qquad \min\varnothing=+\infty .
+\]
+This measures support in the indicated rank. Field extension or a
+further ring map can only decrease the cost. No condition is imposed
+on the heights of the rational coefficients.
+
+Suppose $S$ is a domain, $L=\Frac S$, and $F$ an algebraically
+closed overfield of $L$. Use $\eta$ for $S\hookrightarrow F$.
+Given a proper ideal $I$, abbreviate the cost at $S\to S/I^N$
+by $m_N(I)$. These numbers are nondecreasing. All assertions about
+the generic point will specify whether algebraic extension is allowed.
+
+\begin{thm}[Local detection]\label{thm:local}
+For an integer $m\ge0$, precisely one of the following holds.
+\begin{enumerate}
+\item $\cost_\eta(z)\le m$.
+\item There is a nonzero $b\in S$ such that $f(b)=0$ for every
+commutative ring $R$ and every $f:S\to R$ with $\cost_f(z)\le m$.
+\end{enumerate}
+In particular, if $S$ is Noetherian and $m_N(I)\le m$ for arbitrarily
+large $N$ at a single proper ideal, the first alternative holds.
+Conversely, if a filling of cost at most $m$ exists over $L$ itself,
+there is a nonzero $a\in S$ such that $\cost_f(z)\le m$ whenever $f(a)$
+is a unit.
+\end{thm}
+
+The condition $f(b)=0$ is stronger than containment in the nilradical.
+It is essential for testing repeated thickenings of a single point.
+The converse uses $L$ because a solution over $F$ could require an
+extension. For the application to stable primitives we will be able
+to descend existence even when the exact cost changes.
+
+\begin{proof}
+For a prospective filling with at most $m$ terms, partition the
+occurrences of its faces and the terms of $z$ by equality after base
+change. Retain a partition if the rational coefficients of the
+prospective terms can be chosen to give zero signed total in every
+block of $\D v-z$. This includes every block disjoint from $z$.
+Pick one such rational solution for each retained partition.
+Only finitely many partitions occur. For the moment impose just the
+equalities within each block. Further coincidences preserve the
+identity, including when a term of $v$ cancels.
+
+For each partition form the finitely generated $S$-algebra $B$
+of entries of the prospective matrices and their inverses, with
+inverse relations and the prescribed equalities. Equality of two
+orbits is polynomial in these entries, since a tuple can be
+normalized at its first vertex. If $B\otimes_S L$ is nonzero it has
+a point over $F$ by the weak Nullstellensatz. This gives the first
+alternative. Otherwise some nonzero element of $S$ is zero in $B$.
+Multiply these elements over all retained partitions, using $1$ for
+an empty product. The resulting $b$ works simultaneously for every
+map as stated, since an actual filling determines a partition and
+an evaluation of its algebra. Applying the second alternative to
+$\eta$ rules out the first.
+
+Krull intersection gives $\bigcap_{N\ge1}I^N=0$ in a Noetherian
+domain for $I$ proper. Finally a filling over $L$ uses finitely many
+entries and inverse entries. Inverting one common denominator puts
+all of them over $S[1/a]$, where the boundary identity already holds
+by injectivity into $L$. This proves the last assertion.
+\end{proof}
+
+The proof gives a scheme for each pattern and permits arbitrary
+changes of coefficients between the tests. In particular it never
+uses a compatible inverse system of fillings. For an infinite field
+$k$ and a curve over $k$, infinitely many closed points of bounded
+cost force a generic filling. An unbounded list of costs at closed
+points supplies no such implication.
+
+\section{How many variables does a filling use?}\label{sec:graph}
+
+A direct presentation introduces $d+1$ group elements per column
+after normalization. The next observation removes the dependence of
+the exponential estimate on $d$.
+
+\begin{lem}[Choosing representatives along a tree]\label{lem:tree}
+Fix a pattern as in Theorem~\ref{thm:local} that is realized by a
+filling with $m$ terms. After discarding terms if necessary, the
+equalities have a presentation with at most $2n^2m$ scalar unknowns,
+at most $O_{d,n,z}(1+m)$ equations, and degree at most two. Here
+entries and inverse entries of the target vertices are treated as
+additional fixed coordinates of degree one.
+\end{lem}
+\begin{proof}
+Make a graph with one vertex per filling term and one per target
+term. Join occurrences in each block by a tree, attaching an
+occurrence to its term. Loops and parallel edges do no harm.
+A connected component missing the target has total boundary zero
+and may be removed. In each remaining component grow a forest
+starting with all target vertices as roots. A new term meets its
+parent along an ordered face. A target term counts as its own face.
+
+Keep the given representative of each root. Simultaneously translate
+the vertices of each new tuple on the right so that the indicated
+face agrees \emph{entry by entry} with the parent face. This is
+possible over the ring where the pattern was realized. The tuple
+now has exactly one new vertex. Thus every entry in every tuple is
+a copy of a root label or of one of at most $m$ fresh labels.
+
+For a new label introduce $X,Y$ with $XY=1$. Over a commutative
+ring $Y=X^{-1}$ by determinants. To compare faces with vertices
+$A_i,B_i$, require
+\[
+           B_i^{-1}A_i=B_0^{-1}A_0\quad(1\le i\le d).
+\]
+These equations are quadratic with the inverse coordinates. Retain
+them on all edges outside the forest, including loops and edges
+between roots. In any solution all required orbit equalities then
+hold. No factor for the length of a path occurs in the degrees,
+since labels along the tree were copied.
+\end{proof}
+
+We will also use the projective complex on $\PP^1$ from the
+weight-two problem. Over a local ring take tuples of points
+with pairwise distinct reductions, modulo projectivities and with
+the same ordering convention. A point can be given by a unimodular
+column of length two up to a unit. Distinct reductions mean precisely
+that the bracket $[a,b]=\det(a,b)$ is a unit. The unique framing of a
+triple follows by using the first two columns as a basis and rescaling
+by the two unit coordinates of the third. We use ordered rational
+chains, with no division by permutations. Over a field the alternating
+version maps to the ordered one by signed averaging. This is a chain
+map by counting the possible locations of the deleted entry, and its
+composite with the projection back is the identity.
+
+\begin{lem}[One scalar per six-point term]\label{lem:projective}
+For a boundary identity from ordered sextuples to ordered pentads
+the same construction needs at most $m+1$ scalar unknowns. Apart from
+one equation of degree $O_z(1+m)$ the degrees are at most four.
+The equation count is $O_z(1+m)$.
+\end{lem}
+\begin{proof}
+After framing along the forest, one point remains free per sextuple.
+We shall choose a common affine chart and introduce one variable
+for this point in that chart. All other points are copies of
+previously introduced points or fixed target points.
+On every remaining edge require the cross ratios of the first three
+points with each of the fourth and fifth points to agree. Each
+ratio is a quotient of two products of brackets. A bracket has
+degree at most one in the \emph{affine} coordinates when the two
+points lie in the same chart. Different charts may give a quadratic
+bracket. To get the stated bound we now arrange one chart for all
+points.
+
+For an infinite residue field a single coordinate change suffices
+for this finite list. More generally use a formal variable $u$ and
+the transformation $(a,b)\mapsto (a,ua+b)$. Work over the faithfully flat local extension
+$R[u]_{\fm_R R[u]}$. Every $ua+b$ in the list is a unit there,
+since its reduction is a nonzero polynomial. Use the transformed affine coordinates
+also on the roots, with $u$ a parameter. For the degree estimate
+one needs a fixed number of coordinates for the transformed roots,
+with their defining relations, independent of $m$.
+Now every bracket is a difference. Cross multiplication has degree
+at most four, and one equation inverting the product of all required
+differences keeps the points distinct. This gives the bound, with
+the fixed root coordinates understood as in Lemma~\ref{lem:tree}.
+The extra parameter $u$ is independent of the later
+parameters used for elimination.
+\end{proof}
+
+\section{Quantitative contact at one point}\label{sec:contact}
+
+There are two base cases throughout this section. Take $D$ to be a
+field $k$ or $\Z$, and $S$ a domain of finite type over $D$, of
+characteristic zero if $D=\Z$. Take a nonempty open set of
+$\Sp S$ admitting an \'etale map to $\A_D^b$ with coordinates
+$\mathbf t=(t_1,\ldots,t_b)$. We may shrink to a principal open.
+Such charts exist generically for a perfect $k$, and for $D=\Z$
+by first working over $\Q$. In the curve application take a
+separating coordinate. The generic extension of
+$\Frac(D[\mathbf t])$ is finite. We allow $b=0$.
+
+\begin{thm}[Order of a specialization]\label{thm:order}
+Fix $z$ as above. Suppose it admits no filling over the algebraic
+closure of $L$. At any closed point $P$ of the chart, let $\fm$ be
+its maximal ideal. In the field case we take $k$ perfect.
+If $z$ has a filling of $m$ terms over $S/\fm^N$, then
+\begin{equation}\label{eq:cost}
+ N\le C(1+m)^2\,2^{2n^2m}.
+\end{equation}
+For an ordered projective pentad chain on the locus of pairwise
+distinct points in each term, the corresponding estimate is
+\begin{equation}\label{eq:projcost}
+ N\le C(1+m)^3\,4^m .
+\end{equation}
+Constants depend on the input and the chart, and are uniform
+in the point, pattern, $N$ and coefficients of the filling.
+The conclusions still hold over faithfully flat local extensions
+of the indicated quotients.
+\end{thm}
+
+\begin{proof}
+Present the coordinate ring of the chart over $D[\mathbf t]$
+with a fixed number $a$ of additional unknowns and a fixed list
+of equations. Include coordinates for all root entries and their
+inverses as needed. In the projective case use the extra parameter
+$u$ of Lemma~\ref{lem:projective} and include fixed equations
+for the affine root coordinates and the inverses of their
+denominators. These coordinates can first be chosen on finitely
+many affine charts of the target points. For simplicity we denote
+all parameters so far by $\mathbf t'$.
+
+Add the equations for the realized pattern. There is no common zero
+over the algebraic closure of $\Frac(D[\mathbf t'])$. Indeed,
+a solution on the chart would embed the original domain into
+that field, since after localizing at all nonzero elements of
+$D[\mathbf t]$ the chart ring is a finite field extension of the
+parameter field. A solution over an algebraically closed extension
+then gives one over $\overline L$ by the weak Nullstellensatz,
+contrary to assumption. This argument also handles the possible
+choice of a conjugate of $L$.
+
+Put $r=a+2n^2m$ in the linear group case and $r=a+m+1$ in the
+projective case, padding the polynomial ring by unused variables.
+Keep the fixed equations and the single projective invertibility
+equation, if present. Replace the remaining list $f_1,\dots,f_h$
+of degree at most $D_0=2$ or $4$ by $r+1$ generic linear combinations
+\[
+             \sum_{j=1}^h U_{ij} f_j\qquad (0\le i\le r).
+\]
+Here the $U_{ij}$ are independent parameters. If the list is empty
+omit this step. On the common locus of the kept equations in
+$\A^r$ at least one $f_j$ is nonzero at every point. Thus the
+incidence variety has dimension at most $r+(r+1)h-(r+1)$.
+Projection to the new parameters cannot dominate, so the system
+still has no generic solution. Pad by a fixed number of further
+unused variables to make the total number of equations at most
+the ambient dimension plus one. Vanishing equations are dropped.
+If a nonzero parameter-only equation occurs, it already supplies
+the eliminant below.
+
+Apply the parametric Nullstellensatz of D'Andrea, Krick and
+Sombra~\cite[Theorems 0.5 and 4.28]{dks} with ambient variety
+affine space. We obtain a nonzero polynomial
+$\al\in D[\mathbf t',U]$ in the ideal, with an \emph{integral}
+identity when $D=\Z$. Here are details of the size bound.
+The product of degrees in the unknowns is at most
+\[
+ B_m=\begin{cases}
+     C_0\,2^{2n^2m} & \text{for the linear group},\\
+     C_0(1+m)4^m & \text{for projective points}.
+ \end{cases}
+\]
+The sum of parameter degrees divided by the respective positive
+degrees in the unknowns is $O(1+m)$. Hence the parameter degree
+is $O((1+m)B_m)$. In the arithmetic case the same theorem
+bounds the logarithmic height of $\al$ by $O((1+m)^2 B_m)$.
+Indeed take all parameters as one group, of size $O((1+m)^2)$.
+The ambient term is $O((1+m)\log(m+2))$. For each of $O(1+m)$
+input polynomials the logarithm of the support size and the
+logarithmic coefficient height are $O(1+m)$. Even the product of
+the projective differences satisfies this bound by multiplying
+the coefficient $\ell^1$ norms. These estimates are independent
+of the rational solution of the face equations, whose numbers
+do not appear in the polynomial system.
+
+Evaluate the identity on the jet, keeping $U$ indeterminate.
+The right side vanishes. In the projective chart the localization
+in $u$ loses no information on polynomial coefficients. Explicitly,
+a polynomial outside $\fm_R R[u]$ is a non-zero-divisor on $R[u]$
+for any local $R$. Indeed, if it kills $g$, let $J$ be the
+finitely generated ideal of coefficients of $g$. Reducing the
+product in $(J/\fm_R J)[u]$ gives $J=\fm_R J$ since multiplication
+by a nonzero polynomial over the residue field is injective there.
+Apply Nakayama's lemma.
+Faithful flatness permits contraction before reading coefficients.
+Choose any nonzero coefficient $\beta\in D[\mathbf t]$ of $\al$
+in the extra parameters $u,U$. Thus $\beta\in\fm^N$ on the chart.
+
+Write $\mathfrak p$ for the image point on the base.
+The \'etale local map is faithfully flat and
+$\mathfrak p S_{\fm}=\fm S_{\fm}$, so $\beta\in
+\mathfrak p^N D[\mathbf t]_{\mathfrak p}$. Over a field, after
+extension to the residue field and translation to the origin this
+implies $N\le\deg\beta$. In the arithmetic case the residue is
+finite of characteristic $p$. Lift its coordinate values to
+integers of the unramified extension of $\Q_p$ with that residue
+field. Substitute these lifts plus fresh variables $\mathbf x$.
+Denominators outside $\mathfrak p$ become units in the power
+series ring. The translated polynomial belongs to $(p,\mathbf x)^N$.
+If $N>\deg\beta$, all its coefficients are divisible by
+$p^{N-\deg\beta}$. Translation back gives the same divisibility for
+the original integers, whence
+\[
+           N\le \deg\beta+\frac{\log\|\beta\|_\infty}{\log p}.
+\]
+This includes a constant $\beta$. The preceding bounds prove
+both assertions.
+\end{proof}
+
+\begin{cor}\label{cor:slope}
+If along any sequence of points and precisions $N\to\infty$ in
+a fixed chart one has
+\[
+  \liminf \frac{m_N(\fm)}{\log_2 N}<\frac1{2n^2},
+\]
+then the geometric generic chain bounds. The corresponding
+threshold for ordered projective pentads is $1/2$.
+\end{cor}
+\begin{proof}
+On a subsequence realizing a strict improvement, $m=O(\log N)$.
+The logarithm of the polynomial prefactor in
+\eqref{eq:cost} or \eqref{eq:projcost} is $o(\log N)$, giving a
+contradiction. The argument concerns one realized pattern at
+a time. Counting all partitions would introduce an unnecessary
+factor in the exponent.
+\end{proof}
+
+\section{Why every finite jet can vanish}\label{sec:finitejet}
+
+We now use the degree restriction. Write $K_d^{(q)}$ for rational
+Quillen $K$-theory of Adams weight $q$. First consider the
+following elementary application of the nilpotent comparison
+theorem.
+
+\begin{prop}[Finite jets]\label{prop:jets}
+For every field $k$, $N\ge1$ and $d\ge 2q>0$ the residue map is an
+isomorphism
+\[
+  K_d^{(q)}(k[t]/(t^N))\ \xrightarrow{\ \sim\ }\ K_d^{(q)}(k).
+\]
+The same holds for any finite list of independent variables with
+separate truncations $t_i^{N_i}=0$.
+\end{prop}
+\begin{proof}
+The coefficient inclusion is a section. In positive characteristic
+the kernel on general linear groups has a finite filtration with
+elementary abelian $p$-group subquotients, obtained from powers of
+the nilpotent ideal. Every such subquotient is locally finite, so
+has zero positive rational homology. The group homology spectral
+sequence gives an isomorphism through the kernel and then on
+the stable primitive parts. We use the rational Hurewicz
+identification for the plus construction~\cite[Chapter IV]{wei}.
+
+In characteristic zero put $R=k[\mathbf t]/(t_i^{N_i})$ and
+$J=(\mathbf t)$. The Goodwillie comparison with the Adams indexing
+of Cathelineau, as proved in~\cite[Appendix A]{chw}, gives
+\[
+       K_d^{(q)}(R,J)\simeq \HC_{d-1}^{(q-1)}(R,J).
+\]
+All cyclic groups here are over $\Q$. For locally complete
+intersection algebras in characteristic zero,
+$\HC_l^{(j)}=0$ for $l>2j$ by
+\cite[Corollary 1.5 and Proposition 3.1]{wh}.
+Indeed the derived exterior power of order $j$ of the cotangent
+complex is concentrated in homological degrees $0$ to $j$.
+The corresponding Hochschild summand vanishes above $2j$ and
+the Hodge decomposition of the SBI sequence gives the cyclic
+assertion by induction. For arbitrary $k$ one passes to the
+filtered colimit over smooth finitely generated $\Q$-subalgebras
+of $k$. Each finite set lies in one, by taking a smooth open
+in a model of its fraction field, and the cyclic complexes and
+Hodge projectors commute with this colimit.
+Both $R$ and $k$ satisfy the assertion. The split relative group
+is zero since $d-1>2(q-1)$. This proves the proposition.
+\end{proof}
+
+Let $k$ be algebraically closed, $C/k$ a smooth connected curve,
+$L=k(C)$, and
+\[
+          x\in K_d^{(q)}(L),\qquad d\ge 2q>0.
+\]
+Assume that $K_d^{(q)}(k)=0$. Write $\mathrm{hur}$ for the rational
+Hurewicz map. Take $n\ge d+1$ and a chain $z$ on $\GL_n$ over an
+affine open of $C$ whose generic homology class represents
+$\mathrm{hur}(x)$. Such a cycle exists. Indeed homological stability
+for local rings with infinite residue field~\cite{ns} gives a stable
+isomorphism in this rank. Matrices, inverses and finite chain
+identities spread to an open. By continuity of $K$-theory the
+class $x$ and its weight relation spread as well. Equivalently
+one can spread a lift and apply the weight projector on a smooth
+curve. After shrinking, the equality with the Hurewicz image holds
+in stable homology on this open. Only a finite padding and a finite
+boundary identity are needed for this last step.
+
+\begin{thm}[Curve dichotomy]\label{thm:curve}
+After restricting to a nonempty open of $C$, every $m_N(P)$ is
+finite, where $P$ ranges over closed points and $m_N(P)$ denotes
+the cost at the $N$-th power of its ideal. Exactly one of the
+following holds.
+\begin{enumerate}
+\item $x=0$. One bound works for every point of the open and every
+precision.
+\item $x\ne0$. At every such point
+\[
+     m_N(P)\ge \left(\frac1{2n^2}-o(1)\right)\log_2 N
+\]
+with a uniform error as $N\to\infty$.
+In characteristic $p>0$, after a further shrinking, there is also
+an upper bound $m_N(P)\le b_P+c\lceil\log_p N\rceil$ with $c$
+independent of $P$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The local jet at $P$ is a truncated polynomial ring over $k$.
+The restriction of $x$ to it is zero by Proposition~\ref{prop:jets}.
+Naturality of the Hurewicz map and homological stability on the
+jet give a filling in rank $n$. If $x=0$, a generic filling in
+the same rank spreads, by Theorem~\ref{thm:local}. If $x\ne0$ it
+stays nonzero over $\overline L$ by finite transfer and continuity.
+Injectivity of the Hurewicz map and Theorem~\ref{thm:order} give
+the lower bound on an \'etale chart. A subsequence with a fixed
+smaller slope would contradict Corollary~\ref{cor:slope}. For
+the upper bound see Proposition~\ref{prop:frob} below.
+\end{proof}
+
+A stronger version of the first case works at any specified point
+of the open on which the Hurewicz equality holds. Gersten injectivity
+for its regular local ring over $k$~\cite[V.9.6]{wei} gives zero in
+the local $K$-group. Stability gives a filling in rank $n$ on the
+local ring, hence in a neighborhood. Finitely many such neighborhoods
+cover the original open. This also shows that the choice of generic
+representative makes no difference to the criterion, since any
+fixed padding and boundary comparing representatives can be spread
+after shrinking.
+
+\section{The curve in a first failure}\label{sec:failure}
+Here is the link with the geometric proposal~\cite{exclusion}.
+In this section write $H^i(X,q)=\mathrm{CH}^q(X,2q-i)_\Q$.
+We use the usual comparison with the Adams summands, localization
+and the curve decomposition, as in~\cite{dg,krs}. These are external
+inputs to the argument.
+
+If the field conjecture fails, minimize transcendence degree among
+all failures, allowing all $q>0$ and all $d=2q+s$ with $s\ge0$.
+The degree is finite by continuity and positive by the number-field
+and finite-field calculations. Passing to an algebraic extension
+is injective rationally. Absorb all but one element of a
+transcendence basis into an algebraically closed field $k$ inside
+an algebraic closure, taking the algebraic closure of the field
+they generate over the prime field. The surviving class is defined
+over a finite extension of $k(t)$, hence over $k(C)$ for a smooth
+projective connected curve. By minimality, vanishing in all the
+forbidden degrees holds over $k$.
+
+Localization gives an isomorphism
+\[
+ H^{-s}(C,q)\ \longrightarrow\ H^{-s}(k(C),q)
+\]
+because the groups at the closed points in the adjacent terms
+have degrees $-s-2,-s-1$ and weight $q-1$. For $q=1$ use
+negative-degree vanishing in weight zero. The same computation
+removes the two Tate summands of the pointed curve. Thus a surviving
+map has source the degree-one motive of the Jacobian and target
+$\Q(q)[-s]$. Multiplication by $a$ on the Jacobian gives the
+scalar $a$ on this source. This eigenvalue alone gives no
+contradiction. One can equivalently multiply by the $s$ coordinate
+units on $\mathbb G_m^s$. The split torus localization sequence
+recovers the class by the successive residues at zero.
+
+\begin{cor}[A one-point criterion]\label{cor:onepoint}
+The field conjecture follows if for every such $k,C,q,s$ and
+every such weight class, one rank $n\ge d+1$, one representative
+and one point in a chart of Theorem~\ref{thm:curve} give
+\[
+       \liminf_{N\to\infty}\frac{m_N(P)}{\log_2 N}<\frac1{2n^2}.
+\]
+It implies the condition with zero on the left. No cost bound
+is shared between different inputs.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{thm:curve} to the minimal failure.
+In the reverse direction use its first alternative.
+\end{proof}
+
+This uses actual restrictions to all infinitesimal neighborhoods of
+a point. It also explains the limitation of that information.
+All fixed orders are already soluble in the required degree range.
+An argument that only constructs a new witness for each order
+leaves the second alternative of Theorem~\ref{thm:curve} available.
+The bar fillings here certify vanishing through the rational
+Hurewicz comparison. We do not construct relative cubical
+higher Chow chains from finite jets.
+
+\section{Contractions and the positive characteristic bound}
+\label{sec:frob}
+
+The upper bound is a local form of the Frobenius summation in
+\cite{frob}. The parameter that governs the number of steps here
+is the nilpotence order. We first give a ring statement.
+
+\begin{lem}\label{lem:contraction}
+Let $g:S\to S$ carry $I$ into $I^r$, $r>1$. Suppose $z$ has a
+filling of cost $b$ modulo $I$, and $g\fwd z-\lambda z$ has cost
+at most $c$ modulo every $I^t$, where $\lambda\in\Q^\times$ is fixed.
+Then
+\[
+           m_N(I)\le b+hc\qquad (N\le r^h).
+\]
+\end{lem}
+\begin{proof}
+Suppose $\D v=z$ at level $j$. For $t\le rj$ the map $g$ induces
+$S/I^j\to S/I^t$. If $u$ fills the indicated difference at level
+$t$, the chain $\lambda^{-1}(g\fwd v-u)$ fills $z$ there.
+The support increases by at most $c$. Iterate starting from $j=1$.
+\end{proof}
+
+\begin{prop}\label{prop:frob}
+Let $S$ have characteristic $p>0$ and let $\Phi$ be its Frobenius.
+Assume $z$ is a cycle of degree $d>0$ in rank $n\ge d+1$ on this
+domain, with generic class the Hurewicz image of a weight-$q$ class.
+There exist $a\ne0$ in $S$ and $c$ such that at every maximal ideal
+$I$ missing $a$ with $m_1(I)<\infty$,
+\[
+                 m_N(I)\le m_1(I)+c\lceil\log_p N\rceil .
+\]
+When the residue is finite the hypothesis on $m_1(I)$ is automatic.
+\end{prop}
+\begin{proof}
+Over the fraction field, $\Phi\fwd z-p^q z$ bounds in the same
+rank. For an infinite field this is the Frobenius calculation
+of~\cite[\S15]{bounded}, using the Koszul kernel description
+of~\cite[Lemma 4.3]{fs}. Recall that the Frobenius twist of the
+defining representation $V$ has class
+\[
+    \sum_{i=1}^{p}(-1)^{i-1} i
+            [S^{p-i}V\otimes\Lambda^i V].
+\]
+This is the Newton expression for the $p$-th Adams operation.
+Applying it to a primitive evaluates it as $p^q$ on our class,
+and homological stability detects the identity in rank $n$.
+Finite fields have zero positive rational group homology by
+averaging. Spread one filling of the difference by
+Theorem~\ref{thm:local}. Its cost $c$ works at all powers of any
+maximal ideal missing the denominator $a$. Apply
+Lemma~\ref{lem:contraction} with $r=p$ and $\lambda=p^q$.
+\end{proof}
+
+For the curve of Theorem~\ref{thm:curve} the residue condition
+follows from the constant-field hypothesis. In particular at a
+fixed good point in characteristic $p$, an unbounded cost is
+necessarily of order $\log N$. The computation does not separate
+the two alternatives by itself.
+
+\section{An obstruction at a fixed incidence pattern}\label{sec:obstruction}
+
+The forest of Lemma~\ref{lem:tree} gives a finite system $F(X)=0$
+over a local ring $R$ with maximal ideal $\fm$ and residue field
+$k$. Here the base coordinates are fixed and $X$ contains only
+the new entries. For the projective variant include the variable
+enforcing invertibility. Write $a$ for a solution over $k$,
+$J_a$ for the matrix of partial derivatives in $X$ at $a$ and
+$V_N=\fm^N/\fm^{N+1}$. A lift $a_N$ to $R/\fm^N$ has a
+well-defined obstruction
+\[
+    o(a_N)\in\operatorname{coker}(J_a)\otimes_k V_N .
+\]
+In fact choose arbitrary lifts $\widetilde a_N$ to the next level
+and take the class of $F(\widetilde a_N)$. Changing the lifts by
+$h$ with entries in $V_N$ adds $J_a h$ because $2N\ge N+1$.
+Hence vanishing of this class is necessary and sufficient for
+lifting the given solution one step.
+
+\begin{prop}\label{prop:syzygies}
+Suppose a polynomial matrix $B$ of syzygies satisfies $BF=0$
+and $\ker B(a)=\im J_a$. Then the pattern lifts to every order.
+If $R$ is a Noetherian local domain, it gives a geometric generic
+filling. Conversely, in the nonboundary case of
+Theorem~\ref{thm:order}, every solution over a residue field has
+a finite maximum lift order. At that order every lift has nonzero
+obstruction. The same holds starting with any given solution at an
+intermediate precision and requiring compatibility with it.
+\end{prop}
+\begin{proof}
+At each step $B(a)F(\widetilde a_N)=0$ in the layer by the
+syzygies. Tensoring the kernel equality with the vector space $V_N$
+produces the required correction. The resulting solutions use a
+single list of columns and their rational coefficients. Apply
+Theorem~\ref{thm:local}, or its identical proof with the projective
+chart. Conversely the uniform upper bound on the possible
+precision of a fixed pattern is \eqref{eq:cost}
+or \eqref{eq:projcost}. At maximal precision the lifting criterion
+just proved forces the assertion.
+\end{proof}
+
+For linear group tuples one can compute a smaller matrix on
+logarithmic increments. If a pair of faces has $B_i^{-1}A_i=h$
+at the point and the left increments are $a_i,b_i$,
+the increment of $B_i^{-1}A_i$ is
+$B_i^{-1}(a_i-b_i)B_i h$. Thus the linear equations on a matching
+identify transported differences. Coincident labels receive the
+same increment, and root increments are prescribed by the base.
+Projecting to scalar counts before taking this cokernel can discard
+equations. A relation between the rows of $J_a$ alone does not
+supply a polynomial syzygy. For example $X^2-t^2=0$ at $X=t=0$
+has zero first derivative and the choice $X=0\bmod t^2$ fails
+at the next order, although other choices lift.
+
+\section{Two checks on the obstruction}\label{sec:controls}
+
+\subsection{A redundant face equation}
+Consider three unknown invertible matrices $X,Y,Z$ and prescribed
+invertible matrices $A,D$. The equations
+\[
+      F_1=XY-A,\qquad F_2=YZ-D,\qquad F_3=XD-AZ
+\]
+are comparisons of products. They have the polynomial syzygy
+$F_3-F_1 Z+X F_2=0$. At any solution the first two matrix
+components of the derivative are jointly onto by varying $X,Z$
+with $Y$ fixed. The syzygy cuts out exactly their graph in the
+three components. Thus Proposition~\ref{prop:syzygies} applies
+despite the lack of row independence. An explicit solution takes
+$X=AY^{-1}$ and $Z=Y^{-1}D$.
+
+More generally, over the residue field one can test the needed
+inclusion $\ker B(a)\subset\im J_a$ by solving
+\begin{equation}\label{eq:split}
+                     J_a U+V B(a)=1 .
+\end{equation}
+Indeed, choose a lift under $J_a$ on the kernel of $B(a)$ and
+extend it linearly. The remaining difference factors through
+$B(a)$. The reverse implication follows immediately. The syzygy
+identity provides $\im J_a\subset\ker B(a)$ by differentiation.
+Any lift of $U$ then gives a correction $-UF$ at each order.
+
+Changing $F_3$ to $F_3+t^M E_{12}$ for $M\ge2$ preserves the
+residue calculation and all solutions through precision $M$. The
+syzygy now leaves $t^M E_{12}$, so no solution exists at precision
+$M+1$. The computational supplement checks the split matrix identity
+for two-by-two matrices and both versions of the lift. The example
+tests a component of the equations, without asserting a new
+projective cycle filling.
+
+\subsection{An exact logarithmic cost outside the weight range}
+
+Let $a=1+t$ in the unit group of $\FF_2[t]/t^N$, $N\ge1$, and put
+$h=\lceil\log_2 N\rceil$. Use $[a]$ for the one-chain represented
+by $(1,a)$ and $[u\mid v]$ for $(1,u,vu)$.
+
+\begin{prop}\label{prop:control}
+In the bar convention of Section~\ref{sec:setup} the exact cost of
+$[a]$ is $h+1$.
+\end{prop}
+\begin{proof}
+The order of $a$ is $2^h$ by Frobenius. The chain
+\[
+ \sum_{j=0}^{h-1}2^{-j-1}[a^{2^j}\mid a^{2^j}]
+                         +2^{-h}[1\mid1]
+\]
+has the required boundary, since
+$\D[u\mid v]=[u]+[v]-[vu]$. Retaining $[1]$ in our convention
+accounts for the last term.
+
+For the converse take a minimum filling with $m$ terms.
+The corresponding integral boundary columns are independent,
+since a rational dependence would allow one term to be removed.
+Every nonsingular $m$-row minor has determinant divisible by $2^h$.
+Indeed Cramer's rule clears all denominators with that determinant,
+so the same multiple of $[a]$ is an integral boundary. The map
+$[u]\mapsto u$ to the abelian unit group kills integral boundaries.
+
+There is a nonsingular minor with absolute determinant strictly
+less than $2^m$. To see this, project to any row basis and
+write omitted coordinate vectors as zero. Each column
+$e_i+e_j-e_l$ is half the sum of
+\[
+        e_i,\quad e_j,\quad e_i-e_l,\quad e_j-e_l.
+\]
+Every determinant selecting one displayed vector per column
+is zero or $\pm1$. Expand along a column of support at most one,
+or use zero column sums if all supports have size two.
+Thus multilinearity gives the bound $2^m$, strict if even
+one selection has zero determinant.
+
+If some nonzero row has only negative occurrences, include it
+in a row basis and select only the first two types, giving a
+zero row. Otherwise take any row basis. If a positive occurrence
+is omitted, select its single vector to obtain a zero column.
+In the remaining case all nonzero rows are included. A row
+which cancels identically but occurs positively has already been
+handled by the omitted-occurrence case. Hence every negative
+occurrence is also included. Selecting differences throughout gives
+zero column sums. The strict bound holds in all cases, so $m>h$.
+\end{proof}
+
+Over $\FF_2(t)$ the same element has infinite order, so its
+rational one-chain does not bound. This is weight one in degree one.
+It shows that even exact logarithmic control and the existence
+of every individual jet filling need an additional argument
+to force a geometric generic filling.
+
+\section{One finite local tower for each ordinary cycle}\label{sec:lean}
+
+The preceding curve test uses a weight class. There is also a
+test with no weight or primitive condition on the input. Take
+$d=2q$ and $q\ge2$. We recall the two natural chain maps
+$T_S:C_d(\SL_r(S))\to C_d(\GL_n(S))$ of~\cite{bounded}.
+In degree four use $r=2$, $n=5$ and
+\[
+  T_S=16(\mathrm{pad}\circ\rho)\fwd-
+              (\mathrm{pad}\circ(\rho\otimes\rho))\fwd
+\]
+for the defining representation $\rho$. For $q\ge3$ put $r=d-1$,
+$l=rd$, $n=\max\{d+1,\binom ld\}$. Let $R_j$ repeat a block $j$
+times and pad to $l$, and $L_i$ take the $i$-th exterior power
+and pad to $n$. With the conventions of~\cite[\S1]{bounded}, set
+\[
+ T_Sx=\sum_{i,j=1}^d c_i\,\frac{(-1)^{j-1}}{j}\binom dj
+                          (L_i\circ R_j)\fwd x.
+\]
+For clarity, with $M_{ab}=2(-1)^{a+b}\binom d{2a-b}$ for
+$0\le a,b\le d$ and $\Pi(X)=\prod_{1\le h\le d,\ h\ne q}
+(X-2^h)/(2^q-2^h)$, the scalar $c_i$ is the coefficient of $X$
+after applying $\Pi(M)$ to the degree-$d$ truncation of
+$X^i(1+X)^{d-l}$, viewed as a coefficient column.
+
+\begin{thm}\label{thm:lean}
+The following are equivalent.
+\begin{enumerate}
+\item Rational stable primitive homology in Adams weight $q>0$ is
+zero over every field in every degree $d\ge2q$.
+\item For every one of the displayed tests, every integral
+finitely generated $\Z$-algebra $S$ and every rational bar cycle
+$x$ on $\SL_r(S)$ in degree $d$, there is a maximal ideal $I$
+such that for $z=T_Sx$
+\[
+                         \sup_N m_N(I)<\infty .
+\]
+\item For each such input there is an $m$ such that for every
+$b\ne0$ in $S$ some map to a finite field retains $b$ as a nonzero
+element and gives cost at most $m$ for $T_Sx$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The single-degree criterion and ordinary-cycle theorems
+of~\cite{bounded} imply from (1) that $T_Sx$ bounds over
+$\Frac S$ in the displayed rank. Spread a filling by
+Theorem~\ref{thm:local}. The principal open has a closed point
+with finite residue, since $S$ is a Jacobson ring of finite type
+over $\Z$. The denominator stays a unit modulo every power of
+the corresponding ideal. These local quotients are finite, by
+the successive finite-dimensional residue layers. This gives
+(2). Replacing the denominator by its product with $b$ gives (3).
+
+Conversely, an ordinary cycle over an algebraically closed field
+descends to the domain generated over the prime ring by its
+finitely many matrix entries and inverse entries. Its cycle
+equation already holds there since the basis orbits inject. Either
+(2) or (3) and Theorem~\ref{thm:local} give a filling over the
+algebraically closed field. Naturality of $T$ identifies this
+with the desired output. The same ordinary-cycle theorems and
+reflection of vanishing under passage to algebraically closed
+fields give (1).
+\end{proof}
+
+Theorem~\ref{thm:order} gives a fourth equivalent condition by
+replacing the boundedness in (2) by the strict slope condition
+of Corollary~\ref{cor:slope} at a point in a generically \'etale
+chart. For positive characteristic take $D=\FF_p$, and otherwise
+take $D=\Z$. On a principal open the local quotients at a retained
+closed point are unchanged. Necessity follows by choosing a
+closed point in the intersection of two nonempty opens.
+Sufficiency follows by geometric generic detection, as above.
+
+\begin{cor}[A finite certificate at a single point]\label{cor:smooth}
+Another equivalent condition, for each input in
+Theorem~\ref{thm:lean}, is the existence of the following data.
+\begin{itemize}
+\item Polynomials $F_i\in S[X_1,\ldots,X_e]$ and a finite
+filling in the indicated rank over $S[\mathbf X]/(F_i)$.
+\item A maximal ideal $I$ and $a\in S^e$ with $F(a)=0\bmod I$.
+\item A polynomial matrix $B$ with $BF=0$ identically, and matrices
+$U,V$ solving~\eqref{eq:split} at $a$ modulo $I$.
+\end{itemize}
+\end{cor}
+\begin{proof}
+The lift in Proposition~\ref{prop:syzygies} gives a ring map
+from the presented algebra to each $S/I^N$. Concretely, starting
+from a lift $a_N$, take $a_{N+1}=a_N-UF(a_N)$ using any fixed
+lift of $U$. The Taylor remainder vanishes modulo $I^{N+1}$ and
+$B(a)F(a_N)$ does as well. The same chain then proves (2) at every
+level.
+
+Conversely, assuming (1), a filling over $\Frac S$ spreads to
+$S[1/b]$ for $b\ne0$. Use $F=bX-1$, no syzygy rows and a closed
+point missing $b$. Both $a$ and $U$ can be chosen to be an inverse
+of $b$ modulo its ideal.
+\end{proof}
+
+The finite data still include a symbolic boundary. For instance,
+the matrix equalities of Lemma~\ref{lem:tree} can supply this
+identity before a single solution of those equations is known.
+A residue solution alone omits both the symbolic identity and the
+lifting check.
+
+\lead{Formal scope.}
+The Lean proofs
+\leanlink{JetTest}{Jets.all\_iff} and
+\leanlink{JetFiniteTests}{Jets.dense\_iff}
+give Theorem~\ref{thm:lean}. In the first proof we use a
+cofinal set of precisions at one cost. Theorem
+\leanlink{JetPowers}{Jets.descend\_level} then handles all
+precisions. The proof of
+\leanlink{JetCofinal}{Jets.cofinal\_cost} works for any sequence
+of ring maps on which every nonzero coefficient is eventually
+nonzero. It reflects the same support budget to an algebraically
+closed generic field. The ultraproduct proof records both support
+and face coincidences. A prime ideal disjoint from the nonzero
+coefficients of the input domain permits passage from the
+ultraproduct of rings to a field. In the countable case
+\leanlink{JetExclusion}{Jets.exclusion} deduces the common
+element by enumerating the nonzero elements and testing their
+successive products. The opposite direction is
+\leanlink{JetOpen}{Jets.spread}.
+
+Theorem \leanlink{JetContraction}{Jets.logarithmic} proves the
+ring contraction and \leanlink{JetLogBound}{Jets.log\_bound}
+spreads a given generic Frobenius relation through the tower.
+The polynomial Taylor calculation
+\leanlink{IncidenceTaylor}{Incidence.taylor} and
+\leanlink{IncidenceLift}{Incidence.lift\_all} prove the correction
+in all ideal layers.
+\leanlink{IncidenceChart}{Incidence.generic\_cost} preserves the original number of
+terms as an upper bound when passing to the geometric generic field.
+Theorem
+\leanlink{IncidenceTest}{Incidence.all\_iff} gives
+Corollary~\ref{cor:smooth}. The geometric estimates, the exact
+degree-one minimum, the Hodge calculation, motivic arguments,
+production of the Frobenius relation and comparison with
+Quillen $K$-theory are paper arguments. In particular no
+equivalence above proves the universal boundedness in (2).
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{bounded}
+Beilinson--Soul\'e vanishing project, \emph{A bounded-rank cycle
+criterion for rational Beilinson--Soul\'e vanishing},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/cfea3dbf3ab62d23f44d42e2ed4e90a8190f62d3/ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf}{companion manuscript}.
+
+\bibitem{exclusion}
+Beilinson--Soul\'e vanishing project, \emph{Universal exclusion for
+Beilinson--Soul\'e vanishing}, research brief, 1 January 2027,
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/aa86bff6471f039c0fd1acec5f8580112738253d/ongoing/six-point/transport/jets/Universal-exclusion.md}{source}.
+
+\bibitem{frob}
+Beilinson--Soul\'e vanishing project, \emph{Frobenius and filling
+support in stable general linear homology},
+\href{https://github.com/HMarcusWH/beilinson-soule-vanishing/blob/cfea3dbf3ab62d23f44d42e2ed4e90a8190f62d3/ongoing/six-point/transport/amplification/Frobenius-and-filling-support.pdf}{research note and accompanying verification files}, 1 January 2027.
+
+\bibitem{chw}
+G.~Corti\~nas, C.~Haesemeyer and C.~Weibel, \emph{Infinitesimal
+cohomology and the Chern character to negative cyclic homology},
+\href{https://arxiv.org/abs/math/0703133}{arXiv:math/0703133}.
+
+\bibitem{dks}
+C.~D'Andrea, T.~Krick and M.~Sombra, \emph{Heights of varieties
+in multiprojective spaces and arithmetic Nullstellens\"atze},
+\href{https://arxiv.org/abs/1103.4561}{arXiv:1103.4561}.
+
+\bibitem{dg}
+F.~D\'eglise,
+\emph{Generic motives and motivic cohomology of fields},
+\href{https://arxiv.org/abs/2408.06233}{arXiv:2408.06233},
+\S\S4.3, 5.3.
+
+\bibitem{fs}
+E.~M.~Friedlander and A.~Suslin,
+\href{https://dornsife.usc.edu/ericmfriedlander/wp-content/uploads/sites/233/2023/06/10.pdf}{Cohomology of finite group schemes over a field},
+\emph{Invent. Math.} \textbf{127} (1997), 209--270.
+
+\bibitem{krs}
+A.~Kupers, D.~Rudenko and I.~Sierra,
+\emph{The Goncharov Lie coalgebra of a field},
+\href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+
+\bibitem{ns}
+Yu.~P.~Nesterenko and A.~A.~Suslin,
+\emph{Homology of the full linear group over a local ring, and Milnor's
+$K$-theory}, Math.\ USSR-Izv.\ \textbf{34} (1990), 121--145.
+\href{https://www.mathnet.ru/eng/im1233}{Math-Net.Ru, im1233}.
+
+\bibitem{wei}
+C.~A.~Weibel, \emph{The $K$-book. An introduction to algebraic
+$K$-theory}, Graduate Studies in Mathematics \textbf{145}, American
+Mathematical Society, 2013.
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{Full text}.
+
+\bibitem{wh}
+C.~Weibel, \href{https://sites.math.rutgers.edu/~weibel/archive/papers-dir/hodge\%2Bhc.pdf}{\emph{The Hodge filtration and cyclic homology}},
+Corollary 1.5 and Proposition 3.1.
+
+\end{thebibliography}
+\end{document}
