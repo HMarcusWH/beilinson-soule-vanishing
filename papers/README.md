@@ -1,12 +1,27 @@
 # Reading guide
 
-These 31 manuscripts are research drafts. The entries link to reading copies, the TeX source and the project that records the evidence. The separate [bibliographic table](index.csv) gives repository-relative paths and the locations of the identical archived PDFs. For the ten supplied notes and replays see [contributions](../contributions/README.md).
+The conjecture is open here. These are research drafts for review. The [handover](../HANDOVER.md) distinguishes paper arguments, formal theorems, exact examples and open implications.
+
+## January manuscripts
+
+| Manuscript | Main result | Files |
+| --- | --- | --- |
+| [Filling word functions on parallel arrows](../ongoing/six-point/transport/words/) | Coefficient extension, flag and conjugacy criteria for diagram pairs | [Proofs and replay](../ongoing/six-point/transport/words/) |
+| [Local fillings](../ongoing/six-point/transport/jets/Local-fillings.pdf) | One local tower per input, lifting by syzygies, logarithmic obstruction on curves | [TeX](../ongoing/six-point/transport/jets/Local-fillings.tex) · [Guide](../ongoing/six-point/transport/jets/) |
+| [Trilogarithm specialization](../ongoing/six-point/transport/trilogarithm/Specialization.pdf) | The 22-term relation specializes at all places, giving a retraction on the differential kernel | [TeX](../ongoing/six-point/transport/trilogarithm/Specialization.tex) · [Guide](../ongoing/six-point/transport/trilogarithm/) |
+| [Bounded-rank cycles](../ongoing/six-point/transport/paper/Bounded-rank-cycles.pdf) | One ordinary cycle test per weight, signed bases and support bounds | [TeX](../ongoing/six-point/transport/paper/Bounded-rank-cycles.tex) · [Section map](../ongoing/six-point/transport/paper/) |
+
+The [January index](../JANUARY.md) gives the connection to each Lean module. The supplied [amplification materials](../ongoing/six-point/transport/amplification/) and [curve brief](../ongoing/six-point/transport/jets/Universal-exclusion.md) are separate research inputs. These files live with the active work and do not affect the frozen reading copies below.
+
+## Earlier reading copies
+
+There are 31 archived reading copies in this directory. The entries link to reading copies, the TeX source and the project that records the evidence. The separate [bibliographic table](index.csv) gives repository-relative paths and the locations of the identical archived PDFs. For the ten supplied notes and replays see [contributions](../contributions/README.md).
 
 For the inherited weight-two manuscript and its source see [the foundation paper](../foundation/source/paper/weight-two.pdf) and [the original TeX](../foundation/source/paper/weight-two.tex). The foundation also includes the [campaign reports](../foundation/source/CAMPAIGNS.md).
 
-## Current question
+## Arithmetic and projective cycles
 
-For a review of the latest proofs, see [the one-prime argument and support estimate](../ongoing/one-prime/README.md) and [the seven-column reduction](../ongoing/finite-enlargement/Seven-columns.md). The [replay record](../checks/2026-12-30-enlargement/README.md) lists the exact tests and their limits.
+For a review of the December proofs, see [the one-prime argument and support estimate](../ongoing/one-prime/README.md) and [the seven-column reduction](../ongoing/finite-enlargement/Seven-columns.md). The [replay record](../checks/2026-12-30-enlargement/README.md) lists the exact tests and their limits.
 
 | Manuscript | Files |
 | --- | --- |

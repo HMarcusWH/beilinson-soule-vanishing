@@ -4551,3 +4551,120 @@ IncidenceTest.lean
 'WeightProof.Incidence.of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Incidence.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Incidence.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordPaths.lean
+'WeightProof.Recognizable.avoid_cons' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.fromBase_mono' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.fromOther_mono' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.fromBase_start' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.fromBase_zero' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.go_out' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.go_back' depends on axioms: [propext, Quot.sound]
+
+WordCube.lean
+'WeightProof.Recognizable.cut_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.cut_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.shift_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.shift_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordFaces.lean
+'WeightProof.Recognizable.shift_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.shift_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.frame_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.embed_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.inspect_limits' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.inspect_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordCone.lean
+'WeightProof.Recognizable.travel_rename' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.travel_intertwine' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.step_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.cone_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.cone_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.cone_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.cone_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordBridge.lean
+'WeightProof.Recognizable.bridge_refl' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.bridge_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.bridge_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.bridge_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.bridge_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordNeutral.lean
+'WeightProof.Recognizable.neutral_refl' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.neutral_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.neutral_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.neutral_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.neutral_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordPerturb.lean
+'WeightProof.Recognizable.changed_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.bridge_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.neutral_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordFiltration.lean
+'WeightProof.Recognizable.pieces_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.le_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.pieces_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.pieces_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.pieces_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.standard_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.delta_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.lifted_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordTrace.lean
+'WeightProof.Recognizable.chart_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.old_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.side_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.trace_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordClass.lean
+'WeightProof.Recognizable.common_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.neutral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordBoundary.lean
+'WeightProof.Recognizable.old_diagrams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.side_diagrams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.number_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.diagram_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordReach.lean
+'WeightProof.Recognizable.reach_start' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.reach_step' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.reach_go' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.reach_back' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.reach_least' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.test_layers' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.test_iff' depends on axioms: [propext, Quot.sound]
+
+WordFinite.lean
+'WeightProof.Recognizable.stage_mono' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.stage_step' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.stage_stop' depends on axioms: [propext, Quot.sound]
+'WeightProof.Recognizable.stage_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.stage_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.short_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordMixed.lean
+'WeightProof.Recognizable.mixed_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.mixed_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordSwitch.lean
+'WeightProof.Recognizable.repeat_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.repeat_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.repeat_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.repeat_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.mixed_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.small_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordFlag.lean
+'WeightProof.Recognizable.shared_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.shared_faces_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.flag_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordConjugacy.lean
+'WeightProof.Recognizable.conjugate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.conjugate_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Recognizable.conjugate_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

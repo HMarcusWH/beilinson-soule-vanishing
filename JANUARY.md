@@ -1,6 +1,18 @@
 # January results and source index
 
-[Current problem](HANDOVER.md) · [Local fillings](ongoing/six-point/transport/jets/) · [Methods and dependencies](ongoing/six-point/transport/Sources.md) · [Audit](checks/2027-01-01-transport/README.md)
+[Current handover](HANDOVER.md) · [Word functions](ongoing/six-point/transport/words/) · [Local fillings](ongoing/six-point/transport/jets/) · [Methods and dependencies](ongoing/six-point/transport/Sources.md) · [Audit](checks/2027-01-01-transport/README.md)
+
+## Word functions and exact diagram classes
+
+[Word functions](ongoing/six-point/transport/words/) treats the exact representation complex from the [free-group test](foundation/source/roadmap/FREE-GROUPS.md). A [matrix coefficient](ongoing/six-point/WordCone.lean) vanishing on each deletion has an extension by one arrow. A [pair of lists with common two-step flags](ongoing/six-point/WordBoundary.lean) and identical graded maps has a diagram filling. The [finite test](ongoing/six-point/WordFinite.lean) uses words of length less than the input rank. The [switch proof](ongoing/six-point/WordSwitch.lean) reduces the cost to at most one pair of the original rank per arrow, and [the flag proof](ongoing/six-point/WordFlag.lean) permits arbitrarily many layers.
+
+[Face conjugacies](ongoing/six-point/WordConjugacy.lean) give a second condition which can handle irreducible faces. The [examples](ongoing/six-point/transport/words/words.py) include a sign change around a five-cycle, a prescribed system of subspaces with no common identification, and a degree-one determinant obstruction. The passage from coefficients to characters is the open step here. The exact diagram quotient has different relations from the signed bases below.
+
+## Local and geometric tests
+
+[Local fillings](ongoing/six-point/transport/jets/) and [Jets.all_iff](ongoing/six-point/JetTest.lean) reduce the full stable primitive statement to a bounded number of bar simplices through powers of one maximal ideal per input. The [syzygy criterion](ongoing/six-point/IncidenceTest.lean) replaces a whole tower with one residue calculation and one symbolic filling on a presented ring. The general existence claim remains open. See [the full handover](HANDOVER.md) for quantifiers, negative controls and the distinction between local solvability and uniform size.
+
+The [curve argument](ongoing/six-point/transport/jets/Local-fillings.pdf) uses a minimal transcendence degree and a good open of a curve. Its logarithmic lower bound is an effective estimate on paper. [Frobenius summation](ongoing/six-point/JetLogBound.lean) gives an upper bound under an explicit chain identity. [Twelve exact systems](checks/2027-01-01-transport/contact.log) verify the two examples in that manuscript.
 
 ## Signed bases and specializations
 

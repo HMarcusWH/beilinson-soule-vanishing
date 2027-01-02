@@ -109,6 +109,7 @@ def check_reading_list():
     for doc in [*ROOT.glob("*.md"), ROOT/"papers"/"README.md",
                 ROOT/"contributions"/"README.md", ROOT/"projects"/"README.md",
                 *sorted((ROOT/"ongoing").glob("*/*.md")),
+                *sorted((ROOT/"ongoing"/"six-point"/"transport").rglob("*.md")),
                 *sorted((ROOT/"checks").glob("*/README.md"))]:
         for href in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)",
                                doc.read_text(encoding="utf-8")):
@@ -116,7 +117,7 @@ def check_reading_list():
                 continue
             path = (doc.parent/unquote(href.split("#")[0])).resolve()
             require(path.is_relative_to(ROOT) and path.exists(),
-                    f"Broken local link in {doc.name} to {href}")
+                    f"Broken local link in {doc.relative_to(ROOT)} to {href}")
     print("Guide links verified", flush=True)
 
 
@@ -134,7 +135,7 @@ def main():
     parser.add_argument("--enlargement", action="store_true",
                         help="Also check the two enlargements, seven words and nine one-prime cases")
     parser.add_argument("--six-point", action="store_true",
-                        help="Check short pentads, exact support profiles and witnessed bar chains")
+                        help="Check pentads, bar chains, word diagrams and the recorded Lean index")
     parser.add_argument("--foundation", action="store_true",
                         help="Also run the six foundation checks with pinned packages")
     options = parser.parse_args()
@@ -164,11 +165,13 @@ def main():
             run("ongoing/finite-enlargement", script, isolated=True)
         run("tools", "verify_hecke.py", isolated=True)
     if options.six_point:
+        run("tools", "transport_index.py", isolated=True)
+        run("tools", "transport_sources.py", isolated=True)
         for script in ["short/check.py", "pairs/check.py", "replay.py", "bar.py",
                        "transport/panels.py", "transport/control.py", "transport/newton.py",
                        "transport/interpolation.py", "transport/face_price.py",
                        "transport/spectra.py", "transport/trilogarithm/differential.py",
-                       "transport/jets/contact.py"]:
+                       "transport/jets/contact.py", "transport/words/words.py"]:
             run("ongoing/six-point", script)
     if options.foundation:
         root = "foundation/source"

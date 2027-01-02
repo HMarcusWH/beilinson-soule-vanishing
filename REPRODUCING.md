@@ -12,11 +12,23 @@ python -IB tools/check.py --replay
 python -IB tools/replay_contributions.py
 ```
 
-The `--six-point` option redoes the 243 polynomial systems, two-row tests, support profiles, 31 signed certificates and degree-four bar checks. It also checks the panel families, the four control circuits, 103 projector systems, stationary interpolation, the independent equation test, the matched-matrix examples, the trilogarithm differential, singular specializations and the [local lifting and cost controls](ongoing/six-point/transport/jets/). See [Six-point support](ongoing/six-point/README.md) for the search interface. For the separate Lean checks, install the pinned dependencies in `projects/lean-k-theory` and run `python -IB ongoing/six-point/audit.py` from the repository root. The audit builds WeightProof and the direct mathlib imports of the 629 extension files, checks each file with warnings as errors, then exports all 3296 theorems for the independent checkers. This reuses that project without changing its sources. See the [run record](checks/2027-01-01-transport/README.md).
+The `--six-point` option redoes the 243 polynomial systems, two-row tests, support profiles, 31 signed certificates and degree-four bar checks. It also checks the panel families, the four control circuits, 103 projector systems, stationary interpolation, the independent equation test, the matched-matrix examples, the trilogarithm differential, singular specializations, [local lifting and cost controls](ongoing/six-point/transport/jets/) and [word diagram fillings](ongoing/six-point/transport/words/). See [Six-point support](ongoing/six-point/README.md) for the search interface. For the separate Lean checks, install the pinned dependencies in `projects/lean-k-theory` and run `python -IB ongoing/six-point/audit.py` from the repository root. The audit builds WeightProof and the direct mathlib imports of the 646 extension files, checks each file with warnings as errors, then exports all 3379 theorems for the independent checkers. This reuses that project without changing its sources. See the [run record](checks/2027-01-01-transport/README.md).
 
 The checker verifies the frozen files against [the snapshot](tools/snapshot.sha256). It recomputes the digest of each of the 29 extracted archives, checks the embedded checksum manifests, compares every PDF reading copy with its archived original and checks the paths in both catalogues. The archive digest in [bundles.json](tools/bundles.json) called `sha256` records the original ZIP. The `members` digest covers the sorted lines consisting of SHA-256, two spaces, member path and LF, after removing any enclosing RE2 directory. Files in Git are extracted members. The original ZIP compression and timestamps are not required for replay.
 
 The `--replay` option checks exact projectivities and closed coefficients, the input recovered from the original pentads, both short counterexamples, five deliberately damaged inputs, the word decoder, both certificate generators and the binary pencil example. It rechecks all snapshot hashes afterwards. It does not install dependencies, access the network, run Lean or verify the general conjecture.
+
+## Quick checks of the January results
+
+```sh
+python -IB tools/transport_index.py
+python -IB tools/transport_sources.py
+python -IB ongoing/six-point/transport/words/words.py
+python -IB ongoing/six-point/transport/jets/contact.py
+python -IB ongoing/six-point/transport/trilogarithm/differential.py
+```
+
+The [index checker](tools/transport_index.py) verifies the byte digests of the extension sources, import order, named theorem list, permitted axiom reports and export partition against the [recorded run](checks/2027-01-01-transport/). It runs as part of `--six-point`. It reads the stored logs without starting either kernel checker. The second command checks the [pinned source references](checks/2027-01-01-transport/donors.tsv) without network access. To validate their contents against local Git objects see the [four-checkout replay](checks/2027-01-01-transport/README.md#pinned-source-passages). The other three commands use rational arithmetic and the checked-in certificates. The word test includes the rank-five sign twist, long flags, rank-eight comparison and the failure to preserve trace in degree one.
 
 ## Finite enlargement and one extra prime
 
@@ -93,6 +105,24 @@ The last Python command runs the four foundation audits, exhaustive enumeration 
 
 ## Lean
 
+### January proof extension
+
+Use Elan, Git, Python 3.12 and the toolchain pinned in [lean-toolchain](projects/lean-k-theory/lean-toolchain). Run from the repository root. The independent audit requires `leanexport`, `nanoda_bin` and `leanchecker-paranoid` in the Lake environment. The first dependency download needs network access or a populated cache.
+
+```sh
+cd projects/lean-k-theory
+lake exe cache get
+lake build WeightProof
+cd ../..
+python -IB ongoing/six-point/audit.py
+```
+
+The [audit driver](ongoing/six-point/audit.py) builds each extension file with warnings as errors in a temporary directory, imports all modules together and passes disjoint lists of names to the [export and checker routine](ongoing/finite-enlargement/lean/check_enlargement.py). The names are split to fit Windows command-line limits. Each exported closure can contain shared dependencies. Expect five batches and a final line `Checked all 3379 theorems across 5 exports`. The [published log](checks/2027-01-01-transport/lean.log) also records local build-driver messages. Compiler caches and exports are omitted from this repository. Leave sufficient disk space for the mathlib cache and the temporary exports.
+
+For a new run, preserve the per-module axiom output as well as the batch summaries. The [contributor instructions](CONTRIBUTING.md) explain how the recorded index is refreshed. To locate a theorem without building, search the [tab-separated index](checks/2027-01-01-transport/theorems.tsv). Its line numbers refer to the sources in the same revision.
+
+### Other builds
+
 Pick a project in [the project index](projects/README.md). Each Lake root has a toolchain and a dependency file. The primary roots use Lean 4.35.0. With Elan, Git, Lake and the required network or cached dependencies available, the [enlargement audit](ongoing/finite-enlargement/README.md) builds as follows.
 
 ```sh
@@ -121,6 +151,8 @@ Use the [foundation build instructions](foundation/README.md) for the larger pro
 
 ## RE2 and the three source repositories
 
+For January use [RE2 Alpha 15](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/516c0ddca8cbd3c64a26b61930420b1e7869f54f). The [run record](checks/2027-01-01-transport/README.md#python-312-and-re2) contains the native build command and all eight script invocations, including independent verification and deliberate errors. The [source map](ongoing/six-point/transport/Sources.md) links to the specific math, gln and zeta passages consulted. The [amplification packet](ongoing/six-point/transport/amplification/) records the earlier checker checksum discrepancy and its replay separately.
+
 The 56-relation and three-place certificates use [RE2 alpha.12 at 9f10857a](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/9f10857a158088fe0bf6ec92f1fdf58dbdb9749c). Follow its instructions for the Python companion dependencies. Older packets specify their own revisions. For the 56-relation proof, from the root run the following with the actual paths to the four checkouts.
 
 ```sh
@@ -133,5 +165,7 @@ python -IB verify_files.py
 The source audit requires the commits pinned in [references.csv](projects/fifty-six/references.csv) to be present in the local Git clones. It reads them without checking out different branches. The RE2 replay checks 15 certificates with altered-input controls. The exact group-ring identity has its own check in [check56.py](projects/fifty-six/check56.py). See [the project guide](projects/fifty-six/README.md) for native regeneration.
 
 ## Papers and historical records
+
+The [January manuscripts](papers/README.md#january-manuscripts) include their TeX sources. Run `tectonic --untrusted` with the corresponding source filename in a scratch copy of its directory, including the vector figure for the bounded-rank paper. The first run may download a TeX bundle. A local rebuild can vary in PDF metadata. Kernel verification and the rational replays are independent of typesetting.
 
 The [reading guide](papers/README.md) links to the correct TeX working directory for each manuscript. Run a TeX engine from that directory with the source file indicated in the guide, using a scratch copy when the PDF is kept beside its source. The snapshot uses byte-preserving Git attributes because even a line-ending conversion changes stored checksums. Retain the original evidence when repairing or extending a calculation. Record the command, dependencies, exact input, output and a failing control in a new directory.

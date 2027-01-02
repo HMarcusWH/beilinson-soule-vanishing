@@ -2,6 +2,8 @@
 
 **2 January 2027 · Research for review.** The signed-basis test covers all weights. Two complementary tests use projective configurations in degree four and ordinary group chains in all degrees. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
 
+**Latest companion.** [Word functions](transport/words/) investigates the [free-group criterion](../../foundation/source/roadmap/FREE-GROUPS.md). [Coefficient fillings](WordCone.lean) work for every normalized input. [Finite flags](WordFlag.lean) and [conjugacies](WordConjugacy.lean) give sufficient hypotheses for actual diagram boundaries. This companion and the signed-basis equivalence use different relations.
+
 ## Lean entry points
 
 | Start here | Question left open |
@@ -67,7 +69,7 @@ python -B ongoing/six-point/verify.py ongoing/six-point/certificates.jsonl
 python -IB ongoing/six-point/audit.py
 ```
 
-The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3296 theorems across 629 files. They do not include the finite enumerations or the full geometric implications.
+The first command checks the [theorem and source index](../../checks/2027-01-01-transport/theorems.tsv), recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit, group-chain, specialization, local and word checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3379 theorems across 646 files. They do not include the finite enumerations or the full geometric implications.
 
 ## Search one cycle
 

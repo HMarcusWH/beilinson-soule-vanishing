@@ -1,32 +1,32 @@
 # Beilinson–Soulé vanishing
 
-**Open research problem.** This project studies strong rational Beilinson–Soulé vanishing for fields. The full conjecture and the general elliptic weight-two case remain open here. The papers are drafts for review. Each Lean project specifies the statements it verifies.
+**Research status · 2 January 2027.** The conjecture remains open in this project. The papers and Lean development give reductions, exact constructions and counterexamples to some proposed shortcuts. The common target for fields is
 
 $$
-K_n(F)^{(q)}_{\mathbb Q}=0
-\qquad\text{for every field } F,\quad q>0,\quad n\ge 2q .
+K_n(F)_{\mathbb Q}^{(q)}=0
+\qquad\text{for every field }F,\quad q>0,\quad n\ge 2q .
 $$
 
-[Current handover](HANDOVER.md) · [31 manuscripts and TeX sources](papers/README.md) · [19 Lean projects](projects/README.md) · [Reproduction](REPRODUCING.md) · [Contributing](CONTRIBUTING.md)
+[Start with the handover](HANDOVER.md) · [January results](JANUARY.md) · [Reading guide](papers/README.md) · [Lean projects](projects/README.md) · [Reproduction](REPRODUCING.md) · [Contributing](CONTRIBUTING.md)
 
-## One closed point per input · 2 January 2027
+## Latest result
 
-[Local fillings](ongoing/six-point/transport/jets/) gives an equivalent question for the stable primitive formulation. Take an ordinary bar cycle on determinant-one matrices over an integral finitely generated $\mathbb Z$-algebra. Apply a prescribed projection. **Is there a maximal ideal at which the shortest fillings stay bounded through all powers of that ideal?** The bound may depend on the input. The fillings need no compatibility.
+Take a list of $m$ invertible arrows. A normalized cycle gives zero whenever any one arrow is omitted. **For matrix coefficients we can always add one arrow and fill the cycle**, with dimension at most $2^m r$ for an input of dimension $r$. The [explicit construction](ongoing/six-point/WordCone.lean) works over every field.
 
-* [Jets.all_iff](ongoing/six-point/JetTest.lean) proves this equivalence. Failure at the geometric generic point forces costs to diverge at every closed point. [Incidence.all_iff](ongoing/six-point/IncidenceTest.lean) gives an alternative certificate using polynomial equations, their syzygies and one linear system at a residue point.
-* For a putative first failure on a curve, every finite jet already vanishes in the required $K$-group. The paper argument gives a uniform logarithmic lower bound for filling size if the generic class survives. The [degree-one control](ongoing/six-point/transport/jets/contact.py) explains why logarithmic upper bounds alone can fail. The challenge is to rule out unbounded cost in the forbidden degree range.
+For characters and rational representation classes there is an extra condition. Given [common flags on the deletions](ongoing/six-point/WordFlag.lean), with the same maps on the graded pieces, changing one arrow at a time gives a filling with at most $m$ pairs of rank $r$. A separate [conjugacy criterion](ongoing/six-point/WordConjugacy.lean) covers a rank-five example whose faces are all irreducible. A degree-one control shows that replacing characters by coefficients can lose a genuine obstruction. See [word functions](ongoing/six-point/transport/words/) for the proofs, examples and scope.
 
-## Proofs and limitations
+## Four January manuscripts
 
-| Paper and source | What it proves | Open implication |
+| Paper and source | What it establishes | What remains |
 | --- | --- | --- |
-| [Bounded-rank cycles](ongoing/six-point/transport/paper/) | One ordinary cycle test in degree $2q$ per weight. In degree four the input is in $\mathrm{SL}_2$ and the output in $\mathrm{GL}_5$. | Prove every prescribed output bounds. |
+| [Filling word functions](ongoing/six-point/transport/words/) | A coefficient filling in every positive degree and two criteria for filling pairs of diagrams | Control the residual class modulo characters for the weight projections. |
+| [Local fillings](ongoing/six-point/transport/jets/) | For each input, bounded filling size through the powers of one maximal ideal suffices. A finite lifting certificate can replace that sequence. | Find the point and bound, or construct the certificate, independently of a generic filling. |
 | [Trilogarithm specialization](ongoing/six-point/transport/trilogarithm/) | A place preserves the 22-term relation, even at singular specializations. Evaluation splits rational extension on the differential kernel. | Prove injectivity of evaluation for the weight-two route. |
-| [Local fillings](ongoing/six-point/transport/jets/) | One bounded sequence of local costs suffices. A finite lifting certificate can replace that sequence. | Construct such a certificate without assuming a generic filling. |
+| [Bounded-rank cycles](ongoing/six-point/transport/paper/) | One ordinary cycle test in degree $2q$ per weight. In degree four the input is in $\mathrm{SL}_2$ and the output in $\mathrm{GL}_5$. | Prove every prescribed output bounds. |
 
-For the [joint Lean audit](checks/2027-01-01-transport/README.md) both independent checkers accepted the exported proofs. The algebraic target uses stable primitive homology with Adams operations. The comparison with Quillen $K$-theory remains external. An equivalence with an open condition does not prove vanishing.
+The [joint Lean audit](checks/2027-01-01-transport/) covers **3379 named theorems across 646 files**, including the 395 from [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/pull/1). [Look up a theorem](checks/2027-01-01-transport/theorems.tsv) by name, file, line and export batch. The formal target uses stable primitive homology with Adams operations. The comparison with Quillen $K$-theory remains external. Several central Lean results are equivalences whose right sides are still open.
 
-[Detailed January index](JANUARY.md) · [Current Lean entry points](ongoing/six-point/) · [Matrix tests](ongoing/six-point/transport/Spectra.md) · [The support search](ongoing/six-point/README.md#search-one-cycle)
+[Lean entry points](ongoing/six-point/) · [Word and matrix tests](ongoing/six-point/transport/) · [Support search](ongoing/six-point/README.md#search-one-cycle) · [Earlier projective and arithmetic results](BACKGROUND.md)
 
 ## Reproduce the results
 
@@ -40,11 +40,11 @@ python -IB tools/check.py --replay
 python -IB tools/replay_contributions.py
 ```
 
-The commands check the snapshot and guides, the two enlargement packages, six-point support and stable chain certificates, the 56-relation proof and binary pencil example, then the three-place and five-bridge follow-ups. See [reproduction](REPRODUCING.md) for full regeneration, Lake, independent kernel checks and RE2.
+The commands check the snapshot and guides, the two enlargement packages, six-point support, the Lean index, stable chains and word certificates, the 56-relation proof and binary pencil example, then the three-place and five-bridge follow-ups. See [reproduction](REPRODUCING.md) for full regeneration, Lake, independent kernel checks and RE2.
 
 ## Global fields and projective cycles
 
-Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, with the [review notes](ongoing/one-prime/README.md) for the current arbitrary-field question. For each fixed input size, can one bound the number of six-point terms needed to fill a finite-field cycle when the answer may use points over the algebraic closure? The proposed growth test would give diagonal generation in degree four. **The general bound is unproved.** The [new test](ongoing/six-point/Forest.md) allows an eventual upper bound of $\log q/\log\log q$ for each fixed input length. The [handover](HANDOVER.md) gives the quantifiers, the exact error test and the additional comparisons needed for weight two.
+Read [One extra prime](papers/BS-One-Prime.pdf), pages 10–14, with the [review notes](ongoing/one-prime/README.md) for the current arbitrary-field question. For each fixed input size, can one bound the number of six-point terms needed to fill a finite-field cycle when the answer may use points over the algebraic closure? The proposed growth test would give diagonal generation in degree four. **The general bound is unproved.** The [new test](ongoing/six-point/Forest.md) allows an eventual upper bound of $\log q/\log\log q$ for each fixed input length. The [earlier handover](BACKGROUND.md#the-six-point-growth-problem) gives the quantifiers, the exact error test and the additional comparisons needed for weight two.
 
 | Result | Scope | Verification |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ The general arithmetic proofs await independent review and formalization. The se
 | [Shorter spelling of the same correction](contributions/five-bridges/README.md) | 56 | 9 | 61 digits |
 | [Revised correction](papers/BS-Five-Bridges.pdf) | 56 | 5 | 57 digits |
 
-**Two broader arguments are available for review.** [Five changes suffice](contributions/five-bridges/paper.tex) gives a section for arbitrary row widths when each normalized transport group is virtually free. [Three places and the graph of projective pairs](papers/BS-Three-Place-Descent.pdf) derives a forest criterion and a map from graph cycles to cubical chains. Exactness for that map is stated for the full stabilizer of the prescribed outside vertices. The [handover](HANDOVER.md) describes the scope and the remaining questions. Both extensions are paper arguments awaiting Lean formalization.
+**Two broader arguments are available for review.** [Five changes suffice](contributions/five-bridges/paper.tex) gives a section for arbitrary row widths when each normalized transport group is virtually free. [Three places and the graph of projective pairs](papers/BS-Three-Place-Descent.pdf) derives a forest criterion and a map from graph cycles to cubical chains. Exactness for that map is stated for the full stabilizer of the prescribed outside vertices. The [earlier handover](BACKGROUND.md#fixed-matrices-and-three-places) describes the scope and the remaining questions. Both extensions are paper arguments awaiting Lean formalization.
 
 ## Routes through the material
 
@@ -82,9 +82,9 @@ The general arithmetic proofs await independent review and formalization. The se
 
 * [foundation](foundation/README.md) preserves the full research tree, its earlier manuscripts, patch and checks. All 2,541 files in [the source snapshot](foundation/source/) are included, with 180 Lean files and [1,500 named endpoints in the recorded audit](foundation/checks/nanoda.log). The [base commit](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/82de364c52b31b5dee701f2e5e9312b6f3e7c33e) has 2,234 files. [The tree record](foundation/source-tree.txt) identifies the extended snapshot.
 * [projects](projects/README.md) contains focused, independently reproducible packages. Several reuse names from other packages. Choose one Lake root at a time.
-* [papers](papers/README.md) indexes the reading copies and links to the source and evidence for each. The [notes](notes/) record three detailed reviews of the donor repositories.
+* [papers](papers/README.md) indexes the four January manuscripts and the 31 earlier reading copies and links to the source and evidence for each. The [notes](notes/) record three detailed reviews of the donor repositories.
 * [contributions](contributions/README.md) contains ten supplied research packets with their replay code, including the RE2 brief, transfer, structural, termination, loop, higher-incidence, three-place, five-bridge, finite-enlargement and one-prime materials.
-* [ongoing](ongoing/) contains independent investigations. The [binary pencil project](ongoing/binary-pencils/README.md) includes a verified finite rank test and an example where three tests fail together.
+* [ongoing](ongoing/) contains independent investigations. The [six-point and stable homology extension](ongoing/six-point/) houses the January Lean work, papers and computational replays. The [binary pencil project](ongoing/binary-pencils/README.md) includes a verified finite rank test and an example where three tests fail together.
 * [tools](tools/) contains the cross-project checker, [archive provenance](tools/bundles.json), [file digests](tools/snapshot.sha256), [Lean catalogue](tools/lean-projects.csv) and [Python pins](tools/requirements-foundation.txt).
 
 ## Research dependencies

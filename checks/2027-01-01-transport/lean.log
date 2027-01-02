@@ -1,35 +1,43 @@
 run lake build WeightProof Mathlib.Algebra.BigOperators.Group.List.Basic
 Build completed successfully (2698 jobs).
 run lake env [local Python build driver]
-compiled 629 modules
+compiling WordConjugacy
+compiled 646 modules
 compiling SixPointAudit
-Checking batch 1/4
+Checking batch 1/5
 Exporting SixPointAudit with 840 theorems
 328426404 71e901e451600d5448e1a4411111024cf12aa3fa7b234c05c23b72b5e8de075c
 Checked 42613 declarations with no errors
 Nanoda checked 840 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checking batch 2/4
+Checking batch 2/5
 Exporting SixPointAudit with 850 theorems
 311152134 00c919d1ec40533c20710c95d4cedb33da209f4ddb8f0972181be61932b89502
 Checked 38262 declarations with no errors
 Nanoda checked 850 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checking batch 3/4
+Checking batch 3/5
 Exporting SixPointAudit with 858 theorems
 323676907 29963a170d950194901a17f035e8028dd2a34ae7de5cd38fea9673e233a6bafd
 Checked 39507 declarations with no errors
 Nanoda checked 858 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checking batch 4/4
-Exporting SixPointAudit with 748 theorems
-373436100 c5b27d7e6b8171b147b64c2c8cd142cb5ee4fb45bd0e7bd6a4b951849abffa55
-Checked 45431 declarations with no errors
-Nanoda checked 748 endpoints
+Checking batch 4/5
+Exporting SixPointAudit with 828 theorems
+376844576 cece7527d573cc0ee225f6f6721c70d2e4cae58ed2ed7514dfa53cf31c1f8be4
+Checked 45657 declarations with no errors
+Nanoda checked 828 endpoints
 Lean default kernel accepts the solution
 Lean paranoid checked the export
-Checked all 3296 theorems across 4 exports
-PASS 3296 joint endpoints
+Checking batch 5/5
+Exporting SixPointAudit with 3 theorems
+27559994 ecabbfeba64ed1bf59de51c546dadf876d5c61c789a68207972fb5ac7452c96b
+Checked 7210 declarations with no errors
+Nanoda checked 3 endpoints
+Lean default kernel accepts the solution
+Lean paranoid checked the export
+Checked all 3379 theorems across 5 exports
+PASS 3379 joint endpoints

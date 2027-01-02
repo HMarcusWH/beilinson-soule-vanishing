@@ -4,6 +4,20 @@ The 19 projects are independent Lake roots. Some carry the same module names and
 
 [Machine-readable list](../tools/lean-projects.csv) · [Reading guide](../papers/README.md) · [Reproduction guide](../REPRODUCING.md)
 
+## January extension
+
+Start at [the handover](../HANDOVER.md), [Lean entry points](../ongoing/six-point/README.md) or [the theorem index](../checks/2027-01-01-transport/theorems.tsv). The [joint extension](../ongoing/six-point/audit.py) uses the existing WeightProof root. Its 3379 theorems in 646 files were checked together in five batches. See [the audit procedure](../REPRODUCING.md#january-proof-extension) and [the run record](../checks/2027-01-01-transport/).
+
+| Question | Lean entry |
+| --- | --- |
+| Which weight and rank must be tested? | [EdgeTests](../ongoing/six-point/EdgeTests.lean) |
+| What if a filling can be lifted from a closed point? | [JetTest](../ongoing/six-point/JetTest.lean) and [IncidenceTest](../ongoing/six-point/IncidenceTest.lean) |
+| Which comparison with stable primitives is formal? | [ConfigK](../ongoing/six-point/ConfigK.lean) on signed bases |
+| How does specialization act on the differential kernel? | [TrilogLine](../ongoing/six-point/TrilogLine.lean) |
+| Which pairs of word diagrams have fillings? | [WordFlag](../ongoing/six-point/WordFlag.lean) and [WordConjugacy](../ongoing/six-point/WordConjugacy.lean) |
+
+## Independent Lake roots
+
 | Project | Entry point | Axiom queries |
 | --- | --- | ---: |
 | [foundation](../foundation/README.md) | [BeilinsonSoule.lean](../foundation/source/lean/BeilinsonSoule.lean) | see guide |

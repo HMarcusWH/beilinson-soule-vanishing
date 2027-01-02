@@ -1,8 +1,23 @@
-# Which groups carry a surviving class?
+# Stable homology, local tests and word functions
+
+[Current handover](../../../HANDOVER.md) · [January results](../../../JANUARY.md) · [Lean index](../../../checks/2027-01-01-transport/theorems.tsv) · [Reproduction](../../../checks/2027-01-01-transport/) · [Methods](Sources.md)
+
+| Problem | Starting point | Main limitation |
+| --- | --- | --- |
+| Filling a normalized function on a free group | [Word functions](words/) · [Flag construction](../WordFlag.lean) | Matrix coefficients always extend. Passing to characters needs more. |
+| Detecting a boundary from one closed point | [Local fillings](jets/) · [Tower criterion](../JetTest.lean) | The filling sizes must stay bounded across all powers. |
+| Weight two and the rational line | [Trilogarithm specialization](trilogarithm/) · [Retraction](../TrilogLine.lean) | The retraction may have a kernel. |
+| Ordinary cycles in one degree per weight | [Bounded-rank cycles](paper/) · [Formal tests](../EdgeTests.lean) | The universal boundary implication is open. |
+
+## Other proof guides
+
+* **Cycles and ranks.** [One degree per weight](Degrees.md) · [One input over finite fields](Finite.md) · [Degree four](Plane.md) · [Configuration tests](Configurations.md) · [Removing the top rank](Rank.md) · [Quadratic support test](Newton.md) · [Fixed ranks](Stability.md) · [One-cycle reduction](OneCycle.md) · [Diagonal image and Adams weights](Torus.md)
+* **Signed bases and groups.** [Separately cancelling cycles](Trades.md) · [Short spectral witnesses](Spectra.md) · [Finite coefficient spaces and covers](Colours.md) · [Signed bases](Comparison.md) · [Two lists and one finite group](FiniteMoves.md) · [Infinite groups and projection](Routes.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean)
+* **Further tests.** [Amplification](amplification/) · [Index pairing](Index.md) · [Independent outputs](Independent.md) · [Free and virtually free cases](../AnchorVirtual.lean) · [Independent embeddings](Control.md)
+
+## Which groups carry a surviving class?
 
 The main object here is a **component of a finite labelled graph**, built from the given chains. Its loop labels generate a subgroup, possibly infinite. One component in each test must have nonzero homology image even after stabilization and removal of the diagonal image. The result holds with no bound on input size.
-
-[Local fillings and the curve test](jets/) · [Trilogarithm specialization](trilogarithm/) · [Separately cancelling cycles](Trades.md) · [Finite word test](Spectra.md) · [Finite coefficient spaces and covers](Colours.md) · [Signed bases](Comparison.md) · [Two lists and one finite group](FiniteMoves.md) · [Infinite groups and projection](Routes.md) · [One degree per weight](Degrees.md) · [Amplification](amplification/) · [Index pairing](Index.md) · [Independent outputs](Independent.md) · [One input over finite fields](Finite.md) · [Degree four](Plane.md) · [Configuration tests](Configurations.md) · [Manuscript](paper/Bounded-rank-cycles.pdf) · [Removing the top rank](Rank.md) · [Quadratic support test](Newton.md) · [Fixed ranks](Stability.md) · [One-cycle reduction](OneCycle.md) · [Diagonal image and Adams weights](Torus.md) · [Invariant flags](Flags.md) · [Weight detection](Weights.md) · [Lean entry point](../PolarCircuits.lean) · [Free and virtually free cases](../AnchorVirtual.lean) · [Verification](../../../checks/2027-01-01-transport/README.md) · [Independent embeddings](Control.md) · [Methods and dependencies](Sources.md)
 
 ## Two different support tests
 

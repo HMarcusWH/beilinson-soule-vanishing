@@ -166,9 +166,13 @@ MODULES = (
     "JetOpen", "JetUnit", "JetFinite", "JetPowers",
     "JetTest", "JetExclusion", "JetFiniteTests", "JetContraction",
     "JetLogBound", "IncidenceLayer", "IncidenceTaylor", "IncidenceLift",
-    "IncidenceChart", "IncidenceOpen", "IncidenceTest",
+    "IncidenceChart", "IncidenceOpen", "IncidenceTest", "WordPaths",
+    "WordCube", "WordFaces", "WordCone", "WordBridge",
+    "WordNeutral", "WordPerturb", "WordFiltration", "WordTrace",
+    "WordClass", "WordBoundary", "WordReach", "WordFinite",
+    "WordMixed", "WordSwitch", "WordFlag", "WordConjugacy",
 )
-ENDPOINTS = 3296
+ENDPOINTS = 3379
 
 
 def check_batches(export, out, module, names):

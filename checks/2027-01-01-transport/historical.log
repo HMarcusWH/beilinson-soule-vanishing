@@ -1,0 +1,123 @@
+5537 snapshot files verified
+29 archives with 5476 members verified
+49 inner manifests with 5792 digest entries verified
+31 reading copies match their sources
+19 Lake project entries checked
+Guide links verified
+Running projects/fifty-six/check56.py
+96 rows, old augmentation rank 36, valuation rank 92, deficit 56
+programs 412 1024 macros 390 cycles 2880 shifts 4337 terms 8505 denominator 19140
+verified compressed repair 478 boundary equations 480 rows. Closed transformed coefficients 9438 triangles
+PASS 56 new words. No new generators.
+Running projects/fifty-six/compare_input.py ../../contributions/higher-incidence
+matched 192 pentads 480 slots 422 words and coefficients
+11520 arcs 4836 ordered circuits
+Running projects/fifty-six/controls.py
+obstruction 5 6 7 36 25 actual chain identity
+trivalent 15 11 12 36 41 actual chain identity
+stress 480 422 515 3024 2624 actual chain identity
+PASS 5 modified conjugator, spelling, cycle, coefficient and triangle controls
+Running projects/fifty-six/decode.py
+verified small decoder against full expansion
+verified two substitutions, every letter, against a hand expansion
+3 length bit count 10301 decimal digits 3101
+4 length bit count 12040 decimal digits 3625
+11 length bit count 10301 decimal digits 3101
+12 length bit count 12040 decimal digits 3625
+13 length bit count 12040 decimal digits 3625
+42 length bit count 8318 decimal digits 2504
+47 length bit count 8318 decimal digits 2504
+52 length bit count 12040 decimal digits 3625
+53 length bit count 8318 decimal digits 2504
+PASS 56 words
+Running projects/fifty-six/central.py
+surface 2673 tokens 118 initial 2673
+left {}
+macro letters 390 cycles 2880 translations 4337 changes 8505
+length 634408
+Running projects/fifty-six/programs.py
+dilation parameter 3400737615721749223470196790970016991461502548758812348634496119028407175656340783923682128350291296310618754871976243770669348800 bits 431
+old group uses 7 slopes, seed 82079712976790551/542806307118778979054400
+scaled commutators coprime. all prime factors covered. 412 23
+SLP 412 1024 macros 390 involutions 9
+length 169128
+Running ongoing/binary-pencils/examples.py
+parameter 0 pencil ranks 3 3 22 ranks of powers 3 1 0
+parameter 1 pencil ranks 3 3 22 ranks of powers 3 1 0
+parameter 1/2 pencil ranks 5 5 24 ranks of powers 4 2 0
+parameter 2 pencil ranks 5 5 24 ranks of powers 4 2 0
+parameter -1 pencil ranks 5 5 24 ranks of powers 4 2 0
+PASS exact sequences, splittings and three rank jumps
+Running contributions/finite-enlargement/run.py
+tmpxtw3ey3v whole.py
+neighbour spellings [(1, 2), (3, 6)]
+marked cubes reached 4096 depth from first 6
+C4 256 boundary rank 176 exact H4 dimension 80
+full-rank images mod 1009 80 exact zero side residuals for every basis vector
+old witness 68 cells, solution seed 12 prism support 72 drop one prism cell gives 8 new faces
+PASS both pentad witnesses encode the same nonzero cubical class and same old input
+rational whole.py
+neighbour spellings [(1, 2), (3, 22)]
+marked cubes reached 7680 depth from first 4
+C4 480 boundary rank 346 exact H4 dimension 134
+full-rank images mod 1009 134 exact zero side residuals for every basis vector
+old witness 304 cells, solution seed 30 prism support 650 drop one prism cell gives 8 new faces
+PASS both pentad witnesses encode the same nonzero cubical class and same old input
+tmpxtw3ey3v direct.py
+PASS direct functions points visited 5758 relations 984 transport rows 17 perturbed boundary rejected, omitted column 312 leaves 40 terms on added row
+PASS direct gaussian points visited 38332 relations 6859 transport rows 23 perturbed boundary rejected, omitted column 1705 leaves 24 terms on added row
+PASS direct functions points visited 10259 relations 469 transport rows 17 perturbed boundary rejected, omitted column 315 leaves 360 terms on added row
+PASS direct gaussian points visited 70349 relations 2122 transport rows 23 perturbed boundary rejected, omitted column 1735 leaves 1152 terms on added row
+functions 17 input cells, 23 steps, denominator 327457212987744 support 988 complete boundary verified
+MATCH solved-function.json e799a855fffdd6abe3edd51689c8d1e4a11538cc2f0813cf8d41eb52354d6d87
+gaussian 44 input cells, 44 steps, denominator 1836460386735888918277575089311088280638816640 support 5660 complete boundary verified
+MATCH solved-gaussian.json 2d0eed060cc221035571b161a695cc63724096300180601ce247d341474b2c96
+PASS all four Fox certificates and both exact cycle solves
+Running contributions/one-prime/run.py
+11 rank 3 nonzero old orbits 5 five-cell orbits 20 full quotient boundary PASS
+13 rank 4 nonzero old orbits 6 five-cell orbits 23 full quotient boundary PASS
+17 rank 4 nonzero old orbits 6 five-cell orbits 32 full quotient boundary PASS
+19 rank 5 nonzero old orbits 7 five-cell orbits 40 full quotient boundary PASS
+23 rank 6 nonzero old orbits 8 five-cell orbits 53 full quotient boundary PASS
+29 rank 7 nonzero old orbits 9 five-cell orbits 74 full quotient boundary PASS
+31 rank 8 nonzero old orbits 10 five-cell orbits 85 full quotient boundary PASS
+5 rank 1 nonzero old orbits 3 five-cell orbits 8 full quotient boundary PASS
+7 rank 2 nonzero old orbits 4 five-cell orbits 11 full quotient boundary PASS
+All 720 pairs distinct over Q. Exceptions mod p: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 89, 97, 103, 107, 113, 127, 151, 163, 173, 181, 197, 263, 293, 331, 509, 641, 661, 683, 1249, 1439]
+101 720 pairs, same-chart support at least 102 on the prime line
+1009 720 pairs, same-chart support at least 1010 on the prime line
+10007 720 pairs, same-chart support at least 10008 on the prime line
+65537 720 pairs, same-chart support at least 65538 on the prime line
+PASS checksums and replay
+Running ongoing/finite-enlargement/derive.py
+functions 640 cube orbits, 7 seeds, 150 pivots
+MATCH functions.json
+gaussian 2456 cube orbits, 7 seeds, 410 pivots
+MATCH gaussian.json
+Running ongoing/finite-enlargement/verify_seven.py
+functions old 312 retained [2, 4, 115, 29, 3, 89, 106] independent Fox identities 150
+raw squares 160 marked cubes 5120 cube rank 131 with old words 150 with seven 157
+PASS signed corruption rejected and all seven omissions detected
+gaussian old 1705 retained [0, 227, 301, 31, 404, 189, 87] independent Fox identities 410
+raw squares 428 marked cubes 19648 cube rank 382 with old words 410 with seven 417
+PASS signed corruption rejected and all seven omissions detected
+PASS integral column generation, both inputs
+Running ongoing/finite-enlargement/check_markings.py
+functions 256 old cells, 4096 marked rows, 16384 sign checks, depth 6
+rational augmentation ranks 14 17 difference 3
+gaussian 480 old cells, 7680 marked rows, 30720 sign checks, depth 4
+rational augmentation ranks 21 23 difference 2
+PASS marked energy hypotheses and rational augmentation ranks
+Running tools/verify_hecke.py
+q 5 rank 1 det 8 old rows 76 cusp crossings 16 signed differences 288
+q 7 rank 2 det 72 old rows 80 cusp crossings 16 signed differences 360
+q 11 rank 3 det 2000 old rows 88 cusp crossings 16 signed differences 552
+q 13 rank 4 det 36864 old rows 92 cusp crossings 16 signed differences 672
+q 17 rank 4 det 80384 old rows 100 cusp crossings 16 signed differences 960
+q 19 rank 5 det 3141504 old rows 104 cusp crossings 16 signed differences 1128
+q 23 rank 6 det 170116320 old rows 112 cusp crossings 16 signed differences 1512
+q 29 rank 7 det 18515721728 old rows 124 cusp crossings 16 signed differences 2208
+q 31 rank 8 det 1044773445600 old rows 128 cusp crossings 16 signed differences 2472
+PASS 40 basis directions and all nine altered matrices rejected
+5537 snapshot files verified
+PASS

@@ -1,6 +1,8 @@
-# Support, loop groups and fixed-rank tests
+# January verification record
 
 1–2 January 2027 · Built on [PR 1](https://github.com/HMarcusWH/beilinson-soule-vanishing/commit/dc235c8cbb22c42e3461cd88c4626012b677ba47).
+
+[Current handover](../../HANDOVER.md) · [January proof map](../../JANUARY.md) · [Theorem index](theorems.tsv) · [Source digests](sources.sha256)
 
 ## Lean 4.35.0
 
@@ -10,9 +12,15 @@ From the repository root with the [pinned Lean toolchain and external checkers](
 python -IB ongoing/six-point/audit.py
 ```
 
-The [joint run](lean.log) covered 629 extension modules and 3296 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in four disjoint batches of theorem names. Nanoda checked 42,613, 38,262, 39,507 and 45,431 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all four exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
+The [joint run](lean.log) covered 646 extension modules and 3379 named theorems, including the 395 from PR 1. The operating system limits command-line length, so the joint module was exported in five disjoint batches of theorem names. Nanoda checked 42,613, 38,262, 39,507, 45,657 and 7,210 declarations respectively, including shared dependencies across batches. Lean paranoid accepted all five exports. See the [axiom reports](axioms.txt). The export digests describe this run only.
 
-For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 525 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+For this run a local driver used a populated Lake cache and verified byte identity for the vendored project's Lean sources. It compiled the extension with warnings as errors, tracked source digests and dependency times and invoked the repository export routine inside Lake's environment. The 104-module pass built from scratch, followed by 542 more modules and fresh exports of the joint module. The documented audit builds in a temporary directory. Neither procedure verifies the external comparison with Quillen K-theory or the finite Python computations.
+
+Use `python -IB tools/transport_index.py` for a quick consistency check of the stored records. It compares all extension source digests, declared theorem names, axiom queries, the [per-module report](axioms.txt) and the [export partitions](lean.log). The only reported dependencies on axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`. The table lists named theorems only. To check the actual proofs use `audit.py` above.
+
+### What the audit includes
+
+The [word extension](../../ongoing/six-point/WordCone.lean) and [boundary](../../ongoing/six-point/WordBoundary.lean) treat separate faces over arbitrary fields. The [smaller construction](../../ongoing/six-point/WordSwitch.lean) uses at most one pair per arrow. [Shared flags](../../ongoing/six-point/WordFlag.lean) and [compatible conjugacies](../../ongoing/six-point/WordConjugacy.lean) give sufficient hypotheses. These 17 modules add 83 named theorems. The passage to the exact category of all finite-dimensional representations, the identification with characters and simplicial normalization in the [paper](../../ongoing/six-point/transport/words/) are outside the audit.
 
 The [finite-index bounds](../../ongoing/six-point/HornGrowth.lean), [coefficient descent](../../ongoing/six-point/CoefficientDescend.lean) and [primitive lift](../../ongoing/six-point/SheetSigned.lean) cover the stated subgroups. The arithmetic assumption is explicit. The [subgroup lift](../../ongoing/six-point/HornSubgroup.lean) and [weaker group test](../../ongoing/six-point/HornRoutes.lean) include the finite-index and triangular cases. The [signed-basis comparison](../../ongoing/six-point/ConfigK.lean) and [two-list criterion](../../ongoing/six-point/HornCriterion.lean) are included. The [single-degree test](../../ongoing/six-point/EdgeTests.lean) is an equivalence with a remaining open condition. The [index pairing](../../ongoing/six-point/SlotIndex.lean) is a conditional evaluation formula. The [rank criterion](../../ongoing/six-point/SpreadRank.lean) leaves its right side open. [Virtual vanishing](../../ongoing/six-point/AnchorVirtual.lean) is a sufficient criterion. No claim is made that every remaining input meets it.
 
@@ -22,12 +30,13 @@ The [finite-index bounds](../../ongoing/six-point/HornGrowth.lean), [coefficient
 python -IB tools/check.py --six-point
 ```
 
-The [finite checks](finite.log) include the previous six-point suite, the panel enumeration and all four [control cases](../../ongoing/six-point/transport/Control.md). The standard-library panel pass computes ranks with rational elimination and compares the stated ranks. To check the actual minor and kernel certificates, set `RE2` to a checkout of [Alpha 15 at 516c0dd](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/516c0ddca8cbd3c64a26b61930420b1e7869f54f), then run
+The [finite checks](finite.log) include the previous six-point suite, the panel enumeration, all four [control cases](../../ongoing/six-point/transport/Control.md), local and word tests and the theorem-index consistency check. The standard-library panel pass computes ranks with rational elimination and compares the stated ranks. To check the actual minor and kernel certificates, set `RE2` to a checkout of [Alpha 15 at 516c0dd](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/516c0ddca8cbd3c64a26b61930420b1e7869f54f), then run
 
 ```sh
 cargo build --manifest-path "$RE2/companions/mcp/native/Cargo.toml" --locked --release --bin encabulator-linear --target-dir "$RE2/target"
 LINEAR="$RE2/target/release/encabulator-linear"
 CHECK="$RE2/verification/check_linear.py"
+python -IB ongoing/six-point/transport/words/words.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/jets/contact.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/panels.py --native "$LINEAR" --checker "$CHECK"
 python -IB ongoing/six-point/transport/interpolation.py --native "$LINEAR" --checker "$CHECK"
@@ -38,6 +47,8 @@ python -IB ongoing/six-point/transport/check_control.py --native "$LINEAR" --che
 ```
 
 Use the executable with the `.exe` suffix on Windows. The [panel log](panels.log) covers 34 regenerated certificates and 34 deliberate failures. There are 202 closed families among all 32,767 nonempty families of four-sets on six vertices. A triangulation of the real projective plane and its suspension test the distinction between no free ridges and nonzero rational top homology.
+
+[Word functions](words.log) records eight native solves in the five-arrow example and eight rejected sign changes. The independent Python pass also checks 328 filtered switch sides for the longer flags, five irreducible deletions in rank five, all 20 two-step conditions in rank eight, the 256-dimensional cube and the rank-eight switch construction. The matrix-unit solves are distinct from the full-algebra rank tests. See [the proof map](../../ongoing/six-point/transport/words/).
 
 The [projector log](newton.log) records 103 native solves of linear systems in degrees 4 through 10. The alternate exterior matrix uses coefficients of $(1+t)^m(t\,d/dt)^{k-1}(t/(1+t))$ for each weight $k$. A direct rational calculation agrees with each solve, and the independent checker rejects 103 sign changes. See the [recipe](../../ongoing/six-point/transport/Newton.md).
 
@@ -52,3 +63,22 @@ Separately, [RE2's own Lean replay](RE2-lean.log) used Lean 4.37.1 on its projec
 [Trilogarithm differential](trilog.log) records the six native solutions in the rank-nine span of the twelve five-term columns. The checker rejected six altered signs. The separate standard-library tests included 5,000 specializations of rational functions, 375 of them with leading cancellation. The [Lean proof](../../ongoing/six-point/TrilogIdentity.lean) treats every place and the [specialization retraction](../../ongoing/six-point/TrilogLine.lean) treats every field.
 
 [Local fillings](contact.log) records the split Jacobian on the elliptic arc and eleven degree-one systems. All twelve native solutions passed and the independent checker rejected twelve sign changes. The [replay](../../ongoing/six-point/transport/jets/contact.py) checks the correction through precision 32. The [local equivalence](../../ongoing/six-point/JetTest.lean) and [finite certificate](../../ongoing/six-point/IncidenceTest.lean) leave the existence of a suitable witness for every input open.
+
+## Pinned source passages
+
+[Sources.md](../../ongoing/six-point/transport/Sources.md) records the proof techniques and their limits. [donors.tsv](donors.tsv) binds each distinct reference to a Git blob and to the SHA-256 digest of the lines as stored, including line endings. There are 95 distinct references in 91 files from math, 98 in 89 files from gln, 85 in 64 files from zeta-23-lean, plus four complete RE2 files. The source check verified all 282 against Git objects. This verifies attribution and line ranges. The logical transfers still require their own proofs.
+
+```sh
+python -IB tools/transport_sources.py
+python -IB tools/transport_sources.py --math ../math --gln ../gln --zeta ../zeta-23-lean --re2 ../Riemann-Encabulator-2
+```
+
+The first command compares the links to the recorded index. The second reads all four local Git object databases at the pinned revisions. It leaves branches and working trees untouched. Substitute the actual directories and ensure the cited Git blobs are available. For a reviewed change of sources, add `--write` to the second command to regenerate the index.
+
+## Earlier material rechecked
+
+The [foundation run](foundation.log) used the three Python packages pinned in [requirements-foundation.txt](../../tools/requirements-foundation.txt) and `python -IB tools/check.py --foundation`. It includes the claim and link audits, the exhaustive enumeration and the plan checks. The claim audit explicitly records unverified citations in the inherited arguments. A successful replay leaves those citations for review.
+
+The [enlargement and earlier relation replay](historical.log) ran `python -IB tools/check.py --replay --enlargement`. It includes the 56-word correction, binary pencils, both quaternionic lattices and all nine Hecke calculations. The checker rejected each altered Hecke matrix.
+
+The [three-place and five-bridge run](contributions.log) used `python -IB tools/replay_contributions.py` with its standard-library settings. It reproduced the correction byte for byte and rejected the five deliberate changes. The included check of earlier Lean names is a static consistency check. It is separate from the joint export above.

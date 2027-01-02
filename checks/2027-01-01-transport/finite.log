@@ -4,6 +4,10 @@
 31 reading copies match their sources
 19 Lake project entries checked
 Guide links verified
+Running tools/transport_index.py
+646 source files, 3379 theorems, 5 recorded exports, index verified
+Running tools/transport_sources.py
+282 unique references in 248 files, reference index verified
 Running ongoing/six-point/short/check.py
 243 systems: {'integral': 224, 'split': 19}
 Prime branches: {2: 17, 3: 8, 5: 3, 7: 3, 13: 1, 53: 1}
@@ -115,5 +119,24 @@ degree1-21 22 rows, 22 columns
 degree1-32 33 rows, 33 columns
 degree1-48 49 rows, 49 columns
 degree1-64 65 rows, 65 columns
+Running ongoing/six-point/transport/words/words.py
+two-letter coefficient lift gives -1 and 2 on cyclic rotations
+flags of lengths 3 to 10, 328 filtered switch sides
+five irreducible faces of rank 5, conjugate after extension, traces 38 and 36
+20 simultaneous filtration checks
+reach dimensions [[0], [1], [1, 2], [1, 3], [1, 3, 4]]
+loop (0, 1, 2, 3) returning on 4 gives traces 155/12 and 143/12
+256 dimensional lift, both old restrictions and all side identities
+rank 8 switch filling, 5 identical sides and 20 filtered sides
+four-lines-0 13 rows, 13 columns
+four-lines-1 13 rows, 13 columns
+four-lines-2 13 rows, 13 columns
+four-lines-3 13 rows, 13 columns
+four-lines-4 13 rows, 13 columns
+five-lines-dual 14 rows, 15 columns
+64 independent matrices through length 5
+first-algebra 64 rows, 64 columns
+64 independent matrices through length 5
+second-algebra 64 rows, 64 columns
 5537 snapshot files verified
 PASS
