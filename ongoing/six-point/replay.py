@@ -109,6 +109,9 @@ def controls(cases):
     require(len(decide(cases["q23-n12"])["filling"]) == 3, "missed three-term solution")
 
     test = cases["q25-n3"]
+    sample = Path(__file__).with_name("example-25.json")
+    expected = {key: test[key] for key in ("base", "extension", "root", "cycle")}
+    require(json.loads(sample.read_text(encoding="utf-8")) == expected, "guide example changed")
     require(solve(test, 1) is None, "false one-term solution")
     for key, reason in [("filling", "nonzero full residual"), ("partition", "wrong signed"),
                         ("cycle", "repeated point"), ("root", "not a root")]:

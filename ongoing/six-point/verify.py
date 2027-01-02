@@ -1,6 +1,6 @@
 """Independent frame and sign check. Only the finite field arithmetic is shared."""
+import argparse
 import json
-import sys
 from fractions import Fraction
 from itertools import combinations, permutations
 from pathlib import Path
@@ -98,9 +98,13 @@ def verify(certificate):
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:]:
-        raw = Path(name).read_text(encoding="utf-8")
-        for text in raw.splitlines() if name.endswith(".jsonl") else [raw]:
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("files", nargs="+", type=Path, help="one or more JSON or JSONL certificate files")
+    for name in cli.parse_args().files:
+        raw = name.read_text(encoding="utf-8-sig")
+        if not raw.strip():
+            cli.error(f"empty certificate file: {name}")
+        for text in raw.splitlines() if name.suffix == ".jsonl" else [raw]:
             data = json.loads(text)
             verify(data)
             print(data.get("case", name), "verified", len(data["cycle"]), "signed pentads,",

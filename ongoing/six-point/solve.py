@@ -1,4 +1,4 @@
-"""Exact support search on alternating PGL2-orbits. Run from this directory."""
+"""Exact support search on alternating PGL2-orbits."""
 
 import argparse
 import json
@@ -197,8 +197,17 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("input", type=Path)
     cli.add_argument("budget", type=int)
+    cli.add_argument("--output", type=Path, help="write JSON to a new file instead of stdout")
     args = cli.parse_args()
-    certificate = solve(json.loads(args.input.read_text()), args.budget)
+    certificate = solve(json.loads(args.input.read_text(encoding="utf-8-sig")), args.budget)
     if certificate is None:
         raise SystemExit("No filling within budget in the specified finite field")
-    print(json.dumps(certificate, indent=2))
+    result = json.dumps(certificate, indent=2)
+    if args.output is None:
+        print(result)
+    else:
+        try:
+            with args.output.open("x", encoding="utf-8", newline="\n") as output:
+                output.write(result + "\n")
+        except FileExistsError:
+            cli.error(f"choose a new path, {args.output} already exists")
