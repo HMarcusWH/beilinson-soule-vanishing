@@ -79,6 +79,25 @@ def bundles(recorded):
           "digest entries verified")
 
 
+def check_january():
+    catalogue = ROOT/"papers"/"january.csv"
+    with catalogue.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    seen = set()
+    for row in rows:
+        pdf = local(ROOT, row["paper"])
+        tex = local(ROOT, row["tex"])
+        guide = local(ROOT, row["guide"])
+        require(pdf not in seen and pdf.with_suffix(".tex") == tex,
+                f"Bad paper and source pair for {pdf.name}")
+        require(guide == pdf.parent/"README.md", f"Wrong guide for {pdf.name}")
+        require(digest(pdf) == row["pdf_sha256"] and digest(tex) == row["tex_sha256"],
+                f"Manuscript digest mismatch for {pdf.name}")
+        seen.add(pdf)
+    require(len(seen) == 4, "Expected four January manuscripts")
+    print(len(seen), "January manuscript and source pairs verified")
+
+
 def check_reading_list():
     catalogue = ROOT/"papers"/"index.csv"
     with catalogue.open(encoding="utf-8", newline="") as f:
@@ -144,6 +163,7 @@ def main():
     recorded = manifest()
     bundles(recorded)
     check_reading_list()
+    check_january()
     if options.replay:
         root = "projects/fifty-six"
         run(root, "check56.py", isolated=True)

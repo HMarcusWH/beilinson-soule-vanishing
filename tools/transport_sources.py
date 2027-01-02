@@ -37,8 +37,7 @@ def references():
         require(repo in NAMES, f"Unexpected donor {repo}")
         if kind == "tree":
             trees.add((repo, commit))
-            require(path is None,
-                f"Expected a pinned repository root {href}")
+            require(path is None, f"Expected a pinned repository root {href}")
             continue
         require(path and not path.startswith("-"), f"Invalid Git path in {href}")
         if first:

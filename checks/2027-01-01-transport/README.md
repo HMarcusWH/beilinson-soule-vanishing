@@ -64,6 +64,10 @@ Separately, [RE2's own Lean replay](RE2-lean.log) used Lean 4.37.1 on its projec
 
 [Local fillings](contact.log) records the split Jacobian on the elliptic arc and eleven degree-one systems. All twelve native solutions passed and the independent checker rejected twelve sign changes. The [replay](../../ongoing/six-point/transport/jets/contact.py) checks the correction through precision 32. The [local equivalence](../../ongoing/six-point/JetTest.lean) and [finite certificate](../../ongoing/six-point/IncidenceTest.lean) leave the existence of a suitable witness for every input open.
 
+## Manuscripts
+
+All four January papers have [PDF and TeX digests](../../papers/january.csv). The 88 pages were rendered for review. The 101 distinct in-repository blob links in those PDFs were checked against the pinned Git objects. After replacing the remaining branch links with immutable revisions, the 73 pages of the two affected papers had identical rendered pixels at a 920-pixel long edge. The checks concern the files and references. Independent review of the paper arguments remains necessary.
+
 ## Pinned source passages
 
 [Sources.md](../../ongoing/six-point/transport/Sources.md) records the proof techniques and their limits. [donors.tsv](donors.tsv) binds each distinct reference to a Git blob and to the SHA-256 digest of the lines as stored, including line endings. There are 95 distinct references in 91 files from math, 98 in 89 files from gln, 85 in 64 files from zeta-23-lean, plus four complete RE2 files. The source check verified all 282 against Git objects. This verifies attribution and line ranges. The logical transfers still require their own proofs.
