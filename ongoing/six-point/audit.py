@@ -1,10 +1,19 @@
-"""Build the Lean extension modules and check their joint module in a temporary directory."""
+"""Compile every six-point extension in a fresh directory and check all joint exports.
 
+Requires the pinned Lake project plus leanexport, nanoda_bin and
+leanchecker-paranoid. The optional report directory must be new.
+"""
+
+import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+import hashlib
 import os
 from pathlib import Path
 import re
 import runpy
+import shutil
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -197,44 +206,138 @@ def check_batches(export, out, module, names):
     print(f"Checked all {len(names)} theorems across {len(batches)} exports", flush=True)
 
 
+def inventory():
+    files = {p.stem: p for p in HERE.glob("*.lean")}
+    if set(files) != set(MODULES) or len(set(MODULES)) != len(MODULES):
+        raise ValueError(f"unlisted, repeated or missing modules: {set(files) ^ set(MODULES)}")
+    deps, queries, digests, mathlib = {}, {}, [], set()
+    for module in MODULES:
+        path = files[module]
+        data = path.read_bytes()
+        source = data.decode("utf-8")
+        rel = path.relative_to(HERE.parents[1]).as_posix()
+        digests.append(f"{hashlib.sha256(data).hexdigest()}  {rel}\n")
+        imports = set(re.findall(r"^import (\S+)", source, re.M))
+        mathlib.update(m for m in imports if m.startswith("Mathlib."))
+        local = imports & files.keys()
+        if local - deps.keys():
+            raise ValueError(f"{module} imports later modules: {sorted(local - deps.keys())}")
+        deps[module] = local
+        ns, = re.findall(r"^namespace (\S+)", source, re.M)
+        expected = [ns+"."+s for s in re.findall(r"^theorem (\w+)", source, re.M)]
+        printed = [s if "." in s else ns+"."+s
+                   for s in re.findall(r"^#print axioms (\S+)", source, re.M)]
+        if expected != printed:
+            raise ValueError(f"{module} theorem list mismatch")
+        queries[module] = printed
+    names = [name for group in queries.values() for name in group]
+    if len(set(names)) != ENDPOINTS or len(names) != ENDPOINTS:
+        raise ValueError(f"expected {ENDPOINTS} distinct theorems")
+    return deps, queries, "".join(digests), sorted(mathlib)
+
+
+def build(src, out, expected):
+    cmd = ["lean", "-j2", "-DwarningAsError=true", f"--root={src.parent}",
+           "-o", str(out / (src.stem + ".olean")), str(src)]
+    result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    output = result.stdout.decode("utf-8", errors="replace").strip()
+    if result.returncode:
+        print(output, flush=True)
+        result.check_returncode()
+    # Do not let a missing, repeated or unexpected compiler report go unnoticed.
+    lines = output.splitlines()
+    if len(lines) != len(expected) or any(
+        not line.startswith(f"'{name}' ") for line, name in zip(lines, expected)
+    ):
+        raise ValueError(f"{src.name} unexpected axiom output:\n{output}")
+    return "\n".join(lines)
+
+
+def compile_all(out, deps, queries, jobs):
+    # Only start a module once all its local imports have compiled successfully.
+    pending = dict(deps)
+    running, done = {}, {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while pending or running:
+            for module in list(pending):
+                if len(running) >= jobs:
+                    break
+                if pending[module] <= done.keys():
+                    del pending[module]
+                    src = HERE / (module + ".lean")
+                    running[pool.submit(build, src, out, queries[module])] = module
+            if not running:
+                raise ValueError(f"cyclic module dependencies: {list(pending)}")
+            for future in wait(running, return_when=FIRST_COMPLETED).done:
+                module = running.pop(future)
+                done[module] = future.result()
+                print(f"[{len(done)}/{len(MODULES)}] {module}", flush=True)
+    # Completion order varies with scheduling. Export and report order never do.
+    return "\n\n".join(f"{m}.lean\n{done[m]}" for m in MODULES) + "\n"
+
+
+def audit(out, jobs, reports):
+    for program in ("lean", "leanexport", "nanoda_bin", "leanchecker-paranoid"):
+        if not shutil.which(program):
+            raise SystemExit(f"Missing {program} in the Lake environment")
+    deps, queries, digests, _ = inventory()
+    names = [name for group in queries.values() for name in group]
+    os.environ["LEAN_PATH"] = os.pathsep.join([str(out), os.environ["LEAN_PATH"]])
+    axioms = compile_all(out, deps, queries, jobs)
+    if reports:
+        for filename, text in (("axioms.txt", axioms), ("sources.sha256", digests)):
+            with (reports / filename).open("xb") as file:
+                file.write(text.encode("utf-8"))
+    else:
+        print(axioms, flush=True)
+    joint = out / "SixPointAudit.lean"
+    joint.write_text("".join(f"import {m}\n" for m in MODULES), encoding="utf-8")
+    build(joint, out, [])
+    export = runpy.run_path(str(CHECKER))["export"]
+    check_batches(lambda *args: export(*args, in_lake_env=True), out, joint.stem, names)
+    if inventory()[2] != digests:
+        raise ValueError("Lean sources changed during the audit")
+    print("Joint audit complete", flush=True)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, default=1, metavar="N",
+                        help="independent Lean tasks to run concurrently (default 1)")
+    parser.add_argument("--reports", type=Path, metavar="DIR",
+                        help="keep lean.log, axioms.txt and sources.sha256 in a new directory")
+    parser.add_argument("--inside-lake", action="store_true", help=argparse.SUPPRESS)
+    options = parser.parse_args()
+    if options.jobs < 1:
+        parser.error("--jobs must be positive")
+    reports = options.reports.resolve() if options.reports else None
     os.chdir(PROJECT)
-    sources = {p.stem: p.read_text(encoding="utf-8") for p in HERE.glob("*.lean")}
-    if set(sources) != set(MODULES):
-        raise ValueError(f"unlisted or missing modules: {set(sources) ^ set(MODULES)}")
-    mathlib = sorted({m for src in sources.values()
-                      for m in re.findall(r"^import (Mathlib\.\S+)", src, re.M)})
+    if options.inside_lake:
+        with tempfile.TemporaryDirectory() as work:
+            audit(Path(work).resolve(), options.jobs, reports)
+        return
+    if reports:
+        if reports.exists():
+            parser.error(f"choose a new report directory, {reports} already exists")
+        reports.mkdir(parents=True)
+    mathlib = inventory()[3]
     subprocess.run(["lake", "build", "WeightProof", *mathlib], check=True)
-    with tempfile.TemporaryDirectory() as work:
-        out = Path(work).resolve()
-        os.environ["LEAN_PATH"] = os.pathsep.join([str(out)] + (
-            [os.environ["LEAN_PATH"]] if os.getenv("LEAN_PATH") else []))
-
-        def build(src):
-            subprocess.run(["lake", "env", "lean", "-DwarningAsError=true",
-                            f"--root={src.parent}", "-o", str(out / (src.stem+".olean")),
-                            str(src)], check=True)
-
-        imports, names = [], []
-        for module in MODULES:
-            src = HERE / (module + ".lean")
-            source = sources[module]
-            ns, = re.findall(r"^namespace (\S+)", source, re.M)
-            expected = [ns+"."+s for s in re.findall(r"^theorem (\w+)", source, re.M)]
-            printed = [s if "." in s else ns+"."+s
-                       for s in re.findall(r"^#print axioms (\S+)", source, re.M)]
-            if expected != printed:
-                raise ValueError(f"{module} theorem list mismatch")
-            build(src)
-            imports.append(f"import {module}\n")
-            names.extend(printed)
-        if len(set(names)) != ENDPOINTS or len(names) != ENDPOINTS:
-            raise ValueError(f"expected {ENDPOINTS} distinct theorems")
-        joint = out / "SixPointAudit.lean"
-        joint.write_text("".join(imports), encoding="utf-8")
-        build(joint)
-        check_export = runpy.run_path(str(CHECKER))["export"]
-        check_batches(check_export, out, joint.stem, names)
+    # Enter the pinned Lake environment once for all compilers and both checkers.
+    command = ["lake", "env", sys.executable, "-X", "utf8", "-IB",
+               str(Path(__file__).resolve()), "--inside-lake", "--jobs", str(options.jobs)]
+    if not reports:
+        subprocess.run(command, check=True)
+        return
+    with (reports / "lean.log").open("xb") as log, subprocess.Popen(
+        [*command, "--reports", str(reports)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+    ) as run:
+        for line in run.stdout:
+            log.write(line.replace(b"\r\n", b"\n"))
+            log.flush()
+            print(line.decode("utf-8", errors="replace").rstrip(), flush=True)
+        if run.wait():
+            raise SystemExit(f"Joint audit failed. See {reports / 'lean.log'}")
+    print(f"Reports saved in {reports}")
 
 
 if __name__ == "__main__":

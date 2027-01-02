@@ -1,8 +1,8 @@
 """Audit new statements using two checkers on the same closed theorem export."""
 from pathlib import Path
 import hashlib, json, re, subprocess, sys
-def export(out, module, names):
-    env = ["lake", "env"]
+def export(out, module, names, *, in_lake_env=False):
+    env = [] if in_lake_env else ["lake", "env"]
     out.mkdir(exist_ok=True, parents=True)
     file = out/"research.ndjson"
     command = env+["leanexport", module, "--"]+names
