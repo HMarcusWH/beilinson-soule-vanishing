@@ -161,9 +161,14 @@ MODULES = (
     "SegreBlock", "TrilogCoordinates", "TrilogResidue", "TrilogPoles",
     "TrilogOrderCases", "TrilogMinimum", "TrilogIdentity", "TrilogQuotient",
     "TrilogPentagons", "TrilogLogarithms", "TrilogCharacters", "TrilogCohomology",
-    "TrilogLine",
+    "TrilogLine", "JetCost", "JetProduct", "JetFields",
+    "JetPrime", "JetCofinal", "JetModels", "JetDenominator",
+    "JetOpen", "JetUnit", "JetFinite", "JetPowers",
+    "JetTest", "JetExclusion", "JetFiniteTests", "JetContraction",
+    "JetLogBound", "IncidenceLayer", "IncidenceTaylor", "IncidenceLift",
+    "IncidenceChart", "IncidenceOpen", "IncidenceTest",
 )
-ENDPOINTS = 3220
+ENDPOINTS = 3296
 
 
 def check_batches(export, out, module, names):

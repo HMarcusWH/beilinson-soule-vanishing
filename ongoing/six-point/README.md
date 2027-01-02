@@ -1,12 +1,45 @@
 # Six-point support and stable Adams weights
 
+**2 January 2027 · Research for review.** The signed-basis test covers all weights. Two complementary tests use projective configurations in degree four and ordinary group chains in all degrees. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
+
+## Lean entry points
+
+| Start here | Question left open |
+| --- | --- |
+| [Local fillings](transport/jets/) · [Jets.all_iff](JetTest.lean) | Does each input have a single closed point with bounded cost at all precisions? |
+| [Lifting a solution](IncidenceTest.lean) | Can one construct a finite presentation whose residue solution admits the required splitting? |
+| [One degree per weight](EdgeTests.lean) | Does the prescribed image of every ordinary cycle bound? |
+| [Signed bases](HornAllRanks.lean) | Can one enlarge the remaining matched pairs into the permitted subgroup cases? |
+
+The first three are equivalent to the full stable primitive statement. In the last formulation one must also discharge the arithmetic case over the algebraic numbers. The [joint run](../../checks/2027-01-01-transport/) records the precise scope.
+
 **[A specialization theorem for the trilogarithm](transport/trilogarithm/).** The 22-term relation specializes at arbitrary places. The induced map on the kernel of the Bloch differential splits extension along the rational line. The proof in Lean treats all residue characteristics. Injectivity of the retraction is the remaining weight-two test, using the external comparison of Kupers, Rudenko and Sierra.
 
 **[Separately cancelling cycles](transport/Trades.md).** A nonzero class carried by such a chain needs at least 32 orbits in degree four by the Lean bound. The tensor argument on paper raises this to 36. Passing from an ordinary cycle to these representatives can enlarge support.
 
-**New in the transport extension.** [The finite word test](transport/Spectra.md) excludes all paired ranks up to the degree and confines the remaining pairs to those with a short spectral witness for every matching, subject to the stated arithmetic case. [The signed-basis comparison](transport/Comparison.md) gives a [two-list criterion](transport/FiniteMoves.md). [Projection and subgroup detection](transport/Routes.md) permit infinite groups and arbitrary matched inputs. [Finite coefficient spaces and covers](transport/Colours.md) restrict the remaining representations. [One degree per weight](transport/Degrees.md) gives the current test, with no hypothesis at lower weights. [The index pairing](transport/Index.md) reads a kernel functional one degree higher. [Amplification](transport/amplification/) records the two supplied notes and further work on the cost of independent rows and moving labels. [The rank criterion](transport/Independent.md) allows one bounded relation among a list of projected cycles. [The finite-field criterion](transport/Finite.md) needs just one ordinary cycle, with one determinant-one input rank for each degree. [The two-term test](transport/Plane.md) reduces degree four to rank two with output in rank five. [Vector and projective configuration tests](transport/Configurations.md) now link a bar cycle to projective filling in rank two. Read the [paper](transport/paper/Bounded-rank-cycles.pdf) for the proof of the reduction. [The top input rank drops out](transport/Rank.md). The [quadratic support test](transport/Newton.md) needs just one cycle. [The fixed-rank tests](transport/Stability.md) remove the unknown output rank. [The one-cycle test](transport/OneCycle.md) needs only an ordinary cycle and gives a prescribed output.  [The component test](transport/README.md) applies to arbitrary supports. [TorusCircuits](TorusCircuits.lean) uses the [Adams weight of the diagonal subgroup](transport/Torus.md). [Virtual vanishing](AnchorVirtual.lean) excludes a direction with only virtually free image groups. [Invariant flags](transport/Flags.md) also permit virtually triangularizable images in the same test. [Weight detection](transport/Weights.md) adds an exact first-weight test in all characteristics. [The control circuit](transport/Control.md) has two different embeddings from those in the conjecture.
+### Transport and comparison
 
-**1 January 2027 · Research for review.** The signed-basis test covers all weights. Two complementary tests use projective configurations in degree four and ordinary group chains in all degrees. The general growth estimates in both arguments are open, including the step needed for the general elliptic case. The [uniform growth guide](Growth.md) gives the checked cases and the outstanding assertion in Lean.
+- [The finite word test](transport/Spectra.md) excludes all paired ranks up to the degree and confines the remaining pairs to those with a short spectral witness for every matching, subject to the stated arithmetic case.
+- [The signed-basis comparison](transport/Comparison.md) gives a [two-list criterion](transport/FiniteMoves.md).
+- [Projection and subgroup detection](transport/Routes.md) permit infinite groups and arbitrary matched inputs.
+- [Finite coefficient spaces and covers](transport/Colours.md) restrict the remaining representations.
+- [One degree per weight](transport/Degrees.md) gives the current test, with no hypothesis at lower weights.
+- [The index pairing](transport/Index.md) reads a kernel functional one degree higher.
+- [Amplification](transport/amplification/) records the two supplied notes and further work on the cost of independent rows and moving labels.
+- [The rank criterion](transport/Independent.md) allows one bounded relation among a list of projected cycles.
+- [The finite-field criterion](transport/Finite.md) needs just one ordinary cycle, with one determinant-one input rank for each degree.
+- [The two-term test](transport/Plane.md) reduces degree four to rank two with output in rank five.
+- [Vector and projective configuration tests](transport/Configurations.md) now link a bar cycle to projective filling in rank two.
+- Read the [paper](transport/paper/Bounded-rank-cycles.pdf) for the proof of the reduction.
+- [The top input rank drops out](transport/Rank.md). The [quadratic support test](transport/Newton.md) needs just one cycle.
+- [The fixed-rank tests](transport/Stability.md) remove the unknown output rank.
+- [The one-cycle test](transport/OneCycle.md) needs only an ordinary cycle and gives a prescribed output.
+- [The component test](transport/README.md) applies to arbitrary supports.
+- [TorusCircuits](TorusCircuits.lean) uses the [Adams weight of the diagonal subgroup](transport/Torus.md).
+- [Virtual vanishing](AnchorVirtual.lean) excludes a direction with only virtually free image groups.
+- [Invariant flags](transport/Flags.md) also permit virtually triangularizable images in the same test.
+- [Weight detection](transport/Weights.md) adds an exact first-weight test in all characteristics.
+- [The control circuit](transport/Control.md) has two different embeddings from those in the conjecture.
 
 ## Results and dependencies
 
@@ -34,7 +67,7 @@ python -B ongoing/six-point/verify.py ongoing/six-point/certificates.jsonl
 python -IB ongoing/six-point/audit.py
 ```
 
-The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3220 theorems across 607 files. They do not include the finite enumerations or the full geometric implications.
+The first command recomputes all support profiles, regenerates and compares the 31 certificates, and runs the polynomial, orbit and group-chain checks including deliberate failures. The second checks just the positive certificates. The third uses [lean-k-theory](../../projects/lean-k-theory/README.md) as its Lake root. The [counting](Patterns.lean), [descent](Descent.lean), [exterior-witness](Tensor.lean) and [uniform growth](Growth.md) results are exported together, with 3296 theorems across 629 files. They do not include the finite enumerations or the full geometric implications.
 
 ## Search one cycle
 

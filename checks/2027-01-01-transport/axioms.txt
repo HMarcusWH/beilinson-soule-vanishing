@@ -4431,3 +4431,123 @@ TrilogLine.lean
 'WeightProof.Trilog.evaluation_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Trilog.evaluation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeightProof.Trilog.homotopy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetCost.lean
+'WeightProof.Jets.cost_of_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.tuple_eq' depends on axioms: [propext, Quot.sound]
+'WeightProof.Jets.cost_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.cost_in_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetProduct.lean
+'WeightProof.Jets.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.matrix_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.map_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.matrix_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.map_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.push_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.reduce_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.product_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetFields.lean
+'WeightProof.Jets.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.field_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetPrime.lean
+'WeightProof.Jets.field_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.to_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.injective_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetCofinal.lean
+'WeightProof.Jets.cofinal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.eventual_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetModels.lean
+'WeightProof.Jets.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetDenominator.lean
+'WeightProof.Jets.chart_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetOpen.lean
+'WeightProof.Jets.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetUnit.lean
+'WeightProof.Jets.int_jacobson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.int_quotient_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.finite_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.test_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.closed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetFinite.lean
+'WeightProof.Jets.finite_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.finite_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetPowers.lean
+'WeightProof.Jets.descend_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.detects_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.reflect_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.tower_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetTest.lean
+'WeightProof.Jets.local_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.fields_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.closures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetExclusion.lean
+'WeightProof.Jets.finite_type_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetFiniteTests.lean
+'WeightProof.Jets.dense_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.generic_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.dense_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.fields_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.dense_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetContraction.lean
+'WeightProof.Jets.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.accelerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.frobenius_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JetLogBound.lean
+'WeightProof.Jets.level_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Jets.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+IncidenceLayer.lean
+'WeightProof.Incidence.deep_add' does not depend on any axioms
+'WeightProof.Incidence.deep_sub' depends on axioms: [propext]
+'WeightProof.Incidence.deep_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.layer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+IncidenceTaylor.lean
+'WeightProof.Incidence.slope_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+IncidenceLift.lean
+'WeightProof.Incidence.error_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.newton_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.lift_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+IncidenceChart.lean
+'WeightProof.Incidence.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.finite_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.fixed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.generic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+IncidenceOpen.lean
+'WeightProof.Incidence.inverse_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.open_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+IncidenceTest.lean
+'WeightProof.Incidence.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightProof.Incidence.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

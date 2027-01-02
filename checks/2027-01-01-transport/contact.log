@@ -1,0 +1,15 @@
+elliptic arc through precision 32 and 31 delayed discrepancies detected
+split 144 rows, 192 columns
+degree1-0 1 rows, 1 columns
+degree1-1 2 rows, 2 columns
+degree1-2 3 rows, 3 columns
+degree1-3 4 rows, 4 columns
+degree1-5 6 rows, 6 columns
+degree1-8 9 rows, 9 columns
+degree1-13 14 rows, 14 columns
+degree1-21 22 rows, 22 columns
+degree1-32 33 rows, 33 columns
+degree1-48 49 rows, 49 columns
+degree1-64 65 rows, 65 columns
+12 RE2 native solves regenerated
+12 independent replays and 12 sign errors rejected

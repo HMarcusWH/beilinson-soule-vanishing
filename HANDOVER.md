@@ -1,8 +1,22 @@
 # Handover for continuing the proof
 
-**1 January 2027 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The December enlargement packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
+**2 January 2027 · Current status.** Strong rational Beilinson–Soulé vanishing remains open in this project, including the general elliptic weight-two case. The December enlargement packets concern enlargement of the group acting on a projective cycle. The finite computations are reproducible. The general theorems are paper arguments awaiting independent review. There is no end-to-end Lean proof.
 
-## Current reduction
+## One closed point per input · 2 January 2027
+
+[Local fillings](ongoing/six-point/transport/jets/) gives an equivalent question for the stable primitive formulation. Take an ordinary bar cycle on determinant-one matrices over an integral finitely generated $\mathbb Z$-algebra. Apply a prescribed projection. **Is there a maximal ideal at which the shortest fillings stay bounded through all powers of that ideal?** The bound may depend on the input. The fillings need no compatibility.
+
+* [Jets.all_iff](ongoing/six-point/JetTest.lean) proves this equivalence. Failure at the geometric generic point forces costs to diverge at every closed point. [Incidence.all_iff](ongoing/six-point/IncidenceTest.lean) gives an alternative certificate using polynomial equations, their syzygies and one linear system at a residue point.
+* For a putative first failure on a curve, every finite jet already vanishes in the required $K$-group. The paper argument gives a uniform logarithmic lower bound for filling size if the generic class survives. The [degree-one control](ongoing/six-point/transport/jets/contact.py) explains why logarithmic upper bounds alone can fail. The challenge is to rule out unbounded cost in the forbidden degree range.
+
+### How to continue
+
+1. Read the [curve proposal](ongoing/six-point/transport/jets/Universal-exclusion.md) and [proof map](ongoing/six-point/transport/jets/). The reduction minimizes transcendence degree across **all** failures. It does not dispose of the Jacobian summand. In particular switching to an uncountable constant field can lose the inductive hypothesis.
+2. Fix one input and its [prescribed projection](ongoing/six-point/EdgeTests.lean). A residual filling gives a finite system of face identifications. Compute its relative Jacobian and polynomial syzygies. Show the Jacobian image contains the syzygy kernel, possibly after changing the filling. The [formal iteration](ongoing/six-point/IncidenceLift.lean) handles all later corrections. An arbitrary residue solution can fail at a finite higher order.
+3. Alternatively, in stable rank $n$, at one good point of the curve prove a liminf of the cost divided by $\log_2 N$ strictly below $1/(2n^2)$. The estimate uses the effective Nullstellensatz on paper. [Frobenius summation](ongoing/six-point/JetLogBound.lean) gives the order of growth in positive characteristic but no such strict constant.
+4. The [reproduction guide](REPRODUCING.md) separates the Python computations, native RE2 replays, Lean exports and external theorems. The [January index](JANUARY.md) gathers alternative routes and their dependencies.
+
+## Other ways to test the same problem
 
 **[A specialization theorem for the trilogarithm](ongoing/six-point/transport/trilogarithm/).** The [six-page proof](ongoing/six-point/transport/trilogarithm/Specialization.pdf) shows the 22-term relation specializes at arbitrary places. The induced map on the kernel of the Bloch differential splits extension along the rational line. The proof in Lean treats all residue characteristics. Injectivity of the retraction is the remaining weight-two test, using the external comparison of Kupers, Rudenko and Sierra.
 
@@ -53,7 +67,7 @@ Run the [new checks](checks/2027-01-01-transport/README.md). The finite-field an
 2. Run `python -IB tools/check.py --enlargement` from a clean checkout with Python 3.12. This uses the standard library. See [the run record](checks/2026-12-30-enlargement/README.md) for what passed and [reproduction](REPRODUCING.md) to regenerate the inputs or run the Lean audit.
 3. To continue the algebraic approach, read [Finite enlargement](papers/BS-Finite-Enlargement.pdf), pages 7–10, then the [seven-column proof](ongoing/finite-enlargement/Seven-columns.md) and [21 exported Lean statements](ongoing/finite-enlargement/statements.txt). The full earlier development is indexed below.
 
-## First open problem for the next researcher
+## The six-point growth problem
 
 For an integral cycle of at most $n$ signed pentads over $\mathbb F_q$, count the fewest six-point terms in a rational filling over **the algebraic closure**. Let $B_n(q)$ be the worst of these minima. The proposed sufficient condition for degree-four diagonal generation is
 
